@@ -3009,3 +3009,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-28T18:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
 - 2026-11-28T19:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
 - 2026-11-28T20:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T21:30Z PH score guard ALERT: 00:05 line 7d vs 30d top3 42.9 vs 48.9 (-6.0), top5 54.3 vs 61.3 (-7.0), top10 ok (-2.4). Likely driver: hunter-history inputs (hist_hunter_rel/top5) null rate 0.35->0.52 on recent launches. PH 9d832f1e.
