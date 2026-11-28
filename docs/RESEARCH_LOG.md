@@ -3005,3 +3005,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-28T14:34Z hourly check: atelier-sim.com still 402 DEPLOYMENT_DISABLED (Vercel billing); MCP up; ledger 334/222 valid.
 - 2026-11-28T15:34Z hourly check: atelier-sim.com still Vercel 402; MCP up.
 - 2026-11-28T16:34Z hourly check: atelier-sim.com still Vercel 402; MCP up. Hourly pushes stopped (commit locally, push once a day).
+- 2026-11-28T17:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
