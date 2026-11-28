@@ -3008,3 +3008,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-28T17:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
 - 2026-11-28T18:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
 - 2026-11-28T19:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T20:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
