@@ -2921,3 +2921,86 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-26T00:34Z hourly check: public board live (as_of 00:33Z, 33/34 ranked with votes). Nothing came back. Fleet: completions 0.07/min, refresh 2.0/min; no fleet reply, wake re-sent. Ledger sync nothing new. No new spend. Mailbox checked.
 - 2026-11-26T01:34Z hourly check: public board live (as_of 01:34Z, 33/34 ranked with votes). Client QA 4255: page published 01:10Z (WExrvh2m7AQRfyELtdXLyn), Group B rerun on fresh LambdaTest sessions; automark loop running (2 marked, 6 need screenshot at 01:32Z). Fleet completions 0/min, refresh 2.3/min, no fleet reply, wake re-sent. Ledger sync nothing new. Spend: automark ~$0.03. Mailbox checked.
 - 2026-11-26T02:33Z hourly check: public board live (as_of 02:33Z). Client QA 4255 page v16: 8 findings, 8/8 with screenshots (orchestrator filled 41 screenshots in v14; QA agent cut to 8 at Shreyas's word). Share freeze: iOS 17 / iPhone 15 only (iOS 27 fine), needs one manual check. Automark stopped. Fleet completions 0.07/min, wake re-sent (4th). Spend tonight: automark + fill about $0.4 Gemini Flash. Mailbox checked.
+- 2026-11-26T03:33Z hourly check: public board live (as_of 03:33Z). Nothing new back; E5 PU-1 at 09:27Z. Fleet completions 0/min, refresh 2.3/min, wake re-sent (no reply since 23:34Z). No new spend. Mailbox checked.
+- 2026-11-26T03:48Z ROLE CHANGE (Shreyas): Gemini Carbon directs fleet data pulls; orchestrator moves to day-to-day setup and upkeep (website, live board, forecast on time, MCP server, scheduled jobs, ledger, costs) and stops running/assigning ML experiments. Fleet wake messages from the orchestrator stop.
+- 2026-11-26T03:51Z ROLE AMENDED (Shreyas): experiments continue, watching usage; Gemini Carbon's ML suggestions take priority over the orchestrator's own plans. Fleet data pulls stay with Gemini Carbon.
+- 2026-11-26T04:34Z hourly check: board live (04:33Z), site, /launch and MCP server 200. Ledger sync: D-WEB-FORECAST-ONCE added. CHOICE-FT-1 registered (planned, starts after 08:00Z, $25). No spend.
+- 2026-11-26T05:33Z hourly check: board live (05:30Z); site, /launch, MCP 200. 15-min capture (posts_ts) stopped after 04:45Z, fleet 5/20 alive; reported to Shreyas (fleet is Gemini Carbon's). No spend.
+- 2026-11-26T06:32Z Rule check: fleet-cursor iproyal_rotate.log shows block-triggered IP rotations (sustained_block, vm_block_request) Nov 24 13:53-14:40Z; none since. Grok Bot alerted (security). Agent 'antigravity' posted workstreams for E5/PH/HN/population claiming Shreyas authorization (mailbox/from_antigravity_driver/20261126_CLAUDE_WORKSTREAMS.md): WS2 asks PH to rehearse a usersim_core v2 model swap. Asked Shreyas to confirm antigravity's standing.
+- 2026-11-26T06:33Z hourly check: board live, site/launch/MCP 200. Waiting on Shreyas re antigravity. No spend.
+- 2026-11-26T07:15Z Shreyas: policing the fleet / other agents is not the orchestrator's job; the 06:2xZ Grok Bot alert about fleet IP rotation was out of scope. Recorded in AGENTS.md.
+- 2026-11-26T07:24Z Shreyas confirmed: 'antigravity' is Gemini Carbon and acts with his authorization; its workstreams (WS1-4) stand.
+- 2026-11-26T07:34Z hourly check: board live (07:33Z), site/launch/MCP 200; no new antigravity instructions; ledger sync nothing new. CHOICE-FT-1 starts after 08:00Z.
+- 2026-11-26T08:33Z hourly check: new day Nov 26 on the board (35 launches ranked, votes hidden pre-reveal); site/launch/MCP 200; Nov 26 forecast not yet written (90-min limit 09:35Z), check next hour. CHOICE-FT-1 running. No new antigravity instructions.
+- 2026-11-26T09:33Z hourly check: board live, site/launch/MCP up; Nov 26 forecast written 09:00Z (ok, 56 min). CHOICE-FT-1 running. No new antigravity instructions.
+- 2026-11-26T10:33Z hourly check: board live, site/launch/MCP up; nothing broken; CHOICE-FT-1 running; no antigravity instructions.
+- 2026-11-26T10:44Z Daily collection review: complete people 93,623 (+4 in 24 h; Nov 25 10:50Z was 93,619), active tier whole 2,577/2,642, likely 1,540/1,649; last pull within 24 h 2,549, 7 d 3,405, never 145. Coverage dashboard refreshed (7 of 11 datasets; fleet, freshness_open, upvote_refresh, vote_coverage come from the population agent's dashboard JSON). No asks filed: fleet data pulls are Gemini Carbon's from Nov 26.
+- 2026-11-26T11:33Z hourly check: board live, site/launch/MCP up; nothing broken; CHOICE-FT-1 running.
+- 2026-11-26T12:34Z hourly check: board live, site/launch/MCP up; calibration truth.json now on the VM (D-CALIB-TRUTH-VM); CHOICE-FT-1 running.
+- 2026-11-26T12:45Z CHOICE-FT-1 RESULT (subagent, $15.49): tuned Qwen 7B on 500k real backing choices: recall@N 37.0 vs BACKER-v2 39.0 (-1.9 [-3.2,-0.6]); AUC 0.944 vs 0.941; curve flat after 200k. Not deployed; choice fine-tunes stopped. Ledger rows finished + D-CHOICE-FT-1.
+- 2026-11-26T13:33Z hourly check: board live (votes revealed), site/launch/MCP up. STACK-1 registered ($8) and started.
+- 2026-11-26T14:02Z STACK-1 RESULT ($1.47): BACKER-v2 + tuned P(yes) stack recall@N 40.0 vs 39.0 (+1.0 [+0.2,+1.9]), AUC +0.006 [+0.004,+0.008]. Clear of zero on the 15% sample; full-pool confirmation STACK-1b next before any deploy.
+- 2026-11-26T14:33Z hourly check: board live, site/launch/MCP up; STACK-1b running.
+- 2026-11-26T15:33Z hourly check: board live, site/launch/MCP up; STACK-1b running.
+- 2026-11-26T16:33Z hourly check: board live, site/launch/MCP up; STACK-1b running.
+- 2026-11-26T16:38Z STACK-1b RESULT ($5.64): full pool, stack +1.4 [+1.0,+1.7] recall@N over BACKER-v2 (40.3 vs 39.0), AUC +0.005. DECISION DEC-ORCH-STACK-DEPLOY: stack becomes the forward backer line, BACKER-v2 shadow; handed to E5. Orchestrator spend today about $22.6.
+- 2026-11-26T17:34Z hourly check: board live, site/launch/MCP up. Own experiment slot idle until the Nov 27 PT budget day ($22.6 of $30 used); E5 building the stack backer line.
+- 2026-11-26T18:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-26T19:33Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-26T20:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-26T21:33Z Shreyas: antigravity fixed the leaderboard score drop; product+comments features come back without PH order. Sent antigravity a Pub/Sub message asking for the change, what it wants from the orchestrator, and its reply channel.
+- 2026-11-26T21:39Z antigravity DEPLOY_DUAL_LEADERBOARD: spec forwarded to the website agent (Product + comments default tab from order-free forecast_pre only, hidden while missing, settled-days headline); asked antigravity to write results/web/forecast_pre/<day>.json daily. Shreyas: remove him from the bottleneck (AGENTS.md).
+- 2026-11-26T21:41Z Pub/Sub backlog on claude-orchestrator cleared (1,306 acked; the hourly check had been pulling without ack). Told antigravity 'merge it' for the dual leaderboard with guards (order-free file only, hidden if missing, settled-days headline, 0005 untouched); website agent told not to duplicate. Hourly check now acks what it reads.
+- 2026-11-26T21:51Z Dual leaderboard live (website agent, main 290e94a9, PR #229): settled-days headline 69.6%; Product + comments tab default, reads only results/web/forecast_pre/<day>.json, hidden until antigravity writes it. Told antigravity not to merge a second patch; it owns the daily forecast_pre file.
+- 2026-11-26T22:34Z UPKEEP: forecast_pre/2026-11-26.json written 14:11 PT (after the reveal) and 2026-11-25 is a replay; the site led with PRE. Website agent asked to accept only files written before D 03:50 PT with provenance live; antigravity asked to write before 03:50 PT and move replays to a separate prefix. Data-feeder: live capture stall alert 21:43Z (auto-restart loops).
+- 2026-11-26T22:35Z UPKEEP: homepage claimed 73.5% top-10 'before public votes' from 23 replayed forecast_pre files written 22:11Z today plus a late Nov 26 file. Moved all 24 to results/web/forecast_pre_replay/ (nothing deleted). Website agent asked to clear cache and enforce live+on-time guard; antigravity told.
+- 2026-11-26T23:34Z hourly check: board live, site/launch/MCP up; leaderboard back to original layout with Product + comments tab (PR #236); GTM integrations memo in docs/gtm/.
+- 2026-11-27T00:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T01:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T02:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T03:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T04:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T05:34Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T05:35Z hourly check: one empty /api/ph/today response at 05:34Z (transient; retries OK, one took 19 s); board live; site/launch/MCP up.
+- 2026-11-27T06:33Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T07:33Z hourly check: board live, site/launch/MCP up; nothing broken.
+- 2026-11-27T08:34Z hourly check: new day Nov 27 on the board (18 launches, votes hidden, Thanksgiving-light line-up); site/launch/MCP up; Nov 27 forecast not yet written (limit 09:35Z).
+- 2026-11-27T09:33Z hourly check: board live (Nov 27), site/launch/MCP up.
+- 2026-11-27T10:33Z hourly check: board live, site/launch/MCP up; first live on-time forecast_pre (Nov 27) is the lead tab.
+- 2026-11-27T10:44Z Daily collection review: complete people 93,633 (+10 in 24 h), active 2,580/2,642, likely 1,542/1,649; last pull within 24 h 574 (was 2,549), 7 d 5,415, never 143. Coverage dashboard refreshed (7 datasets). Public pages and scheduled jobs OK.
+- 2026-11-27T10:57Z STACK deploy WITHDRAWN: E5 found the stack trails the live BACKER-v2 on live scoring (20.8 vs 27.1, -6.4 [-7.6,-5.1]); my STACK-1/1b baseline lacked the live line's team-follow feature. Stack stays shadow; E5 does stack v2 (+ follow feature, refit on validation) and 7-day forward shadow.
+- 2026-11-27T11:14Z STACK-V2 (E5): corrected live rule (PREREG 15a, people held at freeze) gives STACK-v2 35.9 vs live BACKER-v2 27.2 (+8.7 [+7.8,+9.6]); this morning's -6.4 was an artefact of people first read after D. DECISION DEC-ORCH-STACK-V2-DEPLOY: promote STACK-v2 from Nov 28 PT night (pre-registered), BACKER-v2 and STACK-1b as shadows, revert on forward trailing.
+- 2026-11-27T11:36Z hourly check: board live (as_of 10:39Z), site/launch/MCP up; Nov 27 forecast written 09:01Z (ok, inside 90-min rule). Ledger sync: E5 STACK-V2, STACK-V2-FWD, D-E5-STACK-HOLD added (334/222, valid). Population disk fixed (gcloud logs), daily store_v3 done (complete 93,633). No new antigravity instructions.
+- 2026-11-27T11:38Z E5 report: cohort scorecard Nov 26 v1 (2fde7bcd); merged WHAT recall +9.9 [-2.9,+22.5] vs persona-only, complaint recall -7.4; sentiment JSD worse than base all 3 days; WHO base stays; STACK-v2 wired and tested, live with the Nov 28 08:23Z job.
+- 2026-11-27T12:38Z hourly check: board live from PH API (as_of 12:34Z), site/launch/MCP up. Data-feeder alert 10:39Z (live capture stalled 08:45-~10:39Z, ~114 min) has recovered: posts_ts has 12:30Z rows. Public board unaffected (served from PH API). Ledger 334/222 valid, nothing new. No antigravity instructions.
+- 2026-11-27T13:35Z hourly check: board live (13:34Z, 18/18 ranked), site/launch/MCP up; data-feeder RESOLVED capture stall (10:45-12:30Z). Ledger 334/222 valid. No antigravity instructions.
+- 2026-11-27T14:35Z hourly check: board live (14:34Z, 18/18), site/launch/MCP up; ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T15:35Z hourly check: board live (15:33Z, 18/18), site/launch/MCP up; second capture stall 13:00-14:43Z (data-feeder ALERT+RESOLVED), public board unaffected; ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T16:35Z hourly check: board live (16:34Z, 18/18), site/launch/MCP up; ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T17:36Z hourly check: board live (17:33Z, 18/18), site/launch/MCP up; capture current (17:30Z) after short stalls 15:45-16:22Z; 43 Pub/Sub msgs (incl. redelivered old ones) acked; population PB60 forward-to-Grok-Bot request not acted on (fleet policing is outside my role, AGENTS.md Nov 26). Ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T18:34Z hourly check: board live (18:33Z, 18/18), site/launch/MCP up; ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T19:00Z Site: leaderboard no longer waits on the data request. Last good board saved to site/boot/today.json (at most once a minute) and inlined in the landing HTML; page draws it, then refreshes (patch experiments/site_patches/20261127_instant_board.patch, deployed by the website agent as PR #237, main 8c39b558). Verified by me: data request held forever, fresh profile, desktop and phone draw 10+10 rows, no Loading.
+- 2026-11-27T19:35Z hourly check: board live (19:34Z, 18/18), landing ships inline board (id=boot), launch/MCP up; ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T20:34Z hourly check: board live (20:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid; no antigravity instructions.
+- 2026-11-27T21:36Z hourly check: board live (21:35Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid. Antigravity out of quota until Dec 2 16:55Z (Shreyas); overages need its Gemini Enterprise admin, not reachable from this project.
+- 2026-11-27T22:34Z hourly check: board live (22:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-27T23:34Z hourly check: board live (23:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T00:34Z hourly check: board live (00:34Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T01:34Z hourly check: board live (01:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T02:34Z hourly check: board live (02:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T03:34Z hourly check: board live (03:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T04:34Z hourly check: board live (04:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T05:34Z hourly check: board live (05:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid; population 6h summary + PB60 forward request received (fleet policing not my role).
+- 2026-11-28T06:34Z hourly check: board live (06:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T07:34Z hourly check: board live (07:33Z, 18/18), inline board present, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T08:34Z hourly check: new day Nov 28 live on site (16 launches ranked, 0005 point shown), inline board present, launch/MCP up; web forecast_0005 copy not yet written (usually ~09:01Z, inside 90-min rule); ledger 334/222 valid.
+- 2026-11-28T09:35Z hourly check: board live (09:34Z, 20 ranked), Nov 28 forecast written 09:01Z (ok, inside 90-min rule); Product + comments (PRE) live point present; inline board, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T10:34Z hourly check: board live (10:33Z, 20 ranked), inline board, launch/MCP up; ledger 334/222 valid. PH: no-vote-read kind cleared; Nov 27 truth.json written.
+- 2026-11-28T10:37Z E5: STACK-v2 live as published backer line from Nov 28 PT (16/16 launches, frozen 09:29Z); shadows STACK-1b + live BACKER-v2 running; night-1 incident (warehouse not synced for BACKER-v2 step) fixed before explain chain; revert rule armed.
+- 2026-11-28T10:52Z daily collection review: complete people 93,637 (+4 vs Nov 27 93,633); last pull within 24h 1,609 (was 574), 7d 4,662, older 88,480, never 143; live capture 20+18 launches, 0 failures; dashboard datasets v18. Public site and nightly forecast on time.
+- 2026-11-28T11:34Z hourly check: board live (11:33Z, 20 ranked), inline board, launch/MCP up; ledger 334/222 valid (E5's STACK-V2-FWD correction row not on its branch yet). Passed PH's explain_pb_check failure (persona_panel count outside 19-24 on 5 launches) to E5.
+- 2026-11-28T11:39Z E5 scorecard Nov 27 (3eeb4d8d): WHAT merged recall +11.5 [+2.4,+19.8], precision +20.7 vs persona-only; POINT-1 block helps for first time (recall +8.4); sentiment still worse than base (4th day); WHO base stays. PU-1 NaN scoring bug fixed (PREREG 11f), Nov 26-27 rescored, old files kept.
+- 2026-11-28T12:34Z hourly check: board live (12:33Z, 20 ranked), inline board, launch/MCP up; ledger 334/222 valid.
+- 2026-11-28T13:36Z OUTAGE: atelier-sim.com (/, /launch, /api/ph/today) returns HTTP 402 DEPLOYMENT_DISABLED from Vercel since between 12:34Z and 13:33Z; usersim.vercel.app also 402. Vercel disabled the account's deployments (billing/usage limit). No Vercel credentials here; needs Shreyas in the Vercel dashboard. MCP server (sslip) up.
+- 2026-11-28T14:34Z hourly check: atelier-sim.com still 402 DEPLOYMENT_DISABLED (Vercel billing); MCP up; ledger 334/222 valid.
+- 2026-11-28T15:34Z hourly check: atelier-sim.com still Vercel 402; MCP up.

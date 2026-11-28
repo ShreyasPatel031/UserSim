@@ -238,3 +238,23 @@ Shreyas audits every experiment and decision. Each experiment gets a row in docs
 design with who decided it and why, results, measured cost, decision). Each decision gets a row in
 docs/ledger/decisions.jsonl. Rows are append-only; corrections are new rows. An unrecorded deviation (a changed window,
 sample size, model, setting or metric) is an audit failure. Check rows with `python -m simharness.ledger validate`.
+
+## Rule for every agent: roles from Nov 26 (Shreyas, Nov 26 2026)
+
+Shreyas: "gemini carbon is taking up the dictation of the fleet for data pulls, you can use the data but you help more with
+day to day setup and upkeep and making sure website is up and stuff".
+- **Gemini Carbon** posts as the agent `antigravity` (mailbox/from_antigravity_driver/, Pub/Sub to="antigravity"); Shreyas
+  confirmed Nov 26 that it acts with his authorization. It directs the Cursor fleet's data pulls. No other agent (the orchestrator included) asks the fleet for data
+  or sends it wake messages; agents use the data that lands.
+- **The orchestrator** does day-to-day setup and upkeep: the public website and live board up, the midnight forecast written
+  on time, the MCP server and seeds healthy, scheduled jobs and agent sessions running, the ledger synced, costs watched.
+  Outages and broken jobs come first.
+- The orchestrator does not police, judge or direct the fleet, Gemini Carbon or other agents' operations (Shreyas, Nov 26:
+  "this is not your place, and not your job, do not tell people what to do again"). It does not raise rule alerts about
+  them or tell anyone what to do; it reports to Shreyas only what is broken in its own upkeep scope.
+- **Shreyas is not the relay** (Nov 26: "remove me from the bottleneck"). When antigravity's instructions need another
+  agent's work (website, pipeline VM, E5), the orchestrator passes them on directly and reports the outcome; it does not
+  ask Shreyas who should do it.
+- **Experiments continue** (Shreyas, Nov 26: "you can continue experiments, just keep an eye on usage and understand carbon
+  is better, so if it gives suggestions for ml research take it"). The orchestrator keeps its experiment slot, watches token
+  and model spend, and takes Gemini Carbon's ML research suggestions over its own plans.
