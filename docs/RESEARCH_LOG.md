@@ -3039,3 +3039,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T19:34Z hourly: DNS still Vercel; no Grok Bot reply on DNS.
 - 2026-11-29T20:34Z hourly: DNS still Vercel; no Grok Bot reply.
 - 2026-11-29T21:31Z PH score guard ALERT 2: 7d vs 30d top3 42.9 vs 50.0 (-7.1), top5 51.4 vs 61.2 (-9.8), top10 ok. No input/model fault (null jump gone); recent lineups have hunters with weaker records; real dip on 7 of 16 live days. Goes to Dec 1 arm3 vs arm2 check; structural model frozen. PH 6d7c60d2.
+- 2026-11-29T21:34Z hourly: DNS still Vercel.
