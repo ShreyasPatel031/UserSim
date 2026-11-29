@@ -3004,3 +3004,16 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-28T13:36Z OUTAGE: atelier-sim.com (/, /launch, /api/ph/today) returns HTTP 402 DEPLOYMENT_DISABLED from Vercel since between 12:34Z and 13:33Z; usersim.vercel.app also 402. Vercel disabled the account's deployments (billing/usage limit). No Vercel credentials here; needs Shreyas in the Vercel dashboard. MCP server (sslip) up.
 - 2026-11-28T14:34Z hourly check: atelier-sim.com still 402 DEPLOYMENT_DISABLED (Vercel billing); MCP up; ledger 334/222 valid.
 - 2026-11-28T15:34Z hourly check: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T16:34Z hourly check: atelier-sim.com still Vercel 402; MCP up. Hourly pushes stopped (commit locally, push once a day).
+- 2026-11-28T17:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T18:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T19:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T20:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T21:30Z PH score guard ALERT: 00:05 line 7d vs 30d top3 42.9 vs 48.9 (-6.0), top5 54.3 vs 61.3 (-7.0), top10 ok (-2.4). Likely driver: hunter-history inputs (hist_hunter_rel/top5) null rate 0.35->0.52 on recent launches. PH 9d832f1e.
+- 2026-11-28T21:34Z hourly: atelier-sim.com still Vercel 402; MCP up.
+- 2026-11-28T22:35Z: site still Vercel-paused (Hobby Fluid Active CPU fair use, until Dec 28 unless upgraded). Fleet asked for complete people (hunters of tomorrow's lineup first). Population: hunter-history inputs come from posts history, not the store; check passed to PH ops.
+- 2026-11-28T22:37Z PH: hunter-history drop is not a bug: hunter_id missing 0 on all days, posts history complete (331 days), first-time-hunter share normal ~0.52-0.63 monthly; guard's 0.35 baseline came from 3 days incl. unusual Nov 19. Score dip = 7-day variance; revisit after Dec 1.
+- 2026-11-28T23:34Z hourly: site still Vercel-paused; MCP up.
+- 2026-11-29T00:34Z hourly: site still Vercel-paused; MCP up.
+- 2026-11-29T01:34Z hourly: site still Vercel-paused; MCP up.
+- 2026-11-29T02:00Z Vercel pause root cause (usage API): Hobby Fluid Active CPU. usersim project = 100% of function execution; daily GB-hours ~0.17 early Nov -> 1.2-1.8 from Nov 22 (heavier /api/ph/today: dual tabs, accuracy, pre_days/replay listings; edge cache BYPASS; agent polling). Decision (Shreyas): no Vercel payment; move atelier-sim.com to the VM. Website agent asked to prepare TLS + fast cached API; Shreyas to change GoDaddy DNS.
