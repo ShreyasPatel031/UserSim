@@ -3021,3 +3021,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T03:34Z hourly: site still Vercel-paused; VM disk-full cleanup waiting on Shreyas.
 - 2026-11-29T04:34Z hourly: site still Vercel-paused; waiting on Shreyas.
 - 2026-11-29T05:25Z VM (grokbot-web): freed 1.2GB (journal vacuum, pip/apt caches; no data, runs kept). Deploy script now extracts only api/mvp/results/scripts/src/config (~50MB, backup vm_pull_deploy.sh.bak_20261129); build a3a87566 live (cached /api/ph/today 0.04s warm). Caddy now also serves atelier-sim.com + www (backup Caddyfile.bak_20261129); HTTP answers with HTTPS redirect. Waiting on Shreyas's GoDaddy A record. Disk still 100% (193MB free): grow-disk or move-runs decision open.
+- 2026-11-29T05:34Z hourly: DNS still Vercel; VM ready for atelier-sim.com.
