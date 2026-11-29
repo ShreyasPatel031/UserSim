@@ -888,3 +888,22 @@ def test_pre_replay_shown_for_past_days_only(monkeypatch):
     assert f["replay"] is True and f["ranks"] == {"b": 1, "a": 2}
     assert live._forecast_pre_replay("2026-11-26") is None            # never for today
     assert live._forecast_pre("2026-11-25") is None                   # and never counted as a live forecast
+
+
+def test_today_served_from_background_copy(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from mvp.ph_site import routes
+    calls = []
+
+    async def fake(day):
+        calls.append(day)
+        return routes._json({"day": day or "today", "n": len(calls)}, 30, 30)
+    monkeypatch.setattr(routes, "_ph_today", fake)
+    monkeypatch.setitem(routes._TODAY, "resp", None)
+    monkeypatch.setitem(routes._TODAY, "task", object())       # no background loop in the test
+    app = FastAPI(); app.include_router(routes.router)
+    c = TestClient(app)
+    a, b = c.get("/api/ph/today"), c.get("/api/ph/today")
+    assert a.json() == b.json() == {"day": "today", "n": 1} and calls == [None]   # second request: no recompute
+    assert c.get("/api/ph/today?day=2026-11-25").json()["day"] == "2026-11-25"  # past days unchanged
