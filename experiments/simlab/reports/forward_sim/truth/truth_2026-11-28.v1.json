@@ -1,0 +1,973 @@
+{
+ "day": "2026-11-28",
+ "version": 1,
+ "rule": "themes present in >= 2 of 3 independent extractions (Gemini merge)",
+ "launches": {
+  "1308474": {
+   "themes": [
+    {
+     "theme": "Can either person switch Pip off for a day?",
+     "n": 2
+    },
+    {
+     "theme": "Can Pip tell my girlfriend some secrets about me?",
+     "n": 2
+    },
+    {
+     "theme": "Are there filters for things you don't read in private conversations?",
+     "n": 1
+    },
+    {
+     "theme": "This is an interesting idea, I like it, good luck.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Can either person switch Pip off for a day?",
+    "Can Pip tell my girlfriend some secrets about me?",
+    "Are there filters for things you don't read?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Can either person switch Pip off for a day?",
+      "Can Pip tell my girlfriend some secrets about me?",
+      "Are there filters for things you don't read in private conversations?",
+      "Pip giving one tip only when asked, and never taking sides, feels like the right amount of help for a couple.",
+      "This is an interesting idea, I like it, good luck."
+     ],
+     [
+      "Can either person switch Pip off for a day?",
+      "Can Pip tell my girlfriend some secrets about me?",
+      "Are there filters for things you don't read in private conversations?",
+      "Pip giving one tip only when asked, and never taking sides, feels like the right amount of help for a couple.",
+      "This is an interesting idea, I like it, good luck."
+     ],
+     [
+      "Can either person switch Pip off for a day?",
+      "Can Pip tell my girlfriend some secrets about me?",
+      "Are there filters for things you don't read in private conversations?",
+      "This is an interesting idea, I like it, good luck."
+     ]
+    ],
+    "complaints": [
+     [
+      "Can either person switch Pip off for a day?",
+      "Can Pip tell my girlfriend some secrets about me?",
+      "Are there filters for things you don't read?"
+     ],
+     [
+      "Can either person switch Pip off for a day?",
+      "Can Pip tell my girlfriend some secrets about me?",
+      "Are there filters for things you don't read?"
+     ],
+     [
+      "Can either person switch Pip off for a day?",
+      "Can Pip tell my girlfriend some secrets about me?",
+      "Are there filters for things you don't read?"
+     ]
+    ]
+   }
+  },
+  "1326649": {
+   "themes": [
+    {
+     "theme": "Level check feature for skipping known words",
+     "n": 6
+    },
+    {
+     "theme": "Availability for other languages",
+     "n": 3
+    },
+    {
+     "theme": "Availability on Android",
+     "n": 1
+    },
+    {
+     "theme": "Account requirements and data privacy",
+     "n": 1
+    },
+    {
+     "theme": "Review timing and handling of learned words",
+     "n": 2
+    },
+    {
+     "theme": "Type of speech (\ubc18\ub9d0 or \uc874\ub313\ub9d0) in example sentences",
+     "n": 1
+    },
+    {
+     "theme": "Comparison to Duolingo",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Support for other languages",
+    "Android app availability",
+    "Account and data privacy",
+    "Learned word review",
+    "Comparison to Duolingo"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the level check feature that skips known words, making reviews more efficient and motivating.",
+      "Users are asking about the availability of the app for other languages.",
+      "Users are asking about the app's availability on Android.",
+      "Users are asking about account requirements and data privacy.",
+      "Users are asking about the review timing and how 'learned' words are handled.",
+      "Users are asking about the type of speech (\ubc18\ub9d0 or \uc874\ub313\ub9d0) used in example sentences within situation packs.",
+      "Users are asking how the app compares to Duolingo.",
+      "Users appreciate the 'no account needed' feature, reducing onboarding friction."
+     ],
+     [
+      "Users appreciate the level check feature that skips known words, making reviews more efficient and motivating.",
+      "Users are asking about the availability of the app for other languages.",
+      "Users are asking about the app's availability on Android.",
+      "Users are asking about account requirements and data privacy.",
+      "Users are asking about the review timing and how 'learned' words are handled.",
+      "Users are asking about the type of speech (\ubc18\ub9d0 or \uc874\ub313\ub9d0) used in example sentences within situation packs.",
+      "Users are asking how the app compares to Duolingo.",
+      "Users appreciate the 'no account needed' feature, reducing onboarding friction."
+     ],
+     [
+      "The level check feature is highly praised for preventing users from grinding through already known words.",
+      "Users frequently ask about plans to extend the app to other languages.",
+      "Generic congratulations and thanks for the launch are common.",
+      "Users inquire about the review timing and how 'learned' words are handled.",
+      "Users ask about the app's availability on Android.",
+      "Users have questions regarding account requirements and data privacy.",
+      "Users ask about the use of \ubc18\ub9d0 or \uc874\ub313\ub9d0 in example sentences.",
+      "Users ask how the product compares to Duolingo."
+     ]
+    ],
+    "complaints": [
+     [
+      "Is there any intention to create this sort of app for other languages?",
+      "When it will be available on android?",
+      "Do I need an account? What happens to my data?",
+      "Do Learned words ever come back for review?",
+      "Are the situation packs aimed more at travel or at daily life in Korea?",
+      "Do the example sentences use \ubc18\ub9d0 or \uc874\ub313\ub9d0, or does it switch depending on the situation?"
+     ],
+     [
+      "Is there any intention to create this sort of app for other languages?",
+      "When it will be available on android?",
+      "Do I need an account? What happens to my data?",
+      "Do Learned words ever come back for review?",
+      "how often does the level check skip a word i kinda know but cant actually say out loud",
+      "how's it better than duolingo?"
+     ],
+     [
+      "Is there any intention to create this sort of app for other languages?",
+      "When it will be available on android?",
+      "Do I need an account? What happens to my data?",
+      "Do Learned words ever come back for review?",
+      "How much time would I need to spend on the app to learn enough Korean to travel to South Korea and have basic conversations with the locals in their language?",
+      "how's it better than duolingo?"
+     ]
+    ]
+   }
+  },
+  "1319623": {
+   "themes": [
+    {
+     "theme": "Praise for speed and detail of 3D maps",
+     "n": 1
+    },
+    {
+     "theme": "How map handles resort changes",
+     "n": 1
+    },
+    {
+     "theme": "Shows lifts linking neighboring resorts",
+     "n": 1
+    },
+    {
+     "theme": "Slope angle shading or off-piste features",
+     "n": 1
+    },
+    {
+     "theme": "Comparison to Fatmap",
+     "n": 1
+    },
+    {
+     "theme": "Inclusion of specific resorts",
+     "n": 1
+    },
+    {
+     "theme": "STL export for 3D printing",
+     "n": 1
+    },
+    {
+     "theme": "General praise and congratulations",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "How do you keep up with resort changes (lifts, runs)?",
+    "Does it show lifts linking neighboring resorts?",
+    "Plans for slope angle shading or off-piste information?",
+    "Plans for STL export?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The product is insanely good and fast.",
+      "A free 3D map of every run with no account is great for planning a trip.",
+      "How do you keep up when a resort rips out an old lift or adds a new run?",
+      "Does it show which lifts link neighboring resorts in shared ski areas?",
+      "Any plans for slope angle shading or off piste stuff, or is it marked runs only for now?",
+      "Any plans for STL export to 3D print a desk model?",
+      "Still sad about Fatmap, so this is nice to see.",
+      "Is Shymbulak on there?"
+     ],
+     [
+      "General praise and congratulations for the product and launch.",
+      "Request for information on how the map handles changes like new lifts or runs.",
+      "Praise for the free 3D map of every run with no account for trip planning.",
+      "Question about whether the map shows lifts linking neighboring resorts in shared ski areas.",
+      "Comparison to Fatmap and inquiry about slope angle shading or off-piste features.",
+      "Question about the inclusion of specific resorts like Shymbulak.",
+      "Request for STL export functionality for 3D printing.",
+      "Praise for the speed and performance of the website version."
+     ],
+     [
+      "Users are impressed with the speed and detail of the 3D maps.",
+      "Users are asking about how the map data is updated for resort changes.",
+      "Users want to know if the maps show lift connections between neighboring resorts.",
+      "Users are requesting slope angle shading or off-piste information.",
+      "Users are comparing the product to Fatmap and expressing sadness about Fatmap.",
+      "Users are asking about the inclusion of specific resorts.",
+      "Users are requesting STL export functionality for 3D printing.",
+      "Users are generally congratulating the makers on the launch."
+     ]
+    ],
+    "complaints": [
+     [
+      "how do u keep up when a resort rips out an old lift or adds a new run",
+      "Does it show which lifts link neighboring resorts in shared ski areas?",
+      "any plans for slope angle shading or off piste stuff, or is it marked runs only for now?",
+      "any plans for stl export?"
+     ],
+     [
+      "Does it show which lifts link neighboring resorts in shared ski areas?",
+      "Any plans for slope angle shading or off piste stuff, or is it marked runs only for now?",
+      "How do you keep up when a resort rips out an old lift or adds a new run?",
+      "Any plans for STL export?"
+     ],
+     [
+      "How do you keep up when a resort rips out an old lift or adds a new run?",
+      "Does it show which lifts link neighboring resorts in shared ski areas?",
+      "Any plans for slope angle shading or off piste stuff, or is it marked runs only for now?",
+      "Is Shymbulak on there? Any plans for STL export?"
+     ]
+    ]
+   }
+  },
+  "1313052": {
+   "themes": [
+    {
+     "theme": "Checking control right before a high-risk action",
+     "n": 4
+    },
+    {
+     "theme": "Concern about false positives with legitimate user behavior changes",
+     "n": 3
+    },
+    {
+     "theme": "Preference for a signed decision for specific actions over a risk score",
+     "n": 2
+    },
+    {
+     "theme": "Concern about distinguishing between real users and sophisticated AI agents",
+     "n": 2
+    },
+    {
+     "theme": "Ensuring approvals are tightly bound to action payload, session/device, and have short expiry",
+     "n": 1
+    },
+    {
+     "theme": "Question about SDK working in native mobile applications",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Typing pattern changes for real users",
+    "Distinguishing real users from AI agents",
+    "SDK compatibility with native mobile apps",
+    "Handling high-risk agent actions and approval binding",
+    "Handling legitimate remote desktop/accessibility tool users"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The concept of checking control right before a high-risk action, rather than at login, is highly appreciated.",
+      "Users are concerned about how the system handles legitimate changes in user typing or behavior (e.g., new device, temporary typing changes) and avoids false positives.",
+      "The idea of a signed decision for a specific action, instead of a risk score, is favored as it provides clear approval.",
+      "Users want to ensure that approvals for high-risk agent actions are tightly bound to the exact action payload, session/device, and have a short expiry to prevent reuse.",
+      "Users are curious about how the system distinguishes between a real user and a sophisticated AI agent mimicking human patterns.",
+      "Users want the ability to approve specific agents for certain actions, such as an assistant paying invoices.",
+      "There is a question about whether the SDK works inside native mobile applications.",
+      "Users are concerned about the user experience when re-verification is required, especially for sensitive actions like changing payout details, and emphasize the need for clear communication."
+     ],
+     [
+      "The concept of checking control right before a high-risk action, rather than at login, is highly appreciated.",
+      "Users are concerned about how the system handles legitimate changes in user typing or behavior (e.g., new device, temporary typing changes) and avoids false positives.",
+      "The idea of a signed decision for a specific action, instead of a risk score, is favored as it provides clear approval.",
+      "Users want to ensure that approvals for high-risk agent actions are tightly bound to the exact action payload, session/device, and have a short expiry to prevent reuse.",
+      "Users are curious about how the system distinguishes between a real user and a sophisticated AI agent mimicking human patterns.",
+      "Users want the ability to approve specific agents for certain actions, such as an assistant paying invoices.",
+      "There is a question about whether the SDK works inside native mobile applications.",
+      "Users are concerned about the user experience when re-verification is required, especially for sensitive actions like changing payout details, and emphasize the need for clear communication."
+     ],
+     [
+      "Users are concerned about false positives when a real user's typing patterns change due to factors like a new device or temporary variations.",
+      "Users appreciate the concept of a signed decision for specific high-risk actions rather than a generic risk score.",
+      "Generic congratulations on the product launch.",
+      "Users are concerned about distinguishing between a real user and an AI agent that closely mimics their behavior.",
+      "Users like the idea of checking control right before a critical action, rather than at login.",
+      "Users want to know how the system handles legitimate remote desktop or accessibility tool users without excessive false positives.",
+      "Users are asking if the SDK works inside native mobile apps.",
+      "Users want to know if a signed decision binds to the exact action payload, session/device, and has a short expiry to prevent reuse of approval."
+     ]
+    ],
+    "complaints": [
+     [
+      "What happens when a real user's typing changes because they're on a new laptop or types differently one day, and will they need to verify again?",
+      "How does GrayPass distinguish between a real user and an AI agent that closely mimics their typing and movement patterns?",
+      "Can someone approve one agent once, or does every action get held because it doesn't type like them?",
+      "For high-risk agent actions, does the signed decision bind to the exact action payload, session/device and a short expiry, so retries or changed parameters cannot reuse an approval?",
+      "How do you handle legitimate remote desktop or accessibility-tool users without excessive false positives?",
+      "Does the SDK work inside native mobile apps too?"
+     ],
+     [
+      "What happens when a real user's typing changes, for example, due to a new laptop or just typing differently one day, and will they need to verify again?",
+      "How does GrayPass distinguish between a real user and an AI agent that closely mimics their typing and movement patterns?",
+      "The re-verify moment for critical actions like changing payout or bank details needs very clear copy explaining why the user is being asked again, otherwise people might leave.",
+      "Does the SDK work inside native mobile apps too?",
+      "For high-risk agent actions, does the signed decision bind to the exact action payload, session/device, and a short expiry, so retries or changed parameters cannot reuse an approval?",
+      "How do you handle legitimate remote desktop or accessibility-tool users without excessive false positives?"
+     ],
+     [
+      "What happens if a real user types differently one day?",
+      "How does GrayPass distinguish between a real user and an AI agent that that closely mimics their typing and movement patterns???",
+      "Does the SDK work inside native mobile apps too?",
+      "For high-risk agent actions, does the signed decision bind to the exact action payload, session/device and a short expiry, so retries or changed parameters cannot reuse an approval?",
+      "Also curious how you handle legitimate remote desktop or accessibility-tool users without excessive false positives.",
+      "can someone approve one agent once, or does every action get held because it doesn't type like them???"
+     ]
+    ]
+   }
+  },
+  "1329859": {
+   "themes": [
+    {
+     "theme": "Room/desk mental model is well-received",
+     "n": 3
+    },
+    {
+     "theme": "Approving commands one by one can be tedious",
+     "n": 2
+    },
+    {
+     "theme": "Ability to handle sessions on a remote machine",
+     "n": 1
+    },
+    {
+     "theme": "RAM usage compared to classic IDEs",
+     "n": 1
+    },
+    {
+     "theme": "See what each crew member was told",
+     "n": 1
+    },
+    {
+     "theme": "How parallel worktrees are brought together",
+     "n": 1
+    },
+    {
+     "theme": "Recovering desk state and approvals after a crash",
+     "n": 1
+    },
+    {
+     "theme": "Exporting and sharing reusable playbooks",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Approval fatigue and rule-based approvals",
+    "Overview of stuck/pending sessions",
+    "Support for remote sessions",
+    "Resource consumption (RAM) compared to IDEs",
+    "Visibility into assigned tasks/instructions",
+    "Recovery of working state after crashes"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the room/desk mental model and per-agent worktrees.",
+      "Users want to see what each crew member was told when the lead hands work to them.",
+      "Users are asking about the ability to handle sessions running on a remote machine.",
+      "Users are asking about RAM usage compared to classic IDEs like ZED.",
+      "Users are concerned that approving commands one by one can lead to mindless clicking, suggesting rules per room instead.",
+      "Users are curious about how bringing parallel worktrees together works after the crew finishes.",
+      "Users are asking if airoom can recover a desk's working state and pending approvals if a Claude Code process crashes.",
+      "Users want to know if reusable playbooks can be exported and shared across different projects."
+     ],
+     [
+      "The room and desk mental model is well-received and intuitive.",
+      "Approving commands one by one can become tedious and lead to unread approvals.",
+      "How does the system handle sessions running on a remote machine?",
+      "How much RAM does it consume compared to a classic IDE like ZED?",
+      "Can users see what each crew member was instructed when work is handed off?",
+      "How does bringing parallel worktrees together when the crew finishes?",
+      "Can the system recover a desk's working state and pending approvals if a process crashes?",
+      "Can developers export and share reusable playbooks across different projects?"
+     ],
+     [
+      "The room and desk mental model is well-received and intuitive.",
+      "Approving commands one by one can become tedious and lead to unread approvals.",
+      "How does the system handle sessions running on a remote machine?",
+      "How much RAM does it consume compared to a classic IDE like ZED?",
+      "Can users see what each crew member was instructed when work is handed off?",
+      "How does bringing parallel worktrees together when the crew finishes?",
+      "Can the system recover a desk's working state and pending approvals if a process crashes?",
+      "Can developers export and share reusable playbooks across different projects?"
+     ]
+    ],
+    "complaints": [
+     [
+      "Approving commands one by one is safe but after 20 approvals people start clicking yes without reading which kills the point, maybe rules per room, like always allow tests but always ask for git push.",
+      "One view of which Claude Code sessions are stuck or waiting on approval saves a lot of tab hopping.",
+      "Does it handle sessions running on a remote machine too?",
+      "How much ram does it take in comparison to a classic IDE like ZED?",
+      "When the lead hands work to the crew, can I see what each one was told?",
+      "If a Claude Code process crashes after changing files but before saving a playbook, can airoom recover the desk's working state and pending approvals?"
+     ],
+     [
+      "Approving commands one by one is safe but after 20 approvals people start clicking yes without reading which kills the point, maybe rules per room, like always allow tests but always ask for git push.",
+      "One view of which Claude Code sessions are stuck or waiting on approval saves a lot of tab hopping.",
+      "Does it handle sessions running on a remote machine too?",
+      "How much ram does it take in comparison to a classic IDE like ZED?",
+      "When the lead hands work to the crew, can I see what each one was told?",
+      "If a Claude Code process crashes after changing files but before saving a playbook, can airoom recover the desk's working state and pending approvals?"
+     ],
+     [
+      "Approving commands one by one is safe but after 20 approvals people start clicking yes without reading which kills the point -> maybe rules per room, like always allow tests but always ask for git push.",
+      "One view of which Claude Code sessions are stuck or waiting on approval saves a lot of tab hopping.",
+      "Does it handle sessions running on a remote machine too?",
+      "How much ram does it take in comparison to a classic IDE like ZED?",
+      "When the lead hands work to the crew, can I see what each one was told?",
+      "If a Claude Code process crashes after changing files but before saving a playbook, can airoom recover the desk's working state and pending approvals?"
+     ]
+    ]
+   }
+  },
+  "1316236": {
+   "themes": [
+    {
+     "theme": "Ranking customers by revenue at risk and providing evidence for recommendations",
+     "n": 6
+    },
+    {
+     "theme": "The 'Recover' flow for failed payments, especially for expired cards",
+     "n": 5
+    },
+    {
+     "theme": "Desire for specific changes in account activity and freshness/confidence of evidence, not just a score",
+     "n": 3
+    },
+    {
+     "theme": "Desire for historical outcomes of similar accounts to inform future recommendations",
+     "n": 1
+    },
+    {
+     "theme": "Questions about recommended company size or customer base for effective use",
+     "n": 3
+    },
+    {
+     "theme": "Questions about 'Recover' feature differentiating between failed payment reasons",
+     "n": 1
+    },
+    {
+     "theme": "Favorable comparison to Profitwell",
+     "n": 1
+    },
+    {
+     "theme": "Questions about compatibility with payment processors other than Stripe and Razorpay (e.g., Paddle)",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "What changed on the account, not just a score?",
+    "Does it work for small customer bases?",
+    "Can teams adjust signal weighting?",
+    "Does it read decline reasons and adapt actions?",
+    "Can failed-payment recovery be automated?",
+    "Is Paddle supported?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The product's ability to rank customers by revenue at risk and provide evidence for recommendations is highly valued by users.",
+      "The 'Recover' flow for failed payments, especially for expired cards, is seen as a smart and necessary feature.",
+      "Users want to see specific changes in account activity and the freshness/confidence of evidence, not just a score, before trusting recommendations.",
+      "Users want to see historical outcomes of similar accounts to inform future recommendations.",
+      "Users are asking about the recommended company size or customer base for using RetainIQ effectively.",
+      "Users are asking if the 'Recover' feature differentiates between various failed payment reasons and adjusts actions accordingly.",
+      "The product is compared favorably to Profitwell, which is described as outdated.",
+      "Users are asking about the product's compatibility with payment processors other than Stripe and Razorpay, specifically Paddle."
+     ],
+     [
+      "The product's ability to rank customers by revenue at risk and provide evidence for recommendations is highly valued by users.",
+      "The 'Recover' flow for failed payments, especially for expired cards, is seen as a smart and necessary feature.",
+      "Users want to see specific changes in account activity and the freshness/confidence of evidence, not just a score, before trusting recommendations.",
+      "Users want to see historical outcomes of similar accounts to inform future recommendations.",
+      "Users are asking about the recommended company size or customer base for using RetainIQ effectively.",
+      "Users are asking if the 'Recover' feature differentiates between various failed payment reasons and adjusts actions accordingly.",
+      "The product is compared favorably to Profitwell, which is described as outdated.",
+      "Users are asking about the product's compatibility with payment processors other than Stripe and Razorpay, specifically Paddle."
+     ],
+     [
+      "The product's ability to rank customers by revenue at risk and provide evidence for recommendations is highly valued by users.",
+      "The 'Recover' flow for failed payments, especially for expired cards, is seen as a smart and necessary feature.",
+      "Users want to see specific changes in account activity and the freshness/confidence of evidence, not just a score, before trusting recommendations.",
+      "Users want to see historical outcomes of similar accounts to inform future recommendations.",
+      "Users are asking about the recommended company size or customer base for using RetainIQ effectively.",
+      "Users are asking if the 'Recover' feature differentiates between various failed payment reasons and adjusts actions accordingly.",
+      "The product is compared favorably to Profitwell, which is described as outdated.",
+      "Users are asking about the product's compatibility with payment processors other than Stripe and Razorpay, specifically Paddle."
+     ]
+    ],
+    "complaints": [
+     [
+      "I'd want to see what actually changed on the account in the last few weeks, not just a score.",
+      "Can teams adjust how signals are weighted, or does the model learn that from each customer base?",
+      "Does it still work for a company with like 40 customers, feels like there isn't much churn to learn from?",
+      "Can failed-payment recovery actions be automated or do they always need manual approval?",
+      "Does Recover read the decline reason from Stripe and change the recommended action per code, or is it a fixed retry schedule?",
+      "Is Paddle on the list after Stripe and Razorpay?"
+     ],
+     [
+      "I'd want to see what actually changed on the account in the last few weeks, not just a score.",
+      "Does it still work for a company with like 40 customers, feels like there isn't much churn to learn from?",
+      "Can teams adjust how signals are weighted, say a failed payment vs. two power users going quiet, or does the model learn that from each customer base?",
+      "Does Recover read the decline reason from Stripe and change the recommended action per code, or is it a fixed flow?",
+      "Can failed-payment recovery actions be automated or do they always need manual approval?",
+      "Is Paddle on the list after Stripe and Razorpay?"
+     ],
+     [
+      "I'd want to see what actually changed on the account in the last few weeks, not just a score.",
+      "Does it still work for a company with like 40 customers, feels like there isn't much churn to learn from?",
+      "Can teams adjust how signals are weighted, say a failed payment vs. two power users going quiet, or does the model learn that from each customer base?",
+      "Does Recover read the decline reason from Stripe and change the recommended action per code, or is it a fixed flow?",
+      "Can failed-payment recovery actions be automated or do they always need manual approval?",
+      "Is Paddle on the list after Stripe and Razorpay?"
+     ]
+    ]
+   }
+  },
+  "1286312": {
+   "themes": [
+    {
+     "theme": "WhatsApp approval for drafts",
+     "n": 6
+    },
+    {
+     "theme": "Recurring workflow from job descriptions",
+     "n": 6
+    },
+    {
+     "theme": "Repetitive AI-generated content",
+     "n": 4
+    },
+    {
+     "theme": "Social media platforms curbing AI content reach",
+     "n": 2
+    },
+    {
+     "theme": "Automatic campaign pausing/budget changes and approval process",
+     "n": 4
+    },
+    {
+     "theme": "Typical customer base and popular brand usage",
+     "n": 2
+    },
+    {
+     "theme": "Integration with other messaging platforms (e.g., Telegram)",
+     "n": 1
+    },
+    {
+     "theme": "Comparison to existing tools like Buffer",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Ad spend issues and campaign pausing",
+    "Repetitive post content",
+    "Typical users and popular brands",
+    "Migration from other scheduling tools (e.g., Buffer)",
+    "Integration with other messaging platforms (e.g., Telegram)",
+    "Handling evolving product features/positioning"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The ability to approve drafts via WhatsApp is a highly valued feature.",
+      "The concept of turning a one-time job description into a recurring weekly workflow is seen as a significant time-saver and a solution to common founder struggles.",
+      "Users are concerned about AI-generated posts sounding repetitive or generic over time, especially regarding hooks and content similarity.",
+      "Users are concerned about social media platforms curbing the reach of AI-generated content and how Overads addresses this.",
+      "Users want to know if the system can automatically pause campaigns or make budget changes, and how the approval process works for such actions.",
+      "Users inquire about the typical customer base and whether popular brands are currently using the product.",
+      "Users are interested in connecting other messaging platforms like Telegram for approvals and alerts.",
+      "Users compare Overads' functionality to existing tools like Buffer, particularly regarding LinkedIn scheduling and content creation."
+     ],
+     [
+      "The ability to approve drafts via WhatsApp is a highly valued feature.",
+      "The concept of turning a one-time job description into a recurring weekly workflow is seen as a significant time-saver and a solution to common founder struggles.",
+      "Users are concerned about AI-generated posts sounding repetitive or generic over time, especially regarding hooks and content similarity.",
+      "Users are concerned about social media platforms curbing the reach of AI-generated content and how Overads addresses this.",
+      "Users want to know if the system can automatically pause campaigns or make budget changes, and how the approval process works for such actions.",
+      "Users inquire about the typical customer base and whether popular brands are currently using the product.",
+      "Users are interested in connecting other messaging platforms like Telegram for approvals and alerts.",
+      "Users compare Overads' functionality to existing tools like Buffer, particularly regarding LinkedIn scheduling and content creation."
+     ],
+     [
+      "The ability to approve drafts via WhatsApp is a highly valued feature.",
+      "The concept of turning a one-time job description into a recurring weekly workflow is seen as a significant time-saver and a solution to common founder struggles.",
+      "Users are concerned about AI-generated posts sounding repetitive or generic over time, especially regarding hooks and content similarity.",
+      "Users are concerned about social media platforms curbing the reach of AI-generated content and how Overads addresses this.",
+      "Users want to know if the system can automatically pause campaigns or make budget changes, and how the approval process works for such actions.",
+      "Users inquire about the typical customer base and whether popular brands are currently using the product.",
+      "Users are interested in connecting other messaging platforms like Telegram for approvals and alerts.",
+      "Users compare Overads' functionality to existing tools like Buffer, particularly regarding LinkedIn scheduling and content creation."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does it only report ad spend issues or can it pause campaigns by itself when allowed, and are unapproved drafts skipped or posted anyway?",
+      "Do the posts start sounding the same after a few weeks, like same hooks every time, or if posting frequently?",
+      "Which companies are your most typical users, and do you already have any popular brands using it?",
+      "Why would I move my LinkedIn scheduling here from Buffer; is it mostly the ads side, or does posting work better too?",
+      "Can I connect other messaging platforms instead of WhatsApp, such as Telegram?",
+      "How does it handle a product that changes week to week; when a new feature or positioning changes, does the workflow pick that up or require re-describing the job?"
+     ],
+     [
+      "Does it only report ad spend going weird or can it pause the campaign by itself when you allow that?",
+      "Do the posts start sounding the same after a few weeks, like same hooks every time?",
+      "Who decides when a test has enough data, the agent or me?",
+      "Why would I move my LinkedIn scheduling here from Buffer?",
+      "Can I connect other messaging platforms instead of WhatsApp? Telegram for example.",
+      "Social media platforms are curbing the reach of AI posts how is overads dealing with this?"
+     ],
+     [
+      "Does it only report ad spend issues or can it pause campaigns by itself when allowed, and are unapproved drafts skipped or posted anyway?",
+      "Do the posts start sounding the same after a few weeks, like same hooks every time, or if posting frequently?",
+      "Which companies are your most typical users, and do you already have any popular brands using it?",
+      "Why would I move my LinkedIn scheduling here from Buffer, is it mostly the ads side, or does posting work better too?",
+      "Can I connect other messaging platforms instead of WhatsApp, like Telegram?",
+      "How does it handle a product that changes week to week; when a new feature or positioning changes, does the workflow pick that up or require re-describing the job?"
+     ]
+    ]
+   }
+  },
+  "1320419": {
+   "themes": [
+    {
+     "theme": "Open-source approach, especially for telemetry",
+     "n": 5
+    },
+    {
+     "theme": "Supported data warehouses and platforms",
+     "n": 2
+    },
+    {
+     "theme": "Handling messy legacy SQL models and undocumented joins",
+     "n": 2
+    },
+    {
+     "theme": "Telemetry built-in by default, not a paid add-on",
+     "n": 2
+    },
+    {
+     "theme": "How rules and context for agents stay up to date",
+     "n": 1
+    },
+    {
+     "theme": "CLI-first approach",
+     "n": 1
+    },
+    {
+     "theme": "Dex vs. building separate agents",
+     "n": 1
+    },
+    {
+     "theme": "Extra signals Dex adds on top of Elementary and dbt tests",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Out-of-the-box skill performance on messy SQL",
+    "Agent rule and context updates",
+    "Supported data warehouses",
+    "Dex vs. custom agents",
+    "Added signals beyond existing tests",
+    "Pipeline issue surfacing/resolution"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the open-source approach, especially for the telemetry part.",
+      "Users are asking about the supported data warehouses and platforms.",
+      "Users are curious about how well the tool handles messy legacy SQL models and undocumented joins.",
+      "Users appreciate that telemetry is built-in by default and not a paid add-on.",
+      "Users are asking how the rules and context for the agents stay up to date.",
+      "Users find the CLI-first approach natural and convenient.",
+      "Users are asking if using Dex is better than building separate agents for this task.",
+      "Users are asking what extra signals Dex adds on top of Elementary and dbt tests."
+     ],
+     [
+      "Users appreciate the open-source approach, especially for the telemetry part.",
+      "Users are curious about how well the out-of-the-box skills and diagnostics handle messy legacy SQL models and undocumented joins.",
+      "Users want to know which data warehouses are supported and which ones are planned for future support.",
+      "Users are asking how the rules and context for the agents stay up to date.",
+      "Users are asking what extra signals Dex adds on top of existing tools like Elementary and dbt tests.",
+      "Users are asking if using Dex is better than building separate agents for specific tasks.",
+      "Users appreciate that telemetry is built in by default and not a paid add-on, making it easier to adopt.",
+      "Users find the CLI-first approach natural and appreciate that Dex lives where they already work."
+     ],
+     [
+      "Users appreciate the open-source approach, especially for the telemetry part.",
+      "Users are asking about the supported data warehouses and platforms.",
+      "Users are curious about how well the tool handles messy legacy SQL models and undocumented joins.",
+      "Users are asking how the rules and context for the agents stay up to date.",
+      "Users like that telemetry is built in by default and not a paid add-on, and that observability is not hidden behind an enterprise tier.",
+      "Users appreciate the CLI-first approach.",
+      "Users are asking what extra signals Dex adds on top of elementary and dbt tests.",
+      "Users are asking if using Dex is better than building separate agents for this task."
+     ]
+    ],
+    "complaints": [
+     [
+      "Curious how well the out-of-the-box skills hold up on messy legacy SQL models?",
+      "how do the rules and context for the agents stay up to date ?",
+      "Which warehouses does it support today?",
+      "Is using Dex better than building separate agents for this task?",
+      "what extra signals does it add on top of elementary and dbt tests?",
+      "When it spots a pipeline breaking or going stale, does it just surface that for me to"
+     ],
+     [
+      "Curious how well the out-of-the-box skills hold up on messy legacy SQL models?",
+      "how do the rules and context for the agents stay up to date ?",
+      "Which warehouses does it support today?",
+      "Is using Dex better than building separate agents for this task?",
+      "what extra signals does it add on top of elementary and dbt tests?",
+      "When it spots a pipeline breaking or going stale, does it just surface that for me to"
+     ],
+     [
+      "Curious how well the out-of-the-box skills hold up on messy legacy SQL models?",
+      "how do the rules and context for the agents stay up to date ?",
+      "Which warehouses does it support today?",
+      "Is using Dex better than building separate agents for this task?",
+      "what extra signals does it add on top of elementary and dbt tests?",
+      "When it spots a pipeline breaking or going stale, does it just surface that for me to"
+     ]
+    ]
+   }
+  },
+  "1333878": {
+   "themes": [
+    {
+     "theme": "Search across sessions",
+     "n": 4
+    },
+    {
+     "theme": "Trace decisions back to original session",
+     "n": 2
+    },
+    {
+     "theme": "Concern about conflicting/outdated decisions across sessions",
+     "n": 2
+    },
+    {
+     "theme": "Handling multiple agents editing same files simultaneously",
+     "n": 1
+    },
+    {
+     "theme": "Search for sessions with secrets or risky commands",
+     "n": 1
+    },
+    {
+     "theme": "'Multiplayer for your coding agents' concept",
+     "n": 2
+    },
+    {
+     "theme": "General good wishes for the launch",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Session traceability",
+    "Session superseding",
+    "Concurrent editing/conflict resolution",
+    "Tracing sensitive commands/secrets"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the 'search across sessions' feature.",
+      "Users want to trace decisions back to the session they originated from.",
+      "Users are concerned about handling conflicting decisions or edits across sessions.",
+      "Users are curious about how the system handles multiple agents editing the same files simultaneously.",
+      "Users want to be able to mark a session as superseded.",
+      "Users are curious if the search handles finding sessions with secrets or risky commands.",
+      "Users are interested in the 'Multiplayer for your coding agents' concept.",
+      "Users express general good wishes for the launch."
+     ],
+     [
+      "Users appreciate the ability to search across sessions.",
+      "Users want to trace decisions back to their original session and understand the latest decision.",
+      "Users are curious about how the system handles concurrent edits by multiple agents on the same files.",
+      "Users are asking if the search can find sessions where a secret or risky command was used.",
+      "Users are interested in the 'Multiplayer for your coding agents' concept.",
+      "Users are concerned about agents picking up decisions from other sessions that were later reversed.",
+      "Users mention running multiple Claude Code sessions in parallel as a current workflow.",
+      "Users express general good wishes for the launch."
+     ],
+     [
+      "Users love the search across sessions feature.",
+      "Users are curious about how the system handles tracing decisions and context across sessions.",
+      "Users are concerned about agents picking up outdated or reversed decisions from other sessions.",
+      "Users would like to be able to mark a session as superseded.",
+      "Users wonder if the system can find sessions where a secret or risky command was used.",
+      "Users are curious about how the system handles two agents touching the same files simultaneously.",
+      "Users are interested in the 'Multiplayer for your coding agents' concept.",
+      "Users express general positive sentiment and good wishes for the launch."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does it record which session a decision came from, so I can trace a claim back to the moment it was made?",
+      "Being able to mark a session as superseded would cover a lot of that.",
+      "Curious how it handles two agents touching the same files at once \u2014 do they see each other's edits as they go, or does one win?",
+      "I wonder one more use case, finding the session where a secret or a risky command came in does it handle that ?"
+     ],
+     [
+      "Does it record which session a decision came from, so I can trace a claim back to the moment it was made?",
+      "Being able to mark a session as superseded would cover a lot of that.",
+      "Curious how it handles two agents touching the same files at once \u2014 do they see each other's edits as they go, or does one win?",
+      "I wonder one more use case, finding the session where a secret or a risky command came in does it handle that ?"
+     ],
+     [
+      "Does it record which session a decision came from, so I can trace a claim back to the moment it was made?",
+      "Being able to mark a session as superseded would cover a lot of that.",
+      "Curious how it handles two agents touching the same files at once \u2014 do they see each other's edits as they go, or does one win?",
+      "I wonder one more use case, finding the session where a secret or a risky command came in does it handle that ?"
+     ]
+    ]
+   }
+  },
+  "1330341": {
+   "themes": [
+    {
+     "theme": "Per-ticket pricing concerns",
+     "n": 3
+    },
+    {
+     "theme": "AI agent functionality and limitations",
+     "n": 3
+    },
+    {
+     "theme": "Appreciation for seamless support and utility",
+     "n": 2
+    },
+    {
+     "theme": "Recall window for unsent messages",
+     "n": 1
+    },
+    {
+     "theme": "App branding in email replies",
+     "n": 1
+    },
+    {
+     "theme": "Managing multiple inboxes",
+     "n": 1
+    },
+    {
+     "theme": "Inability to import old ticket history",
+     "n": 1
+    },
+    {
+     "theme": "Scope and permissions for coding agents",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "AI agent capabilities and limitations (e.g., sending replies, fixing bugs, data access, redaction, audit trails)",
+    "Recall window for unsent messages, especially on platforms like WhatsApp",
+    "Maintaining branding for multiple applications in email replies",
+    "Importing historical ticket data (preserving threads and tags)"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Per-ticket pricing is a significant concern, especially for multiple small apps with spiky support.",
+      "Users are asking about the functionality and limitations of the AI agent, specifically regarding drafting replies, sending messages, and fixing bugs.",
+      "Users appreciate the seamless support experience and the product's overall utility.",
+      "There are questions about the recall window for unsent messages and how it works with platforms like WhatsApp.",
+      "Users are asking if each app can maintain its own branding in email replies.",
+      "Users are curious about how most teams manage multiple inboxes after the first month.",
+      "The inability to import old ticket history, including threads and tags, is a barrier for users considering a switch.",
+      "Users are asking about the scope and permissions for coding agents reading support tickets, especially regarding data redaction and audit trails."
+     ],
+     [
+      "Per-ticket pricing is a significant concern, especially for multiple small apps with spiky support.",
+      "Users are asking about the functionality and limitations of the AI agent, specifically regarding drafting replies, sending messages, and fixing bugs.",
+      "Users appreciate the seamless support experience and the product's overall utility.",
+      "There are questions about the recall window for unsent messages and how it works with platforms like WhatsApp.",
+      "Users are asking if each app can maintain its own branding in email replies.",
+      "Users are curious about how most teams manage multiple inboxes after the first month.",
+      "The inability to import old ticket history, including threads and tags, is a barrier for users considering a switch.",
+      "Users are asking about the scope and permissions for coding agents reading support tickets, especially regarding data redaction and audit trails."
+     ],
+     [
+      "Per-ticket pricing is a significant concern, especially for multiple small apps with spiky support.",
+      "Users are asking about the functionality and limitations of the AI agent, specifically regarding drafting replies, sending messages, and fixing bugs.",
+      "Users appreciate the seamless support experience and the product's overall utility.",
+      "There are questions about the recall window for unsent messages and how it works with platforms like WhatsApp.",
+      "Users are asking if each app can maintain its own branding in email replies.",
+      "Users are curious about how most teams manage multiple inboxes after the first month.",
+      "The inability to import old ticket history, including threads and tags, is a barrier for users considering a switch.",
+      "Users are asking about the scope and permissions for coding agents reading support tickets, especially regarding data redaction and audit trails."
+     ]
+    ],
+    "complaints": [
+     [
+      "What are the limitations and capabilities of the AI agent, specifically regarding its ability to send replies directly or fix bugs, and how is its access to support tickets scoped, including data redaction and audit trails?",
+      "What is the duration of the recall window mode for unsent messages, and how does the system handle unsent messages on platforms like WhatsApp where they cannot truly be unsent?",
+      "Can each app maintain its own branding in email replies when supporting multiple small applications?",
+      "What is the process for importing historical ticket data, and will it preserve threads and tags?",
+      "Which mode do most teams adopt after the first month of using the product?",
+      "Per-ticket pricing is a concern for supporting multiple small apps with spiky support needs."
+     ],
+     [
+      "What are the limitations and capabilities of the AI agent, specifically regarding its ability to send replies directly or fix bugs, and how is its access to support tickets scoped, including data redaction and audit trails?",
+      "What is the duration of the recall window mode for unsent messages, and how does the system handle unsent messages on platforms like WhatsApp where they cannot truly be unsent?",
+      "Can each app maintain its own branding in email replies when supporting multiple small applications?",
+      "What is the process for importing historical ticket data, and will it preserve threads and tags?",
+      "Which mode do most teams adopt after the first month of using the product?",
+      "Per-ticket pricing is a concern for supporting multiple small apps with spiky support needs."
+     ],
+     [
+      "How long is the recall window for unsent messages, especially on platforms like WhatsApp where messages cannot truly be unsent?",
+      "Can each app maintain its own branding in email replies?",
+      "What prevents migration from existing support systems, especially regarding the import of historical data like tickets, threads, and tags?",
+      "Does the AI agent draft replies for review, or can it send them autonomously after a single interaction?",
+      "Does the coding agent only reply to tickets, or can it also fix bugs related to the tickets?",
+      "How do you scope what a coding agent can read from support tickets, including redaction of personal data and auditing of agent-triggered actions?"
+     ]
+    ]
+   }
+  }
+ }
+}
