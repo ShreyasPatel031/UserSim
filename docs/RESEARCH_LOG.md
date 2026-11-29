@@ -3029,3 +3029,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T10:34Z hourly: DNS still Vercel; VM up.
 - 2026-11-29T10:50Z daily collection review: complete people 93,637 (+0 vs Nov 28; fleet produced no new complete people); saved 95,132; last read within 24h 3,841 (was 1,609), 7d 3,153, older 87,757, never 381; live capture 23+20 launches, 0 failures; dashboard datasets v19. atelier-sim.com still Vercel-paused (DNS not yet moved to VM); forecast on time.
 - 2026-11-29T11:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T11:35Z E5 scorecard Nov 28 (03b22580): WHAT merged vs persona-only recall +9.2 [+2.9,+16.7], precision +17.2; 4 days all positive. Sentiment still worse than base (5th day). STACK-1b shadow first forward: +3.9 [-6.1,+11.0] vs BACKER-v2 (1 day). STACK-v2 froze unaided Nov 29. PU-1 clean sessions slipping 55.2->53.6->52.3% (<60% target).
