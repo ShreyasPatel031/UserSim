@@ -3017,3 +3017,28 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T00:34Z hourly: site still Vercel-paused; MCP up.
 - 2026-11-29T01:34Z hourly: site still Vercel-paused; MCP up.
 - 2026-11-29T02:00Z Vercel pause root cause (usage API): Hobby Fluid Active CPU. usersim project = 100% of function execution; daily GB-hours ~0.17 early Nov -> 1.2-1.8 from Nov 22 (heavier /api/ph/today: dual tabs, accuracy, pre_days/replay listings; edge cache BYPASS; agent polling). Decision (Shreyas): no Vercel payment; move atelier-sim.com to the VM. Website agent asked to prepare TLS + fast cached API; Shreyas to change GoDaddy DNS.
+- 2026-11-29T02:34Z: site still Vercel-paused. VM (grokbot-web) disk 100% full: pull-deploy stuck at 8c39b558 since Nov 27; cleanup blocked by permission check, waiting on Shreyas's go.
+- 2026-11-29T03:34Z hourly: site still Vercel-paused; VM disk-full cleanup waiting on Shreyas.
+- 2026-11-29T04:34Z hourly: site still Vercel-paused; waiting on Shreyas.
+- 2026-11-29T05:25Z VM (grokbot-web): freed 1.2GB (journal vacuum, pip/apt caches; no data, runs kept). Deploy script now extracts only api/mvp/results/scripts/src/config (~50MB, backup vm_pull_deploy.sh.bak_20261129); build a3a87566 live (cached /api/ph/today 0.04s warm). Caddy now also serves atelier-sim.com + www (backup Caddyfile.bak_20261129); HTTP answers with HTTPS redirect. Waiting on Shreyas's GoDaddy A record. Disk still 100% (193MB free): grow-disk or move-runs decision open.
+- 2026-11-29T05:34Z hourly: DNS still Vercel; VM ready for atelier-sim.com.
+- 2026-11-29T06:34Z hourly: DNS still Vercel; VM ready.
+- 2026-11-29T07:34Z hourly: DNS still Vercel; VM ready.
+- 2026-11-29T08:34Z hourly: DNS still Vercel; VM site live (Nov 29 board).
+- 2026-11-29T09:34Z hourly: DNS still Vercel; VM up; Nov 29 forecast on time 09:01Z.
+- 2026-11-29T10:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T10:50Z daily collection review: complete people 93,637 (+0 vs Nov 28; fleet produced no new complete people); saved 95,132; last read within 24h 3,841 (was 1,609), 7d 3,153, older 87,757, never 381; live capture 23+20 launches, 0 failures; dashboard datasets v19. atelier-sim.com still Vercel-paused (DNS not yet moved to VM); forecast on time.
+- 2026-11-29T11:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T11:35Z E5 scorecard Nov 28 (03b22580): WHAT merged vs persona-only recall +9.2 [+2.9,+16.7], precision +17.2; 4 days all positive. Sentiment still worse than base (5th day). STACK-1b shadow first forward: +3.9 [-6.1,+11.0] vs BACKER-v2 (1 day). STACK-v2 froze unaided Nov 29. PU-1 clean sessions slipping 55.2->53.6->52.3% (<60% target).
+- 2026-11-29T12:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T13:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T14:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T15:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T16:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T17:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T19:34Z hourly: DNS still Vercel; no Grok Bot reply on DNS.
+- 2026-11-29T20:34Z hourly: DNS still Vercel; no Grok Bot reply.
+- 2026-11-29T21:31Z PH score guard ALERT 2: 7d vs 30d top3 42.9 vs 50.0 (-7.1), top5 51.4 vs 61.2 (-9.8), top10 ok. No input/model fault (null jump gone); recent lineups have hunters with weaker records; real dip on 7 of 16 live days. Goes to Dec 1 arm3 vs arm2 check; structural model frozen. PH 6d7c60d2.
+- 2026-11-29T21:34Z hourly: DNS still Vercel.
+- 2026-11-29T21:36Z SITE BACK: Grok Bot switched GoDaddy DNS (A @ -> 35.202.98.224, www CNAME -> apex) 21:32Z; Caddy restarted, Let's Encrypt certs issued for atelier-sim.com + www; https://atelier-sim.com, www and /launch 200, live board 23 launches, inline board present. Outage ~13:00Z Nov 28 to 21:34Z Nov 29 (~32.5h). Site now on our VM, off Vercel.
+- 2026-11-29T22:34Z hourly: site live on VM, board current, MCP up.
