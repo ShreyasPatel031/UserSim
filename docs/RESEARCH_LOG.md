@@ -3016,3 +3016,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-28T23:34Z hourly: site still Vercel-paused; MCP up.
 - 2026-11-29T00:34Z hourly: site still Vercel-paused; MCP up.
 - 2026-11-29T01:34Z hourly: site still Vercel-paused; MCP up.
+- 2026-11-29T02:00Z Vercel pause root cause (usage API): Hobby Fluid Active CPU. usersim project = 100% of function execution; daily GB-hours ~0.17 early Nov -> 1.2-1.8 from Nov 22 (heavier /api/ph/today: dual tabs, accuracy, pre_days/replay listings; edge cache BYPASS; agent polling). Decision (Shreyas): no Vercel payment; move atelier-sim.com to the VM. Website agent asked to prepare TLS + fast cached API; Shreyas to change GoDaddy DNS.
