@@ -55,7 +55,7 @@ class LTDevice(IOSDevice):
             "username": user, "accessKey": key, "w3c": True, "isRealMobile": True,
             "deviceName": device, "platformVersion": os_version, "platformName": "ios", "app": app,
             "build": build, "name": name, "video": True, "visual": True, "devicelog": True, "network": True,
-            "autoAcceptAlerts": False, "idleTimeout": 600, **({"networkThrottling": network} if network else {})})
+            "autoAcceptAlerts": False, "idleTimeout": 600, **({"networkProfile": network} if network else {})})
         opts.set_capability("appium:newCommandTimeout", 600)
         # never wait for the app to go idle: a spinner or animation otherwise stalls every command for minutes
         opts.set_capability("appium:waitForIdleTimeout", 0)

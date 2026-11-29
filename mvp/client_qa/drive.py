@@ -327,7 +327,7 @@ def main() -> None:
         ap.add_argument("--build", default="client-qa"); ap.add_argument("--device", default="iPhone 18 Pro Max")
         ap.add_argument("--os", default="27"); ap.add_argument("--queue-max", type=float, default=3600)
         ap.add_argument("--items", default="", help="comma-separated checklist ids this session must cover before quit")
-        ap.add_argument("--network", default="", help="LambdaTest networkThrottling profile, e.g. 'Regular 3G' (unverified on iOS app automation)")
+        ap.add_argument("--network", default="", help="LambdaTest networkProfile for slow mobile data, e.g. 4g-lte-poor, 3g-umts-good (VPN is not possible)")
         serve(ap.parse_args())
     else:
         cli(sys.argv[1:])
