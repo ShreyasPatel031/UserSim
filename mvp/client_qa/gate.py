@@ -6,8 +6,9 @@ Why (Reframe build 4255, Nov 26): 51 cards went to the page. A share "freeze" se
 reported as an app bug 8 times; screenshots of the phone's home screen were filed as problems; one problem appeared as up to
 17 cards; low-confidence detector nitpicks went straight to a person. Each rule below closes one of those holes.
 
-  1. held: crash / freeze / hang / app-closed findings are never published from an automated run alone. They wait for a manual
-     reproduction (set "manual_confirmed": true on the finding) because automation itself can crash the app.
+  1. crash / freeze / hang / app-closed findings are published with their screenshot or clip and flagged "manual_check"
+     (automation can crash an app, but on 4255 the team's own phones crashed too, so hiding them was wrong). One manual
+     reproduction (set "manual_confirmed": true) clears the flag. Without any screenshot or clip they are held.
   2. no screenshot, no card: a finding without a marked screenshot is held.
   3. weak detector flags (confidence < 0.6) are dropped before review.
   4. one independent review call per card (it never saw the finding being made): is the screenshot the app (not the home screen
@@ -52,15 +53,19 @@ def gate(out: str, local_img, brief: str = "") -> dict:
     """local_img(f) -> path of the card's screenshot image on disk (marked if it has one), or None."""
     import mvp.client_qa.detect_eval as d
     F = json.load(open(os.path.join(out, "findings.json")))
-    keep, held, dropped = [], [], []
+    keep, held, dropped, crash = [], [], [], []
     for f in F:
         text = f["title"] + " " + f.get("detail", "")
-        if CRASHY.search(text) and not f.get("manual_confirmed"):
-            held.append({**f, "reason": "crash/freeze: needs a manual reproduction before it is reported"})
+        if CRASHY.search(text) and not f.get("manual_confirmed") and not local_img(f) and not f.get("clip"):
+            held.append({**f, "reason": "crash/freeze with no screenshot or clip yet"})
         elif f.get("source") == "detector" and f.get("confidence", 0) < MIN_DETECTOR:
             dropped.append({**f, "reason": f"detector confidence {f.get('confidence')} < {MIN_DETECTOR}"})
         elif not local_img(f):
             held.append({**f, "reason": "no screenshot showing it yet"})
+        elif CRASHY.search(text) and not f.get("manual_confirmed"):
+            # Nov 28: the team hit real Meetings crashes on 4255 that we had hidden as "automation only". A crash is shown,
+            # with its clip, flagged for one manual check; it is never silently dropped.
+            crash.append({**f, "manual_check": True})
         else:
             keep.append(f)
     cl = d.client()
@@ -86,7 +91,8 @@ def gate(out: str, local_img, brief: str = "") -> dict:
             dropped += [{**ok[i], "reason": f"duplicate of: {ok[best]['title']}"} for i in g if i != best]
         final += [f for i, f in enumerate(ok) if i not in seen]
         ok = final
-    rep = {"published": len(ok), "held": [{"title": f["title"], "reason": f["reason"]} for f in held],
+    ok = crash + ok
+    rep = {"published": len(ok), "manual_check": len(crash), "held": [{"title": f["title"], "reason": f["reason"]} for f in held],
            "dropped": [{"title": f["title"], "reason": f["reason"]} for f in dropped]}
     json.dump(ok, open(os.path.join(out, "findings.json"), "w"), indent=1)
     json.dump({**rep, "held_findings": held}, open(os.path.join(out, "gate.json"), "w"), indent=1)
