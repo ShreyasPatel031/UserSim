@@ -3042,3 +3042,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T21:34Z hourly: DNS still Vercel.
 - 2026-11-29T21:36Z SITE BACK: Grok Bot switched GoDaddy DNS (A @ -> 35.202.98.224, www CNAME -> apex) 21:32Z; Caddy restarted, Let's Encrypt certs issued for atelier-sim.com + www; https://atelier-sim.com, www and /launch 200, live board 23 launches, inline board present. Outage ~13:00Z Nov 28 to 21:34Z Nov 29 (~32.5h). Site now on our VM, off Vercel.
 - 2026-11-29T22:34Z hourly: site live on VM, board current, MCP up.
+- 2026-11-29T23:34Z hourly: site live on VM, board current, MCP up.
