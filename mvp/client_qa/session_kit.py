@@ -52,6 +52,8 @@ TRIAGE_RULES = """Write the engineering triage write-up for this QA round, in ex
 - Merge findings that are the same problem. Never add a problem that is not in the findings. Keep the client's words where
   the finding quotes them.
 - A section "Not reproduced by hand yet" listing held items (e.g. crashes seen only under automation), each saying why it is held.
+- A section "First-time user" with the testers' FTUE ideas (things hard to find, things they wished they could do), one bullet each,
+  merged when the same, with " - TODO".
 - A last section "Checklist results" with one line per checklist item: id, pass / fail / blocked, and a few words.
 Output only the write-up, Slack/Linear-ready markdown."""
 
@@ -79,14 +81,15 @@ def session(ticket: str, build: str, context: str = "", examples: bool = True) -
     return _ask("You write QA session briefs for a mobile app team. " + SESSION_RULES, user)
 
 
-def triage(findings: list, ticket: str, page: str = "", gate: dict | None = None, results: str = "") -> str:
+def triage(findings: list, ticket: str, page: str = "", gate: dict | None = None, results: str = "", ideas: list | None = None) -> str:
     lines = []
     for f in findings:
         url = (page.rstrip("/") + "#" + f["id"]) if page else ""
         lines.append(f"- [{f['type']}] {f['title']}. {f.get('detail', '')} (flow {f['flow']}; screenshot: {url or f.get('marked_img', '')})")
     held = "\n".join(f"- {h['title']}: {h['reason']}" for h in (gate or {}).get("held", []))
     user = _examples("triage") + f"\n\n=== TICKET ===\n{ticket}\n=== REVIEW PAGE ===\n{page}\n\n=== PUBLISHED FINDINGS ===\n" + \
-        "\n".join(lines) + f"\n\n=== HELD (not published) ===\n{held or '(none)'}\n\n=== CHECKLIST RESULTS ===\n{results or '(none given)'}"
+        "\n".join(lines) + f"\n\n=== HELD (not published) ===\n{held or '(none)'}\n\n=== FIRST-TIME-USER IDEAS ===\n" + ("\n".join("- " + x for x in ideas or []) or "(none)") + \
+        f"\n\n=== CHECKLIST RESULTS ===\n{results or '(none given)'}"
     return _ask("You turn QA findings into an engineering triage write-up. " + TRIAGE_RULES, user)
 
 
@@ -96,13 +99,16 @@ def main() -> None:
     s.add_argument("--context", default=""); s.add_argument("--no-examples", action="store_true"); s.add_argument("--out", required=True)
     t = sub.add_parser("triage"); t.add_argument("--findings", required=True); t.add_argument("--gate", default="")
     t.add_argument("--results", default=""); t.add_argument("--ticket", required=True); t.add_argument("--page", default="")
+    t.add_argument("--runs", nargs="*", default=[], help="run folders: their `note FTUE idea` notes go in the First-time user section")
     t.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cmd == "session":
         txt = session(open(a.ticket).read(), a.build, open(a.context).read() if a.context else "", not a.no_examples)
     else:
+        ideas = [json.loads(l)["what"] for r in a.runs for l in open(os.path.join(r, "log.jsonl"))
+                 if '"kind": "note"' in l and json.loads(l).get("item") == "FTUE"]
         txt = triage(json.load(open(a.findings)), a.ticket, a.page, json.load(open(a.gate)) if a.gate else None,
-                     open(a.results).read() if a.results else "")
+                     open(a.results).read() if a.results else "", ideas)
     open(a.out, "w").write(txt + "\n")
     print(f"wrote {a.out} ({len(txt)} chars)")
 

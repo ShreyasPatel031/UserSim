@@ -118,6 +118,11 @@ def finalize(a) -> None:
                 continue
             c = {"flow": r["id"], "img": st["img"], "path": st["src"], "type": t, "title": n["what"].split(". ")[0][:110],
                  "detail": n["what"] + (" Expected: " + n["expected"] if n.get("expected") else ""), "confidence": 0.9, "source": "tester"}
+            rdir = os.path.dirname(os.path.dirname(r["steps"][0]["src"])) if r["steps"] else ""
+            cj = os.path.join(rdir, "clips.json")   # mvp.client_qa.clips: a short clip for what a still can't show
+            clip = next((x for x in (json.load(open(cj)) if os.path.exists(cj) else []) if x["what"] == n["what"]), None)
+            if clip:
+                c["clip_src"] = os.path.join(rdir, clip["clip"]); c["poster_src"] = os.path.join(rdir, clip["poster"])
             if n.get("marked_png") and os.path.exists(n["marked_png"]):
                 # marked by the tester's own `note --on/--box` at the moment the bug was flagged: used as is, no second pass
                 cands.append({**c, "auto": {"png": n["marked_png"]}, "auto_png": n["marked_png"]})
@@ -148,6 +153,12 @@ def finalize(a) -> None:
     out, dropped = [], []
     for c, (r, els, src) in zip(cands, res):
         f = {k: c[k] for k in ("flow", "img", "type", "detail", "confidence", "source")}
+        if c.get("clip_src"):
+            import shutil
+            cdir = os.path.join(a.out, "clips"); os.makedirs(cdir, exist_ok=True)
+            base = os.path.basename(c["clip_src"])[:-4]
+            shutil.copy(c["clip_src"], os.path.join(cdir, base + ".mp4")); shutil.copy(c["poster_src"], os.path.join(cdir, base + ".jpg"))
+            f["clip"], f["poster"] = "clips/" + base + ".mp4", "clips/" + base + ".jpg"
         f["title"] = r.get("short_title") or c["title"]
         f["id"] = "p" + hashlib.sha1((f["flow"] + "|" + f["img"] + "|" + c["title"]).encode()).hexdigest()[:10]
         if c.get("auto"):

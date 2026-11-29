@@ -62,7 +62,7 @@ def serve(a) -> None:
     # request ("upstream request failed"). Keep asking until a phone is free.
     while True:
         try:
-            dev = LTDevice(a.app, a.device, a.os, name=a.name, build=a.build)
+            dev = LTDevice(a.app, a.device, a.os, name=a.name, build=a.build, network=getattr(a, "network", ""))
             break
         except Exception as e:  # noqa: BLE001
             if time.time() - t0 > a.queue_max:
@@ -73,6 +73,7 @@ def serve(a) -> None:
     actions = open(f"{a.out}/actions.jsonl", "a")  # mvp.device.touch_overlay format, t = seconds into the recording
     state = {"n": 0, "last": None}
     meta = {"session_id": dev.session_id, "app": a.app, "device": a.device, "os": a.os, "name": a.name,
+            "items": [i.strip() for i in getattr(a, "items", "").split(",") if i.strip()], "network": getattr(a, "network", ""),
             "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
             "connect_s": round(time.time() - t0, 1)}
     json.dump(meta, open(f"{a.out}/session.json", "w"), indent=1)
@@ -241,18 +242,34 @@ def cli(argv: list[str]) -> None:
     elif cmd == "note":
         # note ITEM STATUS "what" ["expected"] [--on "Label" ...] [--box X1 Y1 X2 Y2 ...] [--nomark]
         # fail/confusing notes are marked on the current screenshot right now; no mark, no note (unless --nomark: blocked/pass only)
-        pos, on, boxes, nomark, i = [], [], [], False, 0
+        # --clip [BEFORE AFTER]: also cut a short clip (freezes, crashes, toasts, animations, things across steps)
+        # --with NNN --on2 "Label" / --box2 ...: a two-screen problem; NNN is the earlier look's number (e.g. 044), marked too
+        pos, on, boxes, nomark, clip, with_, on2, boxes2, i = [], [], [], False, None, None, [], [], 0
+        num = lambda x: x.replace(".", "", 1).isdigit()
         while i < len(rest):
             if rest[i] == "--on":
                 on.append(rest[i + 1]); i += 2
             elif rest[i] == "--box":
                 boxes.append([float(v) for v in rest[i + 1:i + 5]]); i += 5
+            elif rest[i] == "--on2":
+                on2.append(rest[i + 1]); i += 2
+            elif rest[i] == "--box2":
+                boxes2.append([float(v) for v in rest[i + 1:i + 5]]); i += 5
+            elif rest[i] == "--with":
+                with_ = rest[i + 1]; i += 2
+            elif rest[i] == "--clip":
+                if i + 2 < len(rest) and num(rest[i + 1]) and num(rest[i + 2]):
+                    clip = [float(rest[i + 1]), float(rest[i + 2])]; i += 3
+                else:
+                    clip = True; i += 1
             elif rest[i] == "--nomark":
                 nomark = True; i += 1
             else:
                 pos.append(rest[i]); i += 1
         item, status, what = pos[0], pos[1], pos[2]
         body = {"item": item, "status": status, "what": what, "expected": pos[3] if len(pos) > 3 else ""}
+        if clip:
+            body["clip"] = clip
         if status in ("fail", "confusing"):
             if nomark:
                 sys.exit("a fail/confusing note must show the problem: add --on LABEL or --box X1 Y1 X2 Y2 (points); --nomark is for pass/blocked")
@@ -261,6 +278,21 @@ def cli(argv: list[str]) -> None:
             if not (png and os.path.exists(png)):
                 sys.exit("no screenshot to mark: run `look` on the screen that shows the problem first")
             marked, missing = mark_note(png, on, boxes, what.split(". ")[0][:90])
+            if with_ and marked:
+                import glob as _g
+                from PIL import Image
+                prev = sorted(p_ for p_ in _g.glob(os.path.join(os.path.dirname(png), with_ + "_*.png")) if not p_.endswith(".small.png"))
+                if not prev:
+                    sys.exit(f"no earlier screenshot {with_}_*.png in this run")
+                m2, miss2 = mark_note(prev[0], on2, boxes2, "earlier screen")
+                missing += miss2
+                if not m2:
+                    sys.exit("the earlier screen got no mark: give --on2 LABEL or --box2 X1 Y1 X2 Y2")
+                a_, b_ = Image.open(m2).convert("RGB"), Image.open(marked).convert("RGB")
+                pair = Image.new("RGB", (a_.width + b_.width + 40, max(a_.height, b_.height)), (28, 30, 34))
+                pair.paste(a_, (0, 0)); pair.paste(b_, (a_.width + 40, 0))
+                marked = marked[:-4] + "_pair.png"; pair.save(marked)
+                body["with_shot"] = os.path.basename(prev[0])
             if missing:
                 print("not in this screen's page source:", missing, "(use --box with coordinates instead)")
             if not marked:
@@ -271,6 +303,16 @@ def cli(argv: list[str]) -> None:
     elif cmd == "mark":
         print(json.dumps(call(port, "/mark", {})))
     elif cmd == "quit":
+        last = open(LAST.format(port)).read().strip() if os.path.exists(LAST.format(port)) else ""
+        run = os.path.dirname(os.path.dirname(last)) if last else ""
+        if run and "--force" not in rest and os.path.exists(os.path.join(run, "session.json")):
+            items = json.load(open(os.path.join(run, "session.json"))).get("items") or []
+            done = {json.loads(l).get("item") for l in open(os.path.join(run, "log.jsonl")) if '"kind": "note"' in l and
+                    json.loads(l).get("status") in ("pass", "fail", "blocked")}
+            left = [x for x in items if x not in done]
+            if left:
+                sys.exit(f"not done: no pass/fail/blocked note yet for {', '.join(left)}. Finish them (or note them blocked with the reason); "
+                         "`quit --force` only if the session is dying")
         print(json.dumps(call(port, "/quit", {})))
     else:
         sys.exit(f"unknown command {cmd}")
@@ -284,6 +326,8 @@ def main() -> None:
         ap.add_argument("--out", required=True); ap.add_argument("--name", default="client-qa")
         ap.add_argument("--build", default="client-qa"); ap.add_argument("--device", default="iPhone 18 Pro Max")
         ap.add_argument("--os", default="27"); ap.add_argument("--queue-max", type=float, default=3600)
+        ap.add_argument("--items", default="", help="comma-separated checklist ids this session must cover before quit")
+        ap.add_argument("--network", default="", help="LambdaTest networkProfile for slow mobile data, e.g. 4g-lte-poor, 3g-umts-good (VPN is not possible)")
         serve(ap.parse_args())
     else:
         cli(sys.argv[1:])
