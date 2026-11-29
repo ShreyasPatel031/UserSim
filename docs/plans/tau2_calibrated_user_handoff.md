@@ -66,3 +66,9 @@ Datasets, simulations and embedding caches are under the same GCS prefix.
    278-task `tau2-bench` matrix (target `σ_LLM(Pass^1) < 3.0 pp`).
 3. Add `tests/test_calibrated_user.py` and `docs/user-fidelity.md`, remove `PROJECT_PLAN.md` from
    the repo root, and open the upstream PR.
+
+## Update 2026-11-29
+
+The indistinguishability work (closed model: Gemini 2.5 Flash prompt pipeline v1–v7q; open model: Qwen3.8-27B activation steering), with results, what was tried and where it is stuck, is in
+`src/experiments/user_fidelity/STATUS_AND_OPEN_PROBLEMS.md` on
+https://github.com/ShreyasPatel031/tau2-bench/tree/feature/calibrated-user-simulator
