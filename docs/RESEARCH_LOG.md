@@ -3028,3 +3028,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T09:34Z hourly: DNS still Vercel; VM up; Nov 29 forecast on time 09:01Z.
 - 2026-11-29T10:34Z hourly: DNS still Vercel; VM up.
 - 2026-11-29T10:50Z daily collection review: complete people 93,637 (+0 vs Nov 28; fleet produced no new complete people); saved 95,132; last read within 24h 3,841 (was 1,609), 7d 3,153, older 87,757, never 381; live capture 23+20 launches, 0 failures; dashboard datasets v19. atelier-sim.com still Vercel-paused (DNS not yet moved to VM); forecast on time.
+- 2026-11-29T11:34Z hourly: DNS still Vercel; VM up.
