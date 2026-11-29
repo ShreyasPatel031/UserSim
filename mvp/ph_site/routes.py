@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 router = APIRouter()
 STATIC = Path(__file__).resolve().parents[1] / "static"
@@ -82,10 +82,44 @@ def _data_down(exc: Exception) -> JSONResponse:
                         headers={"Cache-Control": "no-store"})
 
 
+# Last good no-day answer, kept in memory and refreshed in the background every 60 s, so a visitor never waits on
+# storage reads (the first request after a restart is the only one that computes in line).
+_TODAY = {"resp": None, "at": 0.0, "task": None}
+_TODAY_REFRESH_S, _TODAY_MAX_AGE_S = 60, 900
+
+
+async def _refresh_today():
+    import time
+
+    try:
+        r = await _ph_today(None)
+        if getattr(r, "status_code", 500) == 200:
+            _TODAY["resp"], _TODAY["at"] = r, time.time()
+    except Exception as exc:  # noqa: BLE001 - keep serving the last good answer
+        print(f"[ph] today refresh failed: {exc!r}", flush=True)
+
+
+async def _today_loop():
+    while True:
+        await asyncio.sleep(_TODAY_REFRESH_S)
+        await _refresh_today()
+
+
 @router.get("/api/ph/today")
 async def ph_today(day: str | None = None):
+    import time
+
     try:
-        return await _ph_today(day)
+        if day:
+            return await _ph_today(day)
+        if _TODAY["task"] is None:
+            _TODAY["task"] = asyncio.create_task(_today_loop())
+        if _TODAY["resp"] is None or time.time() - _TODAY["at"] > _TODAY_MAX_AGE_S:
+            await _refresh_today()
+        if _TODAY["resp"] is not None:
+            r = _TODAY["resp"]
+            return Response(content=r.body, status_code=200, media_type="application/json", headers={k: v for k, v in r.headers.items() if k.lower() not in ("content-length", "content-type")})
+        return await _ph_today(None)
     except HTTPException:
         raise
     except Exception as exc:  # noqa: BLE001
