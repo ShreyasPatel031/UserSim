@@ -3031,3 +3031,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T11:34Z hourly: DNS still Vercel; VM up.
 - 2026-11-29T11:35Z E5 scorecard Nov 28 (03b22580): WHAT merged vs persona-only recall +9.2 [+2.9,+16.7], precision +17.2; 4 days all positive. Sentiment still worse than base (5th day). STACK-1b shadow first forward: +3.9 [-6.1,+11.0] vs BACKER-v2 (1 day). STACK-v2 froze unaided Nov 29. PU-1 clean sessions slipping 55.2->53.6->52.3% (<60% target).
 - 2026-11-29T12:34Z hourly: DNS still Vercel; VM up.
+- 2026-11-29T13:34Z hourly: DNS still Vercel; VM up.
