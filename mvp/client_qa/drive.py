@@ -62,7 +62,7 @@ def serve(a) -> None:
     # request ("upstream request failed"). Keep asking until a phone is free.
     while True:
         try:
-            dev = LTDevice(a.app, a.device, a.os, name=a.name, build=a.build, network=getattr(a, "network", ""))
+            dev = LTDevice(a.app, a.device, a.os, name=a.name, build=a.build, network=getattr(a, "network", ""), language=getattr(a, "language", ""), locale=getattr(a, "locale", ""))
             break
         except Exception as e:  # noqa: BLE001
             if time.time() - t0 > a.queue_max:
@@ -326,6 +326,7 @@ def main() -> None:
         ap.add_argument("--out", required=True); ap.add_argument("--name", default="client-qa")
         ap.add_argument("--build", default="client-qa"); ap.add_argument("--device", default="iPhone 18 Pro Max")
         ap.add_argument("--os", default="27"); ap.add_argument("--queue-max", type=float, default=3600)
+        ap.add_argument("--language", default="", help="device language, e.g. es or ko"); ap.add_argument("--locale", default="", help="device region, e.g. es_ES or ko_KR")
         ap.add_argument("--items", default="", help="comma-separated checklist ids this session must cover before quit")
         ap.add_argument("--network", default="", help="LambdaTest networkProfile for slow mobile data, e.g. 4g-lte-poor, 3g-umts-good (VPN is not possible)")
         serve(ap.parse_args())
