@@ -3045,3 +3045,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T23:34Z hourly: site live on VM, board current, MCP up.
 - 2026-11-30T00:34Z hourly: site live on VM, board current, MCP up.
 - 2026-11-30T01:36Z hourly: site live on VM (board 01:30Z), MCP up. Reframe ENG-841 (Spanish/Korean) in test by client QA agent: both LambdaTest phones running (es-ES + ko-KR) since ~01:30Z; no run uploaded yet.
+- 2026-11-30T02:45Z Reframe 4267 (ENG-841 es/ko): client QA published https://claude.ai/artifact/9HJEUPkiygqwLhQXEHJVVf (29 cards). Orchestrator spot-check found: card/image mismatch (#28), wrong flow labels (#22/23), truncated captions, flat 0.90 confidence, no clips, L2 fresh-install-language unresolved, Korean comma claim wrong. Sent back for fixes before it goes to Shreyas.
