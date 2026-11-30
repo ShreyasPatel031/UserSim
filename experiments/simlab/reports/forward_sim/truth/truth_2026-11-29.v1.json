@@ -1,0 +1,771 @@
+{
+ "day": "2026-11-29",
+ "version": 1,
+ "rule": "themes present in >= 2 of 3 independent extractions (Gemini merge)",
+ "launches": {
+  "1334942": {
+   "themes": [
+    {
+     "theme": "Familiarity with Arc, open-source, and no account required",
+     "n": 1
+    },
+    {
+     "theme": "Chrome extension compatibility",
+     "n": 2
+    },
+    {
+     "theme": "Looking for an Arc alternative",
+     "n": 2
+    },
+    {
+     "theme": "Memory usage compared to Arc and background tab handling",
+     "n": 1
+    },
+    {
+     "theme": "Onboarding process and maintaining simplicity",
+     "n": 1
+    },
+    {
+     "theme": "Built-in code editor and DevTools drawer",
+     "n": 1
+    },
+    {
+     "theme": "Syncing of spaces and pinned tabs",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Chrome security updates",
+    "Chrome extension compatibility",
+    "Syncing spaces and tabs",
+    "Memory usage compared to Arc",
+    "Background tab management",
+    "Maintaining simplicity with new features"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The browser feels familiar and surprisingly close to Arc, with open-source and no account requirements being significant advantages.",
+      "Users want to know if Chrome extensions work out of the box and if Arc spaces and pinned tabs can be imported.",
+      "Users are asking about the speed of Chrome security fixes integration into the builds.",
+      "The timing of the launch is perfect with Arc going away, and users are looking for a suitable alternative.",
+      "Users are asking about memory usage compared to Arc and how background tabs are handled.",
+      "Users are curious about the onboarding process for new users and how simplicity will be maintained with new feature requests.",
+      "The built-in code editor and DevTools drawer are highly valued features that improve workflow.",
+      "Users are asking how Spaces hold up for separating projects in practice."
+     ],
+     [
+      "Users are looking for an alternative to Arc browser, especially since its development was discontinued.",
+      "Users are asking about the syncing capabilities for spaces and pinned tabs between devices.",
+      "Users are asking about the integration and functionality of Chrome extensions.",
+      "Users appreciate the open-source nature and not requiring an account.",
+      "Users are asking about memory usage compared to Arc and how background tabs are handled.",
+      "Users are asking about the strategy for maintaining simplicity as more features are added.",
+      "Users appreciate the built-in code editor and DevTools drawer as a significant workflow improvement.",
+      "Users are asking about the onboarding experience for new users."
+     ],
+     [
+      "The browser feels very familiar and surprisingly close to Arc, with open-source and no account requirements being significant advantages.",
+      "How do you plan to keep it simple as more feature requests come in?",
+      "How quick do Chrome security fixes make it into your builds?",
+      "Do Chrome extensions work out of the box since it's Chromium underneath?",
+      "Does it sync spaces + pinned tabs between 2 Macs somehow, even just export/import?",
+      "With several Spaces kept open, how does memory compare to Arc?",
+      "What does onboarding look like for a brand new user?",
+      "The built-in code editor and DevTools drawer are a significant workflow improvement, and I'm curious how Spaces hold up for separating projects."
+     ]
+    ],
+    "complaints": [
+     [
+      "How quick do Chrome security fixes make it into your builds?",
+      "Do Chrome extensions work out of the box since it's Chromium underneath?",
+      "Does it sync spaces + pinned tabs between 2 macs somehow, even just export/import?",
+      "With several Spaces kept open, how does memory compare to Arc?",
+      "Do background tabs get discarded after a while, or does everything stay live?",
+      "How do you plan to keep it simple as more feature requests come in?"
+     ],
+     [
+      "How quick do Chrome security fixes make it into your builds?",
+      "Do Chrome extensions work out of the box since it's Chromium underneath?",
+      "Does it sync spaces + pinned tabs between 2 macs somehow, even just export/import?",
+      "With several Spaces kept open, how does memory compare to Arc?",
+      "Do background tabs get discarded after a while, or does everything stay live?",
+      "How do you plan to keep it simple as more feature requests come in?"
+     ],
+     [
+      "Do Chrome extensions work out of the box since it's Chromium underneath?",
+      "Does it sync spaces + pinned tabs between 2 macs somehow, even just export/import?",
+      "With several Spaces kept open, how does memory compare to Arc?",
+      "Do background tabs get discarded after a while, or does everything stay live?",
+      "How do you plan to keep it simple as more feature requests come in?",
+      "What does onboarding look like for a brand new user?"
+     ]
+    ]
+   }
+  },
+  "1316269": {
+   "themes": [
+    {
+     "theme": "AI-generated content often sounds generic or too 'nice' and lacks the user's authentic voice or strong opinions.",
+     "n": 2
+    },
+    {
+     "theme": "Does the voice profile learn from edits made to posts, or only from posts that have already been published?",
+     "n": 1
+    },
+    {
+     "theme": "What factors, besides job title, does the engagement scoring system consider?",
+     "n": 1
+    },
+    {
+     "theme": "Users want the AI to learn their specific writing style, particularly for openings, by analyzing their past successful posts.",
+     "n": 1
+    },
+    {
+     "theme": "The ability to paste a URL for setup and the exact-text preview with confirmation before publishing are highly valued features.",
+     "n": 1
+    },
+    {
+     "theme": "The free tier offering two posts a day is seen as a good way to try out the product.",
+     "n": 1
+    },
+    {
+     "theme": "The product is compared to ChatGPT, with the user noting that they can achieve similar results using ChatGPT.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Voice profile learning from edits vs. published posts",
+    "Engagement score factors beyond job title",
+    "AI maintaining strong opinions/avoiding sounding too nice",
+    "AI learning from old posts/writing style beyond just words"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "AI-generated content often sounds generic or too 'nice' and lacks the user's authentic voice or strong opinions.",
+      "Does the voice profile learn from edits made to posts, or only from posts that have already been published?",
+      "What factors, besides job title, does the engagement scoring system consider?",
+      "Users want the AI to learn their specific writing style, particularly for openings, by analyzing their past successful posts.",
+      "The ability to paste a URL for setup and the exact-text preview with confirmation before publishing are highly valued features.",
+      "The free tier offering two posts a day is seen as a good way to try out the product.",
+      "The product is compared to ChatGPT, with the user noting that they can achieve similar results using ChatGPT."
+     ],
+     [
+      "AI makes the user sound too nice or removes strong opinions.",
+      "Does the voice profile learn from edits made on the confirm step or only from published posts?",
+      "Allow the AI to learn opening styles from past successful posts.",
+      "The ability to paste a URL into an existing setup (MCP) and the exact-text preview with confirmation are valuable.",
+      "The free tier offering two posts a day is a good way to try the product.",
+      "What factors does the scoring system for engagement look at besides job title?",
+      "Users can achieve similar results using ChatGPT."
+     ],
+     [
+      "AI-generated content often sounds generic or too 'nice' and lacks the user's authentic voice or strong opinions.",
+      "Does the voice profile learn from edits made to posts, or only from posts that have already been published?",
+      "What factors, besides job title, does the engagement scoring system consider?",
+      "Users want the AI to learn their specific writing style, particularly for openings, by analyzing their past successful posts.",
+      "The ability to paste a URL for setup and the exact-text preview with confirmation before publishing are highly valued features.",
+      "The free tier offering two posts a day is seen as a good way to try out the product.",
+      "The product is compared to ChatGPT, with the user noting that they can achieve similar results using ChatGPT."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does the voice profile learn from edits or only from posts that already went out?",
+      "What does the engagement score look at besides job title?",
+      "It would be nice to give the AI old posts to learn how I start, not only the words.",
+      "Does the voice profile keep strong opinions, as AI often makes me sound too nice?"
+     ],
+     [
+      "Does the voice profile learn from edits or only from published posts?",
+      "What does the score look at besides job title?",
+      "AI always makes me sound too nice; does the voice profile keep strong opinions?",
+      "It would be nice to give it 10 of my old posts that did well and let it copy how I start, not only the words."
+     ],
+     [
+      "Does the voice profile learn from edits or only from published posts?",
+      "What does the score look at besides job title?",
+      "AI always makes me sound too nice; does the voice profile keep strong opinions?",
+      "It would be nice to give it 10 of my old posts that did well and let it copy how I start, not only the words."
+     ]
+    ]
+   }
+  },
+  "1325736": {
+   "themes": [
+    {
+     "theme": "Local MCP server is a genius and clever part of the product",
+     "n": 5
+    },
+    {
+     "theme": "Which editors are people hooking the local MCP server up to so far?",
+     "n": 1
+    },
+    {
+     "theme": "Does v3 read existing icons too, or only the ones imported from now on?",
+     "n": 1
+    },
+    {
+     "theme": "Can the MCP server search icons by Apple Intelligence tags, or only by filenames/set names?",
+     "n": 3
+    },
+    {
+     "theme": "Having a hundred thousand icons and still no idea which one you want is a problem",
+     "n": 1
+    },
+    {
+     "theme": "A big icon library that actually opens quickly and scrolls smoothly is rarer than it should be",
+     "n": 1
+    },
+    {
+     "theme": "Can users add their own stable ID field to an icon in IconJar 3, and would the MCP server let an agent search by it?",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Can the MCP server search icons by Apple Intelligence tags, or only by filenames/set names?",
+    "Can I add my own custom fields (like a stable ID) to icons in IconJar 3, and would the MCP server let an agent search by it?",
+    "Which editors are people hooking the local MCP server up to so far?",
+    "Does v3 read existing icons too, or only the ones I import from now on?",
+    "Searching by tag instead of filename is what would actually fix the problem of having too many icons and not knowing which one to use."
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The local MCP server for an icon library is a genius and clever part of the product.",
+      "Can the MCP server search icons by Apple Intelligence tags, or only by filenames/set names?",
+      "Which editors are people hooking the local MCP server up to so far?",
+      "Having a hundred thousand icons and still no idea which one you want is a problem.",
+      "Searching by tag instead of filename would fix the problem of too many icons.",
+      "Does v3 read existing icons too, or only the ones imported from now on?",
+      "A big icon library that actually opens quickly and scrolls smoothly is rarer than it should be.",
+      "Can users add their own stable ID field to an icon in IconJar 3, and would the MCP server let an agent search by it?"
+     ],
+     [
+      "The local MCP server for an icon library is a genius and clever part that users would use most.",
+      "Users are asking which editors the MCP server is hooking up to so far.",
+      "Users want to know if v3 reads existing icons or only newly imported ones.",
+      "Users want to search by tags instead of filenames to fix the problem of having too many icons.",
+      "Users are asking if the MCP server can search by Apple Intelligence tags or only by filenames and set names.",
+      "The full Swift rewrite for Tahoe is appreciated by Swift developers for quick opening and smooth scrolling.",
+      "Users have a problem with a hundred thousand icons and still no idea which one they want.",
+      "Users want to add their own custom fields (like stable IDs) to icons and have the MCP server search by them."
+     ],
+     [
+      "The local MCP server for an icon library is a genius and clever part that users would use most.",
+      "Which editors are people hooking the MCP server up to so far?",
+      "Does v3 read existing icons too, or only the ones imported from now on?",
+      "Congratulations on 10 years and the full Swift rewrite!",
+      "When an agent searches the library, does it see the Apple Intelligence tags too, or only filenames and set names?",
+      "A big icon library that actually opens quickly and scrolls smoothly is rarer than it should be.",
+      "A hundred thousand icons and still no idea which one you want is the exact problem I have.",
+      "Can I add my own field like a stable ID to an icon in IconJar 3, and would the MCP server let an agent search by it?"
+     ]
+    ],
+    "complaints": [
+     [
+      "Can the MCP server search icons by Apple Intelligence tags, or only by filenames/set names?",
+      "Can I add my own custom fields (like a stable ID) to icons in IconJar 3, and would the MCP server let an agent search by it?",
+      "Which editors are people hooking the local MCP server up to so far?",
+      "Does v3 read existing icons too, or only the ones I import from now on?",
+      "Searching by tag instead of filename is what would actually fix the problem of having too many icons and not knowing which one to use."
+     ],
+     [
+      "Can the MCP server search icons by Apple Intelligence tags, or only by filenames and set names?",
+      "Does v3 read existing icons too, or only the ones I import from now on?",
+      "Can I add my own field like a stable ID to an icon in IconJar 3, and would the MCP server let an agent search by it?",
+      "Which editors are people hooking the MCP server up to so far?"
+     ],
+     [
+      "Can the MCP server search icons by Apple Intelligence tags, or only by filenames/set names?",
+      "Can I add my own custom fields (like a stable ID) to icons in IconJar 3, and would the MCP server let an agent search by it?",
+      "Which editors are people hooking the local MCP server up to so far?",
+      "Does v3 read existing icons too, or only the ones I import from now on?",
+      "Searching by tag instead of filename is what would actually fix the problem of having too many icons and not knowing which one to use."
+     ]
+    ]
+   }
+  },
+  "1284051": {
+   "themes": [
+    {
+     "theme": "AI agent's autonomy in sending emails",
+     "n": 3
+    },
+    {
+     "theme": "Remembering who read what for consultants",
+     "n": 3
+    },
+    {
+     "theme": "Importing existing subscribers",
+     "n": 2
+    },
+    {
+     "theme": "Converting consultation notes into content",
+     "n": 2
+    },
+    {
+     "theme": "How Nashra tracks reader activity without logins",
+     "n": 1
+    },
+    {
+     "theme": "Customization without technical skills",
+     "n": 1
+    },
+    {
+     "theme": "Turning readers into relationships",
+     "n": 1
+    },
+    {
+     "theme": "AI agent personalizing follow-ups",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "AI agent follow-up automation",
+    "Reader tracking without login",
+    "Subscriber import",
+    "AI agent personalized follow-ups",
+    "Content audience targeting"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Does the AI agent email readers on its own, or does everything wait as a draft until I approve it?",
+      "The idea of remembering who read what is really useful for consultants.",
+      "Can experts bring their existing subscribers over easily?",
+      "The ability to turn consultation notes into articles or specific client problem pages is really useful.",
+      "How much customization is available without needing technical skills?",
+      "How does Nashra help with the next step of turning newsletter readers into real relationships beyond showing open rates?",
+      "How does Nashra remember who read what if people never log in?",
+      "Can the AI agent personalize follow-ups based on the interests of people who read several topics?"
+     ],
+     [
+      "Does the AI agent email readers on its own, or does everything wait as a draft until I say yes?",
+      "The ability to turn consultation notes into an article or resource is very useful.",
+      "How does Nashra remember who read what if people never log in?",
+      "Can experts bring their existing subscribers over easily?",
+      "Remembering who read what could be really useful for consultants.",
+      "How much customization is available without needing technical skills?",
+      "How does Nashra help with the next step of turning newsletter readers into real relationships?",
+      "Can the AI agent personalize follow-ups based on readers' interests?"
+     ],
+     [
+      "Does the AI agent email readers on its own, or does everything wait as a draft until I approve it?",
+      "The idea of remembering who read what is really useful for consultants.",
+      "Can experts bring their existing subscribers over easily?",
+      "The ability to turn consultation notes into articles or specific client problem pages is really useful.",
+      "How much customization is available without needing technical skills?",
+      "How does Nashra help with the next step of turning newsletter readers into real relationships beyond showing open rates?",
+      "How does Nashra remember who read what if people never log in?",
+      "Can the AI agent personalize follow-ups based on the interests of people who read several topics?"
+     ]
+    ],
+    "complaints": [
+     [
+      "When the AI agent handles the follow-up from Claude, does it email readers on its own or does everything wait as a draft until I say yes?",
+      "How does Nashra remember who read what if people never log in?",
+      "Can experts bring their existing subscribers over easily?",
+      "How much customization is available without needing technical skills?",
+      "Can the AI agent personalize follow-ups based on readers' interests?",
+      "How does it find the right people to show the content?"
+     ],
+     [
+      "When the AI agent handles the follow-up from Claude, does it email readers on its own or does everything wait as a draft until I say yes?",
+      "How does Nashra remember who read what if people never log in?",
+      "Can experts bring their existing subscribers over easily?",
+      "How much customization is available without needing technical skills?",
+      "Can the AI agent personalize follow-ups based on readers' interests?",
+      "How does it find the right people to show the content?"
+     ],
+     [
+      "When the agent handles the follow-up from Claude, does it email readers on its own??? or does everything wait as a draft until I say yes???",
+      "How does Nashra help with the next step of turning newsletter readers into real relationships?",
+      "How does Nashra remember who read what if people never log in?",
+      "Can experts bring their existing subscribers over easily?",
+      "Can the AI agent personalize follow-ups based on their interests for people who read several topics?",
+      "How does it find the right people to show the content?"
+     ]
+    ]
+   }
+  },
+  "1331908": {
+   "themes": [
+    {
+     "theme": "Users are congratulating the team on the launch and expressing excitement to try the product.",
+     "n": 12
+    },
+    {
+     "theme": "Users are interested in the ability to remember and apply spelling corrections for specific words, jargon, and names across different contexts and apps.",
+     "n": 5
+    },
+    {
+     "theme": "Users are asking about the functionality and behavior of 'Action Mode', particularly regarding confirmation before execution, app access, and context retention.",
+     "n": 5
+    },
+    {
+     "theme": "Users are asking about the technical aspects of the product, such as offline capability, local processing, cloud usage, and multi-language support.",
+     "n": 4
+    },
+    {
+     "theme": "Users are looking for ways to use the tool for drafting messages, emails, and project briefs, especially for repetitive tasks or initial idea generation.",
+     "n": 4
+    },
+    {
+     "theme": "Users are concerned about data privacy, especially regarding EU processing options for voice data and the product's ability to compete with larger AI models.",
+     "n": 2
+    },
+    {
+     "theme": "Users are comparing Voice Cursor to other voice tools like Wispr Flow and asking about its differentiation from general dictation tools.",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Action Mode preview/confirmation",
+    "Offline functionality/local processing",
+    "Team-specific spelling memory",
+    "EU data residency/processing",
+    "Differentiation from other AI models"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users are congratulating the team on the launch and expressing excitement to try the product.",
+      "Users are interested in the ability to remember and apply spelling corrections for specific words, jargon, and names across different contexts and apps.",
+      "Users are asking about the functionality and behavior of 'Action Mode', particularly regarding confirmation before execution, app access, and context retention.",
+      "Users are asking about the technical aspects of the product, such as offline capability, local processing, cloud usage, and multi-language support.",
+      "Users appreciate the speed of transcription and the concept of voice editing for specific sentences or paragraphs.",
+      "Users are looking for ways to use the tool for drafting messages, emails, and project briefs, especially for repetitive tasks or initial idea generation.",
+      "Users are concerned about data privacy, especially regarding EU processing options for voice data and the product's ability to compete with larger AI models.",
+      "Users are comparing Voice Cursor to other voice tools like Wispr Flow and asking about its differentiation from general dictation tools."
+     ],
+     [
+      "Users appreciate the product's ability to go beyond simple transcription, offering advanced features like voice editing and smart dictation.",
+      "Users are curious about the spelling correction memory, specifically how many fixes a new word needs and if it works across apps or for team-specific terms.",
+      "Users have questions about Action Mode's functionality, including its ability to show actions before execution, handle multi-timezone instructions, and maintain context across apps.",
+      "Users are asking about the technical aspects of the product, such as offline capability, local processing vs. cloud, and AI API key integration.",
+      "Users express interest in using the tool for specific tasks like drafting project briefs, standup updates, and email replies.",
+      "Users are concerned about the product's ability to compete with larger AI models and its data processing location for EU users.",
+      "Users are asking about specific editing functionalities, such as undoing voice edits and handling multiple languages in one sentence.",
+      "Users are comparing Voice Cursor to existing tools like Wispr Flow and asking about its availability on different operating systems."
+     ],
+     [
+      "Users frequently congratulate the team on the launch and express general positive sentiment.",
+      "Users are interested in the spelling memory feature, especially for jargon, names, and team-specific terms.",
+      "Users have questions about the functionality and behavior of 'Action Mode'.",
+      "Users are curious about the technical implementation, such as local vs. cloud processing, offline capability, and AI API keys.",
+      "Users appreciate the speed of transcription and the idea of voice as a natural part of the workflow.",
+      "Users are concerned about data privacy, especially regarding EU processing options and data leaving the EU.",
+      "Users ask about language support, specifically for English and Mandarin in the same sentence.",
+      "Users compare Voice Cursor to other tools like Wispr Flow, Claude, and Gemini."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does Action Mode show what it will do before doing it, or does it just go?",
+      "Does this tool work if I'm offline, or do I need internet all the time?",
+      "Does the spelling memory work for team-specific terms too?",
+      "When the local model lands, will it cover Action Mode too, or just dictation?",
+      "For a lot of European teams, voice data leaving the EU is the blocker before they even test.",
+      "How will it protect itself against the likes of Claude or Gemini?"
+     ],
+     [
+      "Does the spelling memory work across different applications or for team-specific terms?",
+      "Does Action Mode provide a preview or ask for confirmation before executing actions, and does it maintain context across different applications?",
+      "How does the tool handle multi-language input, specifically English and Mandarin in the same sentence?",
+      "What are the plans for offline functionality, local processing, and EU data residency for cloud-based features?",
+      "How does the tool differentiate itself from larger AI models or existing dictation tools, and what is its long-term vision regarding replacing or augmenting traditional input methods?",
+      "How does the tool handle complex instructions, such as those involving multiple time zones or requiring specific formatting like bullet points?"
+     ],
+     [
+      "Does Action Mode show what it will do before doing it, or does it just go?",
+      "Does this tool work if I'm offline, or do I need internet all the time?",
+      "Does the spelling memory work for team-specific terms too?",
+      "When the local model lands, will it cover Action Mode too, or just dictation?",
+      "Do you plan an EU processing option for voice data?",
+      "How will it protect itself against the likes of Claude or Gemini?"
+     ]
+    ]
+   }
+  },
+  "1328767": {
+   "themes": [
+    {
+     "theme": "Invisible until limit crossed",
+     "n": 2
+    },
+    {
+     "theme": "CPU limit per app vs. shared",
+     "n": 1
+    },
+    {
+     "theme": "Red indicator for expected high CPU (compile/export)",
+     "n": 1
+    },
+    {
+     "theme": "Set different CPU ceiling per app",
+     "n": 1
+    },
+    {
+     "theme": "Differentiate memory leak from cache warming",
+     "n": 1
+    },
+    {
+     "theme": "App resumes cleanly after pause (mid-build/export)",
+     "n": 1
+    },
+    {
+     "theme": "'Keeps growing its memory use' list",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Per-app CPU limits",
+    "Distinguishing leaks from normal high CPU usage",
+    "Handling app pauses during intensive tasks",
+    "Indicator behavior during expected high CPU usage"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Does the CPU limit apply per app, or is it a shared budget for the whole machine?",
+      "The design of staying invisible until something crosses a limit is highly appreciated as it reduces noise.",
+      "Does the red indicator trigger for expected high CPU usage activities like compiling or exporting?",
+      "Can users set a different CPU ceiling per application?",
+      "How does the tool differentiate between a memory leak and an app warming up its caches, and over what time window?",
+      "If an app is paused mid-build or mid-export, does it resume cleanly from where it left off?",
+      "The 'keeps growing its memory use' list is a highly anticipated feature for catching slow memory leaks.",
+      "The ten-second threshold before a spike counts is a sensible approach to avoid false positives from brief spikes."
+     ],
+     [
+      "The ring staying quiet until something crosses a limit means you only look when it matters.",
+      "Does the dot ever go red just from a big compile or export, like stuff I actually want eating CPU?",
+      "Can you set a different CPU ceiling per app, say a higher one for Xcode?",
+      "Does the limit apply per app, or one shared budget for the whole machine?",
+      "The 'keeps growing its memory use' list is the part I'd use most, a slow leak is harder to catch than a spike.",
+      "How do you tell a leak from an app that is just warming up its caches, and over what window?",
+      "Congrats on the launch!",
+      "Curious about Pause in practice: if I pause an app mid-build or mid-export, does it resume cleanly from where it left off?"
+     ],
+     [
+      "The ring staying quiet until something crosses a limit means you only look when it matters.",
+      "Does the dot ever go red just from a big compile or export, like stuff I actually want eating CPU?",
+      "Can you set a different CPU ceiling per app, say a higher one for Xcode?",
+      "Does the limit apply per app, or one shared budget for the whole machine?",
+      "The 'keeps growing its memory use' list is the part I'd use most.",
+      "How do you tell a leak from an app that is just warming up its caches, and over what window?",
+      "If I pause an app mid-build or mid-export, does it resume cleanly from where it left off?",
+      "Congrats on the launch!"
+     ]
+    ],
+    "complaints": [
+     [
+      "Can you set a different CPU ceiling per app, say a higher one for Xcode?",
+      "Does the limit apply per app, or one shared budget for the whole machine?",
+      "How do you tell a leak from an app that is just warming up its caches, and over what window?",
+      "If I pause an app mid-build or mid-export, does it resume cleanly from where it left off?",
+      "Does the dot ever go red just from a big compile or export, like stuff I actually want eating CPU?"
+     ],
+     [
+      "Can you set a different CPU ceiling per app, say a higher one for Xcode?",
+      "Does the limit apply per app, or one shared budget for the whole machine?",
+      "How do you tell a leak from an app that is just warming up its caches, and over what window?",
+      "If I pause an app mid-build or mid-export, does it resume cleanly from where it left off?",
+      "Does the dot ever go red just from a big compile or export, like stuff I actually want eating CPU?"
+     ],
+     [
+      "Can you set a different CPU ceiling per app, say a higher one for Xcode?",
+      "Does the limit apply per app, or one shared budget for the whole machine?",
+      "How do you tell a leak from an app that is just warming up its caches, and over what window?",
+      "does the dot ever go red just from a big compile or export, like stuff i actually want eating cpu",
+      "if I pause an app mid-build or mid-export, does it resume cleanly from where it left off?"
+     ]
+    ]
+   }
+  },
+  "1334936": {
+   "themes": [
+    {
+     "theme": "Appreciation for clear skill grading, SKILL.md, and security focus",
+     "n": 4
+    },
+    {
+     "theme": "Questions about re-evaluation process after changes",
+     "n": 2
+    },
+    {
+     "theme": "Interest in custom team rules",
+     "n": 1
+    },
+    {
+     "theme": "Questions about security scan scope",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "How quickly rules adapt to documentation changes and if old grades are recomputed",
+    "Ability for authors to re-run scores after fixes",
+    "Plans for custom team rules",
+    "Scope of security scan (e.g., 'scripts/' folder)",
+    "Scoring runtime behavior",
+    "Which rules popular skills fail most often"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the clear and thoughtful approach to skill grading, especially the focus on SKILL.md and security.",
+      "Users are asking about the re-evaluation process for skill grades after documentation changes or fixes.",
+      "Users are interested in the possibility of custom team rules.",
+      "Users are asking about the scope of the security scan.",
+      "Users are curious about how feedback is collected from early users.",
+      "Users are asking which rules popular skills fail most often.",
+      "Users are asking about the target audience for the product.",
+      "Users are concerned about the gap between a well-written skill and its actual runtime behavior."
+     ],
+     [
+      "Users appreciate the clear and thoughtful approach to skill grading, especially the focus on SKILL.md and security.",
+      "Users are asking about the re-evaluation process for skill grades after documentation changes or fixes.",
+      "Users are interested in the possibility of custom team rules.",
+      "Users are asking about the scope of the security scan.",
+      "Users are curious about how feedback is collected from early users.",
+      "Users are asking which rules popular skills fail most often.",
+      "Users are asking about the target audience for the product.",
+      "Users are concerned about the gap between a well-written skill and its actual runtime behavior."
+     ],
+     [
+      "The honest note that the grade is about how the SKILL.md is written, not whether the skill actually works, makes users trust the scores more.",
+      "The feature of every rule quoting the official docs is super helpful.",
+      "The context budget check in CI is actually super useful.",
+      "Grading skills across structure, security, and docs upfront along with a free validator and open-source CLI is super clean.",
+      "Users are asking how fast the rules follow when documentation changes and if old grades get recomputed.",
+      "Users are asking if authors can re-run the score after fixing what the report flags.",
+      "Users are asking about plans for custom team rules.",
+      "Users are asking if the security scan opens the scripts/ folder too."
+     ]
+    ],
+    "complaints": [
+     [
+      "a skill can be well-written and still do the wrong thing at runtime. Is scoring runtime behav",
+      "when Anthropic or Cursor change their docs again, how fast do the 58 rules follow??? and do the old grades get recomputed or stay as they were???",
+      "Can authors re-run the score after fixing what the report flags?",
+      "any plans for custom team rules?",
+      "the security scan, does it open the scripts/ folder too?",
+      "which rule do the popular skills fail most often?"
+     ],
+     [
+      "how fast do the 58 rules follow??? and do the old grades get recomputed or stay as they were???",
+      "Can authors re-run the score after fixing what the report flags?",
+      "any plans for custom team rules?",
+      "the security scan, does it open the scripts/ folder too?",
+      "Is scoring runtime behav",
+      "which rule do the popular skills fail most often?"
+     ],
+     [
+      "How fast do the 58 rules follow when docs change, and do old grades get recomputed or stay as they were?",
+      "Can authors re-run the score after fixing what the report flags?",
+      "Any plans for custom team rules?",
+      "The security scan, does it open the scripts/ folder too?",
+      "How are you collecting feedback from early users?",
+      "Is scoring runtime behavior planned, as a skill can be well-written and still do the wrong thing at runtime?"
+     ]
+    ]
+   }
+  },
+  "1333880": {
+   "themes": [
+    {
+     "theme": "OpenAI-compatible API endpoint",
+     "n": 4
+    },
+    {
+     "theme": "EU data residency (inference/storage)",
+     "n": 3
+    },
+    {
+     "theme": "Speed and latency compared to US hosts",
+     "n": 2
+    },
+    {
+     "theme": "EU-owned GPUs / sovereignty",
+     "n": 1
+    },
+    {
+     "theme": "Freshness of models offered",
+     "n": 1
+    },
+    {
+     "theme": "Early adopters migrating or starting new projects",
+     "n": 1
+    },
+    {
+     "theme": "Generic positive feedback",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "OpenAI API compatibility",
+    "Speed/latency compared to US hosts",
+    "EU logging for sandboxes",
+    "Model freshness",
+    "User migration from US providers"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users want an OpenAI-compatible API endpoint to easily switch providers without rewriting code.",
+      "Data residency and keeping inference/storage within the EU is a critical requirement for legal, health, and regulated enterprise teams.",
+      "Users are asking about the speed and latency of the service compared to major US hosts.",
+      "Users are asking if logs are also kept in the EU, in addition to inference and storage.",
+      "Running models on EU-owned GPUs makes the sovereignty claim believable and removes legal blockers.",
+      "Users are curious about the freshness of the models offered.",
+      "Users are asking if early adopters are migrating from US providers or starting new projects.",
+      "Generic positive feedback on the product launch."
+     ],
+     [
+      "Users are asking for an OpenAI-compatible API endpoint to easily integrate the service without code changes.",
+      "Data residency and keeping inference/storage within the EU are critical for legal, health, and regulated enterprise teams.",
+      "Users are asking about the speed and latency of the service compared to US hosts.",
+      "Users are asking if logs are also kept in the EU, not just inference and storage.",
+      "Users are asking about the freshness of the models offered.",
+      "Running models on EU-owned GPUs with zero data retention is seen as a significant advantage for sovereignty and legal compliance.",
+      "Users are asking if early adopters are migrating from US providers or starting new projects.",
+      "Generic positive feedback on the product launch."
+     ],
+     [
+      "Users want an OpenAI-compatible API endpoint to easily integrate the service without rewriting code.",
+      "Data residency and sovereignty within the EU, particularly for inference, storage, and logs, is a critical requirement for legal, health, and regulated enterprise clients.",
+      "Users are asking about the speed and latency of the service compared to major US hosts.",
+      "The ability to run models on EU-owned GPUs with zero data retention is seen as a significant advantage for addressing legal blockers.",
+      "Users are curious about the freshness of the models offered.",
+      "Users are asking if early adopters are migrating from US providers or starting new projects.",
+      "The concept of running on proprietary GPUs in France enhances the credibility of the sovereignty claim.",
+      "Generic positive feedback on the product launch."
+     ]
+    ],
+    "complaints": [
+     [
+      "Is the API OpenAI-compatible?",
+      "How does the speed/latency compare to US hosts?",
+      "Do the sandboxes keep their logs in the EU too, or only the inference and storage?",
+      "What is the model freshness?"
+     ],
+     [
+      "Is the API OpenAI-compatible so teams can swap it in without rewriting their agent stack?",
+      "How close is the speed/latency to the big US hosts?",
+      "Do the sandboxes keep their logs in the EU too, or only the inference and storage?",
+      "What is the model freshness?",
+      "Are most early users moving off a US provider or starting fresh?"
+     ],
+     [
+      "Is the API OpenAI-compatible?",
+      "How does the speed/latency compare to major US hosts?",
+      "Do the sandboxes keep their logs in the EU, or only the inference and storage?",
+      "What is the model freshness?",
+      "Are most early users moving off a US provider or starting fresh?"
+     ]
+    ]
+   }
+  }
+ }
+}
