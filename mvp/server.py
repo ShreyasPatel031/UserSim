@@ -34,6 +34,11 @@ if os.environ.get("MVP_MCP", "1").lower() not in {"0", "false", "no"}:
 
     _mount_mcp(app)
 
+# Client QA portal (/qa): sign-in, builds and tests from LambdaTest/Bitrise, per-user MCP key for the client's Claude.
+from mvp.qa_portal import make_router as _qa_router  # noqa: E402
+
+app.include_router(_qa_router())
+
 
 @app.on_event("startup")
 async def _prime_browser_sessions() -> None:
