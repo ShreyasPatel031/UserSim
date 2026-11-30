@@ -174,7 +174,6 @@ def bitrise_import(token: str, app_slug: str, build_slug: str, name_prefix: str)
         r.raise_for_status()
         for chunk in r.iter_content(1 << 20):
             f.write(chunk)
-    from mvp.client_qa.fetch_build import ipa_info
     info = ipa_info(path)
     with open(path, "rb") as f:
         up = requests.post(LT_UPLOAD, auth=_lt_auth(), files={"appFile": f},
@@ -182,6 +181,15 @@ def bitrise_import(token: str, app_slug: str, build_slug: str, name_prefix: str)
     os.unlink(path)
     up.raise_for_status()
     return {**info, "app_url": up.json()["app_url"]}
+
+
+def ipa_info(path: str) -> dict[str, Any]:
+    import plistlib
+    import zipfile
+    z = zipfile.ZipFile(path)
+    name = next(n for n in z.namelist() if n.count("/") == 2 and n.endswith(".app/Info.plist"))
+    d = plistlib.loads(z.read(name))
+    return {"bundle": d.get("CFBundleIdentifier"), "version": d.get("CFBundleShortVersionString"), "build": d.get("CFBundleVersion")}
 
 
 # ---------- runs ----------
