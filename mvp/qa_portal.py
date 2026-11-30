@@ -543,7 +543,7 @@ DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Builds and tests<
 <section><h2>All device tests</h2><div id=tests ><span class=empty>Loading…</span></div></section>
 <script>
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const d16=s=>e((s||'').slice(0,16).replace('T',' '));
+const d16=s=>s?e(s.slice(0,16).replace('T',' '))+' UTC':'';
 const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<span class=empty>None yet.</span>';
 const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 fetch('/qa/api/state').then(r=>r.json()).then(d=>{
