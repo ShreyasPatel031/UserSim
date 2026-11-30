@@ -3052,3 +3052,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-30T05:40Z VM runs moved to gs://usersim-bakeoff-347838016394/usersim_sim/trace_store/vm_runs/usersim-grokbot-web/runs: 36,751 files / 7.14 GB, counts and sizes match exactly. Local delete (Shreyas's 'move runs') blocked by permission check; disk still 100%.
 - 2026-11-30T05:34Z hourly: site live (board 05:30Z), MCP up; VM disk still 100% (local runs delete awaiting Shreyas).
 - 2026-11-30T06:34Z hourly: site live, MCP up; VM disk still 100%.
+- 2026-11-30T07:34Z hourly: site live, MCP up; VM disk still 100%.
