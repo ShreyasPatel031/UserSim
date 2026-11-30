@@ -16,3 +16,5 @@ curl_cffi>=0.7
 patchright>=1.50
 camoufox[geoip]==0.4.11
 numpy>=1.26
+Appium-Python-Client>=4.0
+python-multipart>=0.0.9
