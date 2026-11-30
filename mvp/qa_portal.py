@@ -84,6 +84,28 @@ def add_user(email: str, client: str, pw: str | None = None) -> dict[str, str]:
     return {"invite": u["invite"], "key": u["key"]}
 
 
+def client_for_email(email: str) -> str:
+    """The client an address may sign up for: its domain is listed in that client's "domains"."""
+    dom = email.lower().rsplit("@", 1)[-1]
+    for name, c in _load().get("clients", {}).items():
+        if dom in [x.lower() for x in c.get("domains", [])]:
+            return name
+    return ""
+
+
+def email_link(email: str, link: str) -> None:
+    import smtplib
+    from email.message import EmailMessage
+    user, pw = os.environ.get("GMAIL_USER", ""), os.environ.get("GMAIL_APP_PASSWORD", "")
+    m = EmailMessage()
+    m["From"], m["To"], m["Subject"] = f"Atelier QA <{user}>", email, "Your Atelier QA sign-in link"
+    m.set_content(f"Click to sign in to Atelier QA:\n\n{link}\n\nThe link signs you in on this device. "
+                  "If you did not ask for it, ignore this email.")
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+        smtp.login(user, pw)
+        smtp.send_message(m)
+
+
 def _cookie(email: str, secret: str) -> str:
     sig = hmac.new(secret.encode(), email.encode(), hashlib.sha256).hexdigest()[:32]
     return email.encode().hex() + "." + sig
@@ -459,7 +481,9 @@ def _page(title: str, body: str) -> str:
 
 LOGIN = """<h1>Atelier QA</h1><p class=m>Sign in to see your builds and tests.</p>
 <form class=box method=post action=/qa/login style='max-width:360px'><input name=email type=email placeholder=Email required>
-<input name=password type=password placeholder=Password required><button>Sign in</button></form>{err}"""
+<input name=password type=password placeholder=Password required><button>Sign in</button></form>
+<form class=box method=post action=/qa/email style='max-width:360px'><b>New here, or no password?</b><p class=m>Enter your work email and we'll send you a sign-in link.</p>
+<input name=email type=email placeholder=you@company.com required><button>Email me a link</button></form>{err}"""
 
 DASH = """<h1>Atelier QA <small>· {client}</small></h1><p class=m>{email} · <a href=/qa/logout>sign out</a></p>
 <div class=box><b>Test from your own Claude</b> (one step): in Claude open <i>Settings → Connectors → Add custom connector</i>,
@@ -526,6 +550,22 @@ def make_router() -> Any:
         if u and u.get("pw") and check_pw(password, u["pw"]):
             return signed_in(email.lower().strip())
         return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class=fail>Wrong email or password.</p>")), status_code=401)
+
+    @r.post("/qa/email")
+    def email_signin(req: Request, email: str = Form(...)) -> Any:
+        email = email.lower().strip()
+        client = client_for_email(email)
+        sent = "<p class=pass>If that address can use Atelier QA, a sign-in link is on its way. Check your inbox.</p>"
+        if client:
+            with _LOCK:
+                u = _load().get("users", {}).get(email)
+                tok = add_user(email, (u or {}).get("client") or client)["invite"]
+            host = req.headers.get("host", "atelier-sim.com")
+            try:
+                email_link(email, f"https://{host}/qa/join?t={tok}")
+            except Exception as e:  # noqa: BLE001
+                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", f"<p class=fail>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", sent)))
 
     @r.get("/qa/logout")
     def logout() -> Any:
