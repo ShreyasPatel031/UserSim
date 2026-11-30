@@ -703,14 +703,24 @@ def _page(title: str, body: str, signed_in: bool = False) -> str:
             f"{body}</div></body></html>")
 
 
+GOOGLE_CLIENT_ID = os.environ.get("QA_GOOGLE_CLIENT_ID", "347838016394-mplp9cvi9rq7ul0ofqqoah8b69i13jke.apps.googleusercontent.com")
+
 LOGIN = """<div class=auth><div>
 <p class=label>Atelier QA</p>
 <h1>Test every build<br>on a real iPhone</h1>
-<p class=lede>Sign in with your work email. We send you a link, no password needed.</p>
-<form method=post action=/qa/email><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
+<p class=lede>Sign in with your work Google account.</p>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<div id=g_id_onload data-client_id="{gcid}" data-callback=onGoogle data-auto_prompt=true data-use_fedcm_for_prompt=true data-itp_support=true data-context=signin></div>
+<div class=g_id_signin data-type=standard data-theme=filled_black data-shape=rectangular data-size=large data-text=signin_with data-logo_alignment=left data-width=320></div>
+<p id=gerr class="notice bad" hidden></p>
+<script>
+function onGoogle(r){fetch('/qa/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:r.credential})})
+ .then(x=>x.json()).then(d=>{if(d.ok){location.href='/qa'}else{const e=document.getElementById('gerr');e.textContent=d.error;e.hidden=false}})}
+</script>
 {err}
-<details><summary>Sign in with a password</summary>
-<form method=post action=/qa/login><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
+<details style="margin-top:28px"><summary>Other ways to sign in</summary>
+<form method=post action=/qa/email style="margin-top:8px"><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
+<form method=post action=/qa/login style="margin-top:10px"><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
 <div class=field style="border-top:0"><input name=password type=password placeholder=Password required aria-label=Password><button>Sign in</button></div></form></details>
 </div><aside>
 <div class=step><b>1</b><div><strong>Every build, one place</strong><p>Builds from Bitrise and the device cloud, with the tests running now and every past run and its video.</p></div></div>
@@ -718,24 +728,19 @@ LOGIN = """<div class=auth><div>
 <div class=step><b>3</b><div><strong>Findings with proof</strong><p>Each result is pinned to the screen it happened on, with the session video.</p></div></div>
 </aside></div>"""
 
-DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Builds and tests</h1></div><p class=m>{email}</p></div>
-<div class=connect><div><h2>Test from your own Claude</h2>
-<p class=m>In Claude open <i>Settings → Connectors → Add custom connector</i>, name it <i>Atelier QA</i>, and paste:</p>
-<div class=url><code id=u>{mcp}</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
-<p class=m>Then ask: <i>“Use Atelier QA: read the playbook and test build {latest} on an iPhone.”</i> Every run appears below. This URL is your key: keep it private.</p></div>
-<div><h2>Add a build from Bitrise</h2><p class=m>Paste the build's Bitrise install link. It goes onto a test iPhone in a minute or two. No token needed.</p>
-<form method=post action=/qa/import><div class=field style="max-width:none"><input name=link type=url placeholder="https://app.bitrise.io/…/public-install-page/…" required aria-label="Bitrise install link"><button>Add build</button></div></form>
-<div id=imports></div>
-<details><summary>Or connect your Bitrise account to list every build</summary><p class=m>{bitrise_state}</p>
-<form method=post action=/qa/bitrise><div class=field style="max-width:none"><input name=token type=password placeholder="Bitrise personal access token" aria-label="Bitrise token"><button>Save</button></div></form></details></div></div>
-<section><h2>App test accounts</h2><p class=m>Logins Claude uses inside your app. Claude types placeholders such as <code>{{EMAIL}}</code> and <code>{{PASSWORD}}</code>; our server fills them in, so passwords never reach Claude, your chat or the logs. Add a second account (e.g. <i>receiver</i>) to test sending and receiving.</p>
-<div id=logins><span class=empty>Loading…</span></div>
-<form method=post action=/qa/logins style="margin-top:12px"><div class=field style="max-width:none"><input name=label placeholder="Label (e.g. main)" required aria-label=Label style="max-width:180px;border-right:1px solid var(--rule)"><input name=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder=Password required aria-label="App password"><button>Save</button></div></form></section>
-<section><h2>Send Claude a ticket</h2><p class=m>Once the connector is added, paste this into Claude with your ticket and the build's Bitrise link. Claude adds the build, tests every item on a real iPhone, and the run appears below.</p>
-<div class=url><code id=tp>Use Atelier QA to test this ticket on an iPhone: [ticket link or text]. Build: [Bitrise install link]</code><button onclick="navigator.clipboard.writeText(document.getElementById('tp').textContent);this.textContent='Copied'">Copy</button></div></section>
+DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Set up in two steps</h1></div><p class=m>{email}</p></div>
+<div class=connect><div><h2>1. Your app login</h2>
+<p class=m>The account Claude signs in to your app with. Saved here once; Claude never sees the password.</p>
+<div id=logins></div>
+<form method=post action=/qa/logins><input type=hidden name=label value=main>
+<div class=field style="max-width:none"><input name=email type=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder="App password" required aria-label="App password"><button>Save</button></div></form></div>
+<div><h2>2. Add to Claude</h2>
+<p class=m>Paste this in your terminal once:</p>
+<div class=url><code id=u>claude mcp add --transport http --scope user atelier-qa "{mcp}"</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
+<p class=m>Then tell Claude: <i>“Use atelier-qa to test [ticket] on [Bitrise link]”</i>. Runs appear below.</p></div></div>
 <section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
-<div class=cols><section><h2>Builds on the device cloud</h2><div id=builds ><span class=empty>Loading…</span></div></section>
-<section><h2>Bitrise builds</h2><div id=bitrise ><span class=empty>Loading…</span></div></section></div>
+<div><section><h2>Builds</h2><div id=builds ><span class=empty>Loading…</span></div></section>
+</div>
 <section><h2>Test runs with findings</h2><div id=runs ><span class=empty>Loading…</span></div></section>
 <section><h2>All device tests</h2><div id=tests ><span class=empty>Loading…</span></div></section>
 <script>
@@ -745,11 +750,10 @@ const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'
 const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  if(d.error){document.getElementById('builds').textContent=d.error;}
- document.getElementById('logins').innerHTML=t(d.logins||[],[['Label',r=>'<strong>'+e(r.label)+'</strong>'],['Email',r=>e(r.email)],['Claude types',r=>'<code>{{EMAIL'+(r.first?'':':'+e(r.label))+'}}</code> <code>{{PASSWORD'+(r.first?'':':'+e(r.label))+'}}</code>'],['',r=>'<form method=post action=/qa/logins/delete style="margin:0"><input type=hidden name=label value="'+e(r.label)+'"><button class=ghost style="padding:4px 10px;font-size:13px">Remove</button></form>']]);
- document.getElementById('imports').innerHTML=(d.imports||[]).map(i=>'<p class=notice>'+(i.status=='importing'?'Adding build… (1–2 min, refresh to update)':i.status=='ready'?'Build '+e(i.build)+' ('+e(i.version)+') is ready on the device cloud.':'Could not add the build: '+e(i.error))+'</p>').join('');
+ document.getElementById('logins').innerHTML=(d.logins||[]).map(r=>'<p class=notice>Saved: <strong>'+e(r.email)+'</strong>. Save again to change it.</p>').join('');
  document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
- document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
+ if(0)document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
  document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Ticket',r=>r.ticket&&/^https?:/.test(r.ticket)?'<a href="'+e(r.ticket)+'">ticket</a>':e(r.ticket||'')],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
  document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
 }).catch(()=>{document.getElementById('builds').textContent='Could not load. Refresh in a moment.'});
@@ -777,7 +781,7 @@ def make_router() -> Any:
     def qa(req: Request) -> Any:
         u = me(req)
         if not u:
-            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "")))
+            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "")))
         email, info = u
         cfg = _client_cfg(info["client"])
         host = req.headers.get("host", "atelier-sim.com")
@@ -794,14 +798,35 @@ def make_router() -> Any:
         for email, u in _load().get("users", {}).items():
             if t and u.get("invite") and hmac.compare_digest(u["invite"], t):
                 return signed_in(email)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
 
     @r.post("/qa/login")
     def login(email: str = Form(...), password: str = Form(...)) -> Any:
         u = _load().get("users", {}).get(email.lower().strip())
         if u and u.get("pw") and check_pw(password, u["pw"]):
             return signed_in(email.lower().strip())
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
+
+    @r.post("/qa/google")
+    async def google(req: Request) -> Any:
+        """Google Identity Services ID token -> account (created on first sign-in for an allowed company domain)."""
+        try:
+            body = await req.json()
+            from google.auth.transport import requests as grequests
+            from google.oauth2 import id_token
+            info = await asyncio.to_thread(id_token.verify_oauth2_token, body.get("credential", ""), grequests.Request(), GOOGLE_CLIENT_ID)
+        except Exception:  # noqa: BLE001
+            return JSONResponse({"ok": False, "error": "Google sign-in failed. Try again."}, status_code=401)
+        email = (info.get("email") or "").lower()
+        client = client_for_email(email) if info.get("email_verified") else ""
+        if not client:
+            return JSONResponse({"ok": False, "error": f"{email} has no Atelier QA access yet. Ask us to add your company."}, status_code=403)
+        with _LOCK:
+            if email not in _load().get("users", {}):
+                add_user(email, client)
+        resp = JSONResponse({"ok": True})
+        resp.set_cookie("qa", _cookie(email, _load()["secret"]), max_age=60 * 86400, httponly=True, secure=True, samesite="lax")
+        return resp
 
     @r.post("/qa/email")
     def email_signin(req: Request, email: str = Form(...)) -> Any:
@@ -816,8 +841,8 @@ def make_router() -> Any:
             try:
                 email_link(email, f"https://{host}/qa/join?t={tok}")
             except Exception as e:  # noqa: BLE001
-                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", sent)))
+                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", sent)))
 
     @r.get("/qa/logout")
     def logout() -> Any:
