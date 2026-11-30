@@ -3059,3 +3059,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-30T10:50Z daily collection review: complete people 93,637 (+0 vs Nov 29; no new complete people for a second day); saved 95,132; last read within 24h 9,061 (was 3,841), 7d 1,893, older 83,797, never 381; live capture 26 launches per snapshot, 0 failures; dashboard datasets v20. Site live on the VM; VM disk still 100% (local runs delete pending).
 - 2026-11-30T11:35Z hourly: site/board live (11:30Z), forecast present, MCP up; live capture had one gap flagged by data-feeder at 10:39Z, recovered by 10:45Z; VM disk still 100%.
 - 2026-11-30T11:36Z E5 Nov 29 scorecard received: STACK-v2 forward day 1 recall@N 25.2 vs BACKER-v2 27.4 (−2.2 [−8.0,+3.1], no revert); merged-panel complaint recall negative 4/5 days; PU-1 66.3%.
+- 2026-11-30T12:35Z hourly: board live (12:30Z), site 200; VM disk still 100%.
