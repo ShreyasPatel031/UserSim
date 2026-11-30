@@ -3044,3 +3044,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-29T22:34Z hourly: site live on VM, board current, MCP up.
 - 2026-11-29T23:34Z hourly: site live on VM, board current, MCP up.
 - 2026-11-30T00:34Z hourly: site live on VM, board current, MCP up.
+- 2026-11-30T01:36Z hourly: site live on VM (board 01:30Z), MCP up. Reframe ENG-841 (Spanish/Korean) in test by client QA agent: both LambdaTest phones running (es-ES + ko-KR) since ~01:30Z; no run uploaded yet.
