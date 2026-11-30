@@ -455,6 +455,26 @@ def _caller(ctx: Any) -> tuple[str, dict[str, Any]] | None:
 NEED_KEY = json.dumps({"error": "QA tools need your personal connector URL from https://atelier-sim.com/qa (it carries your key)."})
 
 
+def app_logins(client: str) -> dict[str, dict[str, str]]:
+    return _client_cfg(client).get("logins", {})
+
+
+def fill_logins(client: str, text: str) -> str:
+    """{{EMAIL}} / {{PASSWORD}} (first saved account) or {{EMAIL:label}} / {{PASSWORD:label}} -> the saved values.
+    Runs on our server, so the model, the chat and the logs only ever see the placeholders."""
+    import re
+    if "{{" not in text:
+        return text
+    logins = app_logins(client)
+    first = next(iter(logins), "")
+
+    def sub(m: Any) -> str:
+        kind, label = m.group(1).upper(), (m.group(2) or first)
+        acc = logins.get(label) or {}
+        return acc.get("email" if kind == "EMAIL" else "password", m.group(0))
+    return re.sub(r"\{\{(EMAIL|PASSWORD)(?::([^}]+))?\}\}", sub, text, flags=re.I)
+
+
 TICKET_PROMPT = """Use the Atelier QA tools to test this ticket on a real iPhone.
 
 Ticket: {ticket}
@@ -465,6 +485,8 @@ Bitrise build link: {bitrise_link}
 2. Call qa_overview and qa_playbook. If a Bitrise link is given, call qa_import_build with it and use the app_url it
    returns; otherwise use the build the ticket names, or the newest build.
 3. qa_start with that app_url, test_name = the ticket's id and title, ticket = the ticket link.
+   To log in to the app, never ask me for a password: type {{EMAIL}} and {{PASSWORD}} (or {{EMAIL:label}} /
+   {{PASSWORD:label}} for a named test account from qa_overview) and the server fills them in.
 4. Go through every checklist item on the phone with qa_act (x,y in points). Swipe to see whole screens. For each item call
    qa_note (pass / fail / blocked / confusing) while the evidence is on screen. Note visual inconsistencies too.
 5. Always call qa_finish with a two-line summary, then give me the results per checklist item and the report link."""
@@ -500,6 +522,9 @@ def register_tools(mcp: Any) -> None:
         return json.dumps({"dashboard": "https://atelier-sim.com/qa", "builds_on_device_cloud": builds[:15],
                            "bitrise_builds": bit, "running": [t for t in tests if t["status"] == "running"],
                            "past_tests": tests[:40], "portal_runs": portal_runs(who[1]["client"])[:20],
+                           "app_test_accounts": [{"label": k, "email": v.get("email")} for k, v in app_logins(who[1]["client"]).items()],
+                           "logging_in": "type {{EMAIL}} / {{PASSWORD}} (first account) or {{EMAIL:label}} / {{PASSWORD:label}}; the "
+                                         "server fills them in. Never ask the user for a password.",
                            "next": "qa_playbook for how to test, then qa_start with a build's app_url"}, indent=1)
 
     @mcp.tool(structured_output=False)
@@ -589,18 +614,22 @@ def register_tools(mcp: Any) -> None:
         {"action":"tap","x":X,"y":Y} | {"action":"tap_label","label":"Text"} | {"action":"type","text":"..."} (types into
         the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} |
         {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
-        {"action":"back"} | {"action":"wait","s":2}. Typed text is never logged."""
+        {"action":"back"} | {"action":"wait","s":2}. Typed text is never logged. To log in type "{{EMAIL}}" and "{{PASSWORD}}"
+        (or "{{EMAIL:label}}" for another saved test account): the server fills in the saved login."""
         s, err = _sess(ctx, qa_session)
         if not s:
             return err
 
         def run() -> tuple[dict[str, Any], bytes]:
             a = dict(action)
+            logged = {k: v for k, v in a.items() if k != "text"}
+            if isinstance(a.get("text"), str):
+                a["text"] = fill_logins(s["client"], a["text"])
             try:
                 res = (s["dev"].d.back() or "ok") if a.get("action") == "back" else s["dev"].act(a)
             except Exception as e:  # noqa: BLE001
                 res = f"error: {type(e).__name__}"
-            _log(s, {"kind": "act", "action": {k: v for k, v in a.items() if k != "text"}, "result": res, "on": s["last"]})
+            _log(s, {"kind": "act", "action": logged, "result": res, "on": s["last"]})
             time.sleep(max(0.0, min(float(settle_s), 10.0)))
             meta, jpg = _look(s, str(a.get("action", "act")))
             return {**meta, "result": res}, jpg
@@ -699,6 +728,9 @@ DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Builds and tests<
 <div id=imports></div>
 <details><summary>Or connect your Bitrise account to list every build</summary><p class=m>{bitrise_state}</p>
 <form method=post action=/qa/bitrise><div class=field style="max-width:none"><input name=token type=password placeholder="Bitrise personal access token" aria-label="Bitrise token"><button>Save</button></div></form></details></div></div>
+<section><h2>App test accounts</h2><p class=m>Logins Claude uses inside your app. Claude types placeholders such as <code>{{EMAIL}}</code> and <code>{{PASSWORD}}</code>; our server fills them in, so passwords never reach Claude, your chat or the logs. Add a second account (e.g. <i>receiver</i>) to test sending and receiving.</p>
+<div id=logins><span class=empty>Loading…</span></div>
+<form method=post action=/qa/logins style="margin-top:12px"><div class=field style="max-width:none"><input name=label placeholder="Label (e.g. main)" required aria-label=Label style="max-width:180px;border-right:1px solid var(--rule)"><input name=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder=Password required aria-label="App password"><button>Save</button></div></form></section>
 <section><h2>Send Claude a ticket</h2><p class=m>Once the connector is added, paste this into Claude with your ticket and the build's Bitrise link. Claude adds the build, tests every item on a real iPhone, and the run appears below.</p>
 <div class=url><code id=tp>Use Atelier QA to test this ticket on an iPhone: [ticket link or text]. Build: [Bitrise install link]</code><button onclick="navigator.clipboard.writeText(document.getElementById('tp').textContent);this.textContent='Copied'">Copy</button></div></section>
 <section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
@@ -713,6 +745,7 @@ const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'
 const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  if(d.error){document.getElementById('builds').textContent=d.error;}
+ document.getElementById('logins').innerHTML=t(d.logins||[],[['Label',r=>'<strong>'+e(r.label)+'</strong>'],['Email',r=>e(r.email)],['Claude types',r=>'<code>{{EMAIL'+(r.first?'':':'+e(r.label))+'}}</code> <code>{{PASSWORD'+(r.first?'':':'+e(r.label))+'}}</code>'],['',r=>'<form method=post action=/qa/logins/delete style="margin:0"><input type=hidden name=label value="'+e(r.label)+'"><button class=ghost style="padding:4px 10px;font-size:13px">Remove</button></form>']]);
  document.getElementById('imports').innerHTML=(d.imports||[]).map(i=>'<p class=notice>'+(i.status=='importing'?'Adding build… (1–2 min, refresh to update)':i.status=='ready'?'Build '+e(i.build)+' ('+e(i.version)+') is ready on the device cloud.':'Could not add the build: '+e(i.error))+'</p>').join('');
  document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
@@ -792,6 +825,27 @@ def make_router() -> Any:
         resp.delete_cookie("qa")
         return resp
 
+    @r.post("/qa/logins")
+    def save_login(req: Request, label: str = Form(...), email: str = Form(...), password: str = Form(...)) -> Any:
+        u = me(req)
+        if u and label.strip():
+            with _LOCK:
+                d = _load()
+                c = d.setdefault("clients", {}).setdefault(u[1]["client"], {"match": u[1]["client"]})
+                c.setdefault("logins", {})[label.strip()[:40]] = {"email": email.strip(), "password": password}
+                _save(d)
+        return RedirectResponse("/qa", status_code=303)
+
+    @r.post("/qa/logins/delete")
+    def delete_login(req: Request, label: str = Form(...)) -> Any:
+        u = me(req)
+        if u:
+            with _LOCK:
+                d = _load()
+                d.get("clients", {}).get(u[1]["client"], {}).get("logins", {}).pop(label, None)
+                _save(d)
+        return RedirectResponse("/qa", status_code=303)
+
     @r.post("/qa/import")
     def import_link(req: Request, link: str = Form("")) -> Any:
         u = me(req)
@@ -825,6 +879,7 @@ def make_router() -> Any:
         except Exception as e:  # noqa: BLE001
             out.update(builds=[], tests=[], error=f"device cloud unavailable: {e!r}"[:200])
         out["running"] = [t for t in out.get("tests", []) if t["status"] == "running"]
+        out["logins"] = [{"label": k, "email": v.get("email"), "first": i == 0} for i, (k, v) in enumerate(app_logins(c).items())]
         out["imports"] = sorted(_IMPORTS.get(c, {}).values(), key=lambda x: x.get("started", ""), reverse=True)[:5]
         if cfg.get("bitrise_token"):
             try:
@@ -848,7 +903,7 @@ def make_router() -> Any:
                        f"<td>{'<img class=shot src=/qa/run/'+rid+'/'+html.escape(n['shot'])+'>' if n.get('shot') else ''}</td></tr>" for n in notes)
         vid = f"<a class=btn href='{html.escape(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else "<span class=empty>Video processing</span>"
         body = (f"<div class=dhead><div><p class=label><a href=/qa>← Builds and tests</a></p><h1>{html.escape(m.get('name') or rid)}</h1>"
-                f"<p class=m>Build {html.escape(str(m.get('build')))} · {html.escape(m.get('device',''))} · {html.escape(m.get('started_utc','').replace('T',' ')[:16])} · by {html.escape(m.get('by',''))}</p></div>{vid}</div>"
+                f"<p class=m>Build {html.escape(str(m.get('build')))} · {html.escape(m.get('device',''))} · {html.escape(m.get('started_utc','').replace('T',' ')[:16])} · by {html.escape(m.get('by',''))}</p></div>{vid}</div>" +
                 (f"<section><p class=m>Ticket: " + (f"<a href='{html.escape(m['ticket'])}'>{html.escape(m['ticket'])}</a>" if str(m.get('ticket', '')).startswith('http') else html.escape(m.get('ticket', ''))) + "</p></section>" if m.get("ticket") else "") +
                 f"<section><p class=lede>{html.escape(m.get('summary') or '')}</p><div class=tbl><table><tr><th>Item</th><th>Result</th><th>What happened / expected</th><th>Screen</th></tr>{rows}</table></div></section>")
         return HTMLResponse(_page("QA run", body, signed_in=True))
