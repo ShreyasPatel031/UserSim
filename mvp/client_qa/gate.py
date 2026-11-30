@@ -29,8 +29,8 @@ MIN_DETECTOR = 0.7
 
 REVIEW = {"type": "object", "properties": {
     "is_app_screen": {"type": "boolean"}, "problem_visible": {"type": "boolean"}, "real_problem": {"type": "boolean"},
-    "mark_on_problem": {"type": "boolean"}, "why": {"type": "string"}},
-    "required": ["is_app_screen", "problem_visible", "real_problem", "mark_on_problem", "why"]}
+    "mark_on_problem": {"type": "boolean"}, "confidence": {"type": "number"}, "why": {"type": "string"}},
+    "required": ["is_app_screen", "problem_visible", "real_problem", "mark_on_problem", "confidence", "why"]}
 GROUPS = {"type": "object", "properties": {"groups": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}}},
           "required": ["groups"]}
 
@@ -45,7 +45,8 @@ def review(cl, d, f: dict, img: str, brief: str = "") -> dict:
         "real_problem: a user-facing defect (wrong/inconsistent text or numbers, broken or hidden control, wrong behaviour, layout hiding "
         "content, anything the client's checklist above asks about), not a matter of taste, not speculation, not a momentary loading state. "
         "mark_on_problem: the pen loop(s), if any, surround the element the problem names (true if there is no loop at all). "
-        "why: one short sentence."}], effort="low", max_tokens=3000)
+        "confidence 0-1 from the evidence: 0.9+ plainly visible and clearly a defect; 0.7 visible but a judgement call; 0.5 partly "
+        "visible or debatable; below 0.4 probably not a defect. why: one short sentence."}], effort="low", max_tokens=3000)
     return r or {"is_app_screen": False, "problem_visible": False, "real_problem": False, "mark_on_problem": False, "why": "no answer"}
 
 
@@ -74,6 +75,8 @@ def gate(out: str, local_img, brief: str = "") -> dict:
     ok = []
     for f, r in zip(keep, revs):
         bad = [k for k in ("is_app_screen", "problem_visible", "real_problem", "mark_on_problem") if not r.get(k)]
+        if not bad and isinstance(r.get("confidence"), (int, float)):
+            f["confidence"] = round(float(r["confidence"]), 2)   # scored from the evidence, not a placeholder
         (dropped.append({**f, "reason": "review: " + ", ".join(bad) + ": " + r.get("why", "")}) if bad else ok.append(f))
     if len(ok) > 1:
         listing = "\n".join(f"{i}: [{f['type']}] {f['title']}. {f.get('detail', '')[:200]}" for i, f in enumerate(ok))

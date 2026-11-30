@@ -277,7 +277,7 @@ def cli(argv: list[str]) -> None:
             png = last.replace(".small.jpg", ".png")
             if not (png and os.path.exists(png)):
                 sys.exit("no screenshot to mark: run `look` on the screen that shows the problem first")
-            marked, missing = mark_note(png, on, boxes, what.split(". ")[0][:90])
+            marked, missing = mark_note(png, on, boxes, what.split(". ")[0])
             if with_ and marked:
                 import glob as _g
                 from PIL import Image
