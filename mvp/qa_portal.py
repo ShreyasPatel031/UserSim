@@ -30,6 +30,11 @@ import requests
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 
+try:  # module level: FastMCP resolves the tools' string annotations from these globals
+    from mcp.server.fastmcp import Context, Image
+except Exception:  # noqa: BLE001
+    Context = Image = Any  # type: ignore[misc,assignment]
+
 PORTAL_FILE = os.environ.get("QA_PORTAL_FILE", "/etc/usersim/qa_portal.json")
 RUNS_DIR = os.environ.get("QA_RUNS_DIR", "/opt/usersim/qa_runs")
 GCS_CLIENTS = "gs://usersim-bakeoff-347838016394/usersim_sim/client_qa"
@@ -328,8 +333,6 @@ NEED_KEY = json.dumps({"error": "QA tools need your personal connector URL from 
 
 
 def register_tools(mcp: Any) -> None:
-    from mcp.server.fastmcp import Context, Image
-
     def _sess(ctx: Any, qa_session: str) -> tuple[dict[str, Any] | None, str]:
         who = _caller(ctx)
         s = _SESS.get(qa_session)
@@ -418,7 +421,8 @@ def register_tools(mcp: Any) -> None:
 
     @mcp.tool(structured_output=False)
     async def qa_act(ctx: Context, qa_session: str, action: dict[str, Any], settle_s: float = 1.5) -> list[Any] | str:
-        """One action on the phone, then a fresh screenshot. action is one of:
+        """One action on the phone, then a fresh screenshot. x,y are in POINTS, the same units as the elements list and
+        'screen' (not screenshot pixels: the screenshot is scaled). action is one of:
         {"action":"tap","x":X,"y":Y} | {"action":"tap_label","label":"Text"} | {"action":"type","text":"..."} (types into
         the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} |
         {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
