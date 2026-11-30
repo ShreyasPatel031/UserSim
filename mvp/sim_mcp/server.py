@@ -2481,6 +2481,21 @@ def _token_from_query(scope: dict[str, Any]) -> None:
     scope["headers"] = hdrs
 
 
+def _qa_key_ok(scope: dict[str, Any]) -> bool:
+    from urllib.parse import parse_qsl
+
+    raw = (scope.get("query_string") or b"").decode("latin-1")
+    if "key=" not in raw:
+        return False
+    key = next((v for k, v in parse_qsl(raw) if k == "key"), "")
+    try:
+        from mvp.qa_portal import user_from_key
+
+        return bool(user_from_key(key))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _require_bearer(endpoint: Any, token: str | None) -> Any:
     """ASGI wrapper. No Authorization header: allowed when limits.json allow_anonymous is true (the caller is then
     'anon' and capped), else 401. A bearer token that is sent must match one of the tokens (constant-time), else
@@ -2499,6 +2514,9 @@ def _require_bearer(endpoint: Any, token: str | None) -> Any:
             await guarded(scope, receive, send)
 
     async def guarded(scope: Any, receive: Any, send: Any) -> None:
+        if scope.get("type") == "http" and _qa_key_ok(scope):
+            await endpoint(scope, receive, send)  # a client QA portal key (?key=) authorises the qa_* tools
+            return
         if scope.get("type") == "http":
             _token_from_query(scope)
             headers = {k.decode().lower(): v.decode() for k, v in scope.get("headers") or []}
