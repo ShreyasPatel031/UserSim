@@ -45,7 +45,7 @@ def upload(ipa: str, name: str | None = None) -> str:
 
 class LTDevice(IOSDevice):
     def __init__(self, app: str, device: str = "iPhone 15", os_version: str = "17", name: str = "usersim-qa",
-                 build: str = "usersim-qa", network: str = ""):
+                 build: str = "usersim-qa", network: str = "", language: str = "", locale: str = ""):
         from appium import webdriver
         from appium.options.ios import XCUITestOptions
         user, key = creds()
@@ -59,6 +59,10 @@ class LTDevice(IOSDevice):
         opts.set_capability("appium:newCommandTimeout", 600)
         # never wait for the app to go idle: a spinner or animation otherwise stalls every command for minutes
         opts.set_capability("appium:waitForIdleTimeout", 0)
+        if language:   # device language and region for the whole session, e.g. es + es_ES, ko + ko_KR (a fresh install sees them)
+            opts.set_capability("appium:language", language)
+        if locale:
+            opts.set_capability("appium:locale", locale)
         opts.set_capability("appium:waitForQuiescence", False)
         self.d = webdriver.Remote(HUB, options=opts)
         self.size = self.d.get_window_size()

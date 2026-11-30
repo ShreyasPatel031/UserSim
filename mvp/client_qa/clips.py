@@ -74,6 +74,12 @@ def cut_run(run: str, everything: bool = False) -> list[dict]:
         print(f"{shard}: no test-start mark, no clips (a clip must never reach back into the login)")
         return []
     notes = [x for x in log if x["kind"] == "note" and wants_clip(x, everything)]
+    hides = []   # login done after the mark, bracketed by HIDE/SHOW notes: no clip may overlap it
+    for x in log:
+        if x["kind"] == "note" and x.get("item") == "HIDE":
+            hides.append([x["t"], None])
+        elif x["kind"] == "note" and x.get("item") == "SHOW" and hides and hides[-1][1] is None:
+            hides[-1][1] = x["t"]
     if not notes:
         return []
     full = recording(run)
@@ -92,6 +98,8 @@ def cut_run(run: str, everything: bool = False) -> list[dict]:
         e = min(e, s + MAX_LEN)
         if e - s < 1:
             continue
+        if any(start_ok + (h0 - mark["t"]) < e and start_ok + ((h1 or 1e9) - mark["t"]) > s for h0, h1 in hides):
+            continue   # would show the login
         k = key_of(shard, n)
         mp4, jpg = os.path.join(odir, k + ".mp4"), os.path.join(odir, k + ".jpg")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s:.2f}", "-i", full, "-t", f"{e - s:.2f}", "-an",

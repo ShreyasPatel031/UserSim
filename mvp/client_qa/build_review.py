@@ -40,7 +40,13 @@ def load_run(d: str) -> dict:
     hidden = set()
     if mark is not None:   # screens before the test-start mark (login) are left out of the map
         hidden = {x["shot"] for x in log[:mark] if x["kind"] == "look"}
-    notes = [x for x in log if x["kind"] == "note"]
+    off = False            # `note HIDE ...` ... `note SHOW ...` brackets a login done after the mark (e.g. onboarding tested first)
+    for x in log:
+        if x["kind"] == "note" and x.get("item") in ("HIDE", "SHOW"):
+            off = x["item"] == "HIDE"
+        elif off and x["kind"] == "look":
+            hidden.add(x["shot"])
+    notes = [x for x in log if x["kind"] == "note" and x.get("item") not in ("HIDE", "SHOW")]
     return {"dir": d, "name": os.path.basename(d.rstrip("/")), "shots": [s for s in shots if s not in hidden], "taps": taps, "notes": notes}
 
 
