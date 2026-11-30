@@ -230,6 +230,13 @@ def _dedupe_studies_one_per_url(rows: list[dict]) -> list[dict]:
     return out
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon() -> FileResponse:
+    # Browsers ask for /favicon.ico on their own (tabs, history, bookmarks): answer with the Atelier logo.
+    return FileResponse(STATIC / "atelier" / "logo.png", media_type="image/png",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/")
 async def landing(request: Request) -> FileResponse:
     # Atelier landing page; the simulator itself lives at /app.
