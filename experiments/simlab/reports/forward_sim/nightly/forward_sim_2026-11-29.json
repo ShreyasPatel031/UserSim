@@ -1,0 +1,253 @@
+{
+ "design": "FORWARD test of the /try simulator on a past launch day (orchestrator 06:33Z Nov 13). Run each morning on the previous day\n(script only, not scheduled). Everything the simulator sees is dated before the launch: the 00:05 PT read (name, tagline,\ndescription, topics; launches missing from that read are added from the warehouse launches table, same submitted text), the site's retrieval bank (reactions_retrieval_v1, Jan 1 - Oct 24) and models (launch_band.json trained to\nNov 10; page band to Aug 31); page text only from E5's forward page read of that day (tmp/e5/band/forward/<day>/, fetched on the\nlaunch day) when held. No Product Hunt requests: comments come from the bucket's launch-day API pulls\n(raw/ph_at_launch/<day>/{api_comments,api_replies,api_comments_catchup,api_fills}/*.jsonl, union, deduplicated); team comments (hunter / makers by PH user id, and the first\ntop-level commenter) are dropped; launches with >= 5 remaining comments are judged.\nSimulator, exactly as deployed (mvp/ph_site/try_sim.py, branch claude/ph-website): step_text (pasted path) / new_run(page read)\n(page path) -> step_reactions (6 reactions), step_asks (1 question + 1 concern), step_launch (band). b20 (RECIPE_b20_concerns):\nconcerns on both paths, questions on the pasted path; thin-neighbour rule (PH 0.898 / page 0.886: fall back / constant).\nJudge: gemini-2.5-pro, temperature 0, sees the real comments, one pooled blinded call per launch per kind (concerns, questions,\nreactions) with the launch's real top points (flash extraction) -> precision (p@1 for the deployed single item, p@3 for b20, over\n6 for reactions), recall of real points, top-1. Band: final daily rank inside the 10th-90th percentile rank band; within-day\nSpearman of the percentile with final rank (all launches of the day with a pasted-path score).\nOutput: <out>/forward_sim_<day>.json (counts and scores only) and per-launch rows <out>/forward_sim_<day>_rows.jsonl (ids, labels).",
+ "day": "2026-11-29",
+ "lineup": 23,
+ "lineup_from_warehouse": 1,
+ "judged_launches_5plus_comments": 8,
+ "page_reads_held": 6,
+ "final_ranks_available": 23,
+ "minutes": 0.4,
+ "concerns": {
+  "ph|dep": {
+   "precision": null,
+   "recall": null,
+   "top1": null
+  },
+  "page|dep": {
+   "precision": null,
+   "recall": null,
+   "top1": null
+  },
+  "ph|b20": {
+   "precision": [
+    33.3,
+    19.0,
+    47.6,
+    7
+   ],
+   "recall": [
+    47.6,
+    28.6,
+    71.4,
+    7
+   ],
+   "top1": [
+    28.6,
+    0.0,
+    57.1,
+    7
+   ]
+  },
+  "page|b20": {
+   "precision": null,
+   "recall": null,
+   "top1": null
+  },
+  "const": {
+   "precision": [
+    19.0,
+    4.8,
+    38.1,
+    7
+   ],
+   "recall": [
+    23.8,
+    9.5,
+    42.9,
+    7
+   ],
+   "top1": [
+    0.0,
+    0.0,
+    0.0,
+    7
+   ]
+  },
+  "ph b20 - const p@3": [
+   14.3,
+   -9.5,
+   38.1,
+   7
+  ],
+  "ph b20 - dep top1": null
+ },
+ "questions": {
+  "ph|dep": {
+   "precision": [
+    42.9,
+    14.3,
+    85.7,
+    7
+   ],
+   "recall": [
+    14.3,
+    4.8,
+    28.6,
+    7
+   ],
+   "top1": [
+    42.9,
+    14.3,
+    85.7,
+    7
+   ]
+  },
+  "page|dep": {
+   "precision": [
+    0.0,
+    0.0,
+    0.0,
+    3
+   ],
+   "recall": [
+    0.0,
+    0.0,
+    0.0,
+    3
+   ],
+   "top1": [
+    0.0,
+    0.0,
+    0.0,
+    3
+   ]
+  },
+  "ph|b20": {
+   "precision": [
+    29.2,
+    12.5,
+    45.8,
+    8
+   ],
+   "recall": [
+    33.3,
+    12.5,
+    58.3,
+    8
+   ],
+   "top1": [
+    25.0,
+    0.0,
+    62.5,
+    8
+   ]
+  },
+  "const": {
+   "precision": [
+    8.3,
+    0.0,
+    20.8,
+    8
+   ],
+   "recall": [
+    8.3,
+    0.0,
+    20.8,
+    8
+   ],
+   "top1": [
+    0.0,
+    0.0,
+    0.0,
+    8
+   ]
+  },
+  "ph b20 - const p@3": [
+   20.8,
+   0.0,
+   45.8,
+   8
+  ],
+  "ph b20 - dep top1": [
+   -28.6,
+   -71.4,
+   0.0,
+   7
+  ]
+ },
+ "reactions": {
+  "ph|dep": {
+   "precision": [
+    66.7,
+    41.7,
+    91.7,
+    8
+   ],
+   "recall": [
+    37.5,
+    20.8,
+    56.2,
+    8
+   ],
+   "top1": [
+    62.5,
+    25.0,
+    87.5,
+    8
+   ]
+  },
+  "page|dep": {
+   "precision": [
+    22.2,
+    0.0,
+    50.0,
+    3
+   ],
+   "recall": [
+    16.7,
+    0.0,
+    33.3,
+    3
+   ],
+   "top1": [
+    66.7,
+    0.0,
+    100.0,
+    3
+   ]
+  },
+  "const": {
+   "precision": [
+    6.2,
+    0.0,
+    18.8,
+    8
+   ],
+   "recall": [
+    0.0,
+    0.0,
+    0.0,
+    8
+   ],
+   "top1": [
+    12.5,
+    0.0,
+    37.5,
+    8
+   ]
+  }
+ },
+ "band": {
+  "ph": {
+   "n": 22,
+   "coverage_10_90": [
+    77.3,
+    59.1,
+    95.5,
+    22
+   ],
+   "spearman_pct_vs_final_rank": 0.181
+  },
+  "page": {
+   "n": 6,
+   "coverage_10_90": [
+    100.0,
+    100.0,
+    100.0,
+    6
+   ],
+   "spearman_pct_vs_final_rank": 0.829
+  }
+ },
+ "est_usd_judge": 0.09
+}
