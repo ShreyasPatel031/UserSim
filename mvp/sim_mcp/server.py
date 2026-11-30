@@ -2061,6 +2061,14 @@ def _require_bearer(endpoint: Any, token: str | None) -> Any:
     return Guarded()
 
 
+try:  # client QA tools (qa_*): need the per-user key from the /qa dashboard
+    from mvp.qa_portal import register_tools as _qa_register
+
+    _qa_register(mcp)
+except Exception:  # noqa: BLE001
+    pass
+
+
 def mount(app: Any) -> None:
     """Serve POST/GET /mcp from the FastAPI app and run the MCP session manager with it."""
     import re
