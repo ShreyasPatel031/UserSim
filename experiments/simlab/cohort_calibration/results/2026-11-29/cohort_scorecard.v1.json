@@ -1,0 +1,496 @@
+{
+ "scorecard": "cohort",
+ "day": "2026-11-29",
+ "version": "v1",
+ "written_at": "2026-11-30",
+ "WHO": {
+  "pooled": {
+   "launches": 91,
+   "JSD base (published)": [
+    0.2,
+    0.188,
+    0.209,
+    91,
+    12
+   ],
+   "JSD P3 (shadow)": [
+    0.226,
+    0.209,
+    0.238,
+    91,
+    12
+   ],
+   "P3 minus base": [
+    0.027,
+    0.017,
+    0.033,
+    91,
+    12
+   ]
+  },
+  "coverage": {
+   "2026-11-17": {
+    "observed_held_people": 5552,
+    "held_backer_rows": 1366,
+    "cut": "2026-11-17"
+   },
+   "2026-11-18": {
+    "observed_held_people": 5511,
+    "held_backer_rows": 1200,
+    "cut": "2026-11-18"
+   },
+   "2026-11-19": {
+    "observed_held_people": 5498,
+    "held_backer_rows": 1207,
+    "cut": "2026-11-19"
+   },
+   "2026-11-20": {
+    "observed_held_people": 5476,
+    "held_backer_rows": 995,
+    "cut": "2026-11-20"
+   },
+   "2026-11-21": {
+    "observed_held_people": 5320,
+    "held_backer_rows": 646,
+    "cut": "2026-11-21"
+   },
+   "2026-11-22": {
+    "observed_held_people": 4572,
+    "held_backer_rows": 656,
+    "cut": "2026-11-22"
+   },
+   "2026-11-23": {
+    "observed_held_people": 4149,
+    "held_backer_rows": 517,
+    "cut": "2026-11-23"
+   },
+   "2026-11-24": {
+    "observed_held_people": 4041,
+    "held_backer_rows": 346,
+    "cut": "2026-11-24"
+   },
+   "2026-11-25": {
+    "observed_held_people": 3845,
+    "held_backer_rows": 215,
+    "cut": "2026-11-25"
+   },
+   "2026-11-26": {
+    "observed_held_people": 3836,
+    "held_backer_rows": 198,
+    "cut": "2026-11-26"
+   },
+   "2026-11-27": {
+    "observed_held_people": 3831,
+    "held_backer_rows": 158,
+    "cut": "2026-11-27"
+   },
+   "2026-11-28": {
+    "observed_held_people": 3822,
+    "held_backer_rows": 146,
+    "cut": "2026-11-28"
+   },
+   "2026-11-29": {
+    "observed_held_people": 0,
+    "held_backer_rows": 0,
+    "cut": "2026-11-29"
+   }
+  }
+ },
+ "WHAT": {
+  "themes": {
+   "launches": 8,
+   "merged recall": [
+    76.9,
+    64.7,
+    88.7
+   ],
+   "merged precision": [
+    51.5,
+    44.7,
+    59.6
+   ],
+   "merged complaint recall": [
+    26.3,
+    11.3,
+    44.6
+   ],
+   "plain recall": [
+    73.2,
+    60.4,
+    84.5
+   ],
+   "plain precision": [
+    31.7,
+    22.1,
+    43.2
+   ],
+   "plain complaint recall": [
+    21.0,
+    5.6,
+    37.2
+   ]
+  },
+  "persona-only shadow": {
+   "recall": [
+    78.6,
+    67.4,
+    88.8
+   ],
+   "recall_w": [
+    82.0,
+    71.6,
+    92.0
+   ],
+   "precision": [
+    52.3,
+    33.0,
+    74.6
+   ],
+   "complaint_recall": [
+    39.6,
+    24.4,
+    57.5
+   ]
+  },
+  "merged minus persona-only (paired)": {
+   "recall": [
+    -1.7,
+    -8.0,
+    4.7
+   ],
+   "recall_w": [
+    0.4,
+    -5.8,
+    7.6
+   ],
+   "precision": [
+    -0.8,
+    -23.4,
+    19.7
+   ],
+   "complaint_recall": [
+    -13.3,
+    -32.1,
+    -0.8
+   ]
+  },
+  "merged with launch block minus no-block shadow (paired; POINT-1)": {
+   "recall": [
+    2.2,
+    -2.4,
+    6.7
+   ],
+   "recall_w": [
+    2.9,
+    -2.1,
+    9.3
+   ],
+   "precision": [
+    -9.3,
+    -30.3,
+    9.5
+   ],
+   "complaint_recall": [
+    -9.4,
+    -24.0,
+    0.0
+   ]
+  },
+  "sentiment (reactions only)": {
+   "day": "2026-11-29",
+   "launches": 9,
+   "base mix (earlier real labels)": [
+    0.522,
+    0.409,
+    0.069
+   ],
+   "jsd reactions": 0.287,
+   "jsd base (published line)": 0.224,
+   "reactions minus base [mean, launch-boot 95%]": [
+    0.063,
+    -0.035,
+    0.186
+   ],
+   "agree reactions / base": [
+    0.222,
+    0.222
+   ],
+   "pos share reactions / real": [
+    0.574,
+    0.414
+   ],
+   "sources not scorable today": {
+    "(a) ~20 P3-persona reactions": "not generated in the nightly yet",
+    "(b) plugin in-product feedback": "plugin_runs/2026-11-21_personas.json holds outcomes only (gave_up/blocked/...), no feedback text"
+   },
+   "usd": 0.0048
+  }
+ },
+ "agents (Stage B)": {
+  "comments vs real comment themes": {
+   "v1": {
+    "launches": 8,
+    "recall": [
+     29.5,
+     13.8,
+     46.0,
+     8
+    ],
+    "precision": [
+     58.0,
+     25.9,
+     86.6,
+     8
+    ],
+    "complaint_recall": [
+     5.6,
+     0.0,
+     13.1,
+     8
+    ]
+   },
+   "v2pick (comment attributed to the person's first pick)": {
+    "launches": 7,
+    "recall": [
+     21.9,
+     7.7,
+     38.8,
+     7
+    ],
+    "precision": [
+     51.0,
+     14.3,
+     83.7,
+     7
+    ],
+    "complaint_recall": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ]
+   }
+  }
+ },
+ "backer lines (PREREG 15a/15b, forward)": {
+  "STACK-v2 (published from Nov 28) vs live BACKER-v2": {
+   "launches": 15,
+   "scored_days": 1,
+   "observed_backers": 135,
+   "recall_at_N": {
+    "stack": 25.2,
+    "backer_v2": 27.4
+   },
+   "stack_minus_backer_v2": [
+    -2.2,
+    -8.0,
+    3.1
+   ],
+   "rule5": {
+    "scored_live_days": 1,
+    "revert": false
+   },
+   "days": [
+    {
+     "day": "2026-11-27",
+     "status": "missing list"
+    },
+    {
+     "day": "2026-11-28",
+     "status": "scored",
+     "launches": 15,
+     "held_reread_after_close": 9923
+    },
+    {
+     "day": "2026-11-29",
+     "status": "no observed held backers yet",
+     "launches": 0,
+     "held_reread_after_close": 0
+    }
+   ]
+  },
+  "STACK-1b (shadow) vs live BACKER-v2": {
+   "launches": 31,
+   "scored_days": 2,
+   "observed_backers": 276,
+   "recall_at_N": {
+    "stack": 36.6,
+    "backer_v2": 35.1
+   },
+   "stack_minus_backer_v2": [
+    1.4,
+    -4.3,
+    6.6
+   ],
+   "rule5": {
+    "scored_live_days": 2,
+    "revert": false
+   },
+   "days": [
+    {
+     "day": "2026-11-27",
+     "status": "scored",
+     "launches": 16,
+     "held_reread_after_close": 9944
+    },
+    {
+     "day": "2026-11-28",
+     "status": "scored",
+     "launches": 15,
+     "held_reread_after_close": 9923
+    },
+    {
+     "day": "2026-11-29",
+     "status": "no observed held backers yet",
+     "launches": 0,
+     "held_reread_after_close": 0
+    }
+   ]
+  }
+ },
+ "PRODUCT-USE-1": {
+  "clean_session_rate": 0.663,
+  "clean_session_rate_launch": 0.519,
+  "n_sessions_excluded_access": 58,
+  "model_usd_measured_total": 5.179,
+  "score (not reported until 7 scored days)": {
+   "residual": {
+    "structural": {
+     "top3": 0.6666666666666666,
+     "top5": 0.6
+    },
+    "sim": {
+     "available": true,
+     "top3": 0.3333333333333333,
+     "top5": 0.4,
+     "top3_minus_structural": -0.3333333333333333,
+     "top5_minus_structural": -0.19999999999999996,
+     "spearman_vs_miss": -0.2424286947827545,
+     "n_scored": 8
+    },
+    "stageb": {
+     "available": true,
+     "top3": 0.6666666666666666,
+     "top5": 0.6,
+     "top3_minus_structural": 0.0,
+     "top5_minus_structural": 0.0,
+     "spearman_vs_miss": -0.018993429409939658,
+     "n_scored": 15
+    },
+    "homepage": {
+     "available": true,
+     "top3": 0.0,
+     "top5": 0.4,
+     "top3_minus_structural": -0.6666666666666666,
+     "top5_minus_structural": -0.19999999999999996,
+     "spearman_vs_miss": 0.32543421601193795,
+     "n_scored": 15
+    }
+   },
+   "reaction": {
+    "homepage": {
+     "recall": 0.19419642857142855,
+     "precision": 0.0875,
+     "complaint_recall": 0.05625,
+     "n_launches": 8
+    },
+    "sim": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "complaint_recall": 0.0,
+     "n_launches": 3
+    }
+   }
+  }
+ },
+ "7-day revert rule": {
+  "scored live days": 5,
+  "merged minus persona-only": {
+   "day 1 (Nov 25)": {
+    "recall": [
+     14.0,
+     4.9,
+     23.7
+    ],
+    "precision": [
+     -1.9,
+     -16.7,
+     10.5
+    ],
+    "complaint_recall": [
+     1.9,
+     -9.7,
+     14.4
+    ]
+   },
+   "day 2 (Nov 26)": {
+    "recall": [
+     9.9,
+     -2.9,
+     22.5
+    ],
+    "precision": [
+     9.6,
+     -4.4,
+     25.2
+    ],
+    "complaint_recall": [
+     -7.4,
+     -15.7,
+     -0.9
+    ]
+   },
+   "day 3 (Nov 27)": {
+    "recall": [
+     11.5,
+     2.4,
+     19.8
+    ],
+    "precision": [
+     20.7,
+     7.8,
+     35.0
+    ],
+    "complaint_recall": [
+     -7.3,
+     -24.2,
+     12.1
+    ]
+   },
+   "day 4 (Nov 28)": {
+    "recall": [
+     9.2,
+     2.9,
+     16.7
+    ],
+    "precision": [
+     17.2,
+     4.4,
+     29.4
+    ],
+    "complaint_recall": [
+     -2.8,
+     -20.5,
+     13.3
+    ]
+   },
+   "day 5 (2026-11-29)": {
+    "recall": [
+     -1.7,
+     -8.0,
+     4.7
+    ],
+    "precision": [
+     -0.8,
+     -23.4,
+     19.7
+    ],
+    "complaint_recall": [
+     -13.3,
+     -32.1,
+     -0.8
+    ]
+   }
+  }
+ }
+}

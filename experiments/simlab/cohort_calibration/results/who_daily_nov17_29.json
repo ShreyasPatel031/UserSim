@@ -1,0 +1,194 @@
+{
+ "days": [
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29"
+ ],
+ "min_held_backers_per_launch": 20,
+ "coverage": {
+  "2026-11-17": {
+   "observed_held_people": 5552,
+   "held_backer_rows": 1366,
+   "cut": "2026-11-17"
+  },
+  "2026-11-18": {
+   "observed_held_people": 5511,
+   "held_backer_rows": 1200,
+   "cut": "2026-11-18"
+  },
+  "2026-11-19": {
+   "observed_held_people": 5498,
+   "held_backer_rows": 1207,
+   "cut": "2026-11-19"
+  },
+  "2026-11-20": {
+   "observed_held_people": 5476,
+   "held_backer_rows": 995,
+   "cut": "2026-11-20"
+  },
+  "2026-11-21": {
+   "observed_held_people": 5320,
+   "held_backer_rows": 646,
+   "cut": "2026-11-21"
+  },
+  "2026-11-22": {
+   "observed_held_people": 4572,
+   "held_backer_rows": 656,
+   "cut": "2026-11-22"
+  },
+  "2026-11-23": {
+   "observed_held_people": 4149,
+   "held_backer_rows": 517,
+   "cut": "2026-11-23"
+  },
+  "2026-11-24": {
+   "observed_held_people": 4041,
+   "held_backer_rows": 346,
+   "cut": "2026-11-24"
+  },
+  "2026-11-25": {
+   "observed_held_people": 3845,
+   "held_backer_rows": 215,
+   "cut": "2026-11-25"
+  },
+  "2026-11-26": {
+   "observed_held_people": 3836,
+   "held_backer_rows": 198,
+   "cut": "2026-11-26"
+  },
+  "2026-11-27": {
+   "observed_held_people": 3831,
+   "held_backer_rows": 158,
+   "cut": "2026-11-27"
+  },
+  "2026-11-28": {
+   "observed_held_people": 3822,
+   "held_backer_rows": 146,
+   "cut": "2026-11-28"
+  },
+  "2026-11-29": {
+   "observed_held_people": 0,
+   "held_backer_rows": 0,
+   "cut": "2026-11-29"
+  }
+ },
+ "launches_scored": 91,
+ "JSD base (shadow)": [
+  0.2,
+  0.188,
+  0.209,
+  91,
+  12
+ ],
+ "JSD P3 (published)": [
+  0.226,
+  0.209,
+  0.238,
+  91,
+  12
+ ],
+ "P3 minus base (paired)": [
+  0.027,
+  0.017,
+  0.033,
+  91,
+  12
+ ],
+ "per_day": [
+  {
+   "day": "2026-11-17",
+   "launches": 12,
+   "backers": 995,
+   "jsd_base": 0.2,
+   "jsd_p3": 0.239
+  },
+  {
+   "day": "2026-11-18",
+   "launches": 14,
+   "backers": 851,
+   "jsd_base": 0.194,
+   "jsd_p3": 0.222
+  },
+  {
+   "day": "2026-11-19",
+   "launches": 17,
+   "backers": 994,
+   "jsd_base": 0.219,
+   "jsd_p3": 0.256
+  },
+  {
+   "day": "2026-11-20",
+   "launches": 11,
+   "backers": 580,
+   "jsd_base": 0.211,
+   "jsd_p3": 0.234
+  },
+  {
+   "day": "2026-11-21",
+   "launches": 11,
+   "backers": 512,
+   "jsd_base": 0.197,
+   "jsd_p3": 0.227
+  },
+  {
+   "day": "2026-11-22",
+   "launches": 10,
+   "backers": 486,
+   "jsd_base": 0.185,
+   "jsd_p3": 0.219
+  },
+  {
+   "day": "2026-11-23",
+   "launches": 5,
+   "backers": 311,
+   "jsd_base": 0.226,
+   "jsd_p3": 0.229
+  },
+  {
+   "day": "2026-11-24",
+   "launches": 5,
+   "backers": 144,
+   "jsd_base": 0.185,
+   "jsd_p3": 0.191
+  },
+  {
+   "day": "2026-11-25",
+   "launches": 2,
+   "backers": 74,
+   "jsd_base": 0.153,
+   "jsd_p3": 0.137
+  },
+  {
+   "day": "2026-11-26",
+   "launches": 1,
+   "backers": 41,
+   "jsd_base": 0.086,
+   "jsd_p3": 0.108
+  },
+  {
+   "day": "2026-11-27",
+   "launches": 1,
+   "backers": 41,
+   "jsd_base": 0.245,
+   "jsd_p3": 0.229
+  },
+  {
+   "day": "2026-11-28",
+   "launches": 2,
+   "backers": 54,
+   "jsd_base": 0.142,
+   "jsd_p3": 0.136
+  }
+ ],
+ "note": "[mean, day-bootstrap 2.5%, 97.5%, launches, days]; real mix = held complete backers re-read after close; target JSD <= 0.10"
+}

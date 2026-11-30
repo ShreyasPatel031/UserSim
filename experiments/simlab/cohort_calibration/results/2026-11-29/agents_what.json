@@ -1,0 +1,219 @@
+{
+ "day": "2026-11-29",
+ "judge": "forward_says.judge vs frozen consensus truth",
+ "summary": {
+  "v1": {
+   "launches": 8,
+   "recall": [
+    29.5,
+    13.8,
+    46.0,
+    8
+   ],
+   "precision": [
+    58.0,
+    25.9,
+    86.6,
+    8
+   ],
+   "complaint_recall": [
+    5.6,
+    0.0,
+    13.1,
+    8
+   ]
+  },
+  "v2pick (comment attributed to the person's first pick)": {
+   "launches": 7,
+   "recall": [
+    21.9,
+    7.7,
+    38.8,
+    7
+   ],
+   "precision": [
+    51.0,
+    14.3,
+    83.7,
+    7
+   ],
+   "complaint_recall": [
+    0.0,
+    0.0,
+    0.0,
+    7
+   ]
+  }
+ },
+ "rows": {
+  "v1": [
+   {
+    "launch_id": "1284051",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.25,
+    "recall_w": 0.14285714285714285,
+    "precision": 0.6428571428571429,
+    "n_themes": 8,
+    "complaint_recall": 0.2,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1316269",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.2857142857142857,
+    "recall_w": 0.25,
+    "precision": 0.07142857142857142,
+    "n_themes": 7,
+    "complaint_recall": 0.25,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1325736",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.2857142857142857,
+    "recall_w": 0.6153846153846154,
+    "precision": 0.9285714285714286,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1328767",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1331908",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1333880",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.5714285714285714,
+    "recall_w": 0.6923076923076923,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1334936",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.25,
+    "recall_w": 0.5,
+    "precision": 1.0,
+    "n_themes": 4,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1334942",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.7142857142857143,
+    "recall_w": 0.7777777777777778,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   }
+  ],
+  "v2": [
+   {
+    "launch_id": "1316269",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1325736",
+    "n_cand": 12,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1328767",
+    "n_cand": 12,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1331908",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.42857142857142855,
+    "recall_w": 0.6176470588235294,
+    "precision": 0.7142857142857143,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1333880",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.5714285714285714,
+    "recall_w": 0.6923076923076923,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1334936",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.25,
+    "recall_w": 0.5,
+    "precision": 0.8571428571428571,
+    "n_themes": 4,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1334942",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.2857142857142857,
+    "recall_w": 0.3333333333333333,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   }
+  ]
+ }
+}
