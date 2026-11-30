@@ -91,6 +91,9 @@ def add_user(email: str, client: str, pw: str | None = None) -> dict[str, str]:
 
 def client_for_email(email: str) -> str:
     """The client an address may sign up for: its domain is listed in that client's "domains"."""
+    known = _load().get("users", {}).get(email.lower())
+    if known:  # an account that already exists can always get a sign-in link
+        return known.get("client", "")
     dom = email.lower().rsplit("@", 1)[-1]
     for name, c in _load().get("clients", {}).items():
         if dom in [x.lower() for x in c.get("domains", [])]:
