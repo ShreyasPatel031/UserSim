@@ -222,6 +222,124 @@ def ipa_info(path: str) -> dict[str, Any]:
     return {"bundle": d.get("CFBundleIdentifier"), "version": d.get("CFBundleShortVersionString"), "build": d.get("CFBundleVersion")}
 
 
+_IMPORTS: dict[str, dict[str, Any]] = {}  # client -> {link: status}
+
+
+def _ipa_url(page_url: str) -> str:
+    """The signed .ipa download link on a Bitrise public install page (needs a real browser: plain GETs get 404)."""
+    import glob
+    from playwright.sync_api import sync_playwright
+    exes = sorted(glob.glob("/root/.cache/ms-playwright/chromium-*/chrome-linux64/chrome"))
+    with sync_playwright() as p:
+        b = p.chromium.launch(**({"executable_path": exes[-1]} if exes else {}))
+        try:
+            pg = b.new_page()
+            pg.goto(page_url, wait_until="networkidle", timeout=90000)
+            pg.wait_for_timeout(1500)
+            hrefs = pg.eval_on_selector_all("a", "els => els.map(a => a.href)")
+        finally:
+            b.close()
+    return next((h for h in hrefs if ".ipa" in h.lower().split("?")[0]), "") or next(
+        (h for h in hrefs if "bitrise-build-storage" in h), "")
+
+
+def import_install_link(client: str, page_url: str) -> dict[str, Any]:
+    """Bitrise install link (the one posted for each build) -> .ipa -> LambdaTest. Skips a build already there."""
+    st = _IMPORTS.setdefault(client, {})
+    st[page_url] = {"status": "importing", "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "link": page_url}
+    try:
+        link = _ipa_url(page_url)
+        if not link:
+            raise RuntimeError("no .ipa download on that Bitrise page (link expired, or not an iOS build)")
+        os.makedirs(f"{RUNS_DIR}/_builds", exist_ok=True)
+        path = f"{RUNS_DIR}/_builds/{secrets.token_hex(4)}.ipa"
+        with requests.get(link, stream=True, timeout=900) as r, open(path, "wb") as f:
+            r.raise_for_status()
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+        info = ipa_info(path)
+        have = next((b for b in lt_builds(_client_cfg(client).get("match", client)) if str(b["build"]) == str(info["build"])), None)
+        if have:
+            os.unlink(path)
+            res = {**info, "app_url": have["app_url"], "status": "ready", "note": "already on the device cloud"}
+        else:
+            with open(path, "rb") as f:
+                up = requests.post(LT_UPLOAD, auth=_lt_auth(), files={"appFile": f},
+                                   data={"name": f"{client.capitalize()}-{info['build']}.ipa"}, timeout=900)
+            os.unlink(path)
+            up.raise_for_status()
+            res = {**info, "app_url": up.json()["app_url"], "status": "ready"}
+    except Exception as e:  # noqa: BLE001
+        res = {"status": "failed", "error": str(e)[:200]}
+    st[page_url].update(res)
+    return st[page_url]
+
+
+_WARM: dict[str, dict[str, Any]] = {}  # client -> {"thread", "session", "app", "t"}: a phone started before it is asked for
+
+
+def prewarm(email: str, client: str) -> None:
+    """Start a phone with the newest build in the background, so qa_start finds it ready (connecting takes ~2 min)."""
+    w = _WARM.get(client)
+    if w and (w.get("session") or w["thread"].is_alive()):
+        return
+    if any(x["client"] == client for x in _SESS.values()):
+        return
+    try:
+        app = lt_builds(_client_cfg(client).get("match", client))[0]["app_url"]
+    except Exception:  # noqa: BLE001
+        return
+    w = {"app": app, "t": time.time(), "session": None}
+
+    def run() -> None:
+        s = start_session(email, client, app, "iPhone 15", "17", f"{client} test", "", register=False)
+        if "error" not in s:
+            w["session"] = s
+            w["ready"] = time.time()
+    w["thread"] = threading.Thread(target=run, daemon=True)
+    _WARM[client] = w
+    w["thread"].start()
+
+    def reap() -> None:  # an unclaimed warm phone is released after 8 minutes
+        time.sleep(600)
+        if _WARM.get(client) is w and w.get("session"):
+            _WARM.pop(client, None)
+            try:
+                w["session"]["dev"].quit()
+            except Exception:  # noqa: BLE001
+                pass
+    threading.Thread(target=reap, daemon=True).start()
+
+
+def release_warm(client: str) -> None:
+    """Free the single device slot when the warm phone is not the one asked for."""
+    w = _WARM.pop(client, None)
+    if not w:
+        return
+    w["thread"].join(timeout=240)
+    if w.get("session"):
+        try:
+            w["session"]["dev"].quit()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def claim_warm(client: str, email: str, app: str, device: str, os_version: str, name: str) -> dict[str, Any] | None:
+    w = _WARM.get(client)
+    if not w or w["app"] != app or device != "iPhone 15" or os_version != "17":
+        return None
+    w["thread"].join(timeout=240)
+    s = w.get("session")
+    _WARM.pop(client, None)
+    if not s:
+        return None
+    s["meta"].update(name=name, by=email)
+    json.dump(s["meta"], open(f"{s['out']}/session.json", "w"), indent=1)
+    s["email"] = email
+    _SESS[s["id"]] = s
+    return s
+
+
 # ---------- runs ----------
 def portal_runs(client: str) -> list[dict[str, Any]]:
     out = []
@@ -270,7 +388,8 @@ def _log(s: dict[str, Any], rec: dict[str, Any]) -> None:
         f.write(json.dumps(rec) + "\n")
 
 
-def start_session(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str) -> dict[str, Any]:
+def start_session(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
+                  register: bool = True) -> dict[str, Any]:
     from mvp.device.ios_lambdatest import LTDevice
     os.environ.setdefault("LT_ENV", "/root/.usersim/lambdatest.env")
     rid = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(3)
@@ -294,7 +413,8 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
             "connect_s": round(time.time() - t0, 1), "status": "running"}
     json.dump(meta, open(f"{out}/session.json", "w"), indent=1)
     s = {"id": rid, "dev": dev, "out": out, "t0": t0, "n": 0, "last": None, "meta": meta, "client": client, "email": email}
-    _SESS[rid] = s
+    if register:
+        _SESS[rid] = s
     return s
 
 
@@ -352,6 +472,7 @@ def register_tools(mcp: Any) -> None:
         who = _caller(ctx)
         if not who:
             return NEED_KEY
+        prewarm(who[0], who[1]["client"])  # a phone starts now, so qa_start is fast
         cfg = _client_cfg(who[1]["client"])
         m = cfg.get("match", who[1]["client"])
         builds, tests = await asyncio.gather(asyncio.to_thread(lt_builds, m), asyncio.to_thread(lt_tests, m))
@@ -374,6 +495,7 @@ def register_tools(mcp: Any) -> None:
         if not who:
             return NEED_KEY
         c = who[1]["client"]
+        await asyncio.to_thread(prewarm, who[0], c)
         try:
             return subprocess.run(["gsutil", "cat", f"{GCS_CLIENTS}/{c}/playbook.md"], capture_output=True, text=True,
                                   timeout=30).stdout or "(no playbook yet)"
@@ -399,15 +521,30 @@ def register_tools(mcp: Any) -> None:
         return json.dumps(res)
 
     @mcp.tool(structured_output=False)
+    async def qa_import_build(ctx: Context, bitrise_link: str) -> str:
+        """Put a build on the device cloud from its Bitrise install link (the 'Install (Bitrise)' / public install page
+        link posted for each build). No Bitrise token needed. Takes ~1-2 min. Returns build number and app_url for qa_start."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        if "bitrise.io" not in bitrise_link:
+            return json.dumps({"error": "send the Bitrise install link (bitrise.io/...)"})
+        return json.dumps(await asyncio.to_thread(import_install_link, who[1]["client"], bitrise_link.strip()))
+
+    @mcp.tool(structured_output=False)
     async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 15", ios: str = "17",
                        network: str = "") -> list[Any] | str:
         """Start a real iPhone on LambdaTest with this build installed (app_url 'lt://APP...' from qa_overview).
-        network: optional LambdaTest profile, e.g. '4g-lte-poor'. Takes ~2 min. Returns the first screenshot and the
+        network: optional LambdaTest profile, e.g. '4g-lte-poor'. A phone with the newest build is pre-started when you call
+        qa_overview, so this is usually quick; another build or device takes ~2 min. Returns the first screenshot and the
         visible elements (label, centre x,y in points). The session is recorded; finish with qa_finish."""
         who = _caller(ctx)
         if not who:
             return NEED_KEY
-        s = await asyncio.to_thread(start_session, who[0], who[1]["client"], app_url, device, ios, test_name, network)
+        s = None if network else await asyncio.to_thread(claim_warm, who[1]["client"], who[0], app_url, device, ios, test_name)
+        if s is None:
+            await asyncio.to_thread(release_warm, who[1]["client"])
+            s = await asyncio.to_thread(start_session, who[0], who[1]["client"], app_url, device, ios, test_name, network)
         if "error" in s:
             return json.dumps(s)
         meta, jpg = await asyncio.to_thread(_look, s, "start")
@@ -534,8 +671,11 @@ DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Builds and tests<
 <p class=m>In Claude open <i>Settings → Connectors → Add custom connector</i>, name it <i>Atelier QA</i>, and paste:</p>
 <div class=url><code id=u>{mcp}</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
 <p class=m>Then ask: <i>“Use Atelier QA: read the playbook and test build {latest} on an iPhone.”</i> Every run appears below. This URL is your key: keep it private.</p></div>
-<div><h2>Bitrise</h2><p class=m>{bitrise_state}</p>
-<form method=post action=/qa/bitrise><div class=field style="max-width:none"><input name=token type=password placeholder="Bitrise personal access token" aria-label="Bitrise token"><button>Save</button></div></form></div></div>
+<div><h2>Add a build from Bitrise</h2><p class=m>Paste the build's Bitrise install link. It goes onto a test iPhone in a minute or two. No token needed.</p>
+<form method=post action=/qa/import><div class=field style="max-width:none"><input name=link type=url placeholder="https://app.bitrise.io/…/public-install-page/…" required aria-label="Bitrise install link"><button>Add build</button></div></form>
+<div id=imports></div>
+<details><summary>Or connect your Bitrise account to list every build</summary><p class=m>{bitrise_state}</p>
+<form method=post action=/qa/bitrise><div class=field style="max-width:none"><input name=token type=password placeholder="Bitrise personal access token" aria-label="Bitrise token"><button>Save</button></div></form></details></div></div>
 <section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
 <div class=cols><section><h2>Builds on the device cloud</h2><div id=builds ><span class=empty>Loading…</span></div></section>
 <section><h2>Bitrise builds</h2><div id=bitrise ><span class=empty>Loading…</span></div></section></div>
@@ -548,6 +688,7 @@ const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'
 const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  if(d.error){document.getElementById('builds').textContent=d.error;}
+ document.getElementById('imports').innerHTML=(d.imports||[]).map(i=>'<p class=notice>'+(i.status=='importing'?'Adding build… (1–2 min, refresh to update)':i.status=='ready'?'Build '+e(i.build)+' ('+e(i.version)+') is ready on the device cloud.':'Could not add the build: '+e(i.error))+'</p>').join('');
  document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
  document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
@@ -626,6 +767,13 @@ def make_router() -> Any:
         resp.delete_cookie("qa")
         return resp
 
+    @r.post("/qa/import")
+    def import_link(req: Request, link: str = Form("")) -> Any:
+        u = me(req)
+        if u and "bitrise.io" in link:
+            threading.Thread(target=import_install_link, args=(u[1]["client"], link.strip()), daemon=True).start()
+        return RedirectResponse("/qa", status_code=303)
+
     @r.post("/qa/bitrise")
     def bitrise(req: Request, token: str = Form("")) -> Any:
         u = me(req)
@@ -652,6 +800,7 @@ def make_router() -> Any:
         except Exception as e:  # noqa: BLE001
             out.update(builds=[], tests=[], error=f"device cloud unavailable: {e!r}"[:200])
         out["running"] = [t for t in out.get("tests", []) if t["status"] == "running"]
+        out["imports"] = sorted(_IMPORTS.get(c, {}).values(), key=lambda x: x.get("started", ""), reverse=True)[:5]
         if cfg.get("bitrise_token"):
             try:
                 out["bitrise"] = bitrise_builds(cfg["bitrise_token"], 8)
