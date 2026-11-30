@@ -703,14 +703,24 @@ def _page(title: str, body: str, signed_in: bool = False) -> str:
             f"{body}</div></body></html>")
 
 
+GOOGLE_CLIENT_ID = os.environ.get("QA_GOOGLE_CLIENT_ID", "347838016394-mplp9cvi9rq7ul0ofqqoah8b69i13jke.apps.googleusercontent.com")
+
 LOGIN = """<div class=auth><div>
 <p class=label>Atelier QA</p>
 <h1>Test every build<br>on a real iPhone</h1>
-<p class=lede>Sign in with your work email. We send you a link, no password needed.</p>
-<form method=post action=/qa/email><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
+<p class=lede>Sign in with your work Google account.</p>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<div id=g_id_onload data-client_id="{gcid}" data-callback=onGoogle data-auto_prompt=true data-use_fedcm_for_prompt=true data-itp_support=true data-context=signin></div>
+<div class=g_id_signin data-type=standard data-theme=filled_black data-shape=rectangular data-size=large data-text=signin_with data-logo_alignment=left data-width=320></div>
+<p id=gerr class="notice bad" hidden></p>
+<script>
+function onGoogle(r){fetch('/qa/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:r.credential})})
+ .then(x=>x.json()).then(d=>{if(d.ok){location.href='/qa'}else{const e=document.getElementById('gerr');e.textContent=d.error;e.hidden=false}})}
+</script>
 {err}
-<details><summary>Sign in with a password</summary>
-<form method=post action=/qa/login><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
+<details style="margin-top:28px"><summary>Other ways to sign in</summary>
+<form method=post action=/qa/email style="margin-top:8px"><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
+<form method=post action=/qa/login style="margin-top:10px"><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
 <div class=field style="border-top:0"><input name=password type=password placeholder=Password required aria-label=Password><button>Sign in</button></div></form></details>
 </div><aside>
 <div class=step><b>1</b><div><strong>Every build, one place</strong><p>Builds from Bitrise and the device cloud, with the tests running now and every past run and its video.</p></div></div>
@@ -777,7 +787,7 @@ def make_router() -> Any:
     def qa(req: Request) -> Any:
         u = me(req)
         if not u:
-            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "")))
+            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "")))
         email, info = u
         cfg = _client_cfg(info["client"])
         host = req.headers.get("host", "atelier-sim.com")
@@ -794,14 +804,35 @@ def make_router() -> Any:
         for email, u in _load().get("users", {}).items():
             if t and u.get("invite") and hmac.compare_digest(u["invite"], t):
                 return signed_in(email)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
 
     @r.post("/qa/login")
     def login(email: str = Form(...), password: str = Form(...)) -> Any:
         u = _load().get("users", {}).get(email.lower().strip())
         if u and u.get("pw") and check_pw(password, u["pw"]):
             return signed_in(email.lower().strip())
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
+
+    @r.post("/qa/google")
+    async def google(req: Request) -> Any:
+        """Google Identity Services ID token -> account (created on first sign-in for an allowed company domain)."""
+        try:
+            body = await req.json()
+            from google.auth.transport import requests as grequests
+            from google.oauth2 import id_token
+            info = await asyncio.to_thread(id_token.verify_oauth2_token, body.get("credential", ""), grequests.Request(), GOOGLE_CLIENT_ID)
+        except Exception:  # noqa: BLE001
+            return JSONResponse({"ok": False, "error": "Google sign-in failed. Try again."}, status_code=401)
+        email = (info.get("email") or "").lower()
+        client = client_for_email(email) if info.get("email_verified") else ""
+        if not client:
+            return JSONResponse({"ok": False, "error": f"{email} has no Atelier QA access yet. Ask us to add your company."}, status_code=403)
+        with _LOCK:
+            if email not in _load().get("users", {}):
+                add_user(email, client)
+        resp = JSONResponse({"ok": True})
+        resp.set_cookie("qa", _cookie(email, _load()["secret"]), max_age=60 * 86400, httponly=True, secure=True, samesite="lax")
+        return resp
 
     @r.post("/qa/email")
     def email_signin(req: Request, email: str = Form(...)) -> Any:
@@ -816,8 +847,8 @@ def make_router() -> Any:
             try:
                 email_link(email, f"https://{host}/qa/join?t={tok}")
             except Exception as e:  # noqa: BLE001
-                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", sent)))
+                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", sent)))
 
     @r.get("/qa/logout")
     def logout() -> Any:
