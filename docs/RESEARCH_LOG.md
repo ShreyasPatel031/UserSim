@@ -3057,3 +3057,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-30T09:34Z hourly: site live, Nov 30 forecast written; VM disk still 100%.
 - 2026-11-30T10:34Z hourly: site live, MCP up; VM disk still 100%.
 - 2026-11-30T10:50Z daily collection review: complete people 93,637 (+0 vs Nov 29; no new complete people for a second day); saved 95,132; last read within 24h 9,061 (was 3,841), 7d 1,893, older 83,797, never 381; live capture 26 launches per snapshot, 0 failures; dashboard datasets v20. Site live on the VM; VM disk still 100% (local runs delete pending).
+- 2026-11-30T11:35Z hourly: site/board live (11:30Z), forecast present, MCP up; live capture had one gap flagged by data-feeder at 10:39Z, recovered by 10:45Z; VM disk still 100%.
