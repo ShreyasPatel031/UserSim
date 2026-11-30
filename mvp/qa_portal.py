@@ -91,6 +91,9 @@ def add_user(email: str, client: str, pw: str | None = None) -> dict[str, str]:
 
 def client_for_email(email: str) -> str:
     """The client an address may sign up for: its domain is listed in that client's "domains"."""
+    known = _load().get("users", {}).get(email.lower())
+    if known:  # an account that already exists can always get a sign-in link
+        return known.get("client", "")
     dom = email.lower().rsplit("@", 1)[-1]
     for name, c in _load().get("clients", {}).items():
         if dom in [x.lower() for x in c.get("domains", [])]:
@@ -467,51 +470,90 @@ def register_tools(mcp: Any) -> None:
 
 
 # ---------- web ----------
-CSS = """:root{--bg:#fff;--fg:#16181d;--mute:#667085;--line:#e4e7ec;--acc:#2f5bea;--ok:#12805c;--bad:#c0362c}
-@media (prefers-color-scheme:dark){:root{--bg:#111318;--fg:#e8eaf0;--mute:#98a2b3;--line:#2a2f3a;--acc:#7c9cff;--ok:#3ccf91;--bad:#ff7a6e}}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:980px;padding:24px 16px}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 8px}small,.m{color:var(--mute)}
-table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.box{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}code{word-break:break-all;font-size:12px}
-input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box;margin:4px 0}
-button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
-a{color:var(--acc)}.pass{color:var(--ok)}.fail,.error{color:var(--bad)}.wrap{overflow-x:auto}img{max-width:220px;border-radius:8px}"""
+CSS = """:root{--paper:#FBF4E4;--ink:#0a0808;--soft:color-mix(in srgb,var(--ink) 65%,var(--paper));--faint:color-mix(in srgb,var(--ink) 40%,var(--paper));
+--rule:color-mix(in srgb,var(--ink) 20%,var(--paper));--wash:color-mix(in srgb,var(--ink) 5%,var(--paper));--ok:#1b7a3e;--bad:#c2412d;--warn:#8a6a06;
+--serif:"Baskervville",Georgia,serif;--sans:Avenir,"Avenir Next","Nunito Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{background:var(--paper)}body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,38px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:10px;font:22px var(--serif);color:var(--ink);text-decoration:none}.mark img{width:30px;height:30px}
+.label,.menu a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none}.menu{display:flex;gap:28px;align-items:center}
+h1{font:400 clamp(34px,5vw,48px)/1.08 var(--serif);margin:0 0 12px}h2{font:400 26px/1.2 var(--serif);margin:0 0 4px}
+.lede{font-size:19px;color:var(--soft);margin:0 0 28px}.m{color:var(--soft)}small{color:var(--faint)}
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 70px)}
+.auth>div{padding:clamp(32px,8vh,96px) clamp(0px,4vw,56px) 48px 0;display:flex;flex-direction:column;justify-content:center}
+.auth>aside{border-left:1px solid var(--rule);padding:clamp(32px,8vh,96px) 0 48px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.step b{font:400 26px/1 var(--serif)}.step p{margin:0;color:var(--soft)}
+.field{display:flex;max-width:480px;border:1px solid var(--ink)}.field input{flex:1;min-width:0;border:0;padding:14px 16px;font:inherit;background:transparent;color:var(--ink);outline:0}
+button,.btn{font:15px var(--sans);padding:13px 20px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;white-space:nowrap;text-decoration:none}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+details{margin-top:22px;max-width:480px}summary{cursor:pointer;color:var(--soft);font-size:14px}details .field{margin-top:8px}
+.notice{margin:16px 0 0;max-width:480px;padding:12px 14px;border:1px solid var(--rule);background:var(--wash)}.notice.bad{border-color:var(--bad);color:var(--bad)}
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:36px 0 24px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.connect{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.connect>div{padding:28px 32px 28px 0}.connect>div+div{border-left:1px solid var(--rule);padding:28px 0 28px 32px}
+.url{display:flex;border:1px solid var(--ink);margin:14px 0 10px}.url code{flex:1;min-width:0;padding:13px 14px;font:13px ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+section{padding:30px 0;border-bottom:1px solid var(--rule)}section h2{margin-bottom:14px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:0}code{font:12px ui-monospace,Menlo,monospace}
+a{color:var(--ink)}.pill{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid currentColor}
+.completed,.pass,.finished{color:var(--ok)}.fail,.error,.cancelled{color:var(--bad)}.running,.confusing,.idle_timeout,.blocked,.stopped{color:var(--warn)}
+.empty{color:var(--faint)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.cols>section+section{border-left:1px solid var(--rule);padding-left:32px}.cols>section:first-child{padding-right:32px}
+img.shot{max-width:200px;border:1px solid var(--rule)}
+@media (max-width:820px){.auth,.connect,.cols{grid-template-columns:1fr}.auth>aside,.connect>div+div,.cols>section+section{border-left:0;border-top:1px solid var(--rule);padding-left:0}.connect>div{padding-right:0}.cols>section:first-child{padding-right:0}.menu{gap:16px}}"""
+
+FONTS = ("<link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>"
+         "<link rel=stylesheet href='https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap'>")
 
 
-def _page(title: str, body: str) -> str:
-    return (f"<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-            f"<title>{html.escape(title)}</title><style>{CSS}</style></head><body>{body}</body></html>")
+def _page(title: str, body: str, signed_in: bool = False) -> str:
+    menu = ("<a href=/qa>Dashboard</a><a href=/qa/logout>Sign out</a>" if signed_in else "<a href=/>Atelier</a>")
+    return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>{html.escape(title)}</title><link rel=icon href=/atelier/logo.png>{FONTS}<style>{CSS}</style></head><body><div class=wrap>"
+            f"<nav aria-label=Main><a class=mark href=/qa><img src=/atelier/logo.png alt=''>Atelier QA</a><div class=menu>{menu}</div></nav>"
+            f"{body}</div></body></html>")
 
 
-LOGIN = """<h1>Atelier QA</h1><p class=m>Sign in to see your builds and tests.</p>
-<form class=box method=post action=/qa/login style='max-width:360px'><input name=email type=email placeholder=Email required>
-<input name=password type=password placeholder=Password required><button>Sign in</button></form>
-<form class=box method=post action=/qa/email style='max-width:360px'><b>New here, or no password?</b><p class=m>Enter your work email and we'll send you a sign-in link.</p>
-<input name=email type=email placeholder=you@company.com required><button>Email me a link</button></form>{err}"""
+LOGIN = """<div class=auth><div>
+<p class=label>Atelier QA</p>
+<h1>Test every build<br>on a real iPhone</h1>
+<p class=lede>Sign in with your work email. We send you a link, no password needed.</p>
+<form method=post action=/qa/email><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
+{err}
+<details><summary>Sign in with a password</summary>
+<form method=post action=/qa/login><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
+<div class=field style="border-top:0"><input name=password type=password placeholder=Password required aria-label=Password><button>Sign in</button></div></form></details>
+</div><aside>
+<div class=step><b>1</b><div><strong>Every build, one place</strong><p>Builds from Bitrise and the device cloud, with the tests running now and every past run and its video.</p></div></div>
+<div class=step><b>2</b><div><strong>Test from your own Claude</strong><p>Connect Claude once. It drives a real iPhone and follows your team's checklist.</p></div></div>
+<div class=step><b>3</b><div><strong>Findings with proof</strong><p>Each result is pinned to the screen it happened on, with the session video.</p></div></div>
+</aside></div>"""
 
-DASH = """<h1>Atelier QA <small>· {client}</small></h1><p class=m>{email} · <a href=/qa/logout>sign out</a></p>
-<div class=box><b>Test from your own Claude</b> (one step): in Claude open <i>Settings → Connectors → Add custom connector</i>,
-name it <i>Atelier QA</i> and paste this URL:<br><code id=u>{mcp}</code> <button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button>
-<p class=m>Then ask Claude: <i>"Use Atelier QA: read the playbook and test build 4267 on an iPhone."</i> It runs the same real-device tests
-our QA agent runs, and every run appears below. Keep this URL private: it is your key.</p></div>
-<div class=box><b>Bitrise</b> <span class=m>{bitrise_state}</span>
-<form method=post action=/qa/bitrise style='display:flex;gap:8px;margin-top:6px'><input name=token type=password placeholder='Bitrise personal access token'><button>Save</button></form></div>
-<h2>Running now</h2><div id=running class=m>Loading…</div>
-<h2>Builds on the device cloud</h2><div id=builds class=m>Loading…</div>
-<h2>Bitrise builds</h2><div id=bitrise class=m>Loading…</div>
-<h2>Test runs with findings</h2><div id=runs class=m>Loading…</div>
-<h2>All device tests</h2><div id=tests class=m>Loading…</div>
+DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Builds and tests</h1></div><p class=m>{email}</p></div>
+<div class=connect><div><h2>Test from your own Claude</h2>
+<p class=m>In Claude open <i>Settings → Connectors → Add custom connector</i>, name it <i>Atelier QA</i>, and paste:</p>
+<div class=url><code id=u>{mcp}</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
+<p class=m>Then ask: <i>“Use Atelier QA: read the playbook and test build {latest} on an iPhone.”</i> Every run appears below. This URL is your key: keep it private.</p></div>
+<div><h2>Bitrise</h2><p class=m>{bitrise_state}</p>
+<form method=post action=/qa/bitrise><div class=field style="max-width:none"><input name=token type=password placeholder="Bitrise personal access token" aria-label="Bitrise token"><button>Save</button></div></form></div></div>
+<section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
+<div class=cols><section><h2>Builds on the device cloud</h2><div id=builds ><span class=empty>Loading…</span></div></section>
+<section><h2>Bitrise builds</h2><div id=bitrise ><span class=empty>Loading…</span></div></section></div>
+<section><h2>Test runs with findings</h2><div id=runs ><span class=empty>Loading…</span></div></section>
+<section><h2>All device tests</h2><div id=tests ><span class=empty>Loading…</span></div></section>
 <script>
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const t=(rows,cols)=>rows.length?'<div class=wrap><table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<span class=m>None.</span>';
+const d16=s=>e((s||'').slice(0,16).replace('T',' '));
+const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<span class=empty>None yet.</span>';
+const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 fetch('/qa/api/state').then(r=>r.json()).then(d=>{
- if(d.error){document.getElementById('builds').textContent=d.error;return}
- document.getElementById('running').innerHTML=t(d.running,[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>e(r.started)]]);
- document.getElementById('builds').innerHTML=t(d.builds,[['Build',r=>e(r.build)],['Version',r=>e(r.version)],['Uploaded',r=>e((r.uploaded||'').slice(0,16))],['App URL',r=>'<code>'+e(r.app_url)+'</code>']]);
- document.getElementById('bitrise').innerHTML=d.bitrise_error?e(d.bitrise_error):t(d.bitrise,[['#',r=>e(r.number)],['App',r=>e(r.app)],['Branch',r=>e(r.branch)],['Status',r=>e(r.status)],['Finished',r=>e((r.finished||'').slice(0,16))]]);
- document.getElementById('runs').innerHTML=t(d.runs,[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>e(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x.join(' ')).join(', '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">video</a>':'']]);
- document.getElementById('tests').innerHTML=t(d.tests,[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>'<span class="'+e(r.status)+'">'+e(r.status)+'</span>'],['Device',r=>e(r.device)],['Started',r=>e((r.started||'').slice(0,16))],['Video',r=>r.video?'<a href="'+e(r.video)+'">video</a>':'']]);
-});
+ if(d.error){document.getElementById('builds').textContent=d.error;}
+ document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
+ document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
+ document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
+ document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
+ document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
+}).catch(()=>{document.getElementById('builds').textContent='Could not load. Refresh in a moment.'});
 </script>"""
 
 
@@ -520,6 +562,12 @@ def make_router() -> Any:
 
     def me(req: Request) -> tuple[str, dict[str, Any]] | None:
         return _user_from_cookie(req.cookies.get("qa"))
+
+    def _latest_build(match: str) -> str:
+        try:
+            return lt_builds(match)[0]["build"]
+        except Exception:  # noqa: BLE001
+            return "the latest build"
 
     def signed_in(email: str) -> RedirectResponse:
         resp = RedirectResponse("/qa", status_code=303)
@@ -537,29 +585,30 @@ def make_router() -> Any:
         body = DASH
         for k, v in {"{client}": html.escape(info["client"]), "{email}": html.escape(email),
                      "{mcp}": html.escape(f"https://{host}/mcp?key={info['key']}"),
-                     "{bitrise_state}": "connected" if cfg.get("bitrise_token") else "not connected: paste a token to list and import builds"}.items():
+                     "{latest}": html.escape(str(_latest_build(cfg.get("match", info["client"])))),
+                     "{bitrise_state}": "Connected. Your recent builds are listed below." if cfg.get("bitrise_token") else "Paste a personal access token to list your builds and send any of them to a device."}.items():
             body = body.replace(k, v)
-        return HTMLResponse(_page("Atelier QA", body))
+        return HTMLResponse(_page("Atelier QA", body, signed_in=True))
 
     @r.get("/qa/join")
     def join(t: str = "") -> Any:
         for email, u in _load().get("users", {}).items():
             if t and u.get("invite") and hmac.compare_digest(u["invite"], t):
                 return signed_in(email)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class=fail>That link is not valid. Sign in instead.</p>")))
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
 
     @r.post("/qa/login")
     def login(email: str = Form(...), password: str = Form(...)) -> Any:
         u = _load().get("users", {}).get(email.lower().strip())
         if u and u.get("pw") and check_pw(password, u["pw"]):
             return signed_in(email.lower().strip())
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class=fail>Wrong email or password.</p>")), status_code=401)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
 
     @r.post("/qa/email")
     def email_signin(req: Request, email: str = Form(...)) -> Any:
         email = email.lower().strip()
         client = client_for_email(email)
-        sent = "<p class=pass>If that address can use Atelier QA, a sign-in link is on its way. Check your inbox.</p>"
+        sent = "<p class=notice>Check your inbox: if that address can use Atelier QA, a sign-in link is on its way.</p>"
         if client:
             with _LOCK:
                 u = _load().get("users", {}).get(email)
@@ -568,7 +617,7 @@ def make_router() -> Any:
             try:
                 email_link(email, f"https://{host}/qa/join?t={tok}")
             except Exception as e:  # noqa: BLE001
-                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", f"<p class=fail>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
+                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
         return HTMLResponse(_page("Atelier QA", LOGIN.replace("{err}", sent)))
 
     @r.get("/qa/logout")
@@ -620,14 +669,14 @@ def make_router() -> Any:
             return RedirectResponse("/qa", status_code=303)
         m = json.load(open(f"{base}/session.json"))
         notes = [json.loads(line) for line in open(f"{base}/log.jsonl") if '"kind": "note"' in line] if os.path.exists(f"{base}/log.jsonl") else []
-        rows = "".join(f"<tr><td>{html.escape(n.get('item',''))}</td><td class='{html.escape(n.get('status',''))}'>{html.escape(n.get('status',''))}</td>"
+        rows = "".join(f"<tr><td>{html.escape(n.get('item',''))}</td><td><span class='pill {html.escape(n.get('status',''))}'>{html.escape(n.get('status',''))}</span></td>"
                        f"<td>{html.escape(n.get('what',''))}<br><small>{html.escape(n.get('expected',''))}</small></td>"
-                       f"<td>{'<img src=/qa/run/'+rid+'/'+html.escape(n['shot'])+'>' if n.get('shot') else ''}</td></tr>" for n in notes)
-        vid = f"<a href='{html.escape(m['video_url'])}'>LambdaTest video</a>" if m.get("video_url") else "video pending"
-        body = (f"<p><a href=/qa>← dashboard</a></p><h1>{html.escape(m.get('name') or rid)}</h1><p class=m>Build {html.escape(str(m.get('build')))} · "
-                f"{html.escape(m.get('device',''))} · {html.escape(m.get('started_utc',''))} · by {html.escape(m.get('by',''))} · {vid}</p>"
-                f"<p>{html.escape(m.get('summary') or '')}</p><div class=wrap><table><tr><th>Item</th><th>Result</th><th>What happened / expected</th><th>Screen</th></tr>{rows}</table></div>")
-        return HTMLResponse(_page("QA run", body))
+                       f"<td>{'<img class=shot src=/qa/run/'+rid+'/'+html.escape(n['shot'])+'>' if n.get('shot') else ''}</td></tr>" for n in notes)
+        vid = f"<a class=btn href='{html.escape(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else "<span class=empty>Video processing</span>"
+        body = (f"<div class=dhead><div><p class=label><a href=/qa>← Builds and tests</a></p><h1>{html.escape(m.get('name') or rid)}</h1>"
+                f"<p class=m>Build {html.escape(str(m.get('build')))} · {html.escape(m.get('device',''))} · {html.escape(m.get('started_utc','').replace('T',' ')[:16])} · by {html.escape(m.get('by',''))}</p></div>{vid}</div>"
+                f"<section><p class=lede>{html.escape(m.get('summary') or '')}</p><div class=tbl><table><tr><th>Item</th><th>Result</th><th>What happened / expected</th><th>Screen</th></tr>{rows}</table></div></section>")
+        return HTMLResponse(_page("QA run", body, signed_in=True))
 
     @r.get("/qa/run/{rid}/shots/{name}")
     def shot(req: Request, rid: str, name: str) -> Any:
