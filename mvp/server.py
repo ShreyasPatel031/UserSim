@@ -107,8 +107,10 @@ async def _warm_study_list() -> None:
 
 if STATIC.is_dir():
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
-_ATELIER_PUBLIC = ROOT / "public" / "atelier"
-if _ATELIER_PUBLIC.is_dir() and not IS_VERCEL:  # on Vercel, public/ is served by the CDN
+# Logo, hero video and poster. They live under mvp/static/atelier (the VM's pull-deploy copies mvp/, not public/)
+# and keep their public URL /atelier/<file>.
+_ATELIER_PUBLIC = STATIC / "atelier"
+if _ATELIER_PUBLIC.is_dir():
     app.mount("/atelier", StaticFiles(directory=_ATELIER_PUBLIC), name="atelier")
 _TRACE_PUBLIC = ROOT / "public" / "bakeoff-traces"
 if _TRACE_PUBLIC.is_dir() and not IS_VERCEL:
