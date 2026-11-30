@@ -350,7 +350,7 @@ def portal_runs(client: str) -> list[dict[str, Any]]:
         except Exception:  # noqa: BLE001
             continue
         out.append({"id": rid, **{k: m.get(k) for k in ("name", "app", "build", "device", "started_utc", "seconds",
-                                                        "video_url", "by", "status", "counts")}})
+                                                        "video_url", "by", "status", "counts", "ticket")}})
     return out
 
 
@@ -455,6 +455,21 @@ def _caller(ctx: Any) -> tuple[str, dict[str, Any]] | None:
 NEED_KEY = json.dumps({"error": "QA tools need your personal connector URL from https://atelier-sim.com/qa (it carries your key)."})
 
 
+TICKET_PROMPT = """Use the Atelier QA tools to test this ticket on a real iPhone.
+
+Ticket: {ticket}
+Bitrise build link: {bitrise_link}
+
+1. Read the ticket (open the link if you can; otherwise use the text above) and write a short checklist: one line per thing
+   it says should work, plus the standard checks in the playbook.
+2. Call qa_overview and qa_playbook. If a Bitrise link is given, call qa_import_build with it and use the app_url it
+   returns; otherwise use the build the ticket names, or the newest build.
+3. qa_start with that app_url, test_name = the ticket's id and title, ticket = the ticket link.
+4. Go through every checklist item on the phone with qa_act (x,y in points). Swipe to see whole screens. For each item call
+   qa_note (pass / fail / blocked / confusing) while the evidence is on screen. Note visual inconsistencies too.
+5. Always call qa_finish with a two-line summary, then give me the results per checklist item and the report link."""
+
+
 def register_tools(mcp: Any) -> None:
     def _sess(ctx: Any, qa_session: str) -> tuple[dict[str, Any] | None, str]:
         who = _caller(ctx)
@@ -520,6 +535,10 @@ def register_tools(mcp: Any) -> None:
                                       who[1]["client"].capitalize())
         return json.dumps(res)
 
+    @mcp.prompt(name="test_ticket", description="Test a ticket's build on a real iPhone and report each checklist item")
+    def test_ticket(ticket: str, bitrise_link: str = "") -> str:
+        return TICKET_PROMPT.replace("{ticket}", ticket).replace("{bitrise_link}", bitrise_link or "(none: use the newest build)")
+
     @mcp.tool(structured_output=False)
     async def qa_import_build(ctx: Context, bitrise_link: str) -> str:
         """Put a build on the device cloud from its Bitrise install link (the 'Install (Bitrise)' / public install page
@@ -533,11 +552,12 @@ def register_tools(mcp: Any) -> None:
 
     @mcp.tool(structured_output=False)
     async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 15", ios: str = "17",
-                       network: str = "") -> list[Any] | str:
+                       network: str = "", ticket: str = "") -> list[Any] | str:
         """Start a real iPhone on LambdaTest with this build installed (app_url 'lt://APP...' from qa_overview).
         network: optional LambdaTest profile, e.g. '4g-lte-poor'. A phone with the newest build is pre-started when you call
         qa_overview, so this is usually quick; another build or device takes ~2 min. Returns the first screenshot and the
-        visible elements (label, centre x,y in points). The session is recorded; finish with qa_finish."""
+        visible elements (label, centre x,y in points). The session is recorded; finish with qa_finish.
+        ticket: the ticket this test is for (its link, or its title), shown with the run on the dashboard."""
         who = _caller(ctx)
         if not who:
             return NEED_KEY
@@ -547,6 +567,9 @@ def register_tools(mcp: Any) -> None:
             s = await asyncio.to_thread(start_session, who[0], who[1]["client"], app_url, device, ios, test_name, network)
         if "error" in s:
             return json.dumps(s)
+        if ticket:
+            s["meta"]["ticket"] = ticket[:500]
+            json.dump(s["meta"], open(f"{s['out']}/session.json", "w"), indent=1)
         meta, jpg = await asyncio.to_thread(_look, s, "start")
         return [json.dumps(meta), Image(data=jpg, format="jpeg")]
 
@@ -676,6 +699,8 @@ DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Builds and tests<
 <div id=imports></div>
 <details><summary>Or connect your Bitrise account to list every build</summary><p class=m>{bitrise_state}</p>
 <form method=post action=/qa/bitrise><div class=field style="max-width:none"><input name=token type=password placeholder="Bitrise personal access token" aria-label="Bitrise token"><button>Save</button></div></form></details></div></div>
+<section><h2>Send Claude a ticket</h2><p class=m>Once the connector is added, paste this into Claude with your ticket and the build's Bitrise link. Claude adds the build, tests every item on a real iPhone, and the run appears below.</p>
+<div class=url><code id=tp>Use Atelier QA to test this ticket on an iPhone: [ticket link or text]. Build: [Bitrise install link]</code><button onclick="navigator.clipboard.writeText(document.getElementById('tp').textContent);this.textContent='Copied'">Copy</button></div></section>
 <section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
 <div class=cols><section><h2>Builds on the device cloud</h2><div id=builds ><span class=empty>Loading…</span></div></section>
 <section><h2>Bitrise builds</h2><div id=bitrise ><span class=empty>Loading…</span></div></section></div>
@@ -692,7 +717,7 @@ fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
  document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
- document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
+ document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Ticket',r=>r.ticket&&/^https?:/.test(r.ticket)?'<a href="'+e(r.ticket)+'">ticket</a>':e(r.ticket||'')],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
  document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
 }).catch(()=>{document.getElementById('builds').textContent='Could not load. Refresh in a moment.'});
 </script>"""
@@ -824,6 +849,7 @@ def make_router() -> Any:
         vid = f"<a class=btn href='{html.escape(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else "<span class=empty>Video processing</span>"
         body = (f"<div class=dhead><div><p class=label><a href=/qa>← Builds and tests</a></p><h1>{html.escape(m.get('name') or rid)}</h1>"
                 f"<p class=m>Build {html.escape(str(m.get('build')))} · {html.escape(m.get('device',''))} · {html.escape(m.get('started_utc','').replace('T',' ')[:16])} · by {html.escape(m.get('by',''))}</p></div>{vid}</div>"
+                (f"<section><p class=m>Ticket: " + (f"<a href='{html.escape(m['ticket'])}'>{html.escape(m['ticket'])}</a>" if str(m.get('ticket', '')).startswith('http') else html.escape(m.get('ticket', ''))) + "</p></section>" if m.get("ticket") else "") +
                 f"<section><p class=lede>{html.escape(m.get('summary') or '')}</p><div class=tbl><table><tr><th>Item</th><th>Result</th><th>What happened / expected</th><th>Screen</th></tr>{rows}</table></div></section>")
         return HTMLResponse(_page("QA run", body, signed_in=True))
 
@@ -840,5 +866,13 @@ def make_router() -> Any:
 
 if __name__ == "__main__":  # admin: python -m mvp.qa_portal add EMAIL CLIENT [PASSWORD]
     import sys
+    if sys.argv[1:2] == ["add-client"]:  # add-client NAME DOMAIN [MATCH]: anyone at DOMAIN can sign up for NAME
+        d = _load()
+        if not d.get("secret"):
+            d["secret"] = secrets.token_hex(16)
+        c = d.setdefault("clients", {}).setdefault(sys.argv[2], {"match": sys.argv[4] if len(sys.argv) > 4 else sys.argv[2]})
+        c["domains"] = sorted(set(c.get("domains", []) + [sys.argv[3].lower()]))
+        _save(d)
+        print(json.dumps(c))
     if sys.argv[1:2] == ["add"]:
         print(json.dumps(add_user(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)))
