@@ -32,7 +32,7 @@ def load_run(d: str) -> dict:
     for x in log:
         if x["kind"] == "act" and x.get("on"):
             a = x["action"]; t = {"kind": a["action"]}
-            if "x" in a: t.update(x=a["x"], y=a["y"])
+            if "x" in a and "y" in a: t.update(x=a["x"], y=a["y"])
             if a.get("label"): t["label"] = a["label"]
             if a.get("direction"): t["dir"] = a["direction"]
             taps.setdefault(x["on"], []).append(t)
