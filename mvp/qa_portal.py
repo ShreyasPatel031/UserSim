@@ -520,8 +520,7 @@ def register_tools(mcp: Any) -> None:
             except Exception as e:  # noqa: BLE001
                 bit = [{"error": repr(e)[:120]}]
         return json.dumps({"dashboard": "https://atelier-sim.com/qa", "builds_on_device_cloud": builds[:15],
-                           "bitrise_builds": bit, "running": [t for t in tests if t["status"] == "running"],
-                           "past_tests": tests[:40], "portal_runs": portal_runs(who[1]["client"])[:20],
+                           "bitrise_builds": bit, "past_runs": portal_runs(who[1]["client"])[:20],
                            "app_test_accounts": [{"label": k, "email": v.get("email")} for k, v in app_logins(who[1]["client"]).items()],
                            "logging_in": "type {{EMAIL}} / {{PASSWORD}} (first account) or {{EMAIL:label}} / {{PASSWORD:label}}; the "
                                          "server fills them in. Never ask the user for a password.",
@@ -703,24 +702,26 @@ def _page(title: str, body: str, signed_in: bool = False) -> str:
             f"{body}</div></body></html>")
 
 
-GOOGLE_CLIENT_ID = os.environ.get("QA_GOOGLE_CLIENT_ID", "347838016394-mplp9cvi9rq7ul0ofqqoah8b69i13jke.apps.googleusercontent.com")
+GOOGLE_CLIENT_ID = os.environ.get("QA_GOOGLE_CLIENT_ID", "")  # set only to a Web client whose origins include the site
 
-LOGIN = """<div class=auth><div>
-<p class=label>Atelier QA</p>
-<h1>Test every build<br>on a real iPhone</h1>
-<p class=lede>Sign in with your work Google account.</p>
-<script src="https://accounts.google.com/gsi/client" async></script>
+GOOGLE_BLOCK = """<script src="https://accounts.google.com/gsi/client" async></script>
 <div id=g_id_onload data-client_id="{gcid}" data-callback=onGoogle data-auto_prompt=true data-use_fedcm_for_prompt=true data-itp_support=true data-context=signin></div>
-<div class=g_id_signin data-type=standard data-theme=filled_black data-shape=rectangular data-size=large data-text=signin_with data-logo_alignment=left data-width=320></div>
+<div class=g_id_signin data-type=standard data-theme=filled_black data-shape=rectangular data-size=large data-text=signin_with data-width=320 style="margin-bottom:18px"></div>
 <p id=gerr class="notice bad" hidden></p>
 <script>
 function onGoogle(r){fetch('/qa/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:r.credential})})
  .then(x=>x.json()).then(d=>{if(d.ok){location.href='/qa'}else{const e=document.getElementById('gerr');e.textContent=d.error;e.hidden=false}})}
-</script>
+</script>"""
+
+LOGIN = """<div class=auth><div>
+<p class=label>Atelier QA</p>
+<h1>Test every build<br>on a real iPhone</h1>
+<p class=lede>Enter your work email. We email you a sign-in link.</p>
+{google}
+<form method=post action=/qa/email><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
 {err}
-<details style="margin-top:28px"><summary>Other ways to sign in</summary>
-<form method=post action=/qa/email style="margin-top:8px"><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
-<form method=post action=/qa/login style="margin-top:10px"><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
+<details style="margin-top:28px"><summary>Sign in with a password</summary>
+<form method=post action=/qa/login style="margin-top:8px"><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
 <div class=field style="border-top:0"><input name=password type=password placeholder=Password required aria-label=Password><button>Sign in</button></div></form></details>
 </div><aside>
 <div class=step><b>1</b><div><strong>Every build, one place</strong><p>Builds from Bitrise and the device cloud, with the tests running now and every past run and its video.</p></div></div>
@@ -741,8 +742,8 @@ DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Set up in two ste
 <section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
 <div><section><h2>Builds</h2><div id=builds ><span class=empty>Loading…</span></div></section>
 </div>
-<section><h2>Test runs with findings</h2><div id=runs ><span class=empty>Loading…</span></div></section>
-<section><h2>All device tests</h2><div id=tests ><span class=empty>Loading…</span></div></section>
+<section><h2>Test runs</h2><div id=runs ><span class=empty>Loading…</span></div></section>
+
 <script>
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const d16=s=>s?e(s.slice(0,16).replace('T',' '))+' UTC':'';
@@ -755,7 +756,7 @@ fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
  if(0)document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
  document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Ticket',r=>r.ticket&&/^https?:/.test(r.ticket)?'<a href="'+e(r.ticket)+'">ticket</a>':e(r.ticket||'')],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
- document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
+ if(0)document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
 }).catch(()=>{document.getElementById('builds').textContent='Could not load. Refresh in a moment.'});
 </script>"""
 
@@ -781,7 +782,7 @@ def make_router() -> Any:
     def qa(req: Request) -> Any:
         u = me(req)
         if not u:
-            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "")))
+            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", "")))
         email, info = u
         cfg = _client_cfg(info["client"])
         host = req.headers.get("host", "atelier-sim.com")
@@ -798,14 +799,14 @@ def make_router() -> Any:
         for email, u in _load().get("users", {}).items():
             if t and u.get("invite") and hmac.compare_digest(u["invite"], t):
                 return signed_in(email)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
 
     @r.post("/qa/login")
     def login(email: str = Form(...), password: str = Form(...)) -> Any:
         u = _load().get("users", {}).get(email.lower().strip())
         if u and u.get("pw") and check_pw(password, u["pw"]):
             return signed_in(email.lower().strip())
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
 
     @r.post("/qa/google")
     async def google(req: Request) -> Any:
@@ -841,8 +842,8 @@ def make_router() -> Any:
             try:
                 email_link(email, f"https://{host}/qa/join?t={tok}")
             except Exception as e:  # noqa: BLE001
-                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
-        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{gcid}", GOOGLE_CLIENT_ID).replace("{err}", sent)))
+                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", sent)))
 
     @r.get("/qa/logout")
     def logout() -> Any:
@@ -903,7 +904,9 @@ def make_router() -> Any:
             out["tests"] = lt_tests(m)
         except Exception as e:  # noqa: BLE001
             out.update(builds=[], tests=[], error=f"device cloud unavailable: {e!r}"[:200])
-        out["running"] = [t for t in out.get("tests", []) if t["status"] == "running"]
+        out["running"] = [{"name": x["meta"].get("name"), "build": x["meta"].get("build"), "device": x["meta"].get("device"),
+                           "started": x["meta"].get("started_utc")} for x in list(_SESS.values()) if x["client"] == c]
+        out.pop("tests", None)
         out["logins"] = [{"label": k, "email": v.get("email"), "first": i == 0} for i, (k, v) in enumerate(app_logins(c).items())]
         out["imports"] = sorted(_IMPORTS.get(c, {}).values(), key=lambda x: x.get("started", ""), reverse=True)[:5]
         if cfg.get("bitrise_token"):
