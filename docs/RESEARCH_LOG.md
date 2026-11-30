@@ -3055,3 +3055,4 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-30T07:34Z hourly: site live, MCP up; VM disk still 100%.
 - 2026-11-30T08:34Z hourly: Nov 30 board live on VM, MCP up; VM disk still 100%.
 - 2026-11-30T09:34Z hourly: site live, Nov 30 forecast written; VM disk still 100%.
+- 2026-11-30T10:34Z hourly: site live, MCP up; VM disk still 100%.
