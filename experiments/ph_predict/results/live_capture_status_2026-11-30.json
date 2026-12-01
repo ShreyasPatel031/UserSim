@@ -2,24 +2,24 @@
  "day": "2026-11-30",
  "status": "FAIL",
  "counts": {
-  "posts": 52,
-  "comments": 33,
-  "board": 52,
-  "people": 78,
-  "products": 26,
-  "coverage": 2,
+  "posts": 2548,
+  "comments": 231,
+  "board": 2554,
+  "people": 1018,
+  "products": 340,
+  "coverage": 98,
   "fallback_post_rows": 0,
-  "snapshots": 2,
+  "snapshots": 98,
   "launches": 26,
   "absent_unread": 0,
   "byid_rows": 0,
-  "vote_drops": 0,
-  "board_api_rows": 52,
+  "vote_drops": 14,
+  "board_api_rows": 2554,
   "board_missing": 0,
   "bad_username": 0,
   "created_after_fetch": 0,
   "created_unparsed": 0,
-  "api_comments": 33,
+  "api_comments": 231,
   "api_comments_no_user_id": 0,
   "api_comments_created_after_pull": 0,
   "roster": 26,
@@ -28,13 +28,17 @@
   "not_this_day_launches": 0
  },
  "fail": [
-  "posts: 26 rows with fetched_at more than 5 min from snapshot_ts",
-  "board: 26 rows with fetched_at more than 5 min from snapshot_ts"
+  "posts: 338 rows with fetched_at more than 5 min from snapshot_ts",
+  "comments: 141 rows with fetched_at more than 5 min from snapshot_ts",
+  "board: 340 rows with fetched_at more than 5 min from snapshot_ts",
+  "people: 394 rows with fetched_at more than 5 min from snapshot_ts",
+  "products: 132 rows with fetched_at more than 5 min from snapshot_ts"
  ],
  "warn": [
+  "votes dropped between snapshots: 14 times on 8 launches",
   "board: no homepage / leaderboard page views (only the API ranking) - missing, route 4 off",
-  "comments: 33 without a username but with a commenter user id (API v2; map via user_id_map)",
+  "comments: 231 without a username but with a commenter user id (API v2; map via user_id_map)",
   "comments: 14 created more than a day before the launch day (old threads?)"
  ],
- "checked_at": "2026-11-30T08:27:37Z"
+ "checked_at": "2026-12-01T08:28:35Z"
 }
