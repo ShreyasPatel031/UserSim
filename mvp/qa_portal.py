@@ -612,25 +612,29 @@ Bitrise build link: {bitrise_link}
 5. Always call qa_finish with a two-line summary, then give me the results per checklist item and the report link."""
 
 
-def lessons_path(client: str) -> str:
-    return f"{GCS_CLIENTS}/{client}/lessons.md"
+PLATFORM = "_platform"  # lessons about the device cloud itself (LambdaTest, iOS automation): shared by every client
 
 
-def read_lessons(client: str) -> str:
+def lessons_path(scope: str) -> str:
+    return f"{GCS_CLIENTS}/{scope}/lessons.md"
+
+
+def read_lessons(scope: str) -> str:
     try:
-        return subprocess.run(["gsutil", "cat", lessons_path(client)], capture_output=True, text=True, timeout=30).stdout
+        return subprocess.run(["gsutil", "cat", lessons_path(scope)], capture_output=True, text=True, timeout=30).stdout
     except Exception:  # noqa: BLE001
         return ""
 
 
-def add_lesson(client: str, who: str, lesson: str) -> None:
-    """Append one lesson (what worked, what does not work on this setup) to the client's shared lessons file, which
-    every later test reads first via qa_playbook."""
+def add_lesson(scope: str, who: str, lesson: str) -> None:
+    """Append one lesson to a lessons file: scope PLATFORM (true for every app on the device cloud) or a client
+    (true for that client's app). Every later test reads both via qa_playbook."""
+    title = "# Device cloud lessons (every app)" if scope == PLATFORM else f"# {scope.capitalize()} app lessons"
     with _LOCK:
-        cur = read_lessons(client)
-        line = f"- {time.strftime('%Y-%m-%d', time.gmtime())} ({who.split('@')[0]}): {lesson.strip()[:600]}\n"
-        body = (cur if cur.endswith("\n") or not cur else cur + "\n") + line if cur else "# Lessons from past tests\n\n" + line
-        subprocess.run(["gsutil", "-q", "cp", "-", lessons_path(client)], input=body, text=True, timeout=30)
+        cur = read_lessons(scope)
+        line = f"- {time.strftime('%Y-%m-%d', time.gmtime())}: {lesson.strip()[:600]}\n"
+        body = (cur if cur.endswith("\n") else cur + "\n") + line if cur else f"{title}\n\n" + line
+        subprocess.run(["gsutil", "-q", "cp", "-", lessons_path(scope)], input=body, text=True, timeout=30)
 
 
 def _trace(rec: dict[str, Any]) -> None:
@@ -723,10 +727,11 @@ def register_tools(mcp: Any) -> None:
                                 timeout=30).stdout or "(no playbook yet)"
         except Exception as e:  # noqa: BLE001
             pb = f"playbook unavailable: {e!r}"
-        les = await asyncio.to_thread(read_lessons, c)
-        return pb + "\n\n" + (les or "# Lessons from past tests\n\n(none yet)") + (
-            "\n\nWhen you find a way around a problem, or something that does not work here, call qa_learn with one "
-            "sentence so the next test starts from it.")
+        plat, app = await asyncio.gather(asyncio.to_thread(read_lessons, PLATFORM), asyncio.to_thread(read_lessons, c))
+        return (pb + "\n\n" + (plat or "# Device cloud lessons (every app)\n\n(none yet)") + "\n\n"
+                + (app or f"# {c.capitalize()} app lessons\n\n(none yet)") +
+                "\n\nWhen you find a way around a problem, or something that does not work, call qa_learn with one sentence: "
+                "scope 'device' if it is about the phone or device cloud (true for any app), 'app' if it is about this app.")
 
     @tool
     async def qa_bitrise_import(ctx: Context, build_number: str = "", build_slug: str = "") -> str:
@@ -847,19 +852,22 @@ def register_tools(mcp: Any) -> None:
         return json.dumps({"noted": item, "status": status, "shot": s["last"]})
 
     @tool
-    async def qa_learn(ctx: Context, lesson: str) -> str:
-        """Save one lesson for every future test of this app: a way around a problem ('X does not work on the device
-        cloud; do Y instead'), where a feature lives, what slowed you down. qa_playbook returns all lessons first."""
+    async def qa_learn(ctx: Context, lesson: str, scope: str = "app") -> str:
+        """Save one lesson for every future test. scope 'device': about the phone or device cloud, true for any app
+        (e.g. 'iOS Settings closes at once; use relaunch with a language'). scope 'app': about this app (where a feature
+        lives, a faster path, a known quirk). qa_playbook returns both kinds first."""
         who = _caller(ctx)
         if not who:
             return NEED_KEY
-        await asyncio.to_thread(add_lesson, who[1]["client"], who[0], lesson)
-        return json.dumps({"saved": True})
+        target = PLATFORM if scope == "device" else who[1]["client"]
+        await asyncio.to_thread(add_lesson, target, who[0], lesson)
+        return json.dumps({"saved": True, "scope": "device" if target == PLATFORM else "app"})
 
     @tool
     async def qa_finish(ctx: Context, qa_session: str, summary: str, lessons: list[str] | None = None) -> str:
         """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard.
-        lessons: anything the next test should know (what worked, what did not, faster paths); saved for every later test."""
+        lessons: anything the next test of this app should know (what worked, what did not, faster paths). For lessons
+        about the phone or device cloud itself, use qa_learn with scope 'device'."""
         s, err = await _sess(ctx, qa_session)
         if not s:
             return err
