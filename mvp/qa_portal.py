@@ -361,6 +361,15 @@ _STARTING: dict[str, dict[str, Any]] = {}  # start ticket -> {"email","client","
 START_WAIT_S = 25  # a tool call returns within this; the phone keeps starting in the background
 
 
+def _alive(x: dict[str, Any]) -> bool:
+    """True when the session's phone still answers (LambdaTest drops idle or quit sessions)."""
+    try:
+        x["dev"].d.get_window_size()
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def begin_start(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
                 ticket: str) -> str:
     """Start a phone in the background and return a start ticket at once. One start or live phone per person:
@@ -368,9 +377,11 @@ def begin_start(email: str, client: str, app: str, device: str, os_version: str,
     for k, st in _STARTING.items():
         if st["email"] == email and not st.get("done"):
             return k
-    for sid, x in _SESS.items():
+    for sid, x in list(_SESS.items()):
         if x.get("email") == email:
-            return sid
+            if _alive(x):
+                return sid
+            _SESS.pop(sid, None)
     k = "start-" + secrets.token_hex(4)
     st = {"email": email, "client": client, "t0": time.time(), "device": f"{device} iOS {os_version}", "sid": "", "error": ""}
 
@@ -502,6 +513,7 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
 
 def finish_session(s: dict[str, Any], summary: str) -> dict[str, Any]:
     from mvp.device.ios_lambdatest import session_info
+    _SESS.pop(s["id"], None)
     sid = s["dev"].session_id
     try:
         s["dev"].quit()
@@ -509,7 +521,8 @@ def finish_session(s: dict[str, Any], summary: str) -> dict[str, Any]:
         pass
     time.sleep(6)
     info = session_info(sid).get("data") or {}
-    notes = [json.loads(line) for line in open(f"{s['out']}/log.jsonl") if '"kind": "note"' in line]
+    log = f"{s['out']}/log.jsonl"
+    notes = [json.loads(line) for line in open(log) if '"kind": "note"' in line] if os.path.exists(log) else []
     counts: dict[str, int] = {}
     for n in notes:
         counts[n.get("status", "?")] = counts.get(n.get("status", "?"), 0) + 1
