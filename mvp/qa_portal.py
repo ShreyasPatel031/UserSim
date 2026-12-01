@@ -160,7 +160,7 @@ def lt_builds(match: str) -> list[dict[str, Any]]:
     for a in r.json().get("data") or []:
         if match.lower() in (a.get("name", "") + a.get("bundleId", "")).lower():
             out.append({"app_url": "lt://" + a["app_id"], "name": a.get("name"), "version": a.get("version"),
-                        "build": a.get("build_number"), "uploaded": a.get("updated_at")})
+                        "build": a.get("build_number"), "uploaded": a.get("updated_at"), "bundle": a.get("bundleId")})
     return sorted(out, key=lambda x: x.get("uploaded") or "", reverse=True)
 
 
@@ -507,7 +507,8 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
     out = f"{RUNS_DIR}/{client}/{rid}"
     os.makedirs(f"{out}/shots", exist_ok=True)
     t0 = time.time()
-    build = next((b["build"] for b in lt_builds(_client_cfg(client).get("match", client)) if b["app_url"] == app), "")
+    binfo = next((b for b in lt_builds(_client_cfg(client).get("match", client)) if b["app_url"] == app), {})
+    build, bundle = binfo.get("build", ""), binfo.get("bundle", "")
     dev, err = None, ""
     while time.time() - t0 < 240:  # one device slot on the plan: wait for it
         try:
@@ -519,7 +520,7 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
             time.sleep(15)
     if dev is None:
         return {"error": f"no LambdaTest device became free within 4 minutes ({err}). Try again shortly."}
-    meta = {"id": rid, "name": name, "app": app, "build": build, "device": f"{device} iOS {os_version}", "by": email,
+    meta = {"id": rid, "name": name, "app": app, "build": build, "bundle": bundle, "device": f"{device} iOS {os_version}", "by": email,
             "lt_session": dev.session_id, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
             "connect_s": round(time.time() - t0, 1), "status": "running", "lt_wait_errors": err}
     json.dump(meta, open(f"{out}/session.json", "w"), indent=1)
@@ -611,6 +612,27 @@ Bitrise build link: {bitrise_link}
 5. Always call qa_finish with a two-line summary, then give me the results per checklist item and the report link."""
 
 
+def lessons_path(client: str) -> str:
+    return f"{GCS_CLIENTS}/{client}/lessons.md"
+
+
+def read_lessons(client: str) -> str:
+    try:
+        return subprocess.run(["gsutil", "cat", lessons_path(client)], capture_output=True, text=True, timeout=30).stdout
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def add_lesson(client: str, who: str, lesson: str) -> None:
+    """Append one lesson (what worked, what does not work on this setup) to the client's shared lessons file, which
+    every later test reads first via qa_playbook."""
+    with _LOCK:
+        cur = read_lessons(client)
+        line = f"- {time.strftime('%Y-%m-%d', time.gmtime())} ({who.split('@')[0]}): {lesson.strip()[:600]}\n"
+        body = (cur if cur.endswith("\n") or not cur else cur + "\n") + line if cur else "# Lessons from past tests\n\n" + line
+        subprocess.run(["gsutil", "-q", "cp", "-", lessons_path(client)], input=body, text=True, timeout=30)
+
+
 def _trace(rec: dict[str, Any]) -> None:
     """One line per qa_* tool call: when, who, which tool, arguments (typed text never), how long, what came back."""
     try:
@@ -697,10 +719,14 @@ def register_tools(mcp: Any) -> None:
             return NEED_KEY
         c = who[1]["client"]
         try:
-            return subprocess.run(["gsutil", "cat", f"{GCS_CLIENTS}/{c}/playbook.md"], capture_output=True, text=True,
-                                  timeout=30).stdout or "(no playbook yet)"
+            pb = subprocess.run(["gsutil", "cat", f"{GCS_CLIENTS}/{c}/playbook.md"], capture_output=True, text=True,
+                                timeout=30).stdout or "(no playbook yet)"
         except Exception as e:  # noqa: BLE001
-            return f"playbook unavailable: {e!r}"
+            pb = f"playbook unavailable: {e!r}"
+        les = await asyncio.to_thread(read_lessons, c)
+        return pb + "\n\n" + (les or "# Lessons from past tests\n\n(none yet)") + (
+            "\n\nWhen you find a way around a problem, or something that does not work here, call qa_learn with one "
+            "sentence so the next test starts from it.")
 
     @tool
     async def qa_bitrise_import(ctx: Context, build_number: str = "", build_slug: str = "") -> str:
@@ -772,7 +798,11 @@ def register_tools(mcp: Any) -> None:
         {"action":"tap","x":X,"y":Y} | {"action":"tap_label","label":"Text"} | {"action":"type","text":"..."} (types into
         the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} |
         {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
-        {"action":"back"} | {"action":"wait","s":2}. Typed text is never logged. To log in type "{{EMAIL}}" and "{{PASSWORD}}"
+        {"action":"back"} | {"action":"wait","s":2} |
+        {"action":"relaunch","language":"es","region":"es_ES"} (restart the app as if the phone were set to that language
+        and region: the device cloud cannot change iOS Settings, which close at once, so use this for language tests) |
+        {"action":"open_app"} (reopen the app if it closed or you see the iOS home screen: home icons cannot be tapped).
+        Typed text is never logged. To log in type "{{EMAIL}}" and "{{PASSWORD}}"
         (or "{{EMAIL:label}}" for another saved test account): the server fills in the saved login."""
         s, err = await _sess(ctx, qa_session)
         if not s:
@@ -784,7 +814,18 @@ def register_tools(mcp: Any) -> None:
             if isinstance(a.get("text"), str):
                 a["text"] = fill_logins(s["client"], a["text"])
             try:
-                res = (s["dev"].d.back() or "ok") if a.get("action") == "back" else s["dev"].act(a)
+                bundle = s["meta"].get("bundle")
+                if a.get("action") in ("relaunch", "open_app") and bundle:
+                    # the app restarts, or closed itself (iOS home screen icons cannot be tapped here): reopen it.
+                    # language/region: iOS's own launch arguments, i.e. the app opens as if the phone were set that way
+                    if a["action"] == "relaunch":
+                        s["dev"].d.execute_script("mobile: terminateApp", {"bundleId": bundle})
+                    args = (["-AppleLanguages", f"({a['language']})", "-AppleLocale", a.get("region") or a["language"]]
+                            if a.get("language") else [])
+                    s["dev"].d.execute_script("mobile: launchApp", {"bundleId": bundle, **({"arguments": args} if args else {})})
+                    res = "ok"
+                else:
+                    res = (s["dev"].d.back() or "ok") if a.get("action") == "back" else s["dev"].act(a)
             except Exception as e:  # noqa: BLE001
                 res = f"error: {type(e).__name__}"
             _log(s, {"kind": "act", "action": logged, "result": res, "on": s["last"]})
@@ -806,11 +847,24 @@ def register_tools(mcp: Any) -> None:
         return json.dumps({"noted": item, "status": status, "shot": s["last"]})
 
     @tool
-    async def qa_finish(ctx: Context, qa_session: str, summary: str) -> str:
-        """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard."""
+    async def qa_learn(ctx: Context, lesson: str) -> str:
+        """Save one lesson for every future test of this app: a way around a problem ('X does not work on the device
+        cloud; do Y instead'), where a feature lives, what slowed you down. qa_playbook returns all lessons first."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        await asyncio.to_thread(add_lesson, who[1]["client"], who[0], lesson)
+        return json.dumps({"saved": True})
+
+    @tool
+    async def qa_finish(ctx: Context, qa_session: str, summary: str, lessons: list[str] | None = None) -> str:
+        """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard.
+        lessons: anything the next test should know (what worked, what did not, faster paths); saved for every later test."""
         s, err = await _sess(ctx, qa_session)
         if not s:
             return err
+        for lesson in (lessons or [])[:10]:
+            await asyncio.to_thread(add_lesson, s["client"], s.get("email", ""), lesson)
         res = await asyncio.to_thread(finish_session, s, summary)
         res["report"] = f"https://atelier-sim.com/qa/run/{s['id']}"
         return json.dumps(res)
