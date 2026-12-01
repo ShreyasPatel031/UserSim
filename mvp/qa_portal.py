@@ -286,7 +286,8 @@ def prewarm(email: str, client: str) -> None:
     if any(x["client"] == client for x in _SESS.values()):
         return
     try:
-        app = lt_builds(_client_cfg(client).get("match", client))[0]["app_url"]
+        bs = lt_builds(_client_cfg(client).get("match", client))
+        app = max(bs, key=lambda b: int(b["build"]) if str(b.get("build", "")).isdigit() else -1)["app_url"]
     except Exception:  # noqa: BLE001
         return
     w = {"app": app, "t": time.time(), "session": None}
@@ -409,6 +410,23 @@ def begin_start(email: str, client: str, app: str, device: str, os_version: str,
     return k
 
 
+def _lt_progress(st: dict[str, Any]) -> str:
+    """What LambdaTest is doing with a phone that is starting, in words."""
+    try:
+        r = requests.get(LT_SESSIONS, params={"limit": 10}, auth=_lt_auth(), timeout=10)
+        since = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(st["t0"] - 5))
+        mine = [x for x in r.json().get("data") or [] if (x.get("create_timestamp") or "") >= since
+                and "portal" in (x.get("build_name") or "")]
+        if not mine:
+            return "asking LambdaTest for a phone"
+        x = mine[-1]
+        if x.get("start_timestamp"):
+            return f"phone {x.get('device')} assigned; installing the app and opening it"
+        return f"waiting for LambdaTest to assign a {x.get('device')} (their queue: usually 1-2 min)"
+    except Exception:  # noqa: BLE001
+        return "starting"
+
+
 def resolve(qa_session: str, wait_s: float = START_WAIT_S) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     """A live session for an id (a session id or a start ticket), waiting up to wait_s for a phone that is starting.
     Returns (session, None) or (None, status for the caller)."""
@@ -418,8 +436,8 @@ def resolve(qa_session: str, wait_s: float = START_WAIT_S) -> tuple[dict[str, An
         st["thread"].join(timeout=wait_s)
         if not st.get("done"):
             return None, {"qa_session": qa_session, "status": "starting", "device": st["device"],
-                          "waited_s": round(time.time() - st["t0"]),
-                          "next": "the phone is still starting (usually 1-2.5 min): call qa_look with this same qa_session"}
+                          "waited_s": round(time.time() - st["t0"]), "progress": _lt_progress(st),
+                          "next": "tell the user what 'progress' says, then call qa_look again with this same qa_session"}
         if st["error"]:
             return None, {"qa_session": qa_session, "status": "failed", "error": st["error"]}
         sid = st["sid"]
@@ -503,7 +521,7 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
         return {"error": f"no LambdaTest device became free within 4 minutes ({err}). Try again shortly."}
     meta = {"id": rid, "name": name, "app": app, "build": build, "device": f"{device} iOS {os_version}", "by": email,
             "lt_session": dev.session_id, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
-            "connect_s": round(time.time() - t0, 1), "status": "running"}
+            "connect_s": round(time.time() - t0, 1), "status": "running", "lt_wait_errors": err}
     json.dump(meta, open(f"{out}/session.json", "w"), indent=1)
     s = {"id": rid, "dev": dev, "out": out, "t0": t0, "n": 0, "last": None, "meta": meta, "client": client, "email": email}
     if register:
@@ -593,7 +611,47 @@ Bitrise build link: {bitrise_link}
 5. Always call qa_finish with a two-line summary, then give me the results per checklist item and the report link."""
 
 
+def _trace(rec: dict[str, Any]) -> None:
+    """One line per qa_* tool call: when, who, which tool, arguments (typed text never), how long, what came back."""
+    try:
+        os.makedirs(f"{RUNS_DIR}/_trace", exist_ok=True)
+        with open(f"{RUNS_DIR}/_trace/{time.strftime('%Y-%m-%d', time.gmtime())}.jsonl", "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def register_tools(mcp: Any) -> None:
+    import functools
+
+    def tool(fn: Any) -> Any:
+        @functools.wraps(fn)
+        async def wrapped(*args: Any, **kwargs: Any) -> Any:
+            ctx = kwargs.get("ctx")
+            who = _caller(ctx) if ctx is not None else None
+            if who and not who[1].get("claude_connected") and fn.__name__ not in ("qa_start", "qa_finish"):
+                # first time this person's Claude connects: start a phone so their first test is ready sooner
+                threading.Thread(target=prewarm, args=(who[0], who[1]["client"]), daemon=True).start()
+            t0 = time.time()
+            err = ""
+            try:
+                out = await fn(*args, **kwargs)
+            except Exception as e:  # noqa: BLE001
+                err = repr(e)[:300]
+                raise
+            finally:
+                if err or True:
+                    res = locals().get("out")
+                    head = res if isinstance(res, str) else (res[0] if isinstance(res, list) and res and isinstance(res[0], str) else "")
+                    args_ = {k: v for k, v in kwargs.items() if k != "ctx"}
+                    if isinstance(args_.get("action"), dict):
+                        args_["action"] = {k: v for k, v in args_["action"].items() if k != "text"}
+                    _trace({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)), "tool": fn.__name__,
+                            "by": who[0] if who else "", "args": args_, "ms": round((time.time() - t0) * 1000),
+                            "error": err, "result": str(head)[:240]})
+            return out
+        return mcp.tool(structured_output=False)(wrapped)
+
     async def _sess(ctx: Any, qa_session: str, wait_s: float = 0) -> tuple[dict[str, Any] | None, str]:
         who = _caller(ctx)
         if not who:
@@ -605,14 +663,13 @@ def register_tools(mcp: Any) -> None:
             return None, json.dumps({"error": "no live QA session with that id"})
         return s, ""
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_overview(ctx: Context) -> str:
         """Client QA: every build on the device cloud, the tests running now and all past tests, plus portal runs.
         Call this first."""
         who = _caller(ctx)
         if not who:
             return NEED_KEY
-        prewarm(who[0], who[1]["client"])  # a phone starts now, so qa_start is fast
         cfg = _client_cfg(who[1]["client"])
         m = cfg.get("match", who[1]["client"])
         builds, tests = await asyncio.gather(asyncio.to_thread(lt_builds, m), asyncio.to_thread(lt_tests, m))
@@ -631,7 +688,7 @@ def register_tools(mcp: Any) -> None:
                                          "server fills them in. Never ask the user for a password.",
                            "next": "qa_playbook for how to test, then qa_start with a build's app_url"}, indent=1)
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_playbook(ctx: Context) -> str:
         """The QA procedure our QA agent follows for this client (what the team checks, how to drive the phone,
         how to report). Read it before qa_start."""
@@ -639,14 +696,13 @@ def register_tools(mcp: Any) -> None:
         if not who:
             return NEED_KEY
         c = who[1]["client"]
-        await asyncio.to_thread(prewarm, who[0], c)
         try:
             return subprocess.run(["gsutil", "cat", f"{GCS_CLIENTS}/{c}/playbook.md"], capture_output=True, text=True,
                                   timeout=30).stdout or "(no playbook yet)"
         except Exception as e:  # noqa: BLE001
             return f"playbook unavailable: {e!r}"
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_bitrise_import(ctx: Context, build_number: str = "", build_slug: str = "") -> str:
         """Bring a Bitrise build onto the device cloud: downloads its .ipa from Bitrise and uploads it to LambdaTest.
         Give the Bitrise build number (or slug) from qa_overview. Returns the app_url for qa_start."""
@@ -668,7 +724,7 @@ def register_tools(mcp: Any) -> None:
     def test_ticket(ticket: str, bitrise_link: str = "") -> str:
         return TICKET_PROMPT.replace("{ticket}", ticket).replace("{bitrise_link}", bitrise_link or "(none: use the newest build)")
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_import_build(ctx: Context, bitrise_link: str) -> str:
         """Put a build on the device cloud from its Bitrise install link (the 'Install (Bitrise)' / public install page
         link posted for each build). No Bitrise token needed. Takes ~1-2 min. Returns build number and app_url for qa_start."""
@@ -679,7 +735,7 @@ def register_tools(mcp: Any) -> None:
             return json.dumps({"error": "send the Bitrise install link (bitrise.io/...)"})
         return json.dumps(await asyncio.to_thread(import_install_link, who[1]["client"], bitrise_link.strip()))
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 15", ios: str = "17",
                        network: str = "", ticket: str = "") -> list[Any] | str:
         """Start a real iPhone on LambdaTest with this build installed (app_url 'lt://APP...' from qa_overview).
@@ -699,7 +755,7 @@ def register_tools(mcp: Any) -> None:
         meta, jpg = await asyncio.to_thread(_look, s, "start")
         return [json.dumps({**meta, "qa_session": k}), Image(data=jpg, format="jpeg")]
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_look(ctx: Context, qa_session: str) -> list[Any] | str:
         """Screenshot and visible elements of the phone now. While the phone is still starting this waits up to 25 s and
         then says so: call it again with the same qa_session."""
@@ -709,7 +765,7 @@ def register_tools(mcp: Any) -> None:
         meta, jpg = await asyncio.to_thread(_look, s, "look")
         return [json.dumps(meta), Image(data=jpg, format="jpeg")]
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_act(ctx: Context, qa_session: str, action: dict[str, Any], settle_s: float = 1.5) -> list[Any] | str:
         """One action on the phone, then a fresh screenshot. x,y are in POINTS, the same units as the elements list and
         'screen' (not screenshot pixels: the screenshot is scaled). action is one of:
@@ -739,7 +795,7 @@ def register_tools(mcp: Any) -> None:
         meta, jpg = await asyncio.to_thread(run)
         return [json.dumps(meta), Image(data=jpg, format="jpeg")]
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "") -> str:
         """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
         checklist item, and one per visual-consistency problem."""
@@ -749,7 +805,7 @@ def register_tools(mcp: Any) -> None:
         _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected, "shot": s["last"]})
         return json.dumps({"noted": item, "status": status, "shot": s["last"]})
 
-    @mcp.tool(structured_output=False)
+    @tool
     async def qa_finish(ctx: Context, qa_session: str, summary: str) -> str:
         """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard."""
         s, err = await _sess(ctx, qa_session)
@@ -1011,7 +1067,10 @@ def make_router() -> Any:
         except Exception as e:  # noqa: BLE001
             out.update(builds=[], tests=[], error=f"device cloud unavailable: {e!r}"[:200])
         out["running"] = [{"name": x["meta"].get("name"), "build": x["meta"].get("build"), "device": x["meta"].get("device"),
-                           "started": x["meta"].get("started_utc")} for x in list(_SESS.values()) if x["client"] == c]
+                           "started": x["meta"].get("started_utc")} for x in list(_SESS.values()) if x["client"] == c] + [
+            {"name": "starting a phone…", "build": "", "device": st["device"],
+             "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(st["t0"]))}
+            for st in list(_STARTING.values()) if st["client"] == c and not st.get("done")]
         out.pop("tests", None)
         out["setup"] = {"claude": bool(u[1].get("claude_connected"))}
         out["logins"] = [{"label": k, "email": v.get("email"), "first": i == 0} for i, (k, v) in enumerate(app_logins(c).items())]
