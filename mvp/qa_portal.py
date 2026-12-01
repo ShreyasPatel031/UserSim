@@ -447,7 +447,13 @@ def _caller(ctx: Any) -> tuple[str, dict[str, Any]] | None:
         auth = req.headers.get("authorization", "")
         if not key and auth.startswith("Bearer "):
             key = auth[7:].strip()
-        return user_from_key(key)
+        who = user_from_key(key)
+        if who and not who[1].get("claude_connected"):
+            with _LOCK:
+                d = _load()
+                d["users"][who[0]]["claude_connected"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                _save(d)
+        return who
     except Exception:  # noqa: BLE001
         return None
 
@@ -687,6 +693,7 @@ td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-c
 a{color:var(--ink)}.pill{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid currentColor}
 .completed,.pass,.finished{color:var(--ok)}.fail,.error,.cancelled{color:var(--bad)}.running,.confusing,.idle_timeout,.blocked,.stopped{color:var(--warn)}
 .empty{color:var(--faint)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.cols>section+section{border-left:1px solid var(--rule);padding-left:32px}.cols>section:first-child{padding-right:32px}
+.badge{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;font:15px var(--sans);margin-right:12px;vertical-align:3px}.done .badge{background:var(--ok);border-color:var(--ok);color:#fff}
 img.shot{max-width:200px;border:1px solid var(--rule)}
 @media (max-width:820px){.auth,.connect,.cols{grid-template-columns:1fr}.auth>aside,.connect>div+div,.cols>section+section{border-left:0;border-top:1px solid var(--rule);padding-left:0}.connect>div{padding-right:0}.cols>section:first-child{padding-right:0}.menu{gap:16px}}"""
 
@@ -729,13 +736,12 @@ LOGIN = """<div class=auth><div>
 <div class=step><b>3</b><div><strong>Findings with proof</strong><p>Each result is pinned to the screen it happened on, with the session video.</p></div></div>
 </aside></div>"""
 
-DASH = """<div class=dhead><div><p class=label>{client}</p><h1>Set up in two steps</h1></div><p class=m>{email}</p></div>
-<div class=connect><div><h2>1. Your app login</h2>
-<p class=m>The account Claude signs in to your app with. Saved here once; Claude never sees the password.</p>
-<div id=logins></div>
+DASH = """<div class=dhead><div><p class=label>{client}</p><h1 id=htitle>Set up in two steps</h1></div><p class=m>{email}</p></div>
+<div class=connect><div id=s1><h2><span class=badge>1</span>Your app login</h2>
+<p class=m>The account Claude signs in to your app with. Saved once; Claude never sees the password.</p>
 <form method=post action=/qa/logins><input type=hidden name=label value=main>
-<div class=field style="max-width:none"><input name=email type=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder="App password" required aria-label="App password"><button>Save</button></div></form></div>
-<div><h2>2. Add to Claude</h2>
+<div class=field style="max-width:none"><input id=appemail name=email type=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder="App password" required aria-label="App password"><button>Save</button></div></form></div>
+<div id=s2><h2><span class=badge>2</span>Add to Claude</h2>
 <p class=m>Paste this in your terminal once:</p>
 <div class=url><code id=u>claude mcp add --transport http --scope user atelier-qa "{mcp}"</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
 <p class=m>Then tell Claude: <i>“Use atelier-qa to test [ticket] on [Bitrise link]”</i>. Runs appear below.</p></div></div>
@@ -751,7 +757,10 @@ const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'
 const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  if(d.error){document.getElementById('builds').textContent=d.error;}
- document.getElementById('logins').innerHTML=(d.logins||[]).map(r=>'<p class=notice>Saved: <strong>'+e(r.email)+'</strong>. Save again to change it.</p>').join('');
+ const st1=(d.logins||[]).length>0, st2=!!(d.setup&&d.setup.claude);
+ if(st1){document.getElementById('appemail').value=d.logins[0].email; document.querySelector('[name=password]').placeholder='••••••••  (saved)'}
+ [['s1',st1],['s2',st2]].forEach(([id,ok])=>{const el=document.getElementById(id); el.classList.toggle('done',ok); if(ok) el.querySelector('.badge').textContent='✓'});
+ if(st1&&st2) document.getElementById('htitle').textContent='You’re set up';
  document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
  if(0)document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
@@ -907,6 +916,7 @@ def make_router() -> Any:
         out["running"] = [{"name": x["meta"].get("name"), "build": x["meta"].get("build"), "device": x["meta"].get("device"),
                            "started": x["meta"].get("started_utc")} for x in list(_SESS.values()) if x["client"] == c]
         out.pop("tests", None)
+        out["setup"] = {"claude": bool(u[1].get("claude_connected"))}
         out["logins"] = [{"label": k, "email": v.get("email"), "first": i == 0} for i, (k, v) in enumerate(app_logins(c).items())]
         out["imports"] = sorted(_IMPORTS.get(c, {}).values(), key=lambda x: x.get("started", ""), reverse=True)[:5]
         if cfg.get("bitrise_token"):
