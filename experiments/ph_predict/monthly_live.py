@@ -123,10 +123,11 @@ def running(day):
 def score():
     from pipeline import warehouse as W
     fp = os.path.join(HERE, "results", "monthly_forecast_forward.jsonl")
-    done = {(r["month"], r["day"]) for r in map(json.loads, open(fp))} if os.path.exists(fp) else set()
+    done = {(r["month"], r["day"], r.get("point", "dayend")) for r in map(json.loads, open(fp))} if os.path.exists(fp) else set()
     for p in sorted(glob.glob(f"{OUT}/*.json")):
         F = json.load(open(p)); m = F["month"]
-        if (m, F["day"]) in done:
+        pt = F.get("point", "dayend")
+        if (m, F["day"], pt) in done:
             continue
         end = (pd.Timestamp(m + "-01") + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d")
         if pd.Timestamp.now(tz="America/Los_Angeles").strftime("%Y-%m-%d") <= end:
@@ -135,8 +136,8 @@ def score():
         if L.empty:
             continue
         truth = L.sort_values("monthly_rank").id.tolist(); launched = L[L.day <= F["day"]].sort_values("monthly_rank").id.tolist()
-        r = {"month": m, "day": F["day"], "written_at": F["written_at"]}
-        for nm in ("monthlyRank", "votes"):
+        r = {"month": m, "day": F["day"], "point": pt, "written_at": F["written_at"]}
+        for nm in [n for n in ("monthlyRank", "votes") if f"forecast_{n}" in F]:
             for k in (3, 5, 10):
                 r[f"{nm}_month_top{k}"] = topk_overlap(F[f"forecast_{nm}"], truth, k)
                 r[f"{nm}_launched_top{k}"] = topk_overlap(F[f"forecast_{nm}"], launched, k)
