@@ -62,7 +62,7 @@ def serve(a) -> None:
     # request ("upstream request failed"). Keep asking until a phone is free.
     while True:
         try:
-            dev = LTDevice(a.app, a.device, a.os, name=a.name, build=a.build, network=getattr(a, "network", ""), language=getattr(a, "language", ""), locale=getattr(a, "locale", ""))
+            dev = LTDevice(a.app, a.device, a.os, name=a.name, build=a.build, network=getattr(a, "network", ""), language=getattr(a, "language", ""), locale=getattr(a, "locale", ""), app_lang=getattr(a, "app_lang", ""), app_locale=getattr(a, "app_locale", ""))
             break
         except Exception as e:  # noqa: BLE001
             if time.time() - t0 > a.queue_max:
@@ -237,6 +237,11 @@ def cli(argv: list[str]) -> None:
         show(call(port, "/act", {"action": "swipe", "direction": rest[0]}))
     elif cmd == "back":
         show(call(port, "/act", {"action": "back"}))
+    elif cmd == "relaunch":   # relaunch LANG REGION: quit the app and open it as if the phone were set to that language and region
+        B = "com.glucobit.cravingBuster.CravingBuster" if len(rest) < 3 else rest[2]
+        call(port, "/act", {"action": "terminate", "bundle": B, "settle": 1})
+        args = ["-AppleLanguages", f"({rest[0]})", "-AppleLocale", rest[1]] if rest else []
+        show(call(port, "/act", {"action": "launch", "bundle": B, "arguments": args, "settle": 4, "tag": "relaunch"}))
     elif cmd == "wait":
         show(call(port, "/act", {"action": "wait", "s": float(rest[0]) if rest else 3, "settle": 0}))
     elif cmd == "note":
@@ -327,6 +332,7 @@ def main() -> None:
         ap.add_argument("--build", default="client-qa"); ap.add_argument("--device", default="iPhone 18 Pro Max")
         ap.add_argument("--os", default="27"); ap.add_argument("--queue-max", type=float, default=3600)
         ap.add_argument("--language", default="", help="device language, e.g. es or ko"); ap.add_argument("--locale", default="", help="device region, e.g. es_ES or ko_KR")
+        ap.add_argument("--app-lang", default="", help="launch the app as if the phone were in this language, e.g. es-ES, ko-KR"); ap.add_argument("--app-locale", default="", help="... and this region, e.g. es_ES, es_MX, ko_KR")
         ap.add_argument("--items", default="", help="comma-separated checklist ids this session must cover before quit")
         ap.add_argument("--network", default="", help="LambdaTest networkProfile for slow mobile data, e.g. 4g-lte-poor, 3g-umts-good (VPN is not possible)")
         serve(ap.parse_args())

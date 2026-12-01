@@ -45,7 +45,7 @@ def upload(ipa: str, name: str | None = None) -> str:
 
 class LTDevice(IOSDevice):
     def __init__(self, app: str, device: str = "iPhone 15", os_version: str = "17", name: str = "usersim-qa",
-                 build: str = "usersim-qa", network: str = "", language: str = "", locale: str = ""):
+                 build: str = "usersim-qa", network: str = "", language: str = "", locale: str = "", app_lang: str = "", app_locale: str = ""):
         from appium import webdriver
         from appium.options.ios import XCUITestOptions
         user, key = creds()
@@ -63,6 +63,9 @@ class LTDevice(IOSDevice):
             opts.set_capability("appium:language", language)
         if locale:
             opts.set_capability("appium:locale", locale)
+        if app_lang or app_locale:   # LambdaTest can't set a real iPhone's language; the app is launched as if it were (iOS launch arguments)
+            args = (["-AppleLanguages", f"({app_lang})"] if app_lang else []) + (["-AppleLocale", app_locale] if app_locale else [])
+            opts.set_capability("appium:processArguments", {"args": args})
         opts.set_capability("appium:waitForQuiescence", False)
         self.d = webdriver.Remote(HUB, options=opts)
         self.size = self.d.get_window_size()

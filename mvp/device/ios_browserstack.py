@@ -90,7 +90,9 @@ class IOSDevice:
         elif k == "home":
             self.d.execute_script("mobile: pressButton", {"name": "home"})
         elif k == "launch":
-            self.d.execute_script("mobile: launchApp", {"bundleId": a["bundle"]})
+            self.d.execute_script("mobile: launchApp", {"bundleId": a["bundle"], **({"arguments": a["arguments"]} if a.get("arguments") else {})})
+        elif k == "terminate":
+            self.d.execute_script("mobile: terminateApp", {"bundleId": a["bundle"]})
         elif k == "activate":
             self.d.activate_app(a["bundle"])
         elif k == "wait":
