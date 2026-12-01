@@ -31,7 +31,7 @@ W["votes"] = pd.to_numeric(W.votes, errors="coerce"); U["lday"] = U.target_id.ma
 # calibrated on its own history only (Nov 11-22 backtest lists on the observed pool, then the nightly forward lists); BACKER-v2 is the shadow.
 # Before that, or when the day's stack list is missing: BACKER-v2 (passed rule 5, Nov 23), then the CF-only arm. BACKER_LIST=v2|cf forces.
 STACK_DIR = os.environ.get("STACK_DIR", "backer_pred_stack_v2")   # published stack line: STACK-v2 (PREREG 15); STACK-1b (backer_pred_stack) is a shadow
-STACK_FROM = os.environ.get("STACK_FROM", "2026-11-28")   # DEC-ORCH-STACK-V2-DEPLOY (orchestrator 11:14Z Nov 27): STACK-v2 published from Nov 28 PT
+STACK_FROM = os.environ.get("STACK_FROM", "9999-12-31")   # D-E5-STACK-V2-REVERT (Dec 1): STACK-v2 trailed live BACKER-v2 -4.6 [-9.2, -0.4] (PREREG 15b) -> BACKER-v2 restored; was 2026-11-28 (DEC-ORCH-STACK-V2-DEPLOY)
 SRC = os.environ.get("BACKER_LIST") or ("stack" if D >= STACK_FROM and gcat(f"{B}/tmp/e5/private/{STACK_DIR}/{D}.parquet", True) else "v2")
 
 

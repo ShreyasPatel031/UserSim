@@ -1,0 +1,362 @@
+{
+ "day": "2026-11-30",
+ "judge": "forward_says.judge vs frozen consensus truth",
+ "summary": {
+  "v1": {
+   "launches": 14,
+   "recall": [
+    17.8,
+    9.3,
+    27.5,
+    14
+   ],
+   "precision": [
+    37.8,
+    17.3,
+    61.2,
+    14
+   ],
+   "complaint_recall": [
+    4.3,
+    0.0,
+    12.9,
+    14
+   ]
+  },
+  "v2pick (comment attributed to the person's first pick)": {
+   "launches": 14,
+   "recall": [
+    14.7,
+    6.3,
+    24.9,
+    14
+   ],
+   "precision": [
+    32.6,
+    12.7,
+    53.5,
+    14
+   ],
+   "complaint_recall": [
+    5.2,
+    0.0,
+    12.9,
+    14
+   ]
+  }
+ },
+ "rows": {
+  "v1": [
+   {
+    "launch_id": "1308610",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.14285714285714285,
+    "recall_w": 0.1111111111111111,
+    "precision": 0.2857142857142857,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1322425",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.125,
+    "recall_w": 0.2222222222222222,
+    "precision": 0.0,
+    "n_themes": 8,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1326785",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 8,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1327933",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.2857142857142857,
+    "recall_w": 0.5,
+    "precision": 0.9285714285714286,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1328073",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1328171",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.375,
+    "recall_w": 0.5,
+    "precision": 0.9285714285714286,
+    "n_themes": 8,
+    "complaint_recall": 0.0,
+    "n_complaints": 3
+   },
+   {
+    "launch_id": "1331188",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.6,
+    "recall_w": 0.75,
+    "precision": 1.0,
+    "n_themes": 5,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1331236",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 6,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1333378",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.16666666666666666,
+    "recall_w": 0.125,
+    "precision": 0.7857142857142857,
+    "n_themes": 6,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1333881",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.375,
+    "recall_w": 0.46153846153846156,
+    "precision": 0.14285714285714285,
+    "n_themes": 8,
+    "complaint_recall": 0.6,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1334316",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 3,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1336083",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 5,
+    "complaint_recall": 0.0,
+    "n_complaints": 3
+   },
+   {
+    "launch_id": "1336088",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.14285714285714285,
+    "recall_w": 0.3076923076923077,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1336294",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.2857142857142857,
+    "recall_w": 0.25,
+    "precision": 0.21428571428571427,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   }
+  ],
+  "v2": [
+   {
+    "launch_id": "1308610",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.14285714285714285,
+    "recall_w": 0.3333333333333333,
+    "precision": 0.2857142857142857,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1322425",
+    "n_cand": 5,
+    "scored": true,
+    "recall": 0.375,
+    "recall_w": 0.4444444444444444,
+    "precision": 0.8,
+    "n_themes": 8,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1326785",
+    "n_cand": 3,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 8,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1327933",
+    "n_cand": 1,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1328073",
+    "n_cand": 3,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   },
+   {
+    "launch_id": "1328171",
+    "n_cand": 12,
+    "scored": true,
+    "recall": 0.125,
+    "recall_w": 0.16666666666666666,
+    "precision": 0.25,
+    "n_themes": 8,
+    "complaint_recall": 0.0,
+    "n_complaints": 3
+   },
+   {
+    "launch_id": "1331188",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.6,
+    "recall_w": 0.75,
+    "precision": 0.9285714285714286,
+    "n_themes": 5,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1331236",
+    "n_cand": 6,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 6,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1333378",
+    "n_cand": 13,
+    "scored": true,
+    "recall": 0.3333333333333333,
+    "recall_w": 0.25,
+    "precision": 0.23076923076923078,
+    "n_themes": 6,
+    "complaint_recall": 0.0,
+    "n_complaints": 4
+   },
+   {
+    "launch_id": "1333881",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 8,
+    "complaint_recall": 0.4,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1334316",
+    "n_cand": 2,
+    "scored": true,
+    "recall": 0.0,
+    "recall_w": 0.0,
+    "precision": 0.0,
+    "n_themes": 3,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1336083",
+    "n_cand": 14,
+    "scored": true,
+    "recall": 0.2,
+    "recall_w": 0.2,
+    "precision": 0.07142857142857142,
+    "n_themes": 5,
+    "complaint_recall": 0.3333333333333333,
+    "n_complaints": 3
+   },
+   {
+    "launch_id": "1336088",
+    "n_cand": 4,
+    "scored": true,
+    "recall": 0.14285714285714285,
+    "recall_w": 0.3076923076923077,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 5
+   },
+   {
+    "launch_id": "1336294",
+    "n_cand": 2,
+    "scored": true,
+    "recall": 0.14285714285714285,
+    "recall_w": 0.1875,
+    "precision": 1.0,
+    "n_themes": 7,
+    "complaint_recall": 0.0,
+    "n_complaints": 6
+   }
+  ]
+ }
+}
