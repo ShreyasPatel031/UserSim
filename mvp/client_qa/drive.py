@@ -237,6 +237,11 @@ def cli(argv: list[str]) -> None:
         show(call(port, "/act", {"action": "swipe", "direction": rest[0]}))
     elif cmd == "back":
         show(call(port, "/act", {"action": "back"}))
+    elif cmd == "relaunch":   # relaunch LANG REGION: quit the app and open it as if the phone were set to that language and region
+        B = "com.glucobit.cravingBuster.CravingBuster" if len(rest) < 3 else rest[2]
+        call(port, "/act", {"action": "terminate", "bundle": B, "settle": 1})
+        args = ["-AppleLanguages", f"({rest[0]})", "-AppleLocale", rest[1]] if rest else []
+        show(call(port, "/act", {"action": "launch", "bundle": B, "arguments": args, "settle": 4, "tag": "relaunch"}))
     elif cmd == "wait":
         show(call(port, "/act", {"action": "wait", "s": float(rest[0]) if rest else 3, "settle": 0}))
     elif cmd == "note":
