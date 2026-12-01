@@ -349,9 +349,91 @@ def portal_runs(client: str) -> list[dict[str, Any]]:
             m = json.load(open(f"{base}/{rid}/session.json"))
         except Exception:  # noqa: BLE001
             continue
-        out.append({"id": rid, **{k: m.get(k) for k in ("name", "app", "build", "device", "started_utc", "seconds",
-                                                        "video_url", "by", "status", "counts", "ticket")}})
+        row = {"id": rid, **{k: m.get(k) for k in ("name", "app", "build", "device", "started_utc", "seconds",
+                                                    "video_url", "by", "status", "counts", "ticket")}}
+        if row["status"] == "running" and rid not in _SESS:
+            row["status"] = "ended"  # never finished (connection lost, or the server restarted)
+        out.append(row)
     return out
+
+
+_STARTING: dict[str, dict[str, Any]] = {}  # start ticket -> {"email","client","thread","sid","error","t0","device"}
+START_WAIT_S = 25  # a tool call returns within this; the phone keeps starting in the background
+
+
+def begin_start(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
+                ticket: str) -> str:
+    """Start a phone in the background and return a start ticket at once. One start or live phone per person:
+    a second call returns the one already starting or running (the plan has one device; retries used to queue)."""
+    for k, st in _STARTING.items():
+        if st["email"] == email and not st.get("done"):
+            return k
+    for sid, x in _SESS.items():
+        if x.get("email") == email:
+            return sid
+    k = "start-" + secrets.token_hex(4)
+    st = {"email": email, "client": client, "t0": time.time(), "device": f"{device} iOS {os_version}", "sid": "", "error": ""}
+
+    def run() -> None:
+        try:
+            x = None if network else claim_warm(client, email, app, device, os_version, name)
+            if x is None:
+                release_warm(client)
+                x = start_session(email, client, app, device, os_version, name, network)
+            if "error" in x:
+                st["error"] = x["error"]
+                return
+            if ticket:
+                x["meta"]["ticket"] = ticket[:500]
+                json.dump(x["meta"], open(f"{x['out']}/session.json", "w"), indent=1)
+            x["seen"] = time.time()
+            st["sid"] = x["id"]
+        except Exception as e:  # noqa: BLE001
+            st["error"] = f"could not start a phone: {e!r}"[:300]
+        finally:
+            st["done"] = True
+    st["thread"] = threading.Thread(target=run, daemon=True)
+    _STARTING[k] = st
+    st["thread"].start()
+    return k
+
+
+def resolve(qa_session: str, wait_s: float = START_WAIT_S) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """A live session for an id (a session id or a start ticket), waiting up to wait_s for a phone that is starting.
+    Returns (session, None) or (None, status for the caller)."""
+    sid = qa_session
+    st = _STARTING.get(qa_session)
+    if st:
+        st["thread"].join(timeout=wait_s)
+        if not st.get("done"):
+            return None, {"qa_session": qa_session, "status": "starting", "device": st["device"],
+                          "waited_s": round(time.time() - st["t0"]),
+                          "next": "the phone is still starting (usually 1-2.5 min): call qa_look with this same qa_session"}
+        if st["error"]:
+            return None, {"qa_session": qa_session, "status": "failed", "error": st["error"]}
+        sid = st["sid"]
+    x = _SESS.get(sid)
+    if not x:
+        return None, {"qa_session": qa_session, "status": "ended",
+                      "error": "this session has ended (finished, idle for 9 min, or the server restarted): start a new one"}
+    x["seen"] = time.time()
+    return x, None
+
+
+def _reap_idle() -> None:
+    """Finish phones nobody has touched for 9 minutes, so a dropped client never holds the one device or leaves a
+    run 'running' forever (LambdaTest itself drops them at 10)."""
+    while True:
+        time.sleep(60)
+        for sid, x in list(_SESS.items()):
+            if time.time() - x.get("seen", x["t0"]) > 540:
+                try:
+                    finish_session(x, "Ended automatically after 9 minutes without activity.")
+                except Exception:  # noqa: BLE001
+                    _SESS.pop(sid, None)
+
+
+threading.Thread(target=_reap_idle, daemon=True).start()
 
 
 def _sync_run(client: str, rid: str) -> None:
@@ -499,13 +581,15 @@ Bitrise build link: {bitrise_link}
 
 
 def register_tools(mcp: Any) -> None:
-    def _sess(ctx: Any, qa_session: str) -> tuple[dict[str, Any] | None, str]:
+    async def _sess(ctx: Any, qa_session: str, wait_s: float = 0) -> tuple[dict[str, Any] | None, str]:
         who = _caller(ctx)
-        s = _SESS.get(qa_session)
         if not who:
             return None, NEED_KEY
-        if not s or s["client"] != who[1]["client"]:
-            return None, json.dumps({"error": "no live QA session with that id (finished, or idle >10 min)"})
+        s, status = await asyncio.to_thread(resolve, qa_session, wait_s)
+        if s is None:
+            return None, json.dumps(status)
+        if s["client"] != who[1]["client"]:
+            return None, json.dumps({"error": "no live QA session with that id"})
         return s, ""
 
     @mcp.tool(structured_output=False)
@@ -527,6 +611,8 @@ def register_tools(mcp: Any) -> None:
                 bit = [{"error": repr(e)[:120]}]
         return json.dumps({"dashboard": "https://atelier-sim.com/qa", "builds_on_device_cloud": builds[:15],
                            "bitrise_builds": bit, "past_runs": portal_runs(who[1]["client"])[:20],
+                           "live_phones": [{"qa_session": x["id"], "name": x["meta"].get("name"), "by": x.get("email"),
+                                            "device": x["meta"].get("device")} for x in list(_SESS.values()) if x["client"] == who[1]["client"]],
                            "app_test_accounts": [{"label": k, "email": v.get("email")} for k, v in app_logins(who[1]["client"]).items()],
                            "logging_in": "type {{EMAIL}} / {{PASSWORD}} (first account) or {{EMAIL:label}} / {{PASSWORD:label}}; the "
                                          "server fills them in. Never ask the user for a password.",
@@ -584,29 +670,27 @@ def register_tools(mcp: Any) -> None:
     async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 15", ios: str = "17",
                        network: str = "", ticket: str = "") -> list[Any] | str:
         """Start a real iPhone on LambdaTest with this build installed (app_url 'lt://APP...' from qa_overview).
-        network: optional LambdaTest profile, e.g. '4g-lte-poor'. A phone with the newest build is pre-started when you call
-        qa_overview, so this is usually quick; another build or device takes ~2 min. Returns the first screenshot and the
-        visible elements (label, centre x,y in points). The session is recorded; finish with qa_finish.
-        ticket: the ticket this test is for (its link, or its title), shown with the run on the dashboard."""
+        Returns within ~25 s. If the phone is ready it returns the first screenshot and the visible elements (label,
+        centre x,y in points); otherwise it returns status 'starting' and a qa_session id: call qa_look with that id until
+        the phone is ready (usually 1-2.5 min; a phone with the newest build on iPhone 15 / iOS 17 is pre-started by
+        qa_overview, so that one is usually ready at once). Calling qa_start again while a phone is starting or live
+        returns the same session. network: optional LambdaTest profile, e.g. '4g-lte-poor'. ticket: the ticket link or
+        title, shown with the run. Always end with qa_finish."""
         who = _caller(ctx)
         if not who:
             return NEED_KEY
-        s = None if network else await asyncio.to_thread(claim_warm, who[1]["client"], who[0], app_url, device, ios, test_name)
+        k = await asyncio.to_thread(begin_start, who[0], who[1]["client"], app_url, device, ios, test_name, network, ticket)
+        s, status = await asyncio.to_thread(resolve, k, START_WAIT_S)
         if s is None:
-            await asyncio.to_thread(release_warm, who[1]["client"])
-            s = await asyncio.to_thread(start_session, who[0], who[1]["client"], app_url, device, ios, test_name, network)
-        if "error" in s:
-            return json.dumps(s)
-        if ticket:
-            s["meta"]["ticket"] = ticket[:500]
-            json.dump(s["meta"], open(f"{s['out']}/session.json", "w"), indent=1)
+            return json.dumps(status)
         meta, jpg = await asyncio.to_thread(_look, s, "start")
-        return [json.dumps(meta), Image(data=jpg, format="jpeg")]
+        return [json.dumps({**meta, "qa_session": k}), Image(data=jpg, format="jpeg")]
 
     @mcp.tool(structured_output=False)
     async def qa_look(ctx: Context, qa_session: str) -> list[Any] | str:
-        """Screenshot and visible elements of the phone now."""
-        s, err = _sess(ctx, qa_session)
+        """Screenshot and visible elements of the phone now. While the phone is still starting this waits up to 25 s and
+        then says so: call it again with the same qa_session."""
+        s, err = await _sess(ctx, qa_session, START_WAIT_S)
         if not s:
             return err
         meta, jpg = await asyncio.to_thread(_look, s, "look")
@@ -621,7 +705,7 @@ def register_tools(mcp: Any) -> None:
         {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
         {"action":"back"} | {"action":"wait","s":2}. Typed text is never logged. To log in type "{{EMAIL}}" and "{{PASSWORD}}"
         (or "{{EMAIL:label}}" for another saved test account): the server fills in the saved login."""
-        s, err = _sess(ctx, qa_session)
+        s, err = await _sess(ctx, qa_session)
         if not s:
             return err
 
@@ -646,7 +730,7 @@ def register_tools(mcp: Any) -> None:
     async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "") -> str:
         """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
         checklist item, and one per visual-consistency problem."""
-        s, err = _sess(ctx, qa_session)
+        s, err = await _sess(ctx, qa_session)
         if not s:
             return err
         _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected, "shot": s["last"]})
@@ -655,7 +739,7 @@ def register_tools(mcp: Any) -> None:
     @mcp.tool(structured_output=False)
     async def qa_finish(ctx: Context, qa_session: str, summary: str) -> str:
         """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard."""
-        s, err = _sess(ctx, qa_session)
+        s, err = await _sess(ctx, qa_session)
         if not s:
             return err
         res = await asyncio.to_thread(finish_session, s, summary)
