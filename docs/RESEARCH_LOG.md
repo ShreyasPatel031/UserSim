@@ -3046,3 +3046,23 @@ Model switches, direction reviews and agenda changes, newest last.
 - 2026-11-30T00:34Z hourly: site live on VM, board current, MCP up.
 - 2026-11-30T01:36Z hourly: site live on VM (board 01:30Z), MCP up. Reframe ENG-841 (Spanish/Korean) in test by client QA agent: both LambdaTest phones running (es-ES + ko-KR) since ~01:30Z; no run uploaded yet.
 - 2026-11-30T02:45Z Reframe 4267 (ENG-841 es/ko): client QA published https://claude.ai/artifact/9HJEUPkiygqwLhQXEHJVVf (29 cards). Orchestrator spot-check found: card/image mismatch (#28), wrong flow labels (#22/23), truncated captions, flat 0.90 confidence, no clips, L2 fresh-install-language unresolved, Korean comma claim wrong. Sent back for fixes before it goes to Shreyas.
+- 2026-11-30T02:50Z Reframe 4267 review v3 verified by orchestrator: 30 cards, titles name the language shown, confidences 0.70-0.93, 1 clip (Restart after language change closes app), captions complete; L2 shown to be a LambdaTest locale limit (device reports en_US). Ready for Shreyas.
+- 2026-11-30T03:34Z hourly: site live on VM, board current, MCP up.
+- 2026-11-30T04:36Z VM (grokbot-web) disk 100%, 0 free: mvp/runs grew 6.4->6.8GB (simulated-user run traces, kept permanently). Site still serving; deploys/logs/cert renewals at risk. Need Shreyas OK to grow disk to 60GB (blocked earlier by permission check).
+- 2026-11-30T05:40Z VM runs moved to gs://usersim-bakeoff-347838016394/usersim_sim/trace_store/vm_runs/usersim-grokbot-web/runs: 36,751 files / 7.14 GB, counts and sizes match exactly. Local delete (Shreyas's 'move runs') blocked by permission check; disk still 100%.
+- 2026-11-30T05:34Z hourly: site live (board 05:30Z), MCP up; VM disk still 100% (local runs delete awaiting Shreyas).
+- 2026-11-30T06:34Z hourly: site live, MCP up; VM disk still 100%.
+- 2026-11-30T07:34Z hourly: site live, MCP up; VM disk still 100%.
+- 2026-11-30T08:34Z hourly: Nov 30 board live on VM, MCP up; VM disk still 100%.
+- 2026-11-30T09:34Z hourly: site live, Nov 30 forecast written; VM disk still 100%.
+- 2026-11-30T10:34Z hourly: site live, MCP up; VM disk still 100%.
+- 2026-11-30T10:50Z daily collection review: complete people 93,637 (+0 vs Nov 29; no new complete people for a second day); saved 95,132; last read within 24h 9,061 (was 3,841), 7d 1,893, older 83,797, never 381; live capture 26 launches per snapshot, 0 failures; dashboard datasets v20. Site live on the VM; VM disk still 100% (local runs delete pending).
+- 2026-11-30T11:35Z hourly: site/board live (11:30Z), forecast present, MCP up; live capture had one gap flagged by data-feeder at 10:39Z, recovered by 10:45Z; VM disk still 100%.
+- 2026-11-30T11:36Z E5 Nov 29 scorecard received: STACK-v2 forward day 1 recall@N 25.2 vs BACKER-v2 27.4 (−2.2 [−8.0,+3.1], no revert); merged-panel complaint recall negative 4/5 days; PU-1 66.3%.
+- 2026-11-30T12:35Z hourly: board live (12:30Z), site 200; VM disk still 100%.
+- 2026-11-30T13:35Z hourly: board live (13:30Z), site 200; VM disk still 100%.
+- 2026-11-30T14:35Z hourly: board live (14:30Z), site 200; VM disk still 100%.
+- 2026-11-30T15:35Z hourly: board live, site 200; VM disk still 100%.
+- 2026-11-30T16:35Z hourly: board live, site 200; VM disk still 100%.
+- 2026-11-30T17:35Z hourly: board live, site 200; VM disk still 100%.
+- 2026-11-30T18:35Z hourly: board live, site 200; VM disk still 100%.

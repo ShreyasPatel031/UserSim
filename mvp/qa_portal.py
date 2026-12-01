@@ -1,0 +1,1068 @@
+"""Client QA portal: a client signs in, sees every build and every test (LambdaTest is the source of truth), imports
+builds from Bitrise, and connects its own Claude to our MCP server to run the same real-iPhone tests our QA agent runs.
+
+Web:  /qa (sign in or dashboard), /qa/join?t=INVITE (one-click sign-in), /qa/api/state, /qa/run/<id>
+MCP:  qa_overview, qa_playbook, qa_bitrise_import, qa_start, qa_look, qa_act, qa_note, qa_finish
+      Auth for MCP: the per-user key in the connector URL (https://.../mcp?key=KEY) or 'Authorization: Bearer KEY'.
+
+Accounts live in QA_PORTAL_FILE (default /etc/usersim/qa_portal.json, never in the repo):
+  {"secret": "...", "users": {"email": {"client": "reframe", "pw": "pbkdf2$salt$hash", "key": "...", "invite": "..."}},
+   "clients": {"reframe": {"match": "reframe", "bitrise_token": "", "playbook_gcs": "gs://.../playbook.md"}}}
+Runs are written under QA_RUNS_DIR (default /opt/usersim/qa_runs) and copied to the client's bucket folder.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import hashlib
+import hmac
+import html
+import io
+import json
+import os
+import secrets
+import subprocess
+import threading
+import time
+from typing import Any
+
+import requests
+from fastapi import APIRouter, Form, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+
+try:  # module level: FastMCP resolves the tools' string annotations from these globals
+    from mcp.server.fastmcp import Context, Image
+except Exception:  # noqa: BLE001
+    Context = Image = Any  # type: ignore[misc,assignment]
+
+PORTAL_FILE = os.environ.get("QA_PORTAL_FILE", "/etc/usersim/qa_portal.json")
+RUNS_DIR = os.environ.get("QA_RUNS_DIR", "/opt/usersim/qa_runs")
+GCS_CLIENTS = "gs://usersim-bakeoff-347838016394/usersim_sim/client_qa"
+LT_APPS = "https://manual-api.lambdatest.com/app/data?type=ios&level=user"
+LT_SESSIONS = "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions"
+LT_UPLOAD = "https://manual-api.lambdatest.com/app/upload/realDevice"
+BITRISE = "https://api.bitrise.io/v0.1"
+_LOCK = threading.Lock()
+_SESS: dict[str, dict[str, Any]] = {}  # qa session id -> live device session
+
+
+# ---------- accounts ----------
+def _load() -> dict[str, Any]:
+    try:
+        return json.load(open(PORTAL_FILE))
+    except Exception:  # noqa: BLE001
+        return {"secret": "", "users": {}, "clients": {}}
+
+
+def _save(d: dict[str, Any]) -> None:
+    tmp = PORTAL_FILE + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(d, f, indent=1)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, PORTAL_FILE)
+
+
+def hash_pw(pw: str, salt: str | None = None) -> str:
+    salt = salt or secrets.token_hex(8)
+    return f"pbkdf2${salt}${hashlib.pbkdf2_hmac('sha256', pw.encode(), salt.encode(), 200_000).hex()}"
+
+
+def check_pw(pw: str, stored: str) -> bool:
+    try:
+        _k, salt, _h = stored.split("$")
+    except ValueError:
+        return False
+    return hmac.compare_digest(hash_pw(pw, salt), stored)
+
+
+def add_user(email: str, client: str, pw: str | None = None) -> dict[str, str]:
+    """Create or refresh an account. Returns the one-click invite link token, the MCP key and the password (if set)."""
+    d = _load()
+    if not d.get("secret"):
+        d["secret"] = secrets.token_hex(16)
+    u = d.setdefault("users", {}).setdefault(email.lower(), {})
+    u.update(client=client, key=u.get("key") or secrets.token_urlsafe(24), invite=secrets.token_urlsafe(18))
+    if pw:
+        u["pw"] = hash_pw(pw)
+    d.setdefault("clients", {}).setdefault(client, {"match": client, "bitrise_token": ""})
+    _save(d)
+    return {"invite": u["invite"], "key": u["key"]}
+
+
+def client_for_email(email: str) -> str:
+    """The client an address may sign up for: its domain is listed in that client's "domains"."""
+    known = _load().get("users", {}).get(email.lower())
+    if known:  # an account that already exists can always get a sign-in link
+        return known.get("client", "")
+    dom = email.lower().rsplit("@", 1)[-1]
+    for name, c in _load().get("clients", {}).items():
+        if dom in [x.lower() for x in c.get("domains", [])]:
+            return name
+    return ""
+
+
+def email_link(email: str, link: str) -> None:
+    import smtplib
+    from email.message import EmailMessage
+    user, pw = os.environ.get("GMAIL_USER", ""), os.environ.get("GMAIL_APP_PASSWORD", "")
+    m = EmailMessage()
+    m["From"], m["To"], m["Subject"] = f"Atelier QA <{user}>", email, "Your Atelier QA sign-in link"
+    m.set_content(f"Click to sign in to Atelier QA:\n\n{link}\n\nThe link signs you in on this device. "
+                  "If you did not ask for it, ignore this email.")
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+        smtp.login(user, pw)
+        smtp.send_message(m)
+
+
+def _cookie(email: str, secret: str) -> str:
+    sig = hmac.new(secret.encode(), email.encode(), hashlib.sha256).hexdigest()[:32]
+    return email.encode().hex() + "." + sig
+
+
+def _user_from_cookie(c: str | None) -> tuple[str, dict[str, Any]] | None:
+    if not c or "." not in c:
+        return None
+    d = _load()
+    b, sig = c.rsplit(".", 1)
+    try:
+        email = bytes.fromhex(b).decode()
+    except Exception:  # noqa: BLE001
+        return None
+    if not d.get("secret") or not hmac.compare_digest(_cookie(email, d["secret"]), c):
+        return None
+    u = d["users"].get(email)
+    return (email, u) if u else None
+
+
+def user_from_key(key: str) -> tuple[str, dict[str, Any]] | None:
+    if not key:
+        return None
+    for email, u in _load().get("users", {}).items():
+        if u.get("key") and hmac.compare_digest(u["key"], key):
+            return email, u
+    return None
+
+
+def _client_cfg(client: str) -> dict[str, Any]:
+    return _load().get("clients", {}).get(client, {"match": client})
+
+
+# ---------- LambdaTest + Bitrise ----------
+def _lt_auth() -> tuple[str, str]:
+    from mvp.device.ios_lambdatest import creds
+    return creds()
+
+
+def lt_builds(match: str) -> list[dict[str, Any]]:
+    r = requests.get(LT_APPS, auth=_lt_auth(), timeout=30)
+    r.raise_for_status()
+    out = []
+    for a in r.json().get("data") or []:
+        if match.lower() in (a.get("name", "") + a.get("bundleId", "")).lower():
+            out.append({"app_url": "lt://" + a["app_id"], "name": a.get("name"), "version": a.get("version"),
+                        "build": a.get("build_number"), "uploaded": a.get("updated_at")})
+    return sorted(out, key=lambda x: x.get("uploaded") or "", reverse=True)
+
+
+def lt_tests(match: str, limit: int = 100) -> list[dict[str, Any]]:
+    r = requests.get(LT_SESSIONS, params={"limit": limit}, auth=_lt_auth(), timeout=30)
+    r.raise_for_status()
+    out = []
+    for s in r.json().get("data") or []:
+        if match.lower() not in ((s.get("build_name") or "") + " " + (s.get("name") or "")).lower():
+            continue
+        out.append({"name": s.get("name"), "build": s.get("build_name"), "status": s.get("status_ind"),
+                    "device": f"{s.get('device')} iOS {s.get('version')}", "started": s.get("start_timestamp") or s.get("create_timestamp"),
+                    "seconds": s.get("duration"), "video": s.get("video_url"), "session_id": s.get("session_id")})
+    return out
+
+
+def bitrise_builds(token: str, limit: int = 10) -> list[dict[str, Any]]:
+    h = {"Authorization": token}
+    apps = requests.get(f"{BITRISE}/apps", headers=h, timeout=30).json().get("data") or []
+    out = []
+    for app in apps:
+        bs = requests.get(f"{BITRISE}/apps/{app['slug']}/builds", params={"limit": limit}, headers=h, timeout=30).json()
+        for b in bs.get("data") or []:
+            out.append({"app": app.get("title"), "app_slug": app["slug"], "build_slug": b["slug"],
+                        "number": b.get("build_number"), "branch": b.get("branch"), "status": b.get("status_text"),
+                        "finished": b.get("finished_at"), "message": (b.get("commit_message") or "")[:80]})
+    return sorted(out, key=lambda x: x.get("finished") or "", reverse=True)[:limit * 2]
+
+
+def bitrise_import(token: str, app_slug: str, build_slug: str, name_prefix: str) -> dict[str, Any]:
+    """Download the build's .ipa artifact from Bitrise and upload it to LambdaTest. Returns the lt:// app URL."""
+    h = {"Authorization": token}
+    arts = requests.get(f"{BITRISE}/apps/{app_slug}/builds/{build_slug}/artifacts", headers=h, timeout=30).json().get("data") or []
+    ipa = next((a for a in arts if (a.get("title") or "").lower().endswith(".ipa")), None)
+    if not ipa:
+        return {"error": "this Bitrise build has no .ipa artifact"}
+    a = requests.get(f"{BITRISE}/apps/{app_slug}/builds/{build_slug}/artifacts/{ipa['slug']}", headers=h, timeout=30).json()["data"]
+    os.makedirs(f"{RUNS_DIR}/_builds", exist_ok=True)
+    path = f"{RUNS_DIR}/_builds/{build_slug}.ipa"
+    with requests.get(a["expiring_download_url"], stream=True, timeout=900) as r, open(path, "wb") as f:
+        r.raise_for_status()
+        for chunk in r.iter_content(1 << 20):
+            f.write(chunk)
+    info = ipa_info(path)
+    with open(path, "rb") as f:
+        up = requests.post(LT_UPLOAD, auth=_lt_auth(), files={"appFile": f},
+                           data={"name": f"{name_prefix}-{info['build']}.ipa"}, timeout=900)
+    os.unlink(path)
+    up.raise_for_status()
+    return {**info, "app_url": up.json()["app_url"]}
+
+
+def ipa_info(path: str) -> dict[str, Any]:
+    import plistlib
+    import zipfile
+    z = zipfile.ZipFile(path)
+    name = next(n for n in z.namelist() if n.count("/") == 2 and n.endswith(".app/Info.plist"))
+    d = plistlib.loads(z.read(name))
+    return {"bundle": d.get("CFBundleIdentifier"), "version": d.get("CFBundleShortVersionString"), "build": d.get("CFBundleVersion")}
+
+
+_IMPORTS: dict[str, dict[str, Any]] = {}  # client -> {link: status}
+
+
+def _ipa_url(page_url: str) -> str:
+    """The signed .ipa download link on a Bitrise public install page (needs a real browser: plain GETs get 404)."""
+    import glob
+    from playwright.sync_api import sync_playwright
+    exes = sorted(glob.glob("/root/.cache/ms-playwright/chromium-*/chrome-linux64/chrome"))
+    with sync_playwright() as p:
+        b = p.chromium.launch(**({"executable_path": exes[-1]} if exes else {}))
+        try:
+            pg = b.new_page()
+            pg.goto(page_url, wait_until="networkidle", timeout=90000)
+            pg.wait_for_timeout(1500)
+            hrefs = pg.eval_on_selector_all("a", "els => els.map(a => a.href)")
+        finally:
+            b.close()
+    return next((h for h in hrefs if ".ipa" in h.lower().split("?")[0]), "") or next(
+        (h for h in hrefs if "bitrise-build-storage" in h), "")
+
+
+def import_install_link(client: str, page_url: str) -> dict[str, Any]:
+    """Bitrise install link (the one posted for each build) -> .ipa -> LambdaTest. Skips a build already there."""
+    st = _IMPORTS.setdefault(client, {})
+    st[page_url] = {"status": "importing", "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "link": page_url}
+    try:
+        link = _ipa_url(page_url)
+        if not link:
+            raise RuntimeError("no .ipa download on that Bitrise page (link expired, or not an iOS build)")
+        os.makedirs(f"{RUNS_DIR}/_builds", exist_ok=True)
+        path = f"{RUNS_DIR}/_builds/{secrets.token_hex(4)}.ipa"
+        with requests.get(link, stream=True, timeout=900) as r, open(path, "wb") as f:
+            r.raise_for_status()
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+        info = ipa_info(path)
+        have = next((b for b in lt_builds(_client_cfg(client).get("match", client)) if str(b["build"]) == str(info["build"])), None)
+        if have:
+            os.unlink(path)
+            res = {**info, "app_url": have["app_url"], "status": "ready", "note": "already on the device cloud"}
+        else:
+            with open(path, "rb") as f:
+                up = requests.post(LT_UPLOAD, auth=_lt_auth(), files={"appFile": f},
+                                   data={"name": f"{client.capitalize()}-{info['build']}.ipa"}, timeout=900)
+            os.unlink(path)
+            up.raise_for_status()
+            res = {**info, "app_url": up.json()["app_url"], "status": "ready"}
+    except Exception as e:  # noqa: BLE001
+        res = {"status": "failed", "error": str(e)[:200]}
+    st[page_url].update(res)
+    return st[page_url]
+
+
+_WARM: dict[str, dict[str, Any]] = {}  # client -> {"thread", "session", "app", "t"}: a phone started before it is asked for
+
+
+def prewarm(email: str, client: str) -> None:
+    """Start a phone with the newest build in the background, so qa_start finds it ready (connecting takes ~2 min)."""
+    w = _WARM.get(client)
+    if w and (w.get("session") or w["thread"].is_alive()):
+        return
+    if any(x["client"] == client for x in _SESS.values()):
+        return
+    try:
+        app = lt_builds(_client_cfg(client).get("match", client))[0]["app_url"]
+    except Exception:  # noqa: BLE001
+        return
+    w = {"app": app, "t": time.time(), "session": None}
+
+    def run() -> None:
+        s = start_session(email, client, app, "iPhone 15", "17", f"{client} test", "", register=False)
+        if "error" not in s:
+            w["session"] = s
+            w["ready"] = time.time()
+    w["thread"] = threading.Thread(target=run, daemon=True)
+    _WARM[client] = w
+    w["thread"].start()
+
+    def reap() -> None:  # an unclaimed warm phone is released after 8 minutes
+        time.sleep(600)
+        if _WARM.get(client) is w and w.get("session"):
+            _WARM.pop(client, None)
+            try:
+                w["session"]["dev"].quit()
+            except Exception:  # noqa: BLE001
+                pass
+    threading.Thread(target=reap, daemon=True).start()
+
+
+def release_warm(client: str) -> None:
+    """Free the single device slot when the warm phone is not the one asked for."""
+    w = _WARM.pop(client, None)
+    if not w:
+        return
+    w["thread"].join(timeout=240)
+    if w.get("session"):
+        try:
+            w["session"]["dev"].quit()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def claim_warm(client: str, email: str, app: str, device: str, os_version: str, name: str) -> dict[str, Any] | None:
+    w = _WARM.get(client)
+    if not w or w["app"] != app or device != "iPhone 15" or os_version != "17":
+        return None
+    w["thread"].join(timeout=240)
+    s = w.get("session")
+    _WARM.pop(client, None)
+    if not s:
+        return None
+    s["meta"].update(name=name, by=email)
+    json.dump(s["meta"], open(f"{s['out']}/session.json", "w"), indent=1)
+    s["email"] = email
+    _SESS[s["id"]] = s
+    return s
+
+
+# ---------- runs ----------
+def portal_runs(client: str) -> list[dict[str, Any]]:
+    out = []
+    base = f"{RUNS_DIR}/{client}"
+    for rid in sorted(os.listdir(base), reverse=True) if os.path.isdir(base) else []:
+        try:
+            m = json.load(open(f"{base}/{rid}/session.json"))
+        except Exception:  # noqa: BLE001
+            continue
+        row = {"id": rid, **{k: m.get(k) for k in ("name", "app", "build", "device", "started_utc", "seconds",
+                                                    "video_url", "by", "status", "counts", "ticket")}}
+        if row["status"] == "running" and rid not in _SESS:
+            row["status"] = "ended"  # never finished (connection lost, or the server restarted)
+        out.append(row)
+    return out
+
+
+_STARTING: dict[str, dict[str, Any]] = {}  # start ticket -> {"email","client","thread","sid","error","t0","device"}
+START_WAIT_S = 25  # a tool call returns within this; the phone keeps starting in the background
+
+
+def _alive(x: dict[str, Any]) -> bool:
+    """True when the session's phone still answers (LambdaTest drops idle or quit sessions)."""
+    try:
+        x["dev"].d.get_window_size()
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def begin_start(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
+                ticket: str) -> str:
+    """Start a phone in the background and return a start ticket at once. One start or live phone per person:
+    a second call returns the one already starting or running (the plan has one device; retries used to queue)."""
+    for k, st in _STARTING.items():
+        if st["email"] == email and not st.get("done"):
+            return k
+    for sid, x in list(_SESS.items()):
+        if x.get("email") == email:
+            if _alive(x):
+                return sid
+            _SESS.pop(sid, None)
+    k = "start-" + secrets.token_hex(4)
+    st = {"email": email, "client": client, "t0": time.time(), "device": f"{device} iOS {os_version}", "sid": "", "error": ""}
+
+    def run() -> None:
+        try:
+            x = None if network else claim_warm(client, email, app, device, os_version, name)
+            if x is None:
+                release_warm(client)
+                x = start_session(email, client, app, device, os_version, name, network)
+            if "error" in x:
+                st["error"] = x["error"]
+                return
+            if ticket:
+                x["meta"]["ticket"] = ticket[:500]
+                json.dump(x["meta"], open(f"{x['out']}/session.json", "w"), indent=1)
+            x["seen"] = time.time()
+            st["sid"] = x["id"]
+        except Exception as e:  # noqa: BLE001
+            st["error"] = f"could not start a phone: {e!r}"[:300]
+        finally:
+            st["done"] = True
+    st["thread"] = threading.Thread(target=run, daemon=True)
+    _STARTING[k] = st
+    st["thread"].start()
+    return k
+
+
+def resolve(qa_session: str, wait_s: float = START_WAIT_S) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """A live session for an id (a session id or a start ticket), waiting up to wait_s for a phone that is starting.
+    Returns (session, None) or (None, status for the caller)."""
+    sid = qa_session
+    st = _STARTING.get(qa_session)
+    if st:
+        st["thread"].join(timeout=wait_s)
+        if not st.get("done"):
+            return None, {"qa_session": qa_session, "status": "starting", "device": st["device"],
+                          "waited_s": round(time.time() - st["t0"]),
+                          "next": "the phone is still starting (usually 1-2.5 min): call qa_look with this same qa_session"}
+        if st["error"]:
+            return None, {"qa_session": qa_session, "status": "failed", "error": st["error"]}
+        sid = st["sid"]
+    x = _SESS.get(sid)
+    if not x:
+        return None, {"qa_session": qa_session, "status": "ended",
+                      "error": "this session has ended (finished, idle for 9 min, or the server restarted): start a new one"}
+    x["seen"] = time.time()
+    return x, None
+
+
+def _reap_idle() -> None:
+    """Finish phones nobody has touched for 9 minutes, so a dropped client never holds the one device or leaves a
+    run 'running' forever (LambdaTest itself drops them at 10)."""
+    while True:
+        time.sleep(60)
+        for sid, x in list(_SESS.items()):
+            if time.time() - x.get("seen", x["t0"]) > 540:
+                try:
+                    finish_session(x, "Ended automatically after 9 minutes without activity.")
+                except Exception:  # noqa: BLE001
+                    _SESS.pop(sid, None)
+
+
+threading.Thread(target=_reap_idle, daemon=True).start()
+
+
+def _sync_run(client: str, rid: str) -> None:
+    subprocess.Popen(["gsutil", "-q", "-m", "rsync", "-r", f"{RUNS_DIR}/{client}/{rid}",
+                      f"{GCS_CLIENTS}/{client}/portal_runs/{rid}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def _jpeg(png: bytes, width: int = 500) -> bytes:
+    from PIL import Image as PImage
+    im = PImage.open(io.BytesIO(png))
+    if im.width > width:
+        im = im.resize((width, int(im.height * width / im.width)))
+    b = io.BytesIO()
+    im.convert("RGB").save(b, "JPEG", quality=72)
+    return b.getvalue()
+
+
+def _look(s: dict[str, Any], tag: str) -> tuple[dict[str, Any], bytes]:
+    o = s["dev"].observe()
+    s["n"] += 1
+    shot = f"shots/{s['n']:03d}_{tag[:24]}.jpg"
+    jpg = _jpeg(o["screenshot_png"], 600)
+    open(f"{s['out']}/{shot}", "wb").write(jpg)
+    s["last"] = shot
+    els = [{k: e[k] for k in ("type", "label", "x", "y")} for e in o["elements"]
+           if not any(n in e["label"] for n in ("scroll bar", "Screen Recording", "Key '"))]
+    _log(s, {"kind": "look", "shot": shot})
+    return {"qa_session": s["id"], "screen": o["size"], "shot": shot, "elements": els[:90]}, jpg
+
+
+def _log(s: dict[str, Any], rec: dict[str, Any]) -> None:
+    rec["t"] = round(time.time() - s["t0"], 1)
+    with open(f"{s['out']}/log.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
+def start_session(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
+                  register: bool = True) -> dict[str, Any]:
+    from mvp.device.ios_lambdatest import LTDevice
+    os.environ.setdefault("LT_ENV", "/root/.usersim/lambdatest.env")
+    rid = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(3)
+    out = f"{RUNS_DIR}/{client}/{rid}"
+    os.makedirs(f"{out}/shots", exist_ok=True)
+    t0 = time.time()
+    build = next((b["build"] for b in lt_builds(_client_cfg(client).get("match", client)) if b["app_url"] == app), "")
+    dev, err = None, ""
+    while time.time() - t0 < 240:  # one device slot on the plan: wait for it
+        try:
+            dev = LTDevice(app, device, os_version, name=name or f"{client} portal test", build=f"{client}-{build or 'app'}-portal",
+                           network=network)
+            break
+        except Exception as e:  # noqa: BLE001
+            err = repr(e)[:200]
+            time.sleep(15)
+    if dev is None:
+        return {"error": f"no LambdaTest device became free within 4 minutes ({err}). Try again shortly."}
+    meta = {"id": rid, "name": name, "app": app, "build": build, "device": f"{device} iOS {os_version}", "by": email,
+            "lt_session": dev.session_id, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
+            "connect_s": round(time.time() - t0, 1), "status": "running"}
+    json.dump(meta, open(f"{out}/session.json", "w"), indent=1)
+    s = {"id": rid, "dev": dev, "out": out, "t0": t0, "n": 0, "last": None, "meta": meta, "client": client, "email": email}
+    if register:
+        _SESS[rid] = s
+    return s
+
+
+def finish_session(s: dict[str, Any], summary: str) -> dict[str, Any]:
+    from mvp.device.ios_lambdatest import session_info
+    _SESS.pop(s["id"], None)
+    sid = s["dev"].session_id
+    try:
+        s["dev"].quit()
+    except Exception:  # noqa: BLE001
+        pass
+    time.sleep(6)
+    info = session_info(sid).get("data") or {}
+    log = f"{s['out']}/log.jsonl"
+    notes = [json.loads(line) for line in open(log) if '"kind": "note"' in line] if os.path.exists(log) else []
+    counts: dict[str, int] = {}
+    for n in notes:
+        counts[n.get("status", "?")] = counts.get(n.get("status", "?"), 0) + 1
+    s["meta"].update(status="finished", seconds=round(time.time() - s["t0"]), video_url=info.get("video_url"),
+                     summary=summary, counts=counts)
+    json.dump(s["meta"], open(f"{s['out']}/session.json", "w"), indent=1)
+    _SESS.pop(s["id"], None)
+    _sync_run(s["client"], s["id"])
+    return {**s["meta"], "notes": len(notes)}
+
+
+# ---------- MCP tools ----------
+def _caller(ctx: Any) -> tuple[str, dict[str, Any]] | None:
+    try:
+        req = ctx.request_context.request
+        key = req.query_params.get("key") or ""
+        auth = req.headers.get("authorization", "")
+        if not key and auth.startswith("Bearer "):
+            key = auth[7:].strip()
+        who = user_from_key(key)
+        if who and not who[1].get("claude_connected"):
+            with _LOCK:
+                d = _load()
+                d["users"][who[0]]["claude_connected"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                _save(d)
+        return who
+    except Exception:  # noqa: BLE001
+        return None
+
+
+NEED_KEY = json.dumps({"error": "QA tools need your personal connector URL from https://atelier-sim.com/qa (it carries your key)."})
+
+
+def app_logins(client: str) -> dict[str, dict[str, str]]:
+    return _client_cfg(client).get("logins", {})
+
+
+def fill_logins(client: str, text: str) -> str:
+    """{{EMAIL}} / {{PASSWORD}} (first saved account) or {{EMAIL:label}} / {{PASSWORD:label}} -> the saved values.
+    Runs on our server, so the model, the chat and the logs only ever see the placeholders."""
+    import re
+    if "{{" not in text:
+        return text
+    logins = app_logins(client)
+    first = next(iter(logins), "")
+
+    def sub(m: Any) -> str:
+        kind, label = m.group(1).upper(), (m.group(2) or first)
+        acc = logins.get(label) or {}
+        return acc.get("email" if kind == "EMAIL" else "password", m.group(0))
+    return re.sub(r"\{\{(EMAIL|PASSWORD)(?::([^}]+))?\}\}", sub, text, flags=re.I)
+
+
+TICKET_PROMPT = """Use the Atelier QA tools to test this ticket on a real iPhone.
+
+Ticket: {ticket}
+Bitrise build link: {bitrise_link}
+
+1. Read the ticket (open the link if you can; otherwise use the text above) and write a short checklist: one line per thing
+   it says should work, plus the standard checks in the playbook.
+2. Call qa_overview and qa_playbook. If a Bitrise link is given, call qa_import_build with it and use the app_url it
+   returns; otherwise use the build the ticket names, or the newest build.
+3. qa_start with that app_url, test_name = the ticket's id and title, ticket = the ticket link.
+   To log in to the app, never ask me for a password: type {{EMAIL}} and {{PASSWORD}} (or {{EMAIL:label}} /
+   {{PASSWORD:label}} for a named test account from qa_overview) and the server fills them in.
+4. Go through every checklist item on the phone with qa_act (x,y in points). Swipe to see whole screens. For each item call
+   qa_note (pass / fail / blocked / confusing) while the evidence is on screen. Note visual inconsistencies too.
+5. Always call qa_finish with a two-line summary, then give me the results per checklist item and the report link."""
+
+
+def register_tools(mcp: Any) -> None:
+    async def _sess(ctx: Any, qa_session: str, wait_s: float = 0) -> tuple[dict[str, Any] | None, str]:
+        who = _caller(ctx)
+        if not who:
+            return None, NEED_KEY
+        s, status = await asyncio.to_thread(resolve, qa_session, wait_s)
+        if s is None:
+            return None, json.dumps(status)
+        if s["client"] != who[1]["client"]:
+            return None, json.dumps({"error": "no live QA session with that id"})
+        return s, ""
+
+    @mcp.tool(structured_output=False)
+    async def qa_overview(ctx: Context) -> str:
+        """Client QA: every build on the device cloud, the tests running now and all past tests, plus portal runs.
+        Call this first."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        prewarm(who[0], who[1]["client"])  # a phone starts now, so qa_start is fast
+        cfg = _client_cfg(who[1]["client"])
+        m = cfg.get("match", who[1]["client"])
+        builds, tests = await asyncio.gather(asyncio.to_thread(lt_builds, m), asyncio.to_thread(lt_tests, m))
+        bit = []
+        if cfg.get("bitrise_token"):
+            try:
+                bit = await asyncio.to_thread(bitrise_builds, cfg["bitrise_token"], 8)
+            except Exception as e:  # noqa: BLE001
+                bit = [{"error": repr(e)[:120]}]
+        return json.dumps({"dashboard": "https://atelier-sim.com/qa", "builds_on_device_cloud": builds[:15],
+                           "bitrise_builds": bit, "past_runs": portal_runs(who[1]["client"])[:20],
+                           "live_phones": [{"qa_session": x["id"], "name": x["meta"].get("name"), "by": x.get("email"),
+                                            "device": x["meta"].get("device")} for x in list(_SESS.values()) if x["client"] == who[1]["client"]],
+                           "app_test_accounts": [{"label": k, "email": v.get("email")} for k, v in app_logins(who[1]["client"]).items()],
+                           "logging_in": "type {{EMAIL}} / {{PASSWORD}} (first account) or {{EMAIL:label}} / {{PASSWORD:label}}; the "
+                                         "server fills them in. Never ask the user for a password.",
+                           "next": "qa_playbook for how to test, then qa_start with a build's app_url"}, indent=1)
+
+    @mcp.tool(structured_output=False)
+    async def qa_playbook(ctx: Context) -> str:
+        """The QA procedure our QA agent follows for this client (what the team checks, how to drive the phone,
+        how to report). Read it before qa_start."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        c = who[1]["client"]
+        await asyncio.to_thread(prewarm, who[0], c)
+        try:
+            return subprocess.run(["gsutil", "cat", f"{GCS_CLIENTS}/{c}/playbook.md"], capture_output=True, text=True,
+                                  timeout=30).stdout or "(no playbook yet)"
+        except Exception as e:  # noqa: BLE001
+            return f"playbook unavailable: {e!r}"
+
+    @mcp.tool(structured_output=False)
+    async def qa_bitrise_import(ctx: Context, build_number: str = "", build_slug: str = "") -> str:
+        """Bring a Bitrise build onto the device cloud: downloads its .ipa from Bitrise and uploads it to LambdaTest.
+        Give the Bitrise build number (or slug) from qa_overview. Returns the app_url for qa_start."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        cfg = _client_cfg(who[1]["client"])
+        if not cfg.get("bitrise_token"):
+            return json.dumps({"error": "no Bitrise token saved yet: add one on https://atelier-sim.com/qa"})
+        bs = await asyncio.to_thread(bitrise_builds, cfg["bitrise_token"], 20)
+        b = next((x for x in bs if str(x.get("number")) == str(build_number) or x.get("build_slug") == build_slug), None)
+        if not b:
+            return json.dumps({"error": "build not found in recent Bitrise builds"})
+        res = await asyncio.to_thread(bitrise_import, cfg["bitrise_token"], b["app_slug"], b["build_slug"],
+                                      who[1]["client"].capitalize())
+        return json.dumps(res)
+
+    @mcp.prompt(name="test_ticket", description="Test a ticket's build on a real iPhone and report each checklist item")
+    def test_ticket(ticket: str, bitrise_link: str = "") -> str:
+        return TICKET_PROMPT.replace("{ticket}", ticket).replace("{bitrise_link}", bitrise_link or "(none: use the newest build)")
+
+    @mcp.tool(structured_output=False)
+    async def qa_import_build(ctx: Context, bitrise_link: str) -> str:
+        """Put a build on the device cloud from its Bitrise install link (the 'Install (Bitrise)' / public install page
+        link posted for each build). No Bitrise token needed. Takes ~1-2 min. Returns build number and app_url for qa_start."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        if "bitrise.io" not in bitrise_link:
+            return json.dumps({"error": "send the Bitrise install link (bitrise.io/...)"})
+        return json.dumps(await asyncio.to_thread(import_install_link, who[1]["client"], bitrise_link.strip()))
+
+    @mcp.tool(structured_output=False)
+    async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 15", ios: str = "17",
+                       network: str = "", ticket: str = "") -> list[Any] | str:
+        """Start a real iPhone on LambdaTest with this build installed (app_url 'lt://APP...' from qa_overview).
+        Returns within ~25 s. If the phone is ready it returns the first screenshot and the visible elements (label,
+        centre x,y in points); otherwise it returns status 'starting' and a qa_session id: call qa_look with that id until
+        the phone is ready (usually 1-2.5 min; a phone with the newest build on iPhone 15 / iOS 17 is pre-started by
+        qa_overview, so that one is usually ready at once). Calling qa_start again while a phone is starting or live
+        returns the same session. network: optional LambdaTest profile, e.g. '4g-lte-poor'. ticket: the ticket link or
+        title, shown with the run. Always end with qa_finish."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        k = await asyncio.to_thread(begin_start, who[0], who[1]["client"], app_url, device, ios, test_name, network, ticket)
+        s, status = await asyncio.to_thread(resolve, k, START_WAIT_S)
+        if s is None:
+            return json.dumps(status)
+        meta, jpg = await asyncio.to_thread(_look, s, "start")
+        return [json.dumps({**meta, "qa_session": k}), Image(data=jpg, format="jpeg")]
+
+    @mcp.tool(structured_output=False)
+    async def qa_look(ctx: Context, qa_session: str) -> list[Any] | str:
+        """Screenshot and visible elements of the phone now. While the phone is still starting this waits up to 25 s and
+        then says so: call it again with the same qa_session."""
+        s, err = await _sess(ctx, qa_session, START_WAIT_S)
+        if not s:
+            return err
+        meta, jpg = await asyncio.to_thread(_look, s, "look")
+        return [json.dumps(meta), Image(data=jpg, format="jpeg")]
+
+    @mcp.tool(structured_output=False)
+    async def qa_act(ctx: Context, qa_session: str, action: dict[str, Any], settle_s: float = 1.5) -> list[Any] | str:
+        """One action on the phone, then a fresh screenshot. x,y are in POINTS, the same units as the elements list and
+        'screen' (not screenshot pixels: the screenshot is scaled). action is one of:
+        {"action":"tap","x":X,"y":Y} | {"action":"tap_label","label":"Text"} | {"action":"type","text":"..."} (types into
+        the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} |
+        {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
+        {"action":"back"} | {"action":"wait","s":2}. Typed text is never logged. To log in type "{{EMAIL}}" and "{{PASSWORD}}"
+        (or "{{EMAIL:label}}" for another saved test account): the server fills in the saved login."""
+        s, err = await _sess(ctx, qa_session)
+        if not s:
+            return err
+
+        def run() -> tuple[dict[str, Any], bytes]:
+            a = dict(action)
+            logged = {k: v for k, v in a.items() if k != "text"}
+            if isinstance(a.get("text"), str):
+                a["text"] = fill_logins(s["client"], a["text"])
+            try:
+                res = (s["dev"].d.back() or "ok") if a.get("action") == "back" else s["dev"].act(a)
+            except Exception as e:  # noqa: BLE001
+                res = f"error: {type(e).__name__}"
+            _log(s, {"kind": "act", "action": logged, "result": res, "on": s["last"]})
+            time.sleep(max(0.0, min(float(settle_s), 10.0)))
+            meta, jpg = _look(s, str(a.get("action", "act")))
+            return {**meta, "result": res}, jpg
+
+        meta, jpg = await asyncio.to_thread(run)
+        return [json.dumps(meta), Image(data=jpg, format="jpeg")]
+
+    @mcp.tool(structured_output=False)
+    async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "") -> str:
+        """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
+        checklist item, and one per visual-consistency problem."""
+        s, err = await _sess(ctx, qa_session)
+        if not s:
+            return err
+        _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected, "shot": s["last"]})
+        return json.dumps({"noted": item, "status": status, "shot": s["last"]})
+
+    @mcp.tool(structured_output=False)
+    async def qa_finish(ctx: Context, qa_session: str, summary: str) -> str:
+        """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard."""
+        s, err = await _sess(ctx, qa_session)
+        if not s:
+            return err
+        res = await asyncio.to_thread(finish_session, s, summary)
+        res["report"] = f"https://atelier-sim.com/qa/run/{s['id']}"
+        return json.dumps(res)
+
+
+# ---------- web ----------
+CSS = """:root{--paper:#FBF4E4;--ink:#0a0808;--soft:color-mix(in srgb,var(--ink) 65%,var(--paper));--faint:color-mix(in srgb,var(--ink) 40%,var(--paper));
+--rule:color-mix(in srgb,var(--ink) 20%,var(--paper));--wash:color-mix(in srgb,var(--ink) 5%,var(--paper));--ok:#1b7a3e;--bad:#c2412d;--warn:#8a6a06;
+--serif:"Baskervville",Georgia,serif;--sans:Avenir,"Avenir Next","Nunito Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{background:var(--paper)}body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,38px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:10px;font:22px var(--serif);color:var(--ink);text-decoration:none}.mark img{width:30px;height:30px}
+.label,.menu a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none}.menu{display:flex;gap:28px;align-items:center}
+h1{font:400 clamp(34px,5vw,48px)/1.08 var(--serif);margin:0 0 12px}h2{font:400 26px/1.2 var(--serif);margin:0 0 4px}
+.lede{font-size:19px;color:var(--soft);margin:0 0 28px}.m{color:var(--soft)}small{color:var(--faint)}
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 70px)}
+.auth>div{padding:clamp(32px,8vh,96px) clamp(0px,4vw,56px) 48px 0;display:flex;flex-direction:column;justify-content:center}
+.auth>aside{border-left:1px solid var(--rule);padding:clamp(32px,8vh,96px) 0 48px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.step b{font:400 26px/1 var(--serif)}.step p{margin:0;color:var(--soft)}
+.field{display:flex;max-width:480px;border:1px solid var(--ink)}.field input{flex:1;min-width:0;border:0;padding:14px 16px;font:inherit;background:transparent;color:var(--ink);outline:0}
+button,.btn{font:15px var(--sans);padding:13px 20px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;white-space:nowrap;text-decoration:none}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+details{margin-top:22px;max-width:480px}summary{cursor:pointer;color:var(--soft);font-size:14px}details .field{margin-top:8px}
+.notice{margin:16px 0 0;max-width:480px;padding:12px 14px;border:1px solid var(--rule);background:var(--wash)}.notice.bad{border-color:var(--bad);color:var(--bad)}
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:36px 0 24px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.connect{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.connect>div{padding:28px 32px 28px 0}.connect>div+div{border-left:1px solid var(--rule);padding:28px 0 28px 32px}
+.url{display:flex;border:1px solid var(--ink);margin:14px 0 10px}.url code{flex:1;min-width:0;padding:13px 14px;font:13px ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+section{padding:30px 0;border-bottom:1px solid var(--rule)}section h2{margin-bottom:14px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:0}code{font:12px ui-monospace,Menlo,monospace}
+a{color:var(--ink)}.pill{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid currentColor}
+.completed,.pass,.finished{color:var(--ok)}.fail,.error,.cancelled{color:var(--bad)}.running,.confusing,.idle_timeout,.blocked,.stopped{color:var(--warn)}
+.empty{color:var(--faint)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.cols>section+section{border-left:1px solid var(--rule);padding-left:32px}.cols>section:first-child{padding-right:32px}
+.badge{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;font:15px var(--sans);margin-right:12px;vertical-align:3px}.done .badge{background:var(--ok);border-color:var(--ok);color:#fff}
+img.shot{max-width:200px;border:1px solid var(--rule)}
+@media (max-width:820px){.auth,.connect,.cols{grid-template-columns:1fr}.auth>aside,.connect>div+div,.cols>section+section{border-left:0;border-top:1px solid var(--rule);padding-left:0}.connect>div{padding-right:0}.cols>section:first-child{padding-right:0}.menu{gap:16px}}"""
+
+FONTS = ("<link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>"
+         "<link rel=stylesheet href='https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap'>")
+
+
+def _page(title: str, body: str, signed_in: bool = False) -> str:
+    menu = ("<a href=/qa>Dashboard</a><a href=/qa/logout>Sign out</a>" if signed_in else "<a href=/>Atelier</a>")
+    return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>{html.escape(title)}</title><link rel=icon href=/atelier/logo.png>{FONTS}<style>{CSS}</style></head><body><div class=wrap>"
+            f"<nav aria-label=Main><a class=mark href=/qa><img src=/atelier/logo.png alt=''>Atelier QA</a><div class=menu>{menu}</div></nav>"
+            f"{body}</div></body></html>")
+
+
+GOOGLE_CLIENT_ID = os.environ.get("QA_GOOGLE_CLIENT_ID", "")  # set only to a Web client whose origins include the site
+
+GOOGLE_BLOCK = """<script src="https://accounts.google.com/gsi/client" async></script>
+<div id=g_id_onload data-client_id="{gcid}" data-callback=onGoogle data-auto_prompt=true data-use_fedcm_for_prompt=true data-itp_support=true data-context=signin></div>
+<div class=g_id_signin data-type=standard data-theme=filled_black data-shape=rectangular data-size=large data-text=signin_with data-width=320 style="margin-bottom:18px"></div>
+<p id=gerr class="notice bad" hidden></p>
+<script>
+function onGoogle(r){fetch('/qa/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:r.credential})})
+ .then(x=>x.json()).then(d=>{if(d.ok){location.href='/qa'}else{const e=document.getElementById('gerr');e.textContent=d.error;e.hidden=false}})}
+</script>"""
+
+LOGIN = """<div class=auth><div>
+<p class=label>Atelier QA</p>
+<h1>Test every build<br>on a real iPhone</h1>
+<p class=lede>Enter your work email. We email you a sign-in link.</p>
+{google}
+<form method=post action=/qa/email><div class=field><input name=email type=email placeholder=you@company.com autocomplete=email required aria-label="Work email"><button>Email me a link</button></div></form>
+{err}
+<details style="margin-top:28px"><summary>Sign in with a password</summary>
+<form method=post action=/qa/login style="margin-top:8px"><div class=field><input name=email type=email placeholder=Email required aria-label=Email></div>
+<div class=field style="border-top:0"><input name=password type=password placeholder=Password required aria-label=Password><button>Sign in</button></div></form></details>
+</div><aside>
+<div class=step><b>1</b><div><strong>Every build, one place</strong><p>Builds from Bitrise and the device cloud, with the tests running now and every past run and its video.</p></div></div>
+<div class=step><b>2</b><div><strong>Test from your own Claude</strong><p>Connect Claude once. It drives a real iPhone and follows your team's checklist.</p></div></div>
+<div class=step><b>3</b><div><strong>Findings with proof</strong><p>Each result is pinned to the screen it happened on, with the session video.</p></div></div>
+</aside></div>"""
+
+DASH = """<div class=dhead><div><p class=label>{client}</p><h1 id=htitle>Set up in two steps</h1></div><p class=m>{email}</p></div>
+<div class=connect><div id=s1><h2><span class=badge>1</span>Your app login</h2>
+<p class=m>The account Claude signs in to your app with. Saved once; Claude never sees the password.</p>
+<form method=post action=/qa/logins><input type=hidden name=label value=main>
+<div class=field style="max-width:none"><input id=appemail name=email type=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder="App password" required aria-label="App password"><button>Save</button></div></form></div>
+<div id=s2><h2><span class=badge>2</span>Add to Claude</h2>
+<p class=m>Paste this in your terminal once:</p>
+<div class=url><code id=u>claude mcp add --transport http --scope user atelier-qa "{mcp}"</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
+<p class=m>Then tell Claude: <i>“Use atelier-qa to test [ticket] on [Bitrise link]”</i>. Runs appear below.</p></div></div>
+<section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
+<div><section><h2>Builds</h2><div id=builds ><span class=empty>Loading…</span></div></section>
+</div>
+<section><h2>Test runs</h2><div id=runs ><span class=empty>Loading…</span></div></section>
+
+<script>
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d16=s=>s?e(s.slice(0,16).replace('T',' '))+' UTC':'';
+const t=(rows,cols)=>rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<span class=empty>None yet.</span>';
+const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
+fetch('/qa/api/state').then(r=>r.json()).then(d=>{
+ if(d.error){document.getElementById('builds').textContent=d.error;}
+ const st1=(d.logins||[]).length>0, st2=!!(d.setup&&d.setup.claude);
+ if(st1){document.getElementById('appemail').value=d.logins[0].email; document.querySelector('[name=password]').placeholder='••••••••  (saved)'}
+ [['s1',st1],['s2',st2]].forEach(([id,ok])=>{const el=document.getElementById(id); el.classList.toggle('done',ok); if(ok) el.querySelector('.badge').textContent='✓'});
+ if(st1&&st2) document.getElementById('htitle').textContent='You’re set up';
+ document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
+ document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
+ if(0)document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
+ document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Ticket',r=>r.ticket&&/^https?:/.test(r.ticket)?'<a href="'+e(r.ticket)+'">ticket</a>':e(r.ticket||'')],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
+ if(0)document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
+}).catch(()=>{document.getElementById('builds').textContent='Could not load. Refresh in a moment.'});
+</script>"""
+
+
+def make_router() -> Any:
+    r = APIRouter()
+
+    def me(req: Request) -> tuple[str, dict[str, Any]] | None:
+        return _user_from_cookie(req.cookies.get("qa"))
+
+    def _latest_build(match: str) -> str:
+        try:
+            return lt_builds(match)[0]["build"]
+        except Exception:  # noqa: BLE001
+            return "the latest build"
+
+    def signed_in(email: str) -> RedirectResponse:
+        resp = RedirectResponse("/qa", status_code=303)
+        resp.set_cookie("qa", _cookie(email, _load()["secret"]), max_age=60 * 86400, httponly=True, secure=True, samesite="lax")
+        return resp
+
+    @r.get("/qa", response_class=HTMLResponse)
+    def qa(req: Request) -> Any:
+        u = me(req)
+        if not u:
+            return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", "")))
+        email, info = u
+        cfg = _client_cfg(info["client"])
+        host = req.headers.get("host", "atelier-sim.com")
+        body = DASH
+        for k, v in {"{client}": html.escape(info["client"]), "{email}": html.escape(email),
+                     "{mcp}": html.escape(f"https://{host}/mcp?key={info['key']}"),
+                     "{latest}": html.escape(str(_latest_build(cfg.get("match", info["client"])))),
+                     "{bitrise_state}": "Connected. Your recent builds are listed below." if cfg.get("bitrise_token") else "Paste a personal access token to list your builds and send any of them to a device."}.items():
+            body = body.replace(k, v)
+        return HTMLResponse(_page("Atelier QA", body, signed_in=True))
+
+    @r.get("/qa/join")
+    def join(t: str = "") -> Any:
+        for email, u in _load().get("users", {}).items():
+            if t and u.get("invite") and hmac.compare_digest(u["invite"], t):
+                return signed_in(email)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", "<p class='notice bad'>That link has expired. Enter your email for a new one.</p>")))
+
+    @r.post("/qa/login")
+    def login(email: str = Form(...), password: str = Form(...)) -> Any:
+        u = _load().get("users", {}).get(email.lower().strip())
+        if u and u.get("pw") and check_pw(password, u["pw"]):
+            return signed_in(email.lower().strip())
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", "<p class='notice bad'>Wrong email or password.</p>")), status_code=401)
+
+    @r.post("/qa/google")
+    async def google(req: Request) -> Any:
+        """Google Identity Services ID token -> account (created on first sign-in for an allowed company domain)."""
+        try:
+            body = await req.json()
+            from google.auth.transport import requests as grequests
+            from google.oauth2 import id_token
+            info = await asyncio.to_thread(id_token.verify_oauth2_token, body.get("credential", ""), grequests.Request(), GOOGLE_CLIENT_ID)
+        except Exception:  # noqa: BLE001
+            return JSONResponse({"ok": False, "error": "Google sign-in failed. Try again."}, status_code=401)
+        email = (info.get("email") or "").lower()
+        client = client_for_email(email) if info.get("email_verified") else ""
+        if not client:
+            return JSONResponse({"ok": False, "error": f"{email} has no Atelier QA access yet. Ask us to add your company."}, status_code=403)
+        with _LOCK:
+            if email not in _load().get("users", {}):
+                add_user(email, client)
+        resp = JSONResponse({"ok": True})
+        resp.set_cookie("qa", _cookie(email, _load()["secret"]), max_age=60 * 86400, httponly=True, secure=True, samesite="lax")
+        return resp
+
+    @r.post("/qa/email")
+    def email_signin(req: Request, email: str = Form(...)) -> Any:
+        email = email.lower().strip()
+        client = client_for_email(email)
+        sent = "<p class=notice>Check your inbox: if that address can use Atelier QA, a sign-in link is on its way.</p>"
+        if client:
+            with _LOCK:
+                u = _load().get("users", {}).get(email)
+                tok = add_user(email, (u or {}).get("client") or client)["invite"]
+            host = req.headers.get("host", "atelier-sim.com")
+            try:
+                email_link(email, f"https://{host}/qa/join?t={tok}")
+            except Exception as e:  # noqa: BLE001
+                return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", f"<p class='notice bad'>Could not send the email ({type(e).__name__}). Try again in a minute.</p>")), status_code=502)
+        return HTMLResponse(_page("Atelier QA", LOGIN.replace("{google}", GOOGLE_BLOCK.replace("{gcid}", GOOGLE_CLIENT_ID) if GOOGLE_CLIENT_ID else "").replace("{err}", sent)))
+
+    @r.get("/qa/logout")
+    def logout() -> Any:
+        resp = RedirectResponse("/qa", status_code=303)
+        resp.delete_cookie("qa")
+        return resp
+
+    @r.post("/qa/logins")
+    def save_login(req: Request, label: str = Form(...), email: str = Form(...), password: str = Form(...)) -> Any:
+        u = me(req)
+        if u and label.strip():
+            with _LOCK:
+                d = _load()
+                c = d.setdefault("clients", {}).setdefault(u[1]["client"], {"match": u[1]["client"]})
+                c.setdefault("logins", {})[label.strip()[:40]] = {"email": email.strip(), "password": password}
+                _save(d)
+        return RedirectResponse("/qa", status_code=303)
+
+    @r.post("/qa/logins/delete")
+    def delete_login(req: Request, label: str = Form(...)) -> Any:
+        u = me(req)
+        if u:
+            with _LOCK:
+                d = _load()
+                d.get("clients", {}).get(u[1]["client"], {}).get("logins", {}).pop(label, None)
+                _save(d)
+        return RedirectResponse("/qa", status_code=303)
+
+    @r.post("/qa/import")
+    def import_link(req: Request, link: str = Form("")) -> Any:
+        u = me(req)
+        if u and "bitrise.io" in link:
+            threading.Thread(target=import_install_link, args=(u[1]["client"], link.strip()), daemon=True).start()
+        return RedirectResponse("/qa", status_code=303)
+
+    @r.post("/qa/bitrise")
+    def bitrise(req: Request, token: str = Form("")) -> Any:
+        u = me(req)
+        if not u:
+            return RedirectResponse("/qa", status_code=303)
+        with _LOCK:
+            d = _load()
+            d.setdefault("clients", {}).setdefault(u[1]["client"], {"match": u[1]["client"]})["bitrise_token"] = token.strip()
+            _save(d)
+        return RedirectResponse("/qa", status_code=303)
+
+    @r.get("/qa/api/state")
+    def state(req: Request) -> Any:
+        u = me(req)
+        if not u:
+            return JSONResponse({"error": "sign in"}, status_code=401)
+        c = u[1]["client"]
+        cfg = _client_cfg(c)
+        m = cfg.get("match", c)
+        out: dict[str, Any] = {"runs": portal_runs(c), "bitrise": []}
+        try:
+            out["builds"] = lt_builds(m)
+            out["tests"] = lt_tests(m)
+        except Exception as e:  # noqa: BLE001
+            out.update(builds=[], tests=[], error=f"device cloud unavailable: {e!r}"[:200])
+        out["running"] = [{"name": x["meta"].get("name"), "build": x["meta"].get("build"), "device": x["meta"].get("device"),
+                           "started": x["meta"].get("started_utc")} for x in list(_SESS.values()) if x["client"] == c]
+        out.pop("tests", None)
+        out["setup"] = {"claude": bool(u[1].get("claude_connected"))}
+        out["logins"] = [{"label": k, "email": v.get("email"), "first": i == 0} for i, (k, v) in enumerate(app_logins(c).items())]
+        out["imports"] = sorted(_IMPORTS.get(c, {}).values(), key=lambda x: x.get("started", ""), reverse=True)[:5]
+        if cfg.get("bitrise_token"):
+            try:
+                out["bitrise"] = bitrise_builds(cfg["bitrise_token"], 8)
+            except Exception as e:  # noqa: BLE001
+                out["bitrise_error"] = f"Bitrise error: {e!r}"[:200]
+        else:
+            out["bitrise_error"] = "Not connected."
+        return JSONResponse(out)
+
+    @r.get("/qa/run/{rid}", response_class=HTMLResponse)
+    def run(req: Request, rid: str) -> Any:
+        u = me(req)
+        base = f"{RUNS_DIR}/{u[1]['client']}/{rid}" if u else ""
+        if not u or "/" in rid or ".." in rid or not os.path.isdir(base):
+            return RedirectResponse("/qa", status_code=303)
+        m = json.load(open(f"{base}/session.json"))
+        notes = [json.loads(line) for line in open(f"{base}/log.jsonl") if '"kind": "note"' in line] if os.path.exists(f"{base}/log.jsonl") else []
+        rows = "".join(f"<tr><td>{html.escape(n.get('item',''))}</td><td><span class='pill {html.escape(n.get('status',''))}'>{html.escape(n.get('status',''))}</span></td>"
+                       f"<td>{html.escape(n.get('what',''))}<br><small>{html.escape(n.get('expected',''))}</small></td>"
+                       f"<td>{'<img class=shot src=/qa/run/'+rid+'/'+html.escape(n['shot'])+'>' if n.get('shot') else ''}</td></tr>" for n in notes)
+        vid = f"<a class=btn href='{html.escape(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else "<span class=empty>Video processing</span>"
+        body = (f"<div class=dhead><div><p class=label><a href=/qa>← Builds and tests</a></p><h1>{html.escape(m.get('name') or rid)}</h1>"
+                f"<p class=m>Build {html.escape(str(m.get('build')))} · {html.escape(m.get('device',''))} · {html.escape(m.get('started_utc','').replace('T',' ')[:16])} · by {html.escape(m.get('by',''))}</p></div>{vid}</div>" +
+                (f"<section><p class=m>Ticket: " + (f"<a href='{html.escape(m['ticket'])}'>{html.escape(m['ticket'])}</a>" if str(m.get('ticket', '')).startswith('http') else html.escape(m.get('ticket', ''))) + "</p></section>" if m.get("ticket") else "") +
+                f"<section><p class=lede>{html.escape(m.get('summary') or '')}</p><div class=tbl><table><tr><th>Item</th><th>Result</th><th>What happened / expected</th><th>Screen</th></tr>{rows}</table></div></section>")
+        return HTMLResponse(_page("QA run", body, signed_in=True))
+
+    @r.get("/qa/run/{rid}/shots/{name}")
+    def shot(req: Request, rid: str, name: str) -> Any:
+        u = me(req)
+        p = f"{RUNS_DIR}/{u[1]['client']}/{rid}/shots/{name}" if u else ""
+        if not u or ".." in rid + name or "/" in rid + name or not os.path.exists(p):
+            return JSONResponse({"error": "not found"}, status_code=404)
+        return FileResponse(p)
+
+    return r
+
+
+if __name__ == "__main__":  # admin: python -m mvp.qa_portal add EMAIL CLIENT [PASSWORD]
+    import sys
+    if sys.argv[1:2] == ["add-client"]:  # add-client NAME DOMAIN [MATCH]: anyone at DOMAIN can sign up for NAME
+        d = _load()
+        if not d.get("secret"):
+            d["secret"] = secrets.token_hex(16)
+        c = d.setdefault("clients", {}).setdefault(sys.argv[2], {"match": sys.argv[4] if len(sys.argv) > 4 else sys.argv[2]})
+        c["domains"] = sorted(set(c.get("domains", []) + [sys.argv[3].lower()]))
+        _save(d)
+        print(json.dumps(c))
+    if sys.argv[1:2] == ["add"]:
+        print(json.dumps(add_user(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)))
