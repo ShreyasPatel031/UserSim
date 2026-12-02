@@ -1029,9 +1029,10 @@ DASH = """<div class=dhead><div><p class=label>{client}</p><h1 id=htitle>Set up 
 <form method=post action=/qa/logins><input type=hidden name=label value=main>
 <div class=field style="max-width:none"><input id=appemail name=email type=email placeholder="App login email" required aria-label="App login email" style="border-right:1px solid var(--rule)"><input name=password type=password placeholder="App password" required aria-label="App password"><button>Save</button></div></form></div>
 <div id=s2><h2><span class=badge>2</span>Add to Claude</h2>
-<p class=m>Paste this in your terminal once:</p>
-<div class=url><code id=u>claude mcp add --transport http --scope user atelier-qa "{mcp}"</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>
-<p class=m>Then tell Claude: <i>“Use atelier-qa to test [ticket] on [Bitrise link]”</i>. Runs appear below.</p></div></div>
+<p class=m><strong>Claude on the web (cloud sessions):</strong> paste this into your cloud environment's <i>Setup script</i> (environment menu → Edit). Every new session then starts with the tools.</p>
+<div class=url><code id=u2>claude mcp add --transport http --scope user atelier-qa "{mcp_url}"</code><button onclick="navigator.clipboard.writeText(document.getElementById('u2').textContent);this.textContent='Copied'">Copy</button></div>
+<p class=m><strong>Claude Code on your computer:</strong> run the same line once in your terminal.</p>
+<p class=m>Then tell Claude: <i>“Use atelier-qa to test [ticket] on [Bitrise link]”</i>. Runs appear below. The line contains your key: keep it private.</p></div></div>
 <section><h2>Running now</h2><div id=running ><span class=empty>Loading…</span></div></section>
 <div><section><h2>Builds</h2><div id=builds ><span class=empty>Loading…</span></div></section>
 </div>
@@ -1171,6 +1172,7 @@ def make_router() -> Any:
         body = DASH
         for k, v in {"{client}": html.escape(info["client"]), "{email}": html.escape(email),
                      "{mcp}": html.escape(f"https://{host}/mcp?key={info['key']}"),
+                     "{mcp_url}": html.escape(f"https://{host}/mcp?key={info['key']}"),
                      "{latest}": html.escape(str(_latest_build(cfg.get("match", info["client"])))),
                      "{bitrise_state}": "Connected. Your recent builds are listed below." if cfg.get("bitrise_token") else "Paste a personal access token to list your builds and send any of them to a device."}.items():
             body = body.replace(k, v)
