@@ -985,6 +985,92 @@ fetch('/qa/api/state').then(r=>r.json()).then(d=>{
 </script>"""
 
 
+CLI = r'''#!/usr/bin/env python3
+"""Atelier QA from any agent, no MCP setup: the same qa_* tools as the connector, called over HTTPS.
+    python3 qa.py login EMAIL PASSWORD          # once; saves the key to ~/.atelier_qa
+    python3 qa.py playbook                      # = qa_playbook
+    python3 qa.py TOOL '{"arg": "value"}'       # any qa_* tool, e.g. qa_start, qa_look, qa_act, qa_note, qa_finish
+Screenshots are saved as files (path printed): open them to see the phone. Standard library only."""
+import base64, json, os, sys, time, urllib.request
+BASE = os.environ.get("ATELIER_QA_URL", "https://atelier-sim.com")
+CFG = os.path.expanduser("~/.atelier_qa")
+SHOTS = os.path.expanduser("~/atelier_qa_shots")
+def _post(url, body, headers=None, timeout=120):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"content-type": "application/json",
+                                 "accept": "application/json, text/event-stream", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode(), r.headers
+def _rpc(key, method, params=None):
+    st = json.load(open(CFG)) if os.path.exists(CFG) else {}
+    h = {"mcp-session-id": st["sid"]} if st.get("sid") else {}
+    body = {"jsonrpc": "2.0", "id": int(time.time() * 1000), "method": method, **({"params": params} if params is not None else {})}
+    url = f"{BASE}/mcp?key={key}"
+    try:
+        text, hdr = _post(url, body, h, timeout=600)
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 404) and h:  # session expired: start a new one
+            st.pop("sid", None); st.pop("init", None); json.dump(st, open(CFG, "w")); _session(key); return _rpc(key, method, params)
+        raise
+    msgs = [json.loads(l[5:]) for l in text.splitlines() if l.startswith("data:") and l[5:].strip()] or ([json.loads(text)] if text.strip() else [])
+    return msgs[-1] if msgs else {}
+def _session(key):
+    st = json.load(open(CFG))
+    if st.get("init"):
+        return
+    text, hdr = _post(f"{BASE}/mcp?key={key}", {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "atelier-qa-cli", "version": "1"}}})
+    st["sid"] = hdr.get("mcp-session-id") or ""; st["init"] = True; json.dump(st, open(CFG, "w"))
+    _post(f"{BASE}/mcp?key={key}", {"jsonrpc": "2.0", "method": "notifications/initialized"},
+          {"mcp-session-id": st["sid"]} if st["sid"] else {})
+def main():
+    a = sys.argv[1:]
+    if not a:
+        print(__doc__); return
+    if a[0] == "login":
+        text, _ = _post(f"{BASE}/qa/api/login", {"email": a[1], "password": a[2]})
+        d = json.loads(text); json.dump({"key": d["key"]}, open(CFG, "w")); os.chmod(CFG, 0o600)
+        print(f"signed in ({d.get('client')}). Next: python3 qa.py playbook"); return
+    key = json.load(open(CFG))["key"]
+    _session(key)
+    tool = a[0] if a[0].startswith("qa_") else "qa_" + a[0]
+    args = json.loads(a[1]) if len(a) > 1 else {}
+    r = _rpc(key, "tools/call", {"name": tool, "arguments": args})
+    if "error" in r:
+        print(json.dumps(r["error"])); return
+    os.makedirs(SHOTS, exist_ok=True)
+    for c in r.get("result", {}).get("content", []):
+        if c.get("type") == "text":
+            print(c["text"])
+        elif c.get("type") == "image":
+            p = os.path.join(SHOTS, f"{time.strftime('%H%M%S')}_{tool}.jpg"); open(p, "wb").write(base64.b64decode(c["data"]))
+            print(f"[screenshot saved: {p} - open it to see the phone]")
+if __name__ == "__main__":
+    main()
+'''
+
+ADMIN = """<div class=dhead><div><p class=label>Admin</p><h1>Everything running</h1></div><p class=m id=asof></p></div>
+<section><h2>Phones starting or live on Atelier</h2><div id=live><span class=empty>Loading…</span></div></section>
+<section><h2>Every device-cloud session</h2><p class=m>Client portal runs and our own agents' runs on the shared LambdaTest account (one phone at a time).</p><div id=devs><span class=empty>Loading…</span></div></section>
+<div id=clients></div>
+<section><h2>Tool calls today</h2><p class=m>Every qa_* call by any agent: who, what, how long, what came back (typed text never logged).</p><div id=trace><span class=empty>Loading…</span></div></section>
+<script>
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d16=s=>s?e(String(s).slice(0,16).replace('T',' '))+' UTC':'';
+const t=(rows,cols)=>rows&&rows.length?'<div class=tbl><table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<span class=empty>None.</span>';
+const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
+function load(){fetch('/qa/api/admin').then(r=>r.json()).then(d=>{
+ document.getElementById('asof').textContent='Updated '+new Date().toISOString().slice(11,19)+' UTC · refreshes every 30 s';
+ document.getElementById('live').innerHTML=t([...(d.starting||[]).map(x=>({...x,name:'starting… '+x.since_s+' s'})),...(d.live||[])],[['Client',r=>e(r.client)],['By',r=>e(r.by)],['Run',r=>e(r.name)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
+ document.getElementById('devs').innerHTML=(d.error?'<p class="notice bad">'+e(d.error)+'</p>':'')+t(d.device_sessions,[['Started',r=>d16(r.created)],['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Who',r=>e(r.who)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['s',r=>e(r.seconds)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
+ document.getElementById('clients').innerHTML=Object.entries(d.clients||{}).map(([c,x])=>'<section><h2>'+e(c)+'</h2><p class=m>Users: '+x.users.map(u=>e(u.email)+(u.connected?' ✓':'')).join(', ')+' · app login '+(x.login_saved?'saved':'missing')+' · Bitrise '+(x.bitrise?'connected':'link import')+'</p>'+
+  t(x.builds,[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)]])+'<h3 style="margin-top:18px;font-weight:400">Runs</h3>'+
+  t(x.runs,[['Run',r=>e(r.name||r.id)],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(y=>y[1]+' '+y[0]).join(' · '))],['Started',r=>d16(r.started_utc)],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'']])+'</section>').join('');
+ document.getElementById('trace').innerHTML=t(d.trace,[['Time',r=>e((r.t||'').slice(11,19))],['By',r=>e(r.by)],['Tool',r=>'<code>'+e(r.tool)+'</code>'],['ms',r=>e(r.ms)],['Args',r=>'<code>'+e(JSON.stringify(r.args).slice(0,90))+'</code>'],['Result',r=>e((r.error||r.result||'').slice(0,110))]]);
+}).catch(()=>{document.getElementById('asof').textContent='Could not load; retrying'})}
+load(); setInterval(load,30000);
+</script>"""
+
+
 def make_router() -> Any:
     r = APIRouter()
 
@@ -1144,6 +1230,70 @@ def make_router() -> Any:
                 out["bitrise_error"] = f"Bitrise error: {e!r}"[:200]
         else:
             out["bitrise_error"] = "Not connected."
+        return JSONResponse(out)
+
+    def is_admin(u: tuple[str, dict[str, Any]] | None) -> bool:
+        return bool(u) and u[0] in _load().get("admins", [])
+
+    @r.post("/qa/api/login")
+    async def api_login(req: Request) -> Any:
+        """Email + password -> the account's key, for agents using the command-line helper (/qa/cli.py)."""
+        try:
+            body = await req.json()
+        except Exception:  # noqa: BLE001
+            body = {}
+        email = str(body.get("email", "")).lower().strip()
+        u = _load().get("users", {}).get(email)
+        if not u or not u.get("pw") or not check_pw(str(body.get("password", "")), u["pw"]):
+            return JSONResponse({"error": "wrong email or password"}, status_code=401)
+        return JSONResponse({"key": u["key"], "client": u.get("client")})
+
+    @r.get("/qa/cli.py")
+    def cli() -> Any:
+        from fastapi.responses import PlainTextResponse
+        return PlainTextResponse(CLI)
+
+    @r.get("/qa/admin", response_class=HTMLResponse)
+    def admin(req: Request) -> Any:
+        u = me(req)
+        if not is_admin(u):
+            return RedirectResponse("/qa", status_code=303)
+        return HTMLResponse(_page("Atelier QA admin", ADMIN, signed_in=True))
+
+    @r.get("/qa/api/admin")
+    def admin_state(req: Request) -> Any:
+        u = me(req)
+        if not is_admin(u):
+            return JSONResponse({"error": "admins only"}, status_code=403)
+        d = _load()
+        out: dict[str, Any] = {"clients": {}, "live": [], "starting": [], "trace": []}
+        try:  # every phone on the device-cloud account: client portal runs and our own agents' runs alike
+            r_ = requests.get(LT_SESSIONS, params={"limit": 60}, auth=_lt_auth(), timeout=30)
+            out["device_sessions"] = [{"name": x.get("name"), "build": x.get("build_name"), "status": x.get("status_ind"),
+                                       "device": f"{x.get('device')} iOS {x.get('version')}", "created": x.get("create_timestamp"),
+                                       "seconds": x.get("duration"), "video": x.get("video_url"),
+                                       "who": "client portal" if "portal" in (x.get("build_name") or "") else "internal agent"}
+                                      for x in r_.json().get("data") or []]
+        except Exception as e:  # noqa: BLE001
+            out["device_sessions"] = []
+            out["error"] = f"device cloud: {e!r}"[:160]
+        for c, cfg in d.get("clients", {}).items():
+            if c.startswith("_"):
+                continue
+            users = [{"email": e, "connected": bool(x.get("claude_connected"))} for e, x in d.get("users", {}).items() if x.get("client") == c]
+            try:
+                builds = lt_builds(cfg.get("match", c))[:6]
+            except Exception:  # noqa: BLE001
+                builds = []
+            out["clients"][c] = {"users": users, "builds": builds, "runs": portal_runs(c)[:40],
+                                 "login_saved": bool(cfg.get("logins")), "bitrise": bool(cfg.get("bitrise_token"))}
+        out["live"] = [{"client": x["client"], "by": x.get("email"), "name": x["meta"].get("name"), "device": x["meta"].get("device"),
+                        "started": x["meta"].get("started_utc")} for x in list(_SESS.values())]
+        out["starting"] = [{"client": st["client"], "by": st["email"], "device": st["device"],
+                            "since_s": round(time.time() - st["t0"])} for st in list(_STARTING.values()) if not st.get("done")]
+        tf = f"{RUNS_DIR}/_trace/{time.strftime('%Y-%m-%d', time.gmtime())}.jsonl"
+        if os.path.exists(tf):
+            out["trace"] = [json.loads(line) for line in open(tf).readlines()[-80:]][::-1]
         return JSONResponse(out)
 
     @r.get("/qa/run/{rid}", response_class=HTMLResponse)
