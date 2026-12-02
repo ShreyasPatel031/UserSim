@@ -546,11 +546,78 @@ def finish_session(s: dict[str, Any], summary: str) -> dict[str, Any]:
     for n in notes:
         counts[n.get("status", "?")] = counts.get(n.get("status", "?"), 0) + 1
     s["meta"].update(status="finished", seconds=round(time.time() - s["t0"]), video_url=info.get("video_url"),
-                     summary=summary, counts=counts)
+                     summary=summary, counts=counts, share=s["meta"].get("share") or secrets.token_urlsafe(16))
     json.dump(s["meta"], open(f"{s['out']}/session.json", "w"), indent=1)
     _SESS.pop(s["id"], None)
     _sync_run(s["client"], s["id"])
     return {**s["meta"], "notes": len(notes)}
+
+
+def _step_text(a: dict[str, Any]) -> str:
+    k = a.get("action", "")
+    if k == "tap_label":
+        return f'Tap "{a.get("label", "")}"'
+    if k == "tap":
+        return f"Tap at ({a.get('x')}, {a.get('y')})"
+    if k == "type":
+        return "Type into the field"
+    if k in ("swipe", "scroll"):
+        return f"Swipe {a.get('direction', 'up')}"
+    if k == "relaunch":
+        return f"Relaunch the app in {a.get('language', '')} / {a.get('region', '')}" if a.get("language") else "Relaunch the app"
+    if k == "open_app":
+        return "Open the app"
+    if k == "multi_tap":
+        return f"Tap {a.get('n', 3)} times" + (" and hold" if a.get("hold") else "")
+    if k == "long_press":
+        return "Long-press"
+    if k == "back":
+        return "Go back"
+    if k == "wait":
+        return f"Wait {a.get('s', '')} s"
+    return k or "?"
+
+
+def run_outputs(client: str, rid: str) -> dict[str, Any]:
+    """The common output of every test: a flow (screens in order, the action between them, findings on their screen) and
+    one Linear-ready ticket per fail / confusing note, with steps to reproduce, expected, actual, screenshot and video."""
+    base = f"{RUNS_DIR}/{client}/{rid}"
+    meta = json.load(open(f"{base}/session.json"))
+    recs = [json.loads(line) for line in open(f"{base}/log.jsonl")] if os.path.exists(f"{base}/log.jsonl") else []
+    share = meta.get("share", "")
+    public = f"https://atelier-sim.com/qa/s/{share}" if share else ""
+    img = (lambda shot: f"{public}/{shot}" if public and shot else "")
+    flow: list[dict[str, Any]] = []
+    pending = ""
+    steps_since: list[str] = []
+    tickets = []
+    for r in recs:
+        if r.get("kind") == "act":
+            pending = _step_text(r.get("action") or {})
+            steps_since.append(pending)
+        elif r.get("kind") == "look":
+            if not flow or flow[-1]["shot"] != r.get("shot"):
+                flow.append({"shot": r.get("shot"), "via": pending, "notes": []})
+            pending = ""
+        elif r.get("kind") == "note":
+            n = {"item": r.get("item", ""), "status": r.get("status", ""), "what": r.get("what", ""), "expected": r.get("expected", "")}
+            if flow:
+                flow[-1]["notes"].append(n)
+            if n["status"] in ("fail", "confusing"):
+                steps = ["Open the app (build " + str(meta.get("build", "")) + ")"] + [x for x in steps_since if x != "Type into the field"][-8:]
+                t = {"title": f"{n['item']}: {n['what'][:80]}".strip(": "), "severity": "bug" if n["status"] == "fail" else "ux",
+                     "build": meta.get("build"), "device": meta.get("device"), "ticket": meta.get("ticket", ""), "steps": steps,
+                     "expected": n["expected"], "actual": n["what"], "screenshot": img(r.get("shot")),
+                     "video": meta.get("video_url") or "", "report": public}
+                t["markdown"] = (f"### {t['title']}\n\n**Type:** {t['severity']} · **Build:** {t['build']} · **Device:** {t['device']}"
+                                 + (f" · **Ticket:** {t['ticket']}" if t["ticket"] else "") + "\n\n**Steps to reproduce**\n"
+                                 + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(steps))
+                                 + f"\n\n**Expected:** {t['expected'] or '(see ticket)'}\n\n**Actual:** {t['actual']}\n\n"
+                                 + (f"![screenshot]({t['screenshot']})\n\n" if t["screenshot"] else "")
+                                 + (f"Video: {t['video']}\n\n" if t["video"] else "") + (f"Full run: {public}\n" if public else ""))
+                tickets.append(t)
+            steps_since = []
+    return {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public}
 
 
 # ---------- MCP tools ----------
@@ -874,8 +941,13 @@ def register_tools(mcp: Any) -> None:
         for lesson in (lessons or [])[:10]:
             await asyncio.to_thread(add_lesson, s["client"], s.get("email", ""), lesson)
         res = await asyncio.to_thread(finish_session, s, summary)
-        res["report"] = f"https://atelier-sim.com/qa/run/{s['id']}"
-        return json.dumps(res)
+        out = await asyncio.to_thread(run_outputs, s["client"], s["id"])
+        return json.dumps({"run": s["id"], "status": res.get("status"), "counts": res.get("counts"),
+                           "flow_map": out["share_url"], "video": res.get("video_url"),
+                           "tickets": [{k: t[k] for k in ("title", "severity", "markdown")} for t in out["tickets"]],
+                           "how_to_use": "Give the user the flow_map link (opens without signing in: screens in order, actions, "
+                                         "findings pinned, every ticket). Each ticket's markdown is ready to paste or to file in "
+                                         "Linear as is (title = ticket title, description = markdown)."})
 
 
 # ---------- web ----------
@@ -1303,16 +1375,75 @@ def make_router() -> Any:
         if not u or "/" in rid or ".." in rid or not os.path.isdir(base):
             return RedirectResponse("/qa", status_code=303)
         m = json.load(open(f"{base}/session.json"))
+        if not m.get("share") and m.get("status") != "running":  # runs finished before share links existed
+            m["share"] = secrets.token_urlsafe(16)
+            json.dump(m, open(f"{base}/session.json", "w"), indent=1)
         notes = [json.loads(line) for line in open(f"{base}/log.jsonl") if '"kind": "note"' in line] if os.path.exists(f"{base}/log.jsonl") else []
         rows = "".join(f"<tr><td>{html.escape(n.get('item',''))}</td><td><span class='pill {html.escape(n.get('status',''))}'>{html.escape(n.get('status',''))}</span></td>"
                        f"<td>{html.escape(n.get('what',''))}<br><small>{html.escape(n.get('expected',''))}</small></td>"
                        f"<td>{'<img class=shot src=/qa/run/'+rid+'/'+html.escape(n['shot'])+'>' if n.get('shot') else ''}</td></tr>" for n in notes)
-        vid = f"<a class=btn href='{html.escape(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else "<span class=empty>Video processing</span>"
+        vid = (f"<a class=btn href='/qa/s/{html.escape(m['share'])}'>Flow map and tickets</a> " if m.get("share") else "") + (
+            f"<a class=btn href='{html.escape(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else "<span class=empty>Video processing</span>")
         body = (f"<div class=dhead><div><p class=label><a href=/qa>← Builds and tests</a></p><h1>{html.escape(m.get('name') or rid)}</h1>"
                 f"<p class=m>Build {html.escape(str(m.get('build')))} · {html.escape(m.get('device',''))} · {html.escape(m.get('started_utc','').replace('T',' ')[:16])} · by {html.escape(m.get('by',''))}</p></div>{vid}</div>" +
                 (f"<section><p class=m>Ticket: " + (f"<a href='{html.escape(m['ticket'])}'>{html.escape(m['ticket'])}</a>" if str(m.get('ticket', '')).startswith('http') else html.escape(m.get('ticket', ''))) + "</p></section>" if m.get("ticket") else "") +
                 f"<section><p class=lede>{html.escape(m.get('summary') or '')}</p><div class=tbl><table><tr><th>Item</th><th>Result</th><th>What happened / expected</th><th>Screen</th></tr>{rows}</table></div></section>")
         return HTMLResponse(_page("QA run", body, signed_in=True))
+
+    def _by_share(token: str) -> tuple[str, str] | None:
+        if not token or "/" in token or ".." in token:
+            return None
+        for c in (os.listdir(RUNS_DIR) if os.path.isdir(RUNS_DIR) else []):
+            if c.startswith("_") or not os.path.isdir(f"{RUNS_DIR}/{c}"):
+                continue
+            for rid in os.listdir(f"{RUNS_DIR}/{c}"):
+                try:
+                    m = json.load(open(f"{RUNS_DIR}/{c}/{rid}/session.json"))
+                except Exception:  # noqa: BLE001
+                    continue
+                if m.get("share") and hmac.compare_digest(m["share"], token):
+                    return c, rid
+        return None
+
+    @r.get("/qa/s/{token}", response_class=HTMLResponse)
+    def flow_page(token: str) -> Any:
+        """The run's user flow map and its ticket handoffs; opens without signing in (the link is the access)."""
+        hit = _by_share(token)
+        if not hit:
+            return HTMLResponse(_page("Not found", "<section><h1>This link is not valid.</h1></section>"), status_code=404)
+        o = run_outputs(*hit)
+        m = o["meta"]
+        esc = html.escape
+        cards = []
+        for i, f in enumerate(o["flow"]):
+            badges = "".join(f"<p><span class='pill {esc(n['status'])}'>{esc(n['status'])}</span> <strong>{esc(n['item'])}</strong>"
+                             f"<br><small>{esc(n['what'])}</small></p>" for n in f["notes"])
+            via = f"<p class=via>→ {esc(f['via'])}</p>" if f["via"] else ""
+            cards.append(f"<div class=node>{via}<img class=shot src='/qa/s/{token}/{esc(f['shot'])}' alt='screen {i + 1}' loading=lazy>"
+                         f"<p class=m>Screen {i + 1}</p>{badges}</div>")
+        tix = "".join(f"<div class=ticket><h3>{esc(t['title'])}</h3><pre id=t{i}>{esc(t['markdown'])}</pre>"
+                      f"<button onclick=\"navigator.clipboard.writeText(document.getElementById('t{i}').textContent);this.textContent='Copied'\">Copy ticket</button></div>"
+                      for i, t in enumerate(o["tickets"])) or "<p class=empty>No failures in this run.</p>"
+        vid = f"<a class=btn href='{esc(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else ""
+        counts = " · ".join(f"{v} {k}" for k, v in (m.get("counts") or {}).items())
+        body = (f"<style>.flow{{display:flex;gap:18px;overflow-x:auto;padding:8px 0 18px}}.node{{flex:0 0 220px}}.node img{{max-width:220px}}"
+                f".via{{font-size:13px;color:var(--soft);margin:0 0 6px}}.ticket{{border:1px solid var(--rule);padding:16px;margin:12px 0}}"
+                f".ticket pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--wash);padding:12px}}</style>"
+                f"<div class=dhead><div><p class=label>User flow map</p><h1>{esc(m.get('name') or '')}</h1>"
+                f"<p class=m>Build {esc(str(m.get('build')))} · {esc(m.get('device', ''))} · {esc(str(m.get('started_utc', '')).replace('T', ' ')[:16])} UTC"
+                f"{' · ' + esc(counts) if counts else ''}</p></div>{vid}</div>"
+                f"<section><p class=lede>{esc(m.get('summary') or '')}</p><h2>Flow</h2><p class=m>Every screen the test reached, in order; "
+                f"the arrow is the action that led there; findings sit on the screen where they happened.</p><div class=flow>{''.join(cards)}</div></section>"
+                f"<section><h2>Tickets ({len(o['tickets'])})</h2><p class=m>One per failure or confusing finding, ready to paste or file in Linear.</p>{tix}</section>")
+        return HTMLResponse(_page("User flow map", body))
+
+    @r.get("/qa/s/{token}/shots/{name}")
+    def flow_shot(token: str, name: str) -> Any:
+        hit = _by_share(token)
+        p_ = f"{RUNS_DIR}/{hit[0]}/{hit[1]}/shots/{name}" if hit else ""
+        if not hit or "/" in name or ".." in name or not os.path.exists(p_):
+            return JSONResponse({"error": "not found"}, status_code=404)
+        return FileResponse(p_)
 
     @r.get("/qa/run/{rid}/shots/{name}")
     def shot(req: Request, rid: str, name: str) -> Any:
