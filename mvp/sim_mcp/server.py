@@ -2485,9 +2485,12 @@ def _qa_key_ok(scope: dict[str, Any]) -> bool:
     from urllib.parse import parse_qsl
 
     raw = (scope.get("query_string") or b"").decode("latin-1")
-    if "key=" not in raw:
+    key = next((v for k, v in parse_qsl(raw) if k == "key"), "") if "key=" in raw else ""
+    if not key:  # a portal key sent as a bearer token (e.g. a cloud environment's network secret for this host)
+        auth = next((v.decode("latin-1") for k, v in scope.get("headers") or [] if k.lower() == b"authorization"), "")
+        key = auth[7:].strip() if auth.startswith("Bearer ") else ""
+    if not key:
         return False
-    key = next((v for k, v in parse_qsl(raw) if k == "key"), "")
     try:
         from mvp.qa_portal import user_from_key
 
