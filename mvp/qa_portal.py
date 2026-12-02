@@ -136,10 +136,15 @@ def _user_from_cookie(c: str | None) -> tuple[str, dict[str, Any]] | None:
 
 
 def user_from_key(key: str) -> tuple[str, dict[str, Any]] | None:
+    """An account's own key, or a token whose sha256 is listed on the account (`key_sha256`): e.g. the credential a cloud
+    environment's network proxy injects for this host, so agents there need no key of their own. Only hashes are stored."""
     if not key:
         return None
+    h = hashlib.sha256(key.encode()).hexdigest()
     for email, u in _load().get("users", {}).items():
         if u.get("key") and hmac.compare_digest(u["key"], key):
+            return email, u
+        if any(hmac.compare_digest(h, x) for x in u.get("key_sha256", [])):
             return email, u
     return None
 
@@ -1309,6 +1314,16 @@ def make_router() -> Any:
 
     def is_admin(u: tuple[str, dict[str, Any]] | None) -> bool:
         return bool(u) and u[0] in _load().get("admins", [])
+
+    @r.get("/qa/api/whoami")
+    def whoami(req: Request) -> Any:
+        """Which account a request's token maps to, and the token's sha256 (never the token): used to link a cloud
+        environment's injected credential to an account."""
+        auth = req.headers.get("authorization", "")
+        tok = auth[7:].strip() if auth.startswith("Bearer ") else ""
+        who = user_from_key(tok)
+        return JSONResponse({"bearer_sha256": hashlib.sha256(tok.encode()).hexdigest() if tok else "",
+                             "account": who[0] if who else None})
 
     @r.post("/qa/api/login")
     async def api_login(req: Request) -> Any:
