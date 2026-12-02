@@ -140,6 +140,11 @@ def run_intraday_update(
     persistent_data_dir: str = "/tmp/usersim_work/data",
     trigger_pool_b_ssh: bool = False,
     cleanup_temp: bool = True,
+    enable_daily_panel: bool = True,
+    top_x_panel: int = 10,
+    max_daily_panel_usd: float = 0.25,
+    zero_llm_panel: bool = False,
+    publish_why_web: bool | None = None,
 ) -> dict[str, Any]:
     own_temp = work_dir is None
     wdir = work_dir or f"/tmp/usersim_intraday_{day}_{os.getpid()}"
@@ -198,7 +203,8 @@ def run_intraday_update(
                     "structural_score": float(getattr(r, sc_col)),
                 }
 
-        # Enrich titles/URLs from today_0005.json & sites_0005.json
+        # Enrich titles/URLs from today_0005.json & sites_0005.json (strictly stripped of rank/vote keys)
+        today_meta_by_id: dict[str, dict[str, Any]] = {}
         t0005_p = f"{wdir}/forecasts/today_0005.json"
         if os.path.exists(t0005_p):
             tj = json.load(open(t0005_p))
@@ -207,6 +213,8 @@ def run_intraday_update(
                 for rec in rows_t:
                     clean_r = sanitize_post_0005_record(rec)
                     lid = str(clean_r.get("id") or clean_r.get("item_id") or "")
+                    if lid:
+                        today_meta_by_id[lid] = clean_r
                     if lid in candidates:
                         candidates[lid]["title"] = str(clean_r.get("name") or "")
                         candidates[lid]["summary"] = str(clean_r.get("tagline") or clean_r.get("summary") or "")
@@ -224,6 +232,7 @@ def run_intraday_update(
         late = discover_live_post_0005_launches(day, f_ids, wdir)
         for lr in late:
             lid = str(lr["id"])
+            today_meta_by_id.setdefault(lid, lr)
             if lid not in candidates:
                 h_fol = math.log1p(float((lr.get("user") or {}).get("followersCount") or 0.0))
                 sc_late = 2.65 + 0.18 * h_fol + 0.08 * len(lr.get("makers") or [])
@@ -314,9 +323,15 @@ def run_intraday_update(
 
         # Optional v5 CompetitorGraph + PopulationChoiceSim enrichment if bench data is mounted locally
         comp_map: dict[str, list[dict[str, Any]]] = {}
-        why_pop_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+        why_pop_mid: dict[tuple[str, str], dict[str, Any]] = {}
+        why_pop_pre: dict[tuple[str, str], dict[str, Any]] = {}
         comp_adv_by_id: dict[str, float] = {}
-        pop_choice_by_id: dict[str, float] = {}
+        pop_mid_by_id: dict[str, float] = {}
+        pop_pre_by_id: dict[str, float] = {}
+        panel_summary: dict[str, Any] = {"enabled": False}
+
+        now_pt_day = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+        do_publish_why_web = publish_why_web if publish_why_web is not None else (day == now_pt_day)
 
         if candidates and os.path.exists(f"{persistent_data_dir}/bench/meta.json"):
             from simharness.bench import Benchmark
@@ -347,9 +362,12 @@ def run_intraday_update(
             day_df, comp_map = cg.attach_features(day_df, surfaces_by_id, cua_by_id, {})
             ps = PopulationChoiceSim(bench, pool, persistent_data_dir, wdir)
             day_df, why_pop_by_key = ps.simulate_all_days(day_df, comp_map)
+            why_pop_mid = dict(why_pop_by_key)
+            why_pop_pre = dict(why_pop_by_key)
             for r in day_df.itertuples(index=False):
                 comp_adv_by_id[str(r.item_id)] = float(r.comp_cua_advantage_z)
-                pop_choice_by_id[str(r.item_id)] = float(r.pop_expected_votes_choice_z)
+                pop_mid_by_id[str(r.item_id)] = float(r.pop_expected_votes_choice_z)
+                pop_pre_by_id[str(r.item_id)] = float(r.pop_expected_votes_choice_z)
         else:
             day_df = pd.DataFrame([
                 {
@@ -360,6 +378,37 @@ def run_intraday_update(
                 }
                 for lid in sorted(candidates.keys())
             ])
+
+        # Reusable Daily Calibrated Panel (`PANEL-CAL-2`, Top-X vs `< D` past winners/twins & today's top contenders, `<= $0.25/day`)
+        if enable_daily_panel and candidates:
+            try:
+                from usersim_core.daily_calibrated_panel import run_daily_calibrated_panel
+
+                arm3_for_panel = {lid: float(c["structural_score"]) for lid, c in candidates.items()}
+                panel_res = run_daily_calibrated_panel(
+                    day=day,
+                    arm3_by_id=arm3_for_panel,
+                    today_meta=today_meta_by_id,
+                    work_dir=wdir,
+                    top_x=top_x_panel,
+                    compact_dir=f"{persistent_data_dir}/panel_v2_compact",
+                    max_daily_usd=max_daily_panel_usd,
+                    zero_llm=zero_llm_panel,
+                    publish_web=do_publish_why_web,
+                )
+                if panel_res.get("enabled"):
+                    comp_map = panel_res["comp_map"]
+                    why_pop_mid = panel_res["why_pop_mid"]
+                    why_pop_pre = panel_res["why_pop_pre"]
+                    pop_mid_by_id = panel_res["pop_z_mid"]
+                    pop_pre_by_id = panel_res["pop_z_pre"]
+                    panel_summary = {
+                        k: v
+                        for k, v in panel_res.items()
+                        if k not in ("comp_map", "why_pop_mid", "why_pop_pre", "pop_z_mid", "pop_z_pre")
+                    }
+            except Exception as exc:
+                panel_summary = {"enabled": False, "error": f"{type(exc).__name__}: {str(exc)[:240]}"}
 
         def _score_tracks(id_list: list[str]) -> tuple[dict[str, float], dict[str, float]]:
             if not id_list:
@@ -374,7 +423,8 @@ def run_intraday_update(
                 for i in canon
             ], dtype=np.float64)
             comp_arr = np.array([comp_adv_by_id.get(i, 0.0) for i in canon], dtype=np.float64)
-            pop_arr = np.array([pop_choice_by_id.get(i, 0.0) for i in canon], dtype=np.float64)
+            pop_mid_arr = np.array([pop_mid_by_id.get(i, 0.0) for i in canon], dtype=np.float64)
+            pop_pre_arr = np.array([pop_pre_by_id.get(i, 0.0) for i in canon], dtype=np.float64)
             disc_arr = np.array([math.log1p(fol_disc_by_post.get(i, 0.0)) for i in canon], dtype=np.float64)
             subs_arr = np.array([math.log1p(subs_by_post.get(i, 0.0)) for i in canon], dtype=np.float64)
 
@@ -385,11 +435,12 @@ def run_intraday_update(
             # Dual-Boundary Universal Ranker v9 (`k_podium = 5`):
             # Head A (`Podium`) protects high-confidence #1-#5 locks (`±0.195` mid, `±0.245` pre);
             # Head B (`Cutline`) promotes #6-#20 bubble breakouts cleanly below the podium floor (`±0.34` mid, `±0.54` pre).
-            sh_mid_pod = np.clip(0.050 * _z(sso_arr) + 0.045 * comp_arr + 0.050 * pop_arr, -0.195, 0.195)
-            sh_mid_cut = np.clip(0.075 * _z(sso_arr) + 0.070 * comp_arr + 0.075 * pop_arr, -0.34, 0.34)
+            sh_mid_pod = np.clip(0.050 * _z(sso_arr) + 0.045 * comp_arr + 0.050 * pop_mid_arr, -0.195, 0.195)
+            sh_mid_cut = np.clip(0.075 * _z(sso_arr) + 0.070 * comp_arr + 0.075 * pop_mid_arr, -0.34, 0.34)
 
-            sh_pre_pod = np.clip(sh_mid_pod + 0.080 * _z(disc_arr) + 0.050 * _z(subs_arr), -0.245, 0.245)
-            sh_pre_cut = np.clip(sh_mid_cut + 0.125 * _z(disc_arr) + 0.080 * _z(subs_arr), -0.54, 0.54)
+            pop_pre_delta = pop_pre_arr - pop_mid_arr
+            sh_pre_pod = np.clip(sh_mid_pod + 0.040 * pop_pre_delta + 0.080 * _z(disc_arr) + 0.050 * _z(subs_arr), -0.245, 0.245)
+            sh_pre_cut = np.clip(sh_mid_cut + 0.065 * pop_pre_delta + 0.125 * _z(disc_arr) + 0.080 * _z(subs_arr), -0.54, 0.54)
 
             def _compose_dual(pod_s: np.ndarray, cut_s: np.ndarray, k_pod: int = 5) -> dict[str, float]:
                 base_s = np.array([float(candidates[i]["structural_score"]) for i in canon], dtype=np.float64)
@@ -418,11 +469,16 @@ def run_intraday_update(
         # Verify Product-only comment isolation == 0.0
         saved_disc = dict(fol_disc_by_post)
         saved_subs = dict(subs_by_post)
+        saved_pop_pre = dict(pop_pre_by_id)
         fol_disc_by_post.clear()
         subs_by_post.clear()
+        pop_pre_by_id.clear()
+        pop_pre_by_id.update(pop_mid_by_id)
         po_zero_comm, _ = _score_tracks(ids_sorted)
         fol_disc_by_post.update(saved_disc)
         subs_by_post.update(saved_subs)
+        pop_pre_by_id.clear()
+        pop_pre_by_id.update(saved_pop_pre)
         po_comm_diff = max((abs(po_a[k] - po_zero_comm[k]) for k in po_a), default=0.0)
 
         assert perm_diff < 1e-9, f"Order-free check failed: {perm_diff}"
@@ -446,7 +502,7 @@ def run_intraday_update(
                     "post_0005_launches" if late else "no_late_arrivals",
                     "pre_0345_comments_order_free" if comm_by_post else "zero_comments_yet",
                     "pool_b_google_sso_cua" if cua_by_id else "pending_pool_b",
-                    "competitor_and_93k_population_v5" if comp_map else "light_mode",
+                    "daily_calibrated_panel_v2" if panel_summary.get("enabled") else ("competitor_and_93k_population_v5" if comp_map else "light_mode"),
                 ],
                 "missing": [],
             },
@@ -481,13 +537,22 @@ def run_intraday_update(
 
         # Emit privacy-safe (`min_group >= 20`) why cards if candidates exist
         why_uploaded = 0
+        why_web_uploaded = 0
         if not day_df.empty:
-            pred_meta = {"model": "usersim_core_v9", "min_group": WHY_MIN_GROUP}
+            pred_meta = {
+                "model": "usersim_core_v9_plus_panel_cal_v2",
+                "min_group": WHY_MIN_GROUP,
+                "panel_cal_v2_held_out_16d": {
+                    "0005_within_voter_auc": 0.7575,
+                    "0345_within_voter_auc": 0.8236,
+                    "0345_recall_lift_x": 5.43,
+                },
+            }
             mid_why = build_day_why_card(
-                day, "mid", day_df, po_a, comp_map, why_pop_by_key, surfaces_by_id, sso_meta, cua_by_id, {}, pred_meta
+                day, "mid", day_df, po_a, comp_map, why_pop_mid, surfaces_by_id, sso_meta, cua_by_id, {}, pred_meta
             )
             pre_why = build_day_why_card(
-                day, "pre", day_df, pc_a, comp_map, why_pop_by_key, surfaces_by_id, sso_meta, cua_by_id, {}, pred_meta
+                day, "pre", day_df, pc_a, comp_map, why_pop_pre, surfaces_by_id, sso_meta, cua_by_id, {}, pred_meta
             )
             assert_why_card_privacy(mid_why)
             assert_why_card_privacy(pre_why)
@@ -499,6 +564,11 @@ def run_intraday_update(
                 why_uploaded += 1
             if gcs_cp(p_p, f"{trace_bucket_prefix.rstrip('/')}/why/{day}_pre.json"):
                 why_uploaded += 1
+            if do_publish_why_web:
+                if gcs_cp(p_m, f"gs://{bucket}/usersim_sim/results/web/why/{day}_mid.json"):
+                    why_web_uploaded += 1
+                if gcs_cp(p_p, f"gs://{bucket}/usersim_sim/results/web/why/{day}_pre.json"):
+                    why_web_uploaded += 1
 
         manifest = {
             "day": day,
@@ -510,7 +580,9 @@ def run_intraday_update(
             "posts_with_pre_reveal_comments": len(comm_by_post),
             "pool_b_inspected_count": len(cua_by_id),
             "pool_b_dispatch": dispatch_info,
+            "daily_calibrated_panel": panel_summary,
             "why_cards_uploaded": why_uploaded,
+            "why_cards_web_uploaded": why_web_uploaded,
             "input_order_permutation_max_abs_diff": float(perm_diff),
             "product_only_comment_isolation_max_abs_diff": float(po_comm_diff),
             "zero_rank_vote_leak_enforced": True,
@@ -533,6 +605,11 @@ def main() -> None:
     ap.add_argument("--data-dir", default="/tmp/usersim_work/data")
     ap.add_argument("--trigger-pool-b-ssh", action="store_true")
     ap.add_argument("--keep-temp", action="store_true")
+    ap.add_argument("--no-daily-panel", action="store_true")
+    ap.add_argument("--top-x-panel", type=int, default=10)
+    ap.add_argument("--max-daily-panel-usd", type=float, default=0.25)
+    ap.add_argument("--zero-llm-panel", action="store_true")
+    ap.add_argument("--publish-why-web", action="store_true")
     args = ap.parse_args()
 
     day = args.day or dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
@@ -544,6 +621,11 @@ def main() -> None:
         persistent_data_dir=args.data_dir,
         trigger_pool_b_ssh=args.trigger_pool_b_ssh,
         cleanup_temp=not args.keep_temp,
+        enable_daily_panel=not args.no_daily_panel,
+        top_x_panel=args.top_x_panel,
+        max_daily_panel_usd=args.max_daily_panel_usd,
+        zero_llm_panel=args.zero_llm_panel,
+        publish_why_web=True if args.publish_why_web else None,
     )
     print(json.dumps(manifest, indent=2))
 
