@@ -81,7 +81,8 @@ def add_user(email: str, client: str, pw: str | None = None) -> dict[str, str]:
     if not d.get("secret"):
         d["secret"] = secrets.token_hex(16)
     u = d.setdefault("users", {}).setdefault(email.lower(), {})
-    u.update(client=client, key=u.get("key") or secrets.token_urlsafe(24), invite=secrets.token_urlsafe(18))
+    # keep an existing sign-in link valid: a second "email me a link" must not break the first email's link
+    u.update(client=client, key=u.get("key") or secrets.token_urlsafe(24), invite=u.get("invite") or secrets.token_urlsafe(18))
     if pw:
         u["pw"] = hash_pw(pw)
     d.setdefault("clients", {}).setdefault(client, {"match": client, "bitrise_token": ""})
