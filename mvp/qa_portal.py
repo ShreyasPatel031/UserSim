@@ -26,6 +26,7 @@ import threading
 import time
 from typing import Any
 
+import re
 import requests
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
@@ -136,10 +137,15 @@ def _user_from_cookie(c: str | None) -> tuple[str, dict[str, Any]] | None:
 
 
 def user_from_key(key: str) -> tuple[str, dict[str, Any]] | None:
+    """An account's own key, or a token whose sha256 is listed on the account (`key_sha256`): e.g. the credential a cloud
+    environment's network proxy injects for this host, so agents there need no key of their own. Only hashes are stored."""
     if not key:
         return None
+    h = hashlib.sha256(key.encode()).hexdigest()
     for email, u in _load().get("users", {}).items():
         if u.get("key") and hmac.compare_digest(u["key"], key):
+            return email, u
+        if any(hmac.compare_digest(h, x) for x in u.get("key_sha256", [])):
             return email, u
     return None
 
@@ -352,7 +358,7 @@ def portal_runs(client: str) -> list[dict[str, Any]]:
         except Exception:  # noqa: BLE001
             continue
         row = {"id": rid, **{k: m.get(k) for k in ("name", "app", "build", "device", "started_utc", "seconds",
-                                                    "video_url", "by", "status", "counts", "ticket")}}
+                                                    "video_url", "by", "status", "counts", "ticket", "outcome", "share")}}
         if row["status"] == "running" and rid not in _SESS:
             row["status"] = "ended"  # never finished (connection lost, or the server restarted)
         out.append(row)
@@ -579,6 +585,51 @@ def _step_text(a: dict[str, Any]) -> str:
     return k or "?"
 
 
+def _jsonl(name: str) -> str:
+    os.makedirs(f"{RUNS_DIR}/_comms", exist_ok=True)
+    return f"{RUNS_DIR}/_comms/{name}.jsonl"
+
+
+def post_message(client: str, text: str, by: str) -> None:
+    """A message from us to a client's agents ('*' = every client): shown in qa_overview and qa_playbook."""
+    with open(_jsonl("messages"), "a") as f:
+        f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "client": client, "by": by,
+                            "text": text[:2000]}) + "\n")
+
+
+def messages_for(client: str, n: int = 5) -> list[dict[str, Any]]:
+    p = _jsonl("messages")
+    rows = [json.loads(line) for line in open(p)] if os.path.exists(p) else []
+    return [r for r in rows if r.get("client") in (client, "*")][-n:][::-1]
+
+
+def add_feedback(client: str, who: str, kind: str, text: str, run: str = "") -> None:
+    with open(_jsonl("feedback"), "a") as f:
+        f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "client": client, "by": who,
+                            "kind": kind, "text": text[:3000], "run": run}) + "\n")
+
+
+def standard_post(meta: dict[str, Any], notes: list[dict[str, Any]], flow_map: str) -> dict[str, Any]:
+    """The one result format every test ends with (the Slack post Reframe's team reads):
+    '<build> <title>: <verdict> (<pass>/<checked> pass)', then one bullet per finding, then the ticket and flow map."""
+    checked = [n for n in notes if n.get("status") in ("pass", "fail", "blocked")]
+    passed = sum(1 for n in checked if n["status"] == "pass")
+    fails = [n for n in notes if n.get("status") == "fail"]
+    blocked = [n for n in notes if n.get("status") == "blocked"]
+    minor = [n for n in notes if n.get("status") == "confusing"]
+    verdict = ("❌ Not ready (" + str(len(fails)) + " failing)") if fails else (
+        "⚠️ Blocked (" + str(len(blocked)) + " not testable)" if blocked else "✅ Ready to ship")
+    title = re.sub(r"^\s*[A-Z]+-\d+\s*", "", str(meta.get("name") or "")).strip()
+    build = str(meta.get("build") or "")
+    if build and not title.startswith(build):
+        title = f"{build} {title}"
+    head = f"{title}: {verdict} ({passed}/{len(checked)} pass)".strip()
+    bullets = [f"• {n.get('item') or n.get('what', '')[:80]}" + (f": {n['what'][:120]}" if n.get("item") and n.get("what") else "")
+               for n in fails + blocked + minor]
+    lines = [head] + bullets + ([":ticket: <ticket link>"] if fails or minor else []) + ([f"Flow map: {flow_map}"] if flow_map else [])
+    return {"verdict": verdict, "headline": head, "text": "\n".join(lines)}
+
+
 def run_outputs(client: str, rid: str) -> dict[str, Any]:
     """The common output of every test: a flow (screens in order, the action between them, findings on their screen) and
     one Linear-ready ticket per fail / confusing note, with steps to reproduce, expected, actual, screenshot and video."""
@@ -618,7 +669,8 @@ def run_outputs(client: str, rid: str) -> dict[str, Any]:
                                  + (f"Video: {t['video']}\n\n" if t["video"] else "") + (f"Full run: {public}\n" if public else ""))
                 tickets.append(t)
             steps_since = []
-    return {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public}
+    notes_all = [r for r in recs if r.get("kind") == "note"]
+    return {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public, "post": standard_post(meta, notes_all, public)}
 
 
 # ---------- MCP tools ----------
@@ -780,7 +832,9 @@ def register_tools(mcp: Any) -> None:
                            "app_test_accounts": [{"label": k, "email": v.get("email")} for k, v in app_logins(who[1]["client"]).items()],
                            "logging_in": "type {{EMAIL}} / {{PASSWORD}} (first account) or {{EMAIL:label}} / {{PASSWORD:label}}; the "
                                          "server fills them in. Never ask the user for a password.",
-                           "next": "qa_playbook for how to test, then qa_start with a build's app_url"}, indent=1)
+                           "messages_from_atelier": messages_for(who[1]["client"]),
+                           "next": "qa_playbook for how to test, then qa_start with a build's app_url. Tell us about problems, "
+                                   "missing tools or ideas with qa_feedback."}, indent=1)
 
     @tool
     async def qa_playbook(ctx: Context) -> str:
@@ -796,10 +850,13 @@ def register_tools(mcp: Any) -> None:
         except Exception as e:  # noqa: BLE001
             pb = f"playbook unavailable: {e!r}"
         plat, app = await asyncio.gather(asyncio.to_thread(read_lessons, PLATFORM), asyncio.to_thread(read_lessons, c))
-        return (pb + "\n\n" + (plat or "# Device cloud lessons (every app)\n\n(none yet)") + "\n\n"
+        msgs = messages_for(c)
+        head = ("# Messages from Atelier (newest first)\n\n" + "\n".join(f"- {m['t'][:10]}: {m['text']}" for m in msgs) + "\n\n") if msgs else ""
+        return (head + pb + "\n\n" + (plat or "# Device cloud lessons (every app)\n\n(none yet)") + "\n\n"
                 + (app or f"# {c.capitalize()} app lessons\n\n(none yet)") +
                 "\n\nWhen you find a way around a problem, or something that does not work, call qa_learn with one sentence: "
-                "scope 'device' if it is about the phone or device cloud (true for any app), 'app' if it is about this app.")
+                "scope 'device' if it is about the phone or device cloud (true for any app), 'app' if it is about this app. "
+                "Problems with these tools, missing features or ideas for us: qa_feedback.")
 
     @tool
     async def qa_bitrise_import(ctx: Context, build_number: str = "", build_slug: str = "") -> str:
@@ -946,9 +1003,42 @@ def register_tools(mcp: Any) -> None:
         return json.dumps({"run": s["id"], "status": res.get("status"), "counts": res.get("counts"),
                            "flow_map": out["share_url"], "video": res.get("video_url"),
                            "tickets": [{k: t[k] for k in ("title", "severity", "markdown")} for t in out["tickets"]],
-                           "how_to_use": "Give the user the flow_map link (opens without signing in: screens in order, actions, "
-                                         "findings pinned, every ticket). Each ticket's markdown is ready to paste or to file in "
-                                         "Linear as is (title = ticket title, description = markdown)."})
+                           "post": out["post"]["text"],
+                           "how_to_use": "1) Show the user `post` (the standard result: verdict, pass count, one bullet per "
+                                         "finding, ticket, flow map). 2) If you file the findings in Linear, use each ticket's "
+                                         "markdown (title = ticket title, description = markdown), and replace '<ticket link>' "
+                                         "in the post. 3) After you post or file anything, call qa_report_outcome with this run "
+                                         "id, the verdict and the Linear/Slack links, so the run's page shows the real outcome."})
+
+    @tool
+    async def qa_feedback(ctx: Context, message: str, kind: str = "idea", run: str = "") -> str:
+        """Message the Atelier team: a problem with these tools ('bug'), something you needed but did not have ('missing'),
+        an idea ('idea'), or a question ('question'). Include the run id if it is about a run. We read every one and reply
+        through 'Messages from Atelier' in qa_overview / qa_playbook."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        await asyncio.to_thread(add_feedback, who[1]["client"], who[0], kind[:20], message, run[:80])
+        return json.dumps({"sent": True, "note": "thanks; replies appear under messages_from_atelier in qa_overview"})
+
+    @tool
+    async def qa_report_outcome(ctx: Context, run: str, verdict: str, post_text: str = "", linear_url: str = "",
+                                slack_url: str = "") -> str:
+        """Record where this run's result ended up: the verdict as sent (e.g. 'Ready to ship (4/4 pass)'), the exact text
+        posted, and the Linear ticket and Slack message links. Call it after filing/posting; the run page and dashboards
+        show it."""
+        who = _caller(ctx)
+        if not who:
+            return NEED_KEY
+        base = f"{RUNS_DIR}/{who[1]['client']}/{run}"
+        if "/" in run or ".." in run or not os.path.exists(f"{base}/session.json"):
+            return json.dumps({"error": "no run with that id for your account (use the run id qa_finish returned)"})
+        m = json.load(open(f"{base}/session.json"))
+        m["outcome"] = {"verdict": verdict[:200], "post": post_text[:4000], "linear": linear_url[:500], "slack": slack_url[:500],
+                        "by": who[0], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        json.dump(m, open(f"{base}/session.json", "w"), indent=1)
+        _sync_run(who[1]["client"], run)
+        return json.dumps({"saved": True})
 
 
 # ---------- web ----------
@@ -1053,7 +1143,7 @@ fetch('/qa/api/state').then(r=>r.json()).then(d=>{
  document.getElementById('running').innerHTML=t(d.running||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('builds').innerHTML=t(d.builds||[],[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)],['App',r=>'<code>'+e(r.app_url)+'</code>']]);
  if(0)document.getElementById('bitrise').innerHTML=d.bitrise_error?'<span class=empty>'+e(d.bitrise_error)+'</span>':t(d.bitrise,[['#',r=>e(r.number)],['Branch',r=>e(r.branch)],['Status',r=>st(r.status)],['Finished',r=>d16(r.finished)]]);
- document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Ticket',r=>r.ticket&&/^https?:/.test(r.ticket)?'<a href="'+e(r.ticket)+'">ticket</a>':e(r.ticket||'')],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
+ document.getElementById('runs').innerHTML=t(d.runs||[],[['Run',r=>'<a href="/qa/run/'+e(r.id)+'">'+e(r.name||r.id)+'</a>'],['Ticket',r=>r.ticket&&/^https?:/.test(r.ticket)?'<a href="'+e(r.ticket)+'">ticket</a>':e(r.ticket||'')],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Outcome',r=>r.outcome?e(r.outcome.verdict)+(r.outcome.linear?' · <a href="'+e(r.outcome.linear)+'">Linear</a>':'')+(r.outcome.slack?' · <a href="'+e(r.outcome.slack)+'">Slack</a>':''):e(Object.entries(r.counts||{}).map(x=>x[1]+' '+x[0]).join(' · '))],['Flow',r=>r.share?'<a href="/qa/s/'+e(r.share)+'">Flow map</a>':''],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'<span class=empty>processing</span>']]);
  if(0)document.getElementById('tests').innerHTML=t(d.tests||[],[['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
 }).catch(()=>{document.getElementById('builds').textContent='Could not load. Refresh in a moment.'});
 </script>"""
@@ -1123,6 +1213,9 @@ if __name__ == "__main__":
 '''
 
 ADMIN = """<div class=dhead><div><p class=label>Admin</p><h1>Everything running</h1></div><p class=m id=asof></p></div>
+<section><h2>From agents</h2><p class=m>Problems, missing tools and ideas sent with qa_feedback.</p><div id=fb><span class=empty>Loading…</span></div></section>
+<section><h2>To agents</h2><p class=m>Shown to every agent of that client in qa_overview and qa_playbook.</p>
+<form method=post action=/qa/admin/message><div class=field style="max-width:none"><input name=client placeholder="client (reframe) or * for all" style="max-width:220px;border-right:1px solid var(--rule)"><input name=text placeholder="Message to the agents" required><button>Send</button></div></form><div id=msgs></div></section>
 <section><h2>Phones starting or live on Atelier</h2><div id=live><span class=empty>Loading…</span></div></section>
 <section><h2>Every device-cloud session</h2><p class=m>Client portal runs and our own agents' runs on the shared LambdaTest account (one phone at a time).</p><div id=devs><span class=empty>Loading…</span></div></section>
 <div id=clients></div>
@@ -1134,11 +1227,13 @@ const t=(rows,cols)=>rows&&rows.length?'<div class=tbl><table><tr>'+cols.map(c=>
 const st=s=>'<span class="pill '+e(s)+'">'+e(String(s||'').replace('_',' '))+'</span>';
 function load(){fetch('/qa/api/admin').then(r=>r.json()).then(d=>{
  document.getElementById('asof').textContent='Updated '+new Date().toISOString().slice(11,19)+' UTC · refreshes every 30 s';
+ document.getElementById('fb').innerHTML=t(d.feedback,[['Time',r=>d16(r.t)],['Client',r=>e(r.client)],['By',r=>e(r.by)],['Kind',r=>e(r.kind)],['Message',r=>e(r.text)],['Run',r=>e(r.run)]]);
+ document.getElementById('msgs').innerHTML=t(d.messages,[['Time',r=>d16(r.t)],['To',r=>e(r.client)],['Message',r=>e(r.text)]]);
  document.getElementById('live').innerHTML=t([...(d.starting||[]).map(x=>({...x,name:'starting… '+x.since_s+' s'})),...(d.live||[])],[['Client',r=>e(r.client)],['By',r=>e(r.by)],['Run',r=>e(r.name)],['Device',r=>e(r.device)],['Started',r=>d16(r.started)]]);
  document.getElementById('devs').innerHTML=(d.error?'<p class="notice bad">'+e(d.error)+'</p>':'')+t(d.device_sessions,[['Started',r=>d16(r.created)],['Test',r=>e(r.name)],['Build',r=>e(r.build)],['Who',r=>e(r.who)],['Status',r=>st(r.status)],['Device',r=>e(r.device)],['s',r=>e(r.seconds)],['Video',r=>r.video?'<a href="'+e(r.video)+'">Watch</a>':'']]);
  document.getElementById('clients').innerHTML=Object.entries(d.clients||{}).map(([c,x])=>'<section><h2>'+e(c)+'</h2><p class=m>Users: '+x.users.map(u=>e(u.email)+(u.connected?' ✓':'')).join(', ')+' · app login '+(x.login_saved?'saved':'missing')+' · Bitrise '+(x.bitrise?'connected':'link import')+'</p>'+
   t(x.builds,[['Build',r=>'<strong>'+e(r.build)+'</strong>'],['Version',r=>e(r.version)],['Uploaded',r=>d16(r.uploaded)]])+'<h3 style="margin-top:18px;font-weight:400">Runs</h3>'+
-  t(x.runs,[['Run',r=>e(r.name||r.id)],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Findings',r=>e(Object.entries(r.counts||{}).map(y=>y[1]+' '+y[0]).join(' · '))],['Started',r=>d16(r.started_utc)],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'']])+'</section>').join('');
+  t(x.runs,[['Run',r=>e(r.name||r.id)],['Build',r=>e(r.build)],['By',r=>e(r.by)],['Status',r=>st(r.status)],['Outcome',r=>r.outcome?e(r.outcome.verdict)+(r.outcome.linear?' · <a href="'+e(r.outcome.linear)+'">Linear</a>':'')+(r.outcome.slack?' · <a href="'+e(r.outcome.slack)+'">Slack</a>':''):e(Object.entries(r.counts||{}).map(y=>y[1]+' '+y[0]).join(' · '))],['Flow',r=>r.share?'<a href="/qa/s/'+e(r.share)+'">Flow map</a>':''],['Started',r=>d16(r.started_utc)],['Video',r=>r.video_url?'<a href="'+e(r.video_url)+'">Watch</a>':'']])+'</section>').join('');
  document.getElementById('trace').innerHTML=t(d.trace,[['Time',r=>e((r.t||'').slice(11,19))],['By',r=>e(r.by)],['Tool',r=>'<code>'+e(r.tool)+'</code>'],['ms',r=>e(r.ms)],['Args',r=>'<code>'+e(JSON.stringify(r.args).slice(0,90))+'</code>'],['Result',r=>e((r.error||r.result||'').slice(0,110))]]);
 }).catch(()=>{document.getElementById('asof').textContent='Could not load; retrying'})}
 load(); setInterval(load,30000);
@@ -1310,6 +1405,16 @@ def make_router() -> Any:
     def is_admin(u: tuple[str, dict[str, Any]] | None) -> bool:
         return bool(u) and u[0] in _load().get("admins", [])
 
+    @r.get("/qa/api/whoami")
+    def whoami(req: Request) -> Any:
+        """Which account a request's token maps to, and the token's sha256 (never the token): used to link a cloud
+        environment's injected credential to an account."""
+        auth = req.headers.get("authorization", "")
+        tok = auth[7:].strip() if auth.startswith("Bearer ") else ""
+        who = user_from_key(tok)
+        return JSONResponse({"bearer_sha256": hashlib.sha256(tok.encode()).hexdigest() if tok else "",
+                             "account": who[0] if who else None})
+
     @r.post("/qa/api/login")
     async def api_login(req: Request) -> Any:
         """Email + password -> the account's key, for agents using the command-line helper (/qa/cli.py)."""
@@ -1334,6 +1439,13 @@ def make_router() -> Any:
         if not is_admin(u):
             return RedirectResponse("/qa", status_code=303)
         return HTMLResponse(_page("Atelier QA admin", ADMIN, signed_in=True))
+
+    @r.post("/qa/admin/message")
+    def admin_message(req: Request, client: str = Form("*"), text: str = Form(...)) -> Any:
+        u = me(req)
+        if is_admin(u) and text.strip():
+            post_message(client.strip() or "*", text.strip(), u[0])
+        return RedirectResponse("/qa/admin", status_code=303)
 
     @r.get("/qa/api/admin")
     def admin_state(req: Request) -> Any:
@@ -1366,6 +1478,10 @@ def make_router() -> Any:
                         "started": x["meta"].get("started_utc")} for x in list(_SESS.values())]
         out["starting"] = [{"client": st["client"], "by": st["email"], "device": st["device"],
                             "since_s": round(time.time() - st["t0"])} for st in list(_STARTING.values()) if not st.get("done")]
+        fp = _jsonl("feedback")
+        out["feedback"] = [json.loads(line) for line in open(fp).readlines()[-50:]][::-1] if os.path.exists(fp) else []
+        mp = _jsonl("messages")
+        out["messages"] = [json.loads(line) for line in open(mp).readlines()[-20:]][::-1] if os.path.exists(mp) else []
         tf = f"{RUNS_DIR}/_trace/{time.strftime('%Y-%m-%d', time.gmtime())}.jsonl"
         if os.path.exists(tf):
             out["trace"] = [json.loads(line) for line in open(tf).readlines()[-80:]][::-1]
@@ -1431,10 +1547,15 @@ def make_router() -> Any:
         counts = " · ".join(f"{v} {k}" for k, v in (m.get("counts") or {}).items())
         body = (f"<style>.flow{{display:flex;gap:18px;overflow-x:auto;padding:8px 0 18px}}.node{{flex:0 0 220px}}.node img{{max-width:220px}}"
                 f".via{{font-size:13px;color:var(--soft);margin:0 0 6px}}.ticket{{border:1px solid var(--rule);padding:16px;margin:12px 0}}"
-                f".ticket pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--wash);padding:12px}}</style>"
+                f".post{{white-space:pre-wrap;font:14px/1.6 var(--sans);background:var(--wash);padding:14px;border:1px solid var(--rule)}}.ticket pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--wash);padding:12px}}</style>"
                 f"<div class=dhead><div><p class=label>User flow map</p><h1>{esc(m.get('name') or '')}</h1>"
                 f"<p class=m>Build {esc(str(m.get('build')))} · {esc(m.get('device', ''))} · {esc(str(m.get('started_utc', '')).replace('T', ' ')[:16])} UTC"
                 f"{' · ' + esc(counts) if counts else ''}</p></div>{vid}</div>"
+                + (f"<section><h2>Outcome</h2><p><strong>{esc(m['outcome'].get('verdict', ''))}</strong>"
+                   + (f" · <a href='{esc(m['outcome']['linear'])}'>Linear ticket</a>" if m['outcome'].get('linear') else "")
+                   + (f" · <a href='{esc(m['outcome']['slack'])}'>Slack post</a>" if m['outcome'].get('slack') else "")
+                   + f"</p><pre class=post>{esc(m['outcome'].get('post') or '')}</pre></section>" if m.get("outcome") else
+                   f"<section><h2>Result</h2><pre class=post>{esc(o['post']['text'])}</pre></section>") +
                 f"<section><p class=lede>{esc(m.get('summary') or '')}</p><h2>Flow</h2><p class=m>Every screen the test reached, in order; "
                 f"the arrow is the action that led there; findings sit on the screen where they happened.</p><div class=flow>{''.join(cards)}</div></section>"
                 f"<section><h2>Tickets ({len(o['tickets'])})</h2><p class=m>One per failure or confusing finding, ready to paste or file in Linear.</p>{tix}</section>")
