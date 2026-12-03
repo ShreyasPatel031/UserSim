@@ -443,6 +443,20 @@ cmd_status() {
   write_snapshot
 }
 
+cmd_ensure_missing() {
+  mapfile -t slots < <(awk -F'\t' 'NF>=2 && $1+0==$1 {print $1}' "$ART/slots.tsv")
+  for slot in "${slots[@]}"; do
+    fleet_frozen_guard_or_skip "$slot" ensure_missing && continue
+    name="$(vm_name "$slot")"
+    st="$("${GC[@]}" compute instances describe "$name" --zone="$ZONE" --format='value(status)' 2>/dev/null || echo MISSING)"
+    [[ "$st" == RUNNING ]] && { echo "ok slot=$slot"; continue; }
+  port="$(awk -F'\t' -v s="$slot" '$1==s{print $2;exit}' "$ART/slots.tsv")"
+    [[ -n "$port" ]] || { echo "skip slot=$slot no port"; continue; }
+    echo "==> ensure missing slot=$slot"
+    create_one "$slot" "$port"
+  done
+}
+
 # Serialize create/delete so concurrent once+loop cannot race.
 with_scale_lock() {
   local lock="$ART/autoscale.lock"
@@ -459,6 +473,7 @@ with_scale_lock() {
 [[ "${BASH_SOURCE[0]}" != "${0}" ]] && return 0 2>/dev/null || true
 case "${1:-}" in
   status) cmd_status ;;
+  ensure-missing) with_scale_lock cmd_ensure_missing ;;
   scale-to) with_scale_lock cmd_scale_to "${2:?n}" ;;
   once) with_scale_lock cmd_autoscale_once ;;
   loop)
