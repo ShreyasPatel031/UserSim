@@ -380,18 +380,20 @@ def _alive(x: dict[str, Any]) -> bool:
 
 def begin_start(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
                 ticket: str) -> str:
-    """Start a phone in the background and return a start ticket at once. One start or live phone per person:
-    a second call returns the one already starting or running (the plan has one device; retries used to queue)."""
+    """Start a phone in the background and return a start ticket at once. One phone per test (person + test name): a
+    retry of the same test returns the phone already starting or running, so retries never queue a second phone, while
+    different tests can run side by side when the plan has more than one phone."""
     for k, st in _STARTING.items():
-        if st["email"] == email and not st.get("done"):
+        if st["email"] == email and st.get("name") == name and not st.get("done"):
             return k
     for sid, x in list(_SESS.items()):
-        if x.get("email") == email:
+        if x.get("email") == email and (x.get("meta") or {}).get("name") == name:
             if _alive(x):
                 return sid
             _SESS.pop(sid, None)
     k = "start-" + secrets.token_hex(4)
-    st = {"email": email, "client": client, "t0": time.time(), "device": f"{device} iOS {os_version}", "sid": "", "error": ""}
+    st = {"email": email, "client": client, "name": name, "t0": time.time(), "device": f"{device} iOS {os_version}", "sid": "",
+          "error": ""}
 
     def run() -> None:
         try:
