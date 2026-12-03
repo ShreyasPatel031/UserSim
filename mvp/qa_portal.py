@@ -652,7 +652,8 @@ def run_outputs(client: str, rid: str) -> dict[str, Any]:
                 flow.append({"shot": r.get("shot"), "via": pending, "notes": []})
             pending = ""
         elif r.get("kind") == "note":
-            n = {"item": r.get("item", ""), "status": r.get("status", ""), "what": r.get("what", ""), "expected": r.get("expected", "")}
+            n = {"item": r.get("item", ""), "status": r.get("status", ""), "what": r.get("what", ""), "expected": r.get("expected", ""),
+                 "fix": r.get("fix", ""), "shot": r.get("shot", "")}
             if flow:
                 flow[-1]["notes"].append(n)
             if n["status"] in ("fail", "confusing"):
@@ -670,7 +671,49 @@ def run_outputs(client: str, rid: str) -> dict[str, Any]:
                 tickets.append(t)
             steps_since = []
     notes_all = [r for r in recs if r.get("kind") == "note"]
-    return {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public, "post": standard_post(meta, notes_all, public)}
+    out = {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public, "post": standard_post(meta, notes_all, public)}
+    out["handoff_url"] = f"{public}/handoff" if public else ""
+    out["handoff"] = handoff_markdown(out, notes_all)
+    out["linear"] = linear_subticket(out, notes_all)
+    return out
+
+
+def handoff_markdown(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
+    """The engineer handoff in the client's house style: verdict, setup, tested flow, checks, numbered findings (each with
+    screenshot, expected, actual, likely fix). Only engineer-actionable findings; blocked / not tested items stay out
+    (they go to the tester in chat)."""
+    m, post = o["meta"], o["post"]
+    img = (lambda shot: f"{o['share_url']}/{shot}" if o["share_url"] and shot else "")
+    checks = [n for n in notes if n.get("status") in ("pass", "fail", "confusing")]
+    finds = [n for n in notes if n.get("status") in ("fail", "confusing")]
+    flow = [f["via"] for f in o["flow"] if f.get("via")]
+    lines = [f"# {post['headline']}", "", f"**Verdict:** {post['verdict']}", "", "## Setup",
+             f"- Build: {m.get('build', '')}" + (f" ({m['bitrise']})" if m.get("bitrise") else ""),
+             f"- Device: {m.get('device', '')}", f"- Ticket: {m.get('ticket') or '(none given)'}",
+             f"- Run: {o['share_url'] or '(no link)'}" + (f" · video: {m['video_url']}" if m.get("video_url") else ""), "",
+             "## Tested flow"] + [f"{i + 1}. {x}" for i, x in enumerate(flow[:25])] + (["(more steps on the flow map)"] if len(flow) > 25 else []) + \
+            ["", "## Checks"] + [f"- {'✅' if n['status'] == 'pass' else '❌' if n['status'] == 'fail' else '⚠️'} {n.get('item', '')}" for n in checks] + \
+            ["", f"## Findings ({len(finds)})"]
+    if not finds:
+        lines.append("No engineer-actionable findings.")
+    for i, n in enumerate(finds, 1):
+        lines += ["", f"### {i}. {n.get('item', '')}" + (" (UX)" if n["status"] == "confusing" else ""),
+                  f"**Actual:** {n.get('what', '')}", f"**Expected:** {n.get('expected') or '(see ticket)'}",
+                  f"**Likely fix:** {n.get('fix') or '(not given)'}"] + ([f"![screen]({img(n.get('shot'))})"] if img(n.get("shot")) else [])
+    return "\n".join(lines) + "\n"
+
+
+def linear_subticket(o: dict[str, Any], notes: list[dict[str, Any]]) -> dict[str, str]:
+    """Text for the QA sub-ticket under the feature ticket (verdict and counts in the title, links in the body). The
+    client's rule: add to the existing QA sub-ticket; creating a new ticket or assigning anyone needs the owner's OK."""
+    m, post = o["meta"], o["post"]
+    parent = (re.match(r"\s*([A-Z]+-\d+)", str(m.get("name") or "")) or re.match(r"[^A-Z]*([A-Z]+-\d+)", str(m.get("ticket") or "")))
+    title = (f"{parent.group(1)} QA: " if parent else "QA: ") + post["headline"]
+    links = (f"**Flow map:** {o['share_url']}  \n**Handoff:** {o.get('handoff_url', '')}"
+             + (f"  \n**Video:** {m['video_url']}" if m.get("video_url") else "")
+             + (f"  \n**Bitrise build:** {m['bitrise']}" if m.get("bitrise") else ""))
+    body = links + "\n\n" + o.get("handoff", "").split("\n", 1)[-1].lstrip()
+    return {"parent": parent.group(1) if parent else "", "title": title, "body": body}
 
 
 # ---------- MCP tools ----------
@@ -967,13 +1010,16 @@ def register_tools(mcp: Any) -> None:
         return [json.dumps(meta), Image(data=jpg, format="jpeg")]
 
     @tool
-    async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "") -> str:
+    async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "",
+                      likely_fix: str = "") -> str:
         """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
-        checklist item, and one per visual-consistency problem."""
+        checklist item, and one per visual-consistency problem. For fail / confusing, give expected and likely_fix (where
+        in the app the engineer should look and what to change); both go into the handoff."""
         s, err = await _sess(ctx, qa_session)
         if not s:
             return err
-        _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected, "shot": s["last"]})
+        _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected,
+                 "fix": likely_fix, "shot": s["last"]})
         return json.dumps({"noted": item, "status": status, "shot": s["last"]})
 
     @tool
@@ -1001,14 +1047,15 @@ def register_tools(mcp: Any) -> None:
         res = await asyncio.to_thread(finish_session, s, summary)
         out = await asyncio.to_thread(run_outputs, s["client"], s["id"])
         return json.dumps({"run": s["id"], "status": res.get("status"), "counts": res.get("counts"),
-                           "flow_map": out["share_url"], "video": res.get("video_url"),
+                           "flow_map": out["share_url"], "handoff": out["handoff_url"], "handoff_markdown": out["handoff"],
+                           "linear_subticket": out["linear"], "video": res.get("video_url"),
                            "tickets": [{k: t[k] for k in ("title", "severity", "markdown")} for t in out["tickets"]],
                            "post": out["post"]["text"],
-                           "how_to_use": "1) Show the user `post` (the standard result: verdict, pass count, one bullet per "
-                                         "finding, ticket, flow map). 2) If you file the findings in Linear, use each ticket's "
-                                         "markdown (title = ticket title, description = markdown), and replace '<ticket link>' "
-                                         "in the post. 3) After you post or file anything, call qa_report_outcome with this run "
-                                         "id, the verdict and the Linear/Slack links, so the run's page shows the real outcome."})
+                           "how_to_use": "Every test ends with the same three outputs. 1) Show the user `post` plus the "
+                                         "`flow_map` link and the `handoff` link (the handoff page has Copy as Markdown). 2) Linear: "
+                                         "put `linear_subticket` (title + body) on the existing QA sub-ticket under the feature ticket; "
+                                         "never create a new ticket or assign anyone without the owner's OK. 3) After you post or file "
+                                         "anything, call qa_report_outcome with this run id, the verdict and the links."})
 
     @tool
     async def qa_feedback(ctx: Context, message: str, kind: str = "idea", run: str = "") -> str:
@@ -1038,7 +1085,10 @@ def register_tools(mcp: Any) -> None:
                         "by": who[0], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         json.dump(m, open(f"{base}/session.json", "w"), indent=1)
         _sync_run(who[1]["client"], run)
-        return json.dumps({"saved": True})
+        miss = [k for k, v in (("linear_url", linear_url), ("slack_url", slack_url)) if not v]
+        return json.dumps({"saved": True} | ({"missing": miss, "reminder": "Every run ends with the Linear QA sub-ticket "
+                          "(qa_finish's linear_subticket: title + body, on the existing sub-ticket) and the Slack post; call "
+                          "qa_report_outcome again with the links once they exist."} if miss else {}))
 
 
 # ---------- web ----------
@@ -1540,7 +1590,7 @@ def make_router() -> Any:
             via = f"<p class=via>→ {esc(f['via'])}</p>" if f["via"] else ""
             cards.append(f"<div class=node>{via}<img class=shot src='/qa/s/{token}/{esc(f['shot'])}' alt='screen {i + 1}' loading=lazy>"
                          f"<p class=m>Screen {i + 1}</p>{badges}</div>")
-        tix = "".join(f"<div class=ticket><h3>{esc(t['title'])}</h3><pre id=t{i}>{esc(t['markdown'])}</pre>"
+        tix = "".join(f"<div class=ticket><h3><span class='pill {'fail' if t['severity'] == 'bug' else 'confusing'}'>{esc(t['severity'])}</span> {esc(t['title'])}</h3><pre id=t{i}>{esc(t['markdown'])}</pre>"
                       f"<button onclick=\"navigator.clipboard.writeText(document.getElementById('t{i}').textContent);this.textContent='Copied'\">Copy ticket</button></div>"
                       for i, t in enumerate(o["tickets"])) or "<p class=empty>No failures in this run.</p>"
         vid = f"<a class=btn href='{esc(m['video_url'])}'>Watch the session</a>" if m.get("video_url") else ""
@@ -1550,7 +1600,7 @@ def make_router() -> Any:
                 f".post{{white-space:pre-wrap;font:14px/1.6 var(--sans);background:var(--wash);padding:14px;border:1px solid var(--rule)}}.ticket pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--wash);padding:12px}}</style>"
                 f"<div class=dhead><div><p class=label>User flow map</p><h1>{esc(m.get('name') or '')}</h1>"
                 f"<p class=m>Build {esc(str(m.get('build')))} · {esc(m.get('device', ''))} · {esc(str(m.get('started_utc', '')).replace('T', ' ')[:16])} UTC"
-                f"{' · ' + esc(counts) if counts else ''}</p></div>{vid}</div>"
+                f"{' · ' + esc(counts) if counts else ''} · <a href='/qa/s/{token}/handoff'>Engineer handoff</a></p></div>{vid}</div>"
                 + (f"<section><h2>Outcome</h2><p><strong>{esc(m['outcome'].get('verdict', ''))}</strong>"
                    + (f" · <a href='{esc(m['outcome']['linear'])}'>Linear ticket</a>" if m['outcome'].get('linear') else "")
                    + (f" · <a href='{esc(m['outcome']['slack'])}'>Slack post</a>" if m['outcome'].get('slack') else "")
@@ -1560,6 +1610,36 @@ def make_router() -> Any:
                 f"the arrow is the action that led there; findings sit on the screen where they happened.</p><div class=flow>{''.join(cards)}</div></section>"
                 f"<section><h2>Tickets ({len(o['tickets'])})</h2><p class=m>One per failure or confusing finding, ready to paste or file in Linear.</p>{tix}</section>")
         return HTMLResponse(_page("User flow map", body))
+
+    @r.get("/qa/s/{token}/handoff", response_class=HTMLResponse)
+    def handoff_page(token: str) -> Any:
+        """The engineer handoff (house style) for one run; opens without signing in (the link is the access)."""
+        hit = _by_share(token)
+        if not hit:
+            return HTMLResponse(_page("Not found", "<section><h1>This link is not valid.</h1></section>"), status_code=404)
+        o = run_outputs(*hit)
+        m, esc = o["meta"], html.escape
+        notes = [n for f in o["flow"] for n in f["notes"]]
+        finds = [n for n in notes if n["status"] in ("fail", "confusing")]
+        checks = "".join(f"<li><span class='pill {esc(n['status'])}'>{esc(n['status'])}</span> {esc(n['item'])}</li>"
+                         for n in notes if n["status"] in ("pass", "fail", "confusing"))
+        flow = "".join(f"<li>{esc(f['via'])}</li>" for f in o["flow"] if f.get("via"))
+        cards = "".join(
+            f"<div class=find><h3>{i}. {esc(n['item'])}{' (UX)' if n['status'] == 'confusing' else ''}</h3>"
+            f"<div class=fgrid><img src='/qa/s/{token}/{esc(n['shot'])}' alt='screen' loading=eager>"
+            f"<div><p><strong>Actual</strong><br>{esc(n['what'])}</p><p><strong>Expected</strong><br>{esc(n['expected'] or '(see ticket)')}</p>"
+            f"<p><strong>Likely fix</strong><br>{esc(n['fix'] or '(not given)')}</p></div></div></div>"
+            for i, n in enumerate(finds, 1)) or "<p class=empty>No engineer-actionable findings.</p>"
+        body = (f"<style>.find{{border:1px solid var(--rule);padding:16px;margin:14px 0}}.fgrid{{display:grid;grid-template-columns:200px 1fr;gap:18px}}"
+                f".fgrid img{{max-width:200px}}@media(max-width:600px){{.fgrid{{grid-template-columns:1fr}}}}#md{{display:none}}</style>"
+                f"<div class=dhead><div><p class=label>Engineer handoff</p><h1>{esc(o['post']['headline'])}</h1>"
+                f"<p class=m><strong>{esc(o['post']['verdict'])}</strong> · Build {esc(str(m.get('build')))} · {esc(m.get('device', ''))}</p></div>"
+                f"<button class=btn onclick=\"navigator.clipboard.writeText(document.getElementById('md').textContent);this.textContent='Copied'\">Copy as Markdown</button></div>"
+                f"<section><h2>Setup</h2><p class=m>Ticket: {esc(m.get('ticket') or '(none given)')} · "
+                f"<a href='/qa/s/{token}'>User flow map</a>" + (f" · <a href='{esc(m['video_url'])}'>Video</a>" if m.get("video_url") else "") + "</p></section>"
+                f"<section><h2>Tested flow</h2><ol>{flow}</ol></section><section><h2>Checks</h2><ul>{checks}</ul></section>"
+                f"<section><h2>Findings ({len(finds)})</h2>{cards}</section><pre id=md>{esc(o['handoff'])}</pre>")
+        return HTMLResponse(_page("Engineer handoff", body))
 
     @r.get("/qa/s/{token}/shots/{name}")
     def flow_shot(token: str, name: str) -> Any:
