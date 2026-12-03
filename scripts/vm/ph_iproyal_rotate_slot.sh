@@ -57,4 +57,4 @@ fi
 LOG="$ROOT/results/ph_fleet_full/${RUN_ID}/iproyal_rotate.log"
 echo "$(date -u +%FT%TZ) $res" >>"$LOG"
 export MVP_GCS_BUCKET="${MVP_GCS_BUCKET:-}"
-PACE_FLEET_RUN_ID="$RUN_ID" FLEET_ART="$ART" python3 "$ROOT/scripts/vm/ph_iproyal_rotate_audit.py" append-json "$res" "$(date -u +%FT%TZ)" 2>/dev/null || true
+PACE_FLEET_RUN_ID="$RUN_ID" python3 "$ROOT/scripts/vm/ph_iproyal_rotate_audit.py" append-json "$res" "$(date -u +%FT%TZ)" 2>/dev/null || true
