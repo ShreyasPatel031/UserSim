@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-26",
+  "written_at": "2026-11-26T08:27:41Z",
+  "window_start": "2026-11-24T08:00:00Z",
+  "window_end": "2026-11-26T08:20:18Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-26/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-26/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-24T08:00:00Z",
+        "end": "2026-11-26T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-26T08:00:00Z",
+        "end": "2026-11-26T08:20:18Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:20 PT). Off-topic name collisions (geopolitical and crypto 'Nexus', competitive-programming 'upsolve', cathedral 'transept', OpenChat video-call talk, Grok Imagine 'haze' prompts, #IWantMy hashtags, Superframe gaming monitors, academic or generic 'ground' and 'product hunt' wording, the idiom 'meet folks', Shadowhunters 'Clary' fanfic except one on-topic Clary notification-app post, French 'agent de' staffing talk, a Web3 'Builder Hub', napkin and art-trade 'doodle' posts, and hunter posts about an unrelated 3D app) were counted as zero on-topic posts or excluded from the counts. Kagi Mail and Pax by Pydantic are lower-bound counts because queries hit X's 25-result page limit. QA.tech MCP had a maker Product Hunt announcement in the pre-launch window; InfraThrone DevOps Park and Antipode posted 'live on Product Hunt today' after 00:00 PT."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Kagi Mail",
+      "slug": "kagi-mail",
+      "reason": "The broadest public-interest buzz: a lower-bound 47 pre-launch posts across 42 accounts (X's 25-result page limit) on Kagi Mail's privacy-first public beta, matching the tagline, including an AlternativeTo post with 57 visible likes and 3 reposts (about 46,362 followers) and an Ars Technica mention. Visible likes plus reposts on original pre-launch posts retrieved were at least 73. Largest posting account about 136,508 followers. One further on-topic mention arrived in the first ~20 minutes after 00:00 PT. No Product Hunt pre-announce in the posts retrieved."
+    },
+    {
+      "rank": 2,
+      "name": "Pax by Pydantic",
+      "slug": "pax-by-pydantic",
+      "reason": "The strongest official in-window announcement: a lower-bound 53 pre-launch posts across 44 accounts (X's 25-result page limit) on Pydantic's Pax terminal coding agent, matching the tagline that even coding is a plugin, including the official 'We just released Pax' post with 191 visible likes and 17 reposts (about 21,390 followers). Visible likes plus reposts on original pre-launch posts retrieved were at least 231. Largest posting account about 21,390 followers. No Product Hunt pre-announce in the posts retrieved."
+    },
+    {
+      "rank": 3,
+      "name": "InfraThrone DevOps Park",
+      "slug": "infrathrone-devops-park-2",
+      "reason": "The clearest product-launch campaign plus a Product Hunt morning post: eight on-topic pre-launch posts across three accounts announcing DevOps Park as live, matching the 300+ real-outage tagline, including a 'today we are finally putting it out there' post (12 visible likes and 2 reposts, about 3,116 followers) and an official 'It's finally live' post (4 likes and 2 reposts). Visible likes plus reposts on original pre-launch posts retrieved were 26. Two further official posts after 00:00 PT included a 'live on Product Hunt today' announcement."
+    },
+    {
+      "rank": 4,
+      "name": "Meboki",
+      "slug": "meboki",
+      "reason": "The strongest mid-tier single write-up: five on-topic pre-launch posts across four accounts on Meboki as a macOS-native, offline grammar checker, matching the tagline, including a 27-like, 4-repost post and an Awesome Mac Apps listing from an account with about 14,561 followers. Visible likes plus reposts on original posts retrieved were 32. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "DeskFleet",
+      "slug": "deskfleet",
+      "reason": "Three on-topic pre-launch posts across three accounts about the DeskFleet coding-agents-across-machines project, including a 22-like discussion of telemetry and self-hosted defaults from an account with about 9,036 followers. Visible likes plus reposts on original posts retrieved were 25. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "Flurra",
+      "slug": "flurra-2",
+      "reason": "The highest raw volume outside the two lower-bound stories: 23 on-topic pre-launch posts across eight accounts, mostly a founder thread and replies. The posts describe Flurra as an AI coach and creative partner for creators (hooks and scripts) rather than as a Claude or ChatGPT video editor as in the tagline; the name is unique so they were counted. Visible likes plus reposts on original posts retrieved were 13. Largest posting account about 6,009 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "SuperLoupe",
+      "slug": "superloupe",
+      "reason": "19 on-topic pre-launch posts across two accounts pitching SuperLoupe as on-device Mac search inside files, notes, and messages, matching the tagline, plus one third-party 'it's amazing' reply. Visible likes plus reposts on original posts retrieved were 9. Largest posting account about 7 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "ExtraOrbital",
+      "slug": "extraorbital",
+      "reason": "Four on-topic pre-launch posts from one account (about 682 followers) previewing a new ExtraOrbital landing page, plus one launch-morning official post (1 visible repost) pitching agent-side deploy without pasting credentials, matching the tagline. Visible likes plus reposts on original pre-launch posts retrieved were 7. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "QA.tech MCP",
+      "slug": "qa-tech-mcp-2",
+      "reason": "The only maker Product Hunt pre-announce in the 48-hour window: one on-topic post (4 visible likes, about 2,165 followers) saying 'Launching on Product Hunt today! Wish me luck.' The post did not name the product in the text retrieved. No further on-topic posts in the first ~20 minutes after 00:00 PT."
+    },
+    {
+      "rank": 10,
+      "name": "Clary",
+      "slug": "clary-2",
+      "reason": "One on-topic pre-launch write-up (1 visible like, about 3,790 followers) describing Clary as an on-device iPhone notification manager with voice playback, matching the iOS-notifications-in-the-sender's-voice tagline. No Product Hunt pre-announce."
+    }
+  ]
+}

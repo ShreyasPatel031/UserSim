@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-03",
+  "written_at": "2026-12-03T08:19:08Z",
+  "window_start": "2026-12-01T08:00:00Z",
+  "window_end": "2026-12-03T08:19:08Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-03/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-03/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-01T08:00:00Z",
+        "end": "2026-12-03T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-03T08:00:00Z",
+        "end": "2026-12-03T08:19:08Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (Chui, pagent, SocialTap, SPHEREx, Dark Studio, Backdrop, Faraday, Aera, Rook) were tightened or filtered for collisions. Grok Build (both windows), Muse Charm (pre-launch), and Firmable for Developers (pre-launch) hit X's 25-result page limit; those counts are lower bounds. Capstacker was the Product Hunt pre-announce in the posts retrieved. CreateOS Sandbox OSS had an official Product Hunt go-live in the launch-day window."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Grok Build",
+      "slug": "grok-build-4",
+      "reason": "The day's largest X conversation: lower-bound on-topic originals in the pre-launch window (23 retrieved across 20 accounts) plus lower-bound launch-day originals (24 retrieved across 22 accounts) about Cursor being renamed Grok Build and a new OpenAI–SpaceX deal keeping models in the editor, matching the tagline. Visible likes plus reposts on retrieved originals were modest (8 pre, 5 launch-day); largest posting account about 9,474,762 followers. Hit X's 25-result page limit in both windows. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "Muse Charm",
+      "slug": "muse-charm-2",
+      "reason": "Lower-bound pre-launch originals (19 across 19 accounts, 11 visible likes plus reposts) about Meta's $299 Muse Charm AI gadget going on sale, matching the new-home tagline, plus 3 launch-day originals. Largest pre-launch posting account about 21,828 followers. Hit X's 25-result page limit pre-launch. Off-topic muse/charm collisions were filtered. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "Firmable for Developers",
+      "slug": "firmable-for-developers",
+      "reason": "Lower-bound pre-launch originals (22 across 21 accounts) about the Firmable B2B data API and MCP for agents, matching the tagline, and the day's highest fully counted engagement on retrieved on-topic posts: 118 visible likes plus reposts, 109 of them from an account with about 184,690 followers. Hit X's 25-result page limit pre-launch. No launch-day on-topic posts in the first ~19 minutes. Posts described the API launch, not a Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "CreateOS Sandbox OSS",
+      "slug": "createos-sandbox-oss",
+      "reason": "Six on-topic pre-launch originals across 6 accounts (83 visible likes plus reposts), including NVIDIA Inception posts and a CreateOS sandbox technical reply, plus 4 launch-day originals with an official Product Hunt go-live for the open-source Firecracker sandbox, matching the tagline. 16 launch-day visible likes plus reposts. Largest posting account about 27,955 followers."
+    },
+    {
+      "rank": 5,
+      "name": "Capstacker",
+      "slug": "capstacker",
+      "reason": "Eight on-topic pre-launch originals across 6 accounts, including a Product Hunt pre-announce (live tomorrow 00:01 PT), matching the hire-execs-pay-on-results tagline. 19 visible likes plus reposts, 18 of them on the official pre-announce. Largest posting account about 64,068 followers (a reply). No launch-day on-topic posts in the first ~19 minutes."
+    },
+    {
+      "rank": 6,
+      "name": "Waku Agent",
+      "slug": "waku-agent",
+      "reason": "Three on-topic pre-launch originals across 3 accounts about launching the Waku Agent phone app so agents keep learning away from the desk, matching the tagline. 33 visible likes plus reposts, 32 of them on the app-launch post. Largest posting account about 53,422 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "siliXon",
+      "slug": "silixon-2",
+      "reason": "Two on-topic pre-launch replies about the ChatGPT plugin for designing hardware, matching the tagline, plus one launch-day post that names Product Hunt and the ChatGPT/Claude board-design flow. 0 visible likes plus reposts. Largest posting account about 55,783 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "Faraday for iPhone",
+      "slug": "faraday-for-iphone",
+      "reason": "Six on-topic pre-launch maker replies promoting the Faraday email inbox on web, Mac, and iPhone, matching the tidy-inbox tagline. 0 visible likes plus reposts; posting account about 135 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "Aera",
+      "slug": "aera",
+      "reason": "Seven on-topic pre-launch originals across 2 accounts (founder and product) about a team of agents that run a solo business, matching the tagline. 4 visible likes plus reposts; largest posting account about 50 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 10,
+      "name": "athletedata MCP",
+      "slug": "athletedata-mcp",
+      "reason": "Two on-topic pre-launch originals across 2 accounts, including an MCP-ranking climb and a product blurb, matching the Garmin/WHOOP-in-Claude tagline. 1 visible like plus repost; largest posting account about 18,920 followers. Ranked above other small pre-launch-only conversations (Dark Studio, Wiro AI, MAI Realtime 1) on reach plus the allowed lineup text."
+    }
+  ]
+}

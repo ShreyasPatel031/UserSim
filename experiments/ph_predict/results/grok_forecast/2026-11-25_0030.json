@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-25",
+  "written_at": "2026-11-25T08:21:23Z",
+  "window_start": "2026-11-23T08:00:00Z",
+  "window_end": "2026-11-25T08:17:25Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-25/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-25/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-23T08:00:00Z",
+        "end": "2026-11-25T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-25T08:00:00Z",
+        "end": "2026-11-25T08:17:25Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:17 PT). Off-topic name collisions (the idiom 'in the blink of an eye', Hindi 'hai' and job-recruitment 'assistant' posts, a forex 'Gibhub Journal', poker 'Hold'em', a same-named Japanese Qube service, medical HOMA-IR discussion, generic 'file'/'spot' wording, system-tray and Claude 'Install as app' talk, Vietnamese lotus/Việt wording, an unrelated Notely Voice transcription app, boxing 'KOed', an unrelated anime 'Omi X', academic jobs for a different Continual Learning ARC program, and industrial robot-arm 'airbot' talk) were counted as zero on-topic posts or excluded from the counts. Canva MCP, MAGI-2, MyClaw 3.0, and Falcon by Vybe are lower-bound counts because queries hit X's 25-result page limit. Koed and Omi X 2.0 had maker Product Hunt announcements in the pre-launch window."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Canva MCP",
+      "slug": "canva-mcp-2",
+      "reason": "The strongest official X launch in either window: a lower-bound 65 pre-launch posts (X's 25-result page limit) about Canva opening its MCP to any agent or developer, matching the tagline, including an official 'Introducing the all-new Canva MCP' post with 2,293 visible likes and 226 reposts (about 341,772 followers) and a video-creation follow-up with 300 likes and 44 reposts. Visible likes plus reposts on original pre-launch posts retrieved were at least 2,987. Largest posting account about 837,868 followers. Two further on-topic posts arrived in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce in the posts retrieved."
+    },
+    {
+      "rank": 2,
+      "name": "MAGI-2",
+      "slug": "magi-2-3",
+      "reason": "The broadest sustained campaign: a lower-bound 67 pre-launch posts (X's 25-result page limit) on Sand AI's MAGI-2 480B cinematic video model going live, matching the tagline, including a Higgsfield evaluation post (261 visible likes and 178 reposts) and a run of official Higgsfield demo posts from accounts of about 258,159 and 161,529 followers. Visible likes plus reposts on original pre-launch posts retrieved were at least 1,572. Buzz continued after 00:00 PT with 24 on-topic launch-morning posts, including a repost from an account with about 101,767 followers. No Product Hunt pre-announce in the posts retrieved."
+    },
+    {
+      "rank": 3,
+      "name": "MyClaw 3.0",
+      "slug": "myclaw-3-0",
+      "reason": "A lower-bound 50 pre-launch posts (X's 25-result page limit) on MyClaw 3.0 as always-on AI teammates with shared memory, matching the tagline, including in-window reposts of an official 'Introducing' post (about 1,698 reposts on that post) and in-window originals such as a 105-engagement Japanese explain-quote and a 79-engagement research-example quote. Visible likes plus reposts on original posts retrieved in the window were at least 197. Largest posting account about 9,447,831 followers. Launch morning added a lower-bound 25 further reposts of the official intro. No Product Hunt pre-announce in the posts retrieved."
+    },
+    {
+      "rank": 4,
+      "name": "Falcon by Vybe",
+      "slug": "falcon-by-vybe",
+      "reason": "A lower-bound 48 pre-launch posts (X's 25-result page limit) on a free URL-in competitor-analysis agent, matching the tagline, including an official 'today we're launching' post (178 visible likes and 13 reposts) and a third-party write-up (114 likes and 1 repost). Visible likes plus reposts on original posts retrieved were at least 369. Largest posting account about 52,210 followers. The posts did not name Product Hunt, and there were no on-topic posts in the first ~17 minutes after 00:00 PT."
+    },
+    {
+      "rank": 5,
+      "name": "Snag by Parallel",
+      "slug": "snag-by-parallel",
+      "reason": "A clear product-launch thread: 16 on-topic pre-launch posts across 13 accounts introducing Snag by Parallel as a way to pull Black Friday deals out of agent conversations, matching the tagline. An 'Introducing' post had 121 visible likes and 13 reposts, and a 'We built Snag' post had 39 likes (about 27,407 followers). Visible likes plus reposts on originals were 173. Largest posting account about 538,774 followers (a repost). No Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+    },
+    {
+      "rank": 6,
+      "name": "Omi X 2.0",
+      "slug": "omi-x-2-0",
+      "reason": "Nine on-topic pre-launch posts across 7 accounts, including a maker post that Omi X had just launched on Product Hunt (17 visible likes) and a follow-up asking Product Hunt editors to take a look, plus a directory listing and supportive replies from accounts of up to about 64,266 followers. Visible likes plus reposts on original posts retrieved were 17. This was a maker Product Hunt announcement. No on-topic posts in the first ~17 minutes after 00:00 PT."
+    },
+    {
+      "rank": 7,
+      "name": "Continual-ARC",
+      "slug": "continual-arc-2",
+      "reason": "Five on-topic pre-launch posts across five accounts, including in-window reposts of earlier Continual-ARC benchmark posts (threads that had about 524 and 91 reposts) on whether agents such as OpenClaw learn from experience, matching the tagline, plus a congratulatory reply from an account with about 17,770 followers. Largest in-window posting account about 83,758 followers. No visible likes plus reposts on original posts retrieved in the 48-hour window, because those high-engagement originals appear to predate it. No Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+    },
+    {
+      "rank": 8,
+      "name": "Koed",
+      "slug": "koed",
+      "reason": "The other explicit Product Hunt campaign besides Omi X: two on-topic pre-launch posts, including a maker post that 'Today we launch Koed on Product Hunt' with shared memory across Claude Code, Codex, and Pi, matching the tagline (2 visible likes), plus two launch-morning posts that 'Koed is live on Product Hunt' (1 like and 1 repost; a repost from an account with about 1,556 followers). Visible likes plus reposts on originals were 2 in each window."
+    },
+    {
+      "rank": 9,
+      "name": "SteerLatch",
+      "slug": "steerlatch",
+      "reason": "Two on-topic pre-launch posts from two accounts pitching SteerLatch as a way for MCP-compatible AIs to act on a Mac or Windows computer, matching the tagline. Largest posting account about 411 followers. No visible likes, no Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+    },
+    {
+      "rank": 10,
+      "name": "PartGenie 2.0",
+      "slug": "partgenie-2-0",
+      "reason": "The only other launch-morning official intro besides Koed: one on-topic post (about 12 followers, no visible likes) introducing PartGenie 2.0 as an AI platform for hardware with component intelligence, a BOM workspace, and sourcing, matching the tagline. No on-topic pre-launch posts and no Product Hunt pre-announce in the posts retrieved."
+    }
+  ]
+}

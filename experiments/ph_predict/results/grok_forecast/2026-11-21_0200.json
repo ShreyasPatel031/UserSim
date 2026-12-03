@@ -1,0 +1,97 @@
+{
+ "day": "2026-11-21",
+ "point": "0200",
+ "written_at": "2026-11-21T10:07:27Z",
+ "window_start": "2026-11-19T08:00:00Z",
+ "window_end": "2026-11-21T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-21/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-21/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-21/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-11-21T08:17:08Z",
+   "end": "2026-11-21T10:00:00Z"
+  },
+  "x_reads_used_this_run": 14,
+  "x_label": "One search per launch under the 25-result cap; Shipyard hit the cap (25) but all results were off-topic naval noise, counted as zero on-topic (lower bound for on-topic is 0).",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Glassmail",
+   "slug": "glassmail",
+   "reason": "12 on-topic X posts total (00:17-02:00 PT added 1), 52 likes+reposts, largest account ~1,544 followers; launch-day 'live on Product Hunt' post."
+  },
+  {
+   "rank": 2,
+   "name": "Exa Websets V2",
+   "slug": "exa-websets-v2",
+   "reason": "7 on-topic X posts total (00:17-02:00 PT added 0), 46 likes+reposts, largest account ~9,431,057 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Alter Contacts",
+   "slug": "alter-contacts",
+   "reason": "2 on-topic X posts total (00:17-02:00 PT added 2), 11 likes+reposts, largest account ~8 followers; launch-day 'live on Product Hunt' post."
+  },
+  {
+   "rank": 4,
+   "name": "AI Context Flow MCP",
+   "slug": "ai-context-flow-mcp",
+   "reason": "3 on-topic X posts total (00:17-02:00 PT added 3), 4 likes+reposts, largest account ~4,596 followers; launch-day 'live on Product Hunt' post."
+  },
+  {
+   "rank": 5,
+   "name": "OpenVorld",
+   "slug": "openvorld",
+   "reason": "4 on-topic X posts total (00:17-02:00 PT added 2), 4 likes+reposts, largest account ~4,596 followers."
+  },
+  {
+   "rank": 6,
+   "name": "Doddle",
+   "slug": "doddle-3",
+   "reason": "1 on-topic X posts total (00:17-02:00 PT added 1), 2 likes+reposts, largest account ~30,099 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Shipyard",
+   "slug": "shipyard",
+   "reason": "1 on-topic X posts total (00:17-02:00 PT added 0), 1 likes+reposts, largest account ~234 followers."
+  },
+  {
+   "rank": 8,
+   "name": "Backspin",
+   "slug": "backspin",
+   "reason": "1 on-topic X posts total (00:17-02:00 PT added 0), 0 likes+reposts, largest account ~50 followers."
+  },
+  {
+   "rank": 9,
+   "name": "AnyProfile",
+   "slug": "anyprofile",
+   "reason": "No on-topic X activity through 02:00 PT; ordered by lineup tagline only."
+  },
+  {
+   "rank": 10,
+   "name": "Beat Watcher",
+   "slug": "beat-watcher",
+   "reason": "No on-topic X activity through 02:00 PT; ordered by lineup tagline only."
+  }
+ ]
+}

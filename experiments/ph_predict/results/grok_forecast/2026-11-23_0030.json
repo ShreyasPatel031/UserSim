@@ -1,0 +1,100 @@
+{
+    "day": "2026-11-23",
+    "written_at": "2026-11-23T08:22:36Z",
+    "window_start": "2026-11-21T08:00:00Z",
+    "window_end": "2026-11-23T08:15:08Z",
+    "inputs": {
+        "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-23/today_0005.json",
+        "lineup_fields_used": [
+            "name",
+            "tagline",
+            "slug",
+            "website",
+            "makers.twitterUsername",
+            "user.twitterUsername"
+        ],
+        "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-23/x_buzz_0010.jsonl",
+        "x_search_windows": {
+            "pre_launch": {
+                "start": "2026-11-21T08:00:00Z",
+                "end": "2026-11-23T08:00:00Z"
+            },
+            "launch_day": {
+                "start": "2026-11-23T08:00:00Z",
+                "end": "2026-11-23T08:15:08Z"
+            }
+        },
+        "excluded": [
+            "dailyRank",
+            "weeklyRank",
+            "monthlyRank",
+            "votesCount",
+            "commentsCount",
+            "any other Product Hunt rank or vote field",
+            "Product Hunt web pages"
+        ],
+        "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:15 PT). Off-topic name collisions (Plango slang, #NatureFunding for an unrelated fund, Gauth-unrelated 'study agent' talk, mythology/music Orpheus, generic Solana wallet talk, aquatic-plant Hydrilla, 'chat with work' phrasing, unrelated Omi, Ashwa fiction/horses, Snowly-the-person, biblical 'jot', people named Freddy, typo 'othor', and loose ExtraBar/Spikely hits) were counted as zero on-topic posts. Tesla Self-Driving V15, Inkling 2 Mini (both windows), Replit Missions, Mobile Agent Testers, and Chat with Work (pre-launch) are lower-bound counts because a query hit X's 25-result page limit. Chat with Work and Letter Visitors had maker Product Hunt pre-announces in the pre-launch window."
+    },
+    "forecast": [
+        {
+            "rank": 1,
+            "name": "Tesla Self-Driving V15",
+            "slug": "tesla-self-driving-v15",
+            "reason": "By far the strongest X conversation in either window, and a lower bound in both: 25+ pre-launch posts and 25+ posts in the first ~15 minutes after 00:00 PT (X's 25-result page limit). Two original posts from an account with about 240,115,052 followers had 42,730 likes and 3,977 reposts, and 22,660 likes and 2,219 reposts (71,586 visible likes plus reposts on just those two posts, a lower bound), and the thread was a widespread FSD V15 / Reality View rollout discussion matching the tagline about upgrading the end-to-end driving network. Largest launch-morning posting account about 9,437,845 followers. No Product Hunt pre-announce in the posts retrieved."
+        },
+        {
+            "rank": 2,
+            "name": "Inkling 2 Mini",
+            "slug": "inkling-2-mini",
+            "reason": "The second-strongest on-topic thread, also at X's 25-result lower bound in both windows (25+ pre-launch and 25+ launch-morning posts). Practitioners and large accounts, including one with about 9,437,828 followers, were discussing Thinking Machines' 26B looped model running on laptops, matching the tagline; visible reposts on unique originals retrieved were at least 439 in the pre-launch window (a lower bound). No in-window posts from the listed maker handle were found, and no Product Hunt pre-announce."
+        },
+        {
+            "rank": 3,
+            "name": "Replit Missions",
+            "slug": "replit-missions",
+            "reason": "A lower-bound 25 on-topic pre-launch posts about budget-capped agent swarms, including an original post from an account with about 508,390 followers (240 visible likes and 10 reposts) and replies from an account with about 9,437,823 followers. Visible likes plus reposts on the original posts retrieved were at least 291. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 4,
+            "name": "Mobile Agent Testers",
+            "slug": "mobile-agent-testers",
+            "reason": "A lower-bound 25 on-topic pre-launch posts (X's 25-result page limit), driven by a widely shared developer-news post (about 92,430 followers; 1,117 visible likes and 109 reposts) plus other originals describing 20 Claude Code agents testing an app on 20 phone emulators with no scripts. Visible likes plus reposts on original posts retrieved were at least 1,257. One on-topic launch-morning post (877-follower account). No Product Hunt pre-announce."
+        },
+        {
+            "rank": 5,
+            "name": "Chat with Work",
+            "slug": "chat-with-work",
+            "reason": "The strongest explicit Product Hunt campaign in the lineup: a lower-bound 22 on-topic pre-launch posts across 19 accounts, including a maker pre-announce that the product would be on Product Hunt on Monday (74 visible likes and 15 reposts) and a scheduled self-launch at 09:01 Berlin time. Visible likes plus reposts on originals were at least 118; largest posting account about 20,776 followers. Three launch-morning posts said it had launched itself and was live on Product Hunt today (about 7,019-follower account)."
+        },
+        {
+            "rank": 6,
+            "name": "Strict",
+            "slug": "strict",
+            "reason": "Two maker posts about a free tool to run GitHub Actions on spare Macs and Linux boxes (150 visible likes and 4 reposts on the main post; about 11,752-follower account). 155 visible likes plus reposts in total. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 7,
+            "name": "LeanTake",
+            "slug": "leantake",
+            "reason": "Six on-topic pre-launch posts from three accounts pitching a 4.1 MB native Mac screen recorder with zero export wait, including a feature from a software-discovery account with about 128,639 followers. Only 1 visible like in the posts retrieved. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 8,
+            "name": "Journalistic Tech",
+            "slug": "journalistic-tech",
+            "reason": "Two on-topic pre-launch posts, including an official HackerNoon post ('No Journalist? No Problem. Meet Journalistic Tech') from an account with about 94,786 followers, matching the tagline about async interviews that get you published there. No visible likes on the posts retrieved, no Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 9,
+            "name": "Orpheus",
+            "slug": "orpheus-2",
+            "reason": "One on-topic maker post (about 17,513 followers, 1 visible like) describing a board for running Claude agents across several accounts so idle agents move to the account with room, matching the tagline. Other name hits were off-topic. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 10,
+            "name": "Hydrilla",
+            "slug": "hydrilla",
+            "reason": "Four on-topic pre-launch posts from two small accounts introducing an AI 3D-asset generator and noting startup-credit backing (19 visible likes plus reposts; largest account about 53 followers). One post said it was launching that day but did not mention Product Hunt. No on-topic posts in the first ~15 minutes after 00:00 PT."
+        }
+    ]
+}

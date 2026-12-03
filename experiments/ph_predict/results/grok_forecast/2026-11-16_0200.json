@@ -1,0 +1,97 @@
+{
+  "day": "2026-11-16",
+  "point": "0200",
+  "written_at": "2026-11-16T10:02:44Z",
+  "window_start": "2026-11-14T08:00:00Z",
+  "window_end": "2026-11-16T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-16/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-16/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-16/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-11-16T08:20:00Z",
+      "end": "2026-11-16T10:00:00Z"
+    },
+    "x_reads_used_this_run": 42,
+    "x_label": "Samples capped at 25 results (X's own limit) are lower bounds; post totals for capped products come from the recent-count API",
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ]
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Intelligent Eyewear",
+      "slug": "intelligent-eyewear",
+      "reason": "Heaviest X conversation: 4,473 pre-launch plus 13 early and about 180 more new posts by 02:00 PT (count API), engagement-heavy sample incl. a 626k-follower account."
+    },
+    {
+      "rank": 2,
+      "name": "ChatGPT Wallet",
+      "slug": "chatgpt-wallet",
+      "reason": "Close second: 4,184 pre-launch plus 23 early and about 105 new posts (count API); 24 distinct accounts in a capped sample, largest 120k followers."
+    },
+    {
+      "rank": 3,
+      "name": "UI SDK",
+      "slug": "ui-sdk",
+      "reason": "463 pre-launch posts plus 1 early and 5 new from 5 accounts (53 likes+reposts, 32k-follower account); developer conversation matches the tagline."
+    },
+    {
+      "rank": 4,
+      "name": "OpenBot",
+      "slug": "openbot-3",
+      "reason": "97 pre-launch posts plus 13 new from 13 distinct accounts after 00:20 PT, the only mid-size product still growing."
+    },
+    {
+      "rank": 5,
+      "name": "Freebuff",
+      "slug": "freebuff-3",
+      "reason": "47 pre-launch posts and 1 new small-account post; steady but flat."
+    },
+    {
+      "rank": 6,
+      "name": "Pine Drama Studio",
+      "slug": "pine-drama-studio",
+      "reason": "11 pre-launch posts (27k-follower account, 15 likes) and nothing new overnight."
+    },
+    {
+      "rank": 7,
+      "name": "Zode",
+      "slug": "zode",
+      "reason": "5 pre-launch posts plus 1 new from a 2k-follower account; official intro post earlier."
+    },
+    {
+      "rank": 8,
+      "name": "Cal.com v7",
+      "slug": "cal-com-v7",
+      "reason": "3 pre-launch posts inviting people to the Product Hunt launch; only maker/hunter pre-announce on the lineup, nothing new."
+    },
+    {
+      "rank": 9,
+      "name": "Curates",
+      "slug": "curates",
+      "reason": "3 new posts from 3 accounts after 00:20 PT (24 likes+reposts, largest 54k followers); no earlier posts."
+    },
+    {
+      "rank": 10,
+      "name": "Nexus",
+      "slug": "nexus-0995db77-3505-4668-8eef-47b263bde446",
+      "reason": "3 new posts from 2 accounts (largest ~10.7k followers), name is generic so this is a weak signal."
+    }
+  ]
+}

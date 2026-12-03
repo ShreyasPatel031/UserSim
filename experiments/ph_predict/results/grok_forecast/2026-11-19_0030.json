@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-19",
+  "written_at": "2026-11-19T08:24:27Z",
+  "window_start": "2026-11-17T08:00:00Z",
+  "window_end": "2026-11-19T08:16:52Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-19/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-19/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-17T08:00:00Z",
+        "end": "2026-11-19T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-19T08:00:00Z",
+        "end": "2026-11-19T08:16:52Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to 00:16 PT). Gemini 4 Neon post totals are from a Neon-specific count-API query; a broader 'Gemini 4' family query was 27,024 pre-launch and 297 launch-morning. HeyGen Avatar 6, Adside, Wispr Flow, Netlify Server, and Alfred 6 post totals also come from X's recent-count API; account/engagement samples on queries that hit 25 results are labeled as X's own 25-result limit. Off-topic name collisions (Source, Play That Back, Cleared, Manufact, Nuko, Tecla, Every Signal, Impractical, Tabstack, ExtraOrbital) were counted as zero on-topic posts."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Gemini 4 Neon",
+      "slug": "gemini-4-neon",
+      "reason": "The heaviest X conversation of the day (15,452 pre-launch posts and 215 in the first ~16 minutes after 00:00 PT; Neon-specific count API) about Google releasing Gemini 4 Neon for frontier reasoning and faster task completion; official announcement reposts were already circulating just before midnight PT (visible official repost counts in the sample ran into the hundreds; largest sampled pre-launch account had 19,013 followers). A broader Gemini 4 family query was even larger (27,024 / 297)."
+    },
+    {
+      "rank": 2,
+      "name": "HeyGen Avatar 6",
+      "slug": "heygen-avatar-6",
+      "reason": "The next-heaviest thread (1,430 pre-launch posts and 9 launch-morning posts; count API) about HeyGen's Avatar 6 personal-avatar model, including widely reposted hands-on experiment posts (79 visible reposts in the sample; largest sampled pre-launch account had 19,759 followers)."
+    },
+    {
+      "rank": 3,
+      "name": "Adside",
+      "slug": "adside",
+      "reason": "156 pre-launch posts and 2 launch-morning posts (count API) about launching Adside as a swarm of agents that run paid ads, including a founder thread with 100 visible reposts and Japanese coverage from a 71,106-follower account."
+    },
+    {
+      "rank": 4,
+      "name": "Wispr Flow Notetaker for iPhone",
+      "slug": "wispr-flow-notetaker-for-iphone",
+      "reason": "98 pre-launch posts and 1 launch-morning post (count API) about Wispr Flow shipping a free iPhone notetaker that syncs with desktop meeting notes, including a 90,416-follower announcement; the largest sampled pre-launch account had 9,423,373 followers."
+    },
+    {
+      "rank": 5,
+      "name": "Netlify Server",
+      "slug": "netlify-server",
+      "reason": "50 pre-launch posts (count API) about Netlify's platform relaunch, with Netlify Server called out for WebSockets, multiplayer apps, and long-running agents, including official posts (largest sampled account had 159,148 followers). No on-topic posts in the first ~16 minutes after 00:00 PT."
+    },
+    {
+      "rank": 6,
+      "name": "Alfred 6",
+      "slug": "alfred-6-7",
+      "reason": "33 pre-launch posts and 2 launch-morning posts (count API) about the Alfred 6 macOS release (custom workflow UIs and local focus), including a 146,103-follower Mac publication write-up."
+    },
+    {
+      "rank": 7,
+      "name": "Verse Engine by Ctruh",
+      "slug": "verse-engine-by-ctruh",
+      "reason": "Two pre-launch posts of press coverage (including a 9,491,703-follower wire-service account) on Ctruh's Verse Engine streaming a 10.3-billion-triangle city in a browser, plus an official 'featured on Product Hunt today' post and a repost after 00:00 PT."
+    },
+    {
+      "rank": 8,
+      "name": "Rezora IO",
+      "slug": "rezora-io",
+      "reason": "Five pre-launch posts for the YC F26 launch of Rezora IO as self-improving AI receptionists for home services, including a founder announcement and a launches-of-the-week mention (largest account 3,882 followers)."
+    },
+    {
+      "rank": 9,
+      "name": "Meilisearch Searchandising",
+      "slug": "meilisearch-searchandising",
+      "reason": "Four pre-launch posts with an explicit Product Hunt pre-announce that Meilisearch Searchandising would go live the next morning, plus the official 'live on Product Hunt' post just after 00:00 PT (official account 5,075 followers)."
+    },
+    {
+      "rank": 10,
+      "name": "Room AI",
+      "slug": "room-ai-814aafc7-3daa-42db-8aef-ce7c21ca40c4",
+      "reason": "Three pre-launch posts of a founder launch for a rebuilt Room AI (talk to it like a designer), from a 90,613-follower account and official-account reposts. No Product Hunt pre-announce, and no on-topic posts in the first ~16 minutes after 00:00 PT."
+    }
+  ]
+}

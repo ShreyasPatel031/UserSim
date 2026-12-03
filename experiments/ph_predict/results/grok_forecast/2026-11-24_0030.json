@@ -1,0 +1,100 @@
+{
+    "day": "2026-11-24",
+    "written_at": "2026-11-24T08:23:48Z",
+    "window_start": "2026-11-22T08:00:00Z",
+    "window_end": "2026-11-24T08:15:03Z",
+    "inputs": {
+        "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-24/today_0005.json",
+        "lineup_fields_used": [
+            "name",
+            "tagline",
+            "slug",
+            "website",
+            "makers.twitterUsername",
+            "user.twitterUsername"
+        ],
+        "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-24/x_buzz_0010.jsonl",
+        "x_search_windows": {
+            "pre_launch": {
+                "start": "2026-11-22T08:00:00Z",
+                "end": "2026-11-24T08:00:00Z"
+            },
+            "launch_day": {
+                "start": "2026-11-24T08:00:00Z",
+                "end": "2026-11-24T08:15:03Z"
+            }
+        },
+        "excluded": [
+            "dailyRank",
+            "weeklyRank",
+            "monthlyRank",
+            "votesCount",
+            "commentsCount",
+            "any other Product Hunt rank or vote field",
+            "Product Hunt web pages"
+        ],
+        "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:15 PT). Off-topic name collisions (generic 'context'/meeting/calendar talk, 'frwrd' for 'forward', the adjective 'granular', 'tday' for 'today', UFC fighter Carlos Prates, generic 'distribution' and token-distribution talk, an Indonesian venue nickname and 'tender' typos for Tendor, a greeting 'Ohhai', generic hourly/journal phrasing, Spanish 'rotara', place names and a band named Valley, MMA 'ALMMA', Telugu slang and generic doola-company mentions rather than doola MCP, unrelated UI-skills replies for Bento terminal, makefun play-codes containing 'clam', generic 'Pinned' wording, an unrelated Android question, food and concert 'Umami', Spanish newspaper/music Astrolabio, cricket 'Willow', ROVE Touchdeck hardware, 'desk magic' decor, and a same-named Anthropic 'Claude Ship' PR-review feature) were counted as zero on-topic posts or excluded from the counts. Kodak SlideTag (pre-launch) is a lower-bound count because a query hit X's 25-result page limit (24 on-topic of 25 retrieved). Claude Ship's launch-morning count is also a lower bound because the 25-result page was mostly the Anthropic name collision. Sotto and LayAuto 4 had maker Product Hunt pre-announces in the pre-launch window."
+    },
+    "forecast": [
+        {
+            "rank": 1,
+            "name": "Kodak SlideTag",
+            "slug": "kodak-slidetag",
+            "reason": "The strongest on-topic X conversation in either window: a lower-bound 24 pre-launch posts (X's 25-result page limit) of international gadget-press and shop coverage of a $34.99 color E-Ink keychain photo frame and Find My / Find Hub tracker, matching the tagline, plus one launch-morning post from an account with about 820,996 followers. Visible likes plus reposts on original pre-launch posts retrieved were at least 76, including a shop launch post with 60 likes and 8 reposts. Largest pre-launch posting account about 102,918 followers. No Product Hunt pre-announce in the posts retrieved."
+        },
+        {
+            "rank": 2,
+            "name": "HeroUI Pro 1.0",
+            "slug": "heroui-pro-1-0",
+            "reason": "The strongest engagement among software launches: 13 on-topic pre-launch posts across 12 accounts, led by an official HeroUI post on a new agent theming skill (495 visible likes and 27 reposts; about 23,697 followers) and a maker post on agent-editable CSS themes (40 likes and 3 reposts; about 8,684 followers). Visible likes plus reposts on originals were 636. The thread matches the React UI components and AI-tooling tagline but did not name HeroUI Pro 1.0 or Product Hunt, and there were no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 3,
+            "name": "Viktor Code",
+            "slug": "viktor-code",
+            "reason": "A clear product-launch campaign: 9 on-topic pre-launch posts across 6 accounts introducing Viktor Code as a coding agent that knows the company, not just the repo, matching the tagline. An 'Introducing' post had 147 visible likes and 20 reposts (about 8,155 followers), a 'we just launched' post had 29 likes and 2 reposts, and a congratulatory reply came from an account with about 435,535 followers. Visible likes plus reposts on originals were 236. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 4,
+            "name": "Even G2 Enterprise SDK",
+            "slug": "even-g2-enterprise-sdk",
+            "reason": "Two on-topic pre-launch posts, including a $10,000 hackathon inviting messaging, crypto, trading, or AI apps for Even G2 smart glasses (20 visible likes and 5 reposts; about 12,279 followers) and a developer post about Even G2 custom firmware and the official SDK, matching the business-apps-for-Even-G2 tagline. Visible likes plus reposts on originals were 25. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 5,
+            "name": "Sotto",
+            "slug": "sotto-c4140628-6f78-4661-8ed9-a73a28bdaaba",
+            "reason": "The stronger of two explicit Product Hunt pre-announces: 6 on-topic maker posts from one small account (about 50 followers) on an open-source Linux dictation tool that puts clean text at the cursor, matching the tagline, including a post that the maker was about to launch it on Product Hunt and a post of the Product Hunt listing. Visible likes plus reposts on originals were 6. No on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 6,
+            "name": "LayAuto 4",
+            "slug": "layauto-4",
+            "reason": "Three on-topic maker posts (about 45 followers) describing Option-Space finding of any window, tab, or session on a Mac, matching the tagline, and a clear pre-announce that LayAuto 4 goes live on Product Hunt on Nov 24 at 12 AM PT. Visible likes plus reposts on original posts retrieved were 0. No on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 7,
+            "name": "Wellbreak",
+            "slug": "wellbreak",
+            "reason": "Three on-topic pre-launch posts from three accounts: a maker post that a first Mac app, a wellbeing buddy in the notch, was out (4 visible likes), a software-directory listing (1 like and 1 repost; largest account about 181 followers), and a feature question about the notch, all matching the tagline. Visible likes plus reposts on originals were 6. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 8,
+            "name": "DeskMagic",
+            "slug": "deskmagic",
+            "reason": "Five on-topic posts from two small accounts (largest about 45 followers) pitching DeskMagic: shake the cursor on Windows and ask AI about anything on screen, matching the tagline, plus a Black Friday lifetime-license note. No visible likes plus reposts on original posts retrieved. No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 9,
+            "name": "Willow iOS 2.0",
+            "slug": "willow-ios-2-0",
+            "reason": "One on-topic third-party review of Willow Voice as an AI dictation tool for Mac, Windows, and iOS, matching the no-app-switching dictation tagline, from an account with about 3,373 followers. The review said it had just appeared on Product Hunt, but this was not a maker pre-announce. No visible likes, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 10,
+            "name": "Claude Ship",
+            "slug": "claude-ship",
+            "reason": "The only other launch-morning on-topic post besides Kodak SlideTag: a lower-bound 1 post (X's 25-result page was mostly a same-named Anthropic PR-review feature) from an account with about 102 followers saying a Mac app that steers Claude Code with picture prompts and a 'ship' step was on Product Hunt today, matching the tagline. No on-topic pre-launch posts and no maker pre-announce in the posts retrieved."
+        }
+    ]
+}

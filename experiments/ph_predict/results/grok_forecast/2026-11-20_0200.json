@@ -1,0 +1,97 @@
+{
+  "day": "2026-11-20",
+  "point": "0200",
+  "written_at": "2026-11-20T10:07:48Z",
+  "window_start": "2026-11-18T08:00:00Z",
+  "window_end": "2026-11-20T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-20/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-20/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-20/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-11-20T08:15:15Z",
+      "end": "2026-11-20T10:00:00Z"
+    },
+    "x_reads_used_this_run": 59,
+    "x_label": "Volcano and Docker new-post totals come from X's recent-count API; other counts are from searches under the 25-result cap (none hit it). Groundwork, Badya, Saparo, Stormi, Samiksa, Scam Link Check and AI Call returned name-collision noise and were counted as zero.",
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ]
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Volcano",
+      "slug": "volcano-2",
+      "reason": "Heaviest X conversation: 131 pre-launch posts and 2 early launch-morning, plus 3 more through 02:00 PT (count API); largest sampled account 274,110 followers."
+    },
+    {
+      "rank": 2,
+      "name": "Docker",
+      "slug": "docker",
+      "reason": "34 pre-launch posts (largest account about 9.4M followers) plus 1 early and 6 more through 02:00 PT about the 'Run on Trust' rebrand."
+    },
+    {
+      "rank": 3,
+      "name": "Nova by Vybe",
+      "slug": "nova-by-vybe",
+      "reason": "10 pre-launch posts from 10 accounts with 217 likes+reposts and a 122,505-follower demo; quiet since 00:15 PT."
+    },
+    {
+      "rank": 4,
+      "name": "Tripmojo",
+      "slug": "tripmojo-3",
+      "reason": "Maker pre-announced the PH launch (10 pre-launch posts); 1 early and 5 more posts overnight incl. a 'live on Product Hunt' post."
+    },
+    {
+      "rank": 5,
+      "name": "Currents",
+      "slug": "currents-c25ab8bd-364c-40e8-bb1b-2df87aa9cc68",
+      "reason": "1 pre-launch and 1 early post, then 5 new launch-day support posts through 02:00 PT."
+    },
+    {
+      "rank": 6,
+      "name": "tensorViz",
+      "slug": "tensorviz",
+      "reason": "No earlier activity but 9 new on-topic posts overnight (open-source launch, congratulatory replies from several accounts)."
+    },
+    {
+      "rank": 7,
+      "name": "Direct by Instagram",
+      "slug": "direct-by-instagram-2",
+      "reason": "5 pre-launch news posts from 5 accounts (12 likes+reposts); nothing new since 00:15 PT."
+    },
+    {
+      "rank": 8,
+      "name": "Mailpipe",
+      "slug": "mailpipe-2",
+      "reason": "3 pre-launch posts from 2 accounts (largest 3,043 followers); nothing new since."
+    },
+    {
+      "rank": 9,
+      "name": "AI Gateway",
+      "slug": "ai-gateway-b4d80b17-9289-4f48-8487-34c08494d54a",
+      "reason": "1 pre-launch hunter post (2,559-follower account) and 2 more through 02:00 PT incl. 'live on Product Hunt today'."
+    },
+    {
+      "rank": 10,
+      "name": "Zethos",
+      "slug": "zethos",
+      "reason": "1 early launch-morning post (394 followers) and 1 more through 02:00 PT; thin signal."
+    }
+  ]
+}

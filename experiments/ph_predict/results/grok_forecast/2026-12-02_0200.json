@@ -1,0 +1,177 @@
+{
+  "day": "2026-12-02",
+  "point": "0200",
+  "written_at": "2026-12-02T10:49:15Z",
+  "written_late": true,
+  "scheduled_run_failed": "box shell timed out; box restarted around 2026-12-02T10:10:00Z (02:10 AM PT)",
+  "window_start": "2026-11-30T08:00:00Z",
+  "window_end": "2026-12-02T10:00:00Z",
+  "window_capped_at": "2026-12-02T10:00:00Z",
+  "window_capped_at_note": "X activity for this freeze is capped at 02:00 PT (2026-12-02T10:00:00Z) on every search so later posts do not leak in. This file was written late after the scheduled 02:00 PT run failed on a box restart.",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-02/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-02/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-02/x_buzz_0200.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-30T08:00:00Z",
+        "end": "2026-12-02T08:00:00Z",
+        "source": "x_buzz_0010.jsonl"
+      },
+      "launch_day_0010": {
+        "start": "2026-12-02T08:00:00Z",
+        "end": "2026-12-02T08:28:53Z",
+        "source": "x_buzz_0010.jsonl"
+      },
+      "post_0005_to_0200": {
+        "start": "2026-12-02T08:05:00Z",
+        "end": "2026-12-02T10:00:00Z",
+        "merge": "Posts with created_at after 2026-12-02T08:28:53Z were added to the 00:10 counts. Posts already in the 00:10 launch-day window were not double-counted, except one REA reply and one Landbase maker launch post in 08:05-08:28 PT that the 00:10 file had missed."
+      }
+    },
+    "x_reads_used_this_run": 58,
+    "x_label": "Searched 00:05-02:00 PT (08:05:00Z-10:00:00Z, end_time capped) per product by name and listed maker/hunter handles; counts cumulative with the 00:10 file. Amazon Ergo hit the 25-result cap on recency pages and was paged until the 00:10 cutoff; the 00:28-02:00 increment is a complete 143-post count. Pre-launch Amazon Ergo and REA Cloud counts remain lower bounds from the 00:10 run. Website fields in the lineup were Product Hunt API redirect URLs, not product domains. No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded). Handles not stored.",
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Written late at written_at, after the scheduled 02:00 PT run failed because the box shell timed out (box restarted around 02:10 AM PT). The 00:10 file was left intact. Backfill for Nov 2, 3, 4, 8, 9, 10, 11, 12 was already in place and was not re-run."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Amazon Ergo",
+      "slug": "amazon-ergo-2",
+      "reason": "The day's largest X conversation, still growing after 00:10: lower-bound 24 pre-launch originals plus 22 early launch-day originals in the 00:10 file, and 143 more on-topic originals from 00:28-02:00 PT across 122 accounts about Amazon's open-weight coding model at 400+ tokens/sec, matching the tagline. Visible likes plus reposts on the new increment were 248 (a Bezos/Ergo explainer with 46 and a Day-0 inference post with 44); cumulative likes plus reposts 280. Largest posting account about 9,470,928 followers. Pre-launch counts remain a lower bound from the 00:10 25-result cap; the 00:28-02:00 increment was fully paged. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "REA Cloud",
+      "slug": "rea-cloud",
+      "reason": "Lower-bound 17 pre-launch originals (101 visible likes plus reposts) about REA (Reverse Engineer Anything), matching the reverse-engineer-in-your-browser tagline, plus the 00:10 launch-day post from an account with about 679,766 followers, three new posts after 00:10 (8 visible likes plus reposts), and one 08:15 PT reply the 00:10 file missed. Largest posting account about 679,766 followers. Posts more often name the REA tool than \"REA Cloud\". Pre-launch counts remain a lower bound from the 00:10 25-result cap. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "opencommerce for Muse",
+      "slug": "opencommerce-for-muse",
+      "reason": "Fourteen on-topic pre-launch originals across 12 accounts about adding OpenCommerce to Muse for price comparison and shopping, matching the tagline. 79 visible likes plus reposts, including a product explainer with 37. Largest posting account about 72,004 followers. No new posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Next Gen Zaps by Zapier",
+      "slug": "next-gen-zaps-by-zapier",
+      "reason": "Eleven on-topic pre-launch originals across 11 accounts about agent-built Next Gen Zaps and a Dec 1 task-billing change, matching the tagline. 34 visible likes plus reposts, including a product-team post with 31. Largest posting account about 113,824 followers. No new posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Cloud for prod",
+      "slug": "cloud-for-prod",
+      "reason": "One official pre-launch announcement of \"Cloud for prod\" with enterprise Dell servers and managed PostgreSQL, matching the tagline, and still the highest fully counted engagement on a single on-topic post: 138 visible likes plus reposts from an account with about 1,172 followers. No new posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "AssemblyAI now on SageMaker",
+      "slug": "assemblyai-now-on-sagemaker",
+      "reason": "Seven on-topic pre-launch originals across 6 accounts about AssemblyAI real-time speech-to-text going live on Amazon SageMaker, matching the tagline. 51 visible likes plus reposts. Largest posting account about 56,023 followers. No new on-topic posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Buildrship",
+      "slug": "buildrship-2",
+      "reason": "Four on-topic pre-launch originals across 4 accounts, including a Product Hunt pre-announce, plus a new official \"live on Product Hunt\" post after 00:10, matching the launch-directory tagline. 70 visible likes plus reposts cumulative (58 pre-launch, of which 39 are on a 94-directory list that only names Buildrship among many others, plus 12 on the new launch post). Largest posting account about 1,709 followers."
+    },
+    {
+      "rank": 8,
+      "name": "Wellows 2.0",
+      "slug": "wellows-2-0",
+      "reason": "Three on-topic pre-launch originals across 2 accounts about AI-citation tracking, including a Product Hunt pre-announce, plus two new \"live on Product Hunt\" posts after 00:10, matching the tagline. 8 visible likes plus reposts cumulative (2 pre-launch, 6 new). Largest posting account about 2,348 followers."
+    },
+    {
+      "rank": 9,
+      "name": "Ritemark",
+      "slug": "ritemark",
+      "reason": "Seven on-topic pre-launch originals across 4 accounts about editing documents with ChatGPT and Claude in one window, including a Product Hunt pre-announce, matching the tagline. 8 visible likes plus reposts. Largest posting account about 1,195 followers. No new posts in the 00:05-02:00 PT window."
+    },
+    {
+      "rank": 10,
+      "name": "HRun",
+      "slug": "hrun",
+      "reason": "Three launch-day maker posts in the 00:10 file, including a Product Hunt go-live and a walkthrough of one-click AI coding sessions across Mac and SSH hosts, plus one new v2.1.0 maker post after 00:10, matching the tagline. 1 visible like plus repost; posting account about 337 followers. No pre-launch on-topic posts. Ranked above other small launch-day conversations (Singularity, HobCrew, Landbase, syndication-only shares) on the on-the-day maker posts plus the allowed lineup text."
+    }
+  ],
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Amazon Ergo",
+      "slug": "amazon-ergo-2",
+      "reason": "The day's largest X conversation, still growing after 00:10: lower-bound 24 pre-launch originals plus 22 early launch-day originals in the 00:10 file, and 143 more on-topic originals from 00:28-02:00 PT across 122 accounts about Amazon's open-weight coding model at 400+ tokens/sec, matching the tagline. Visible likes plus reposts on the new increment were 248 (a Bezos/Ergo explainer with 46 and a Day-0 inference post with 44); cumulative likes plus reposts 280. Largest posting account about 9,470,928 followers. Pre-launch counts remain a lower bound from the 00:10 25-result cap; the 00:28-02:00 increment was fully paged. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "REA Cloud",
+      "slug": "rea-cloud",
+      "reason": "Lower-bound 17 pre-launch originals (101 visible likes plus reposts) about REA (Reverse Engineer Anything), matching the reverse-engineer-in-your-browser tagline, plus the 00:10 launch-day post from an account with about 679,766 followers, three new posts after 00:10 (8 visible likes plus reposts), and one 08:15 PT reply the 00:10 file missed. Largest posting account about 679,766 followers. Posts more often name the REA tool than \"REA Cloud\". Pre-launch counts remain a lower bound from the 00:10 25-result cap. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "opencommerce for Muse",
+      "slug": "opencommerce-for-muse",
+      "reason": "Fourteen on-topic pre-launch originals across 12 accounts about adding OpenCommerce to Muse for price comparison and shopping, matching the tagline. 79 visible likes plus reposts, including a product explainer with 37. Largest posting account about 72,004 followers. No new posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Next Gen Zaps by Zapier",
+      "slug": "next-gen-zaps-by-zapier",
+      "reason": "Eleven on-topic pre-launch originals across 11 accounts about agent-built Next Gen Zaps and a Dec 1 task-billing change, matching the tagline. 34 visible likes plus reposts, including a product-team post with 31. Largest posting account about 113,824 followers. No new posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Cloud for prod",
+      "slug": "cloud-for-prod",
+      "reason": "One official pre-launch announcement of \"Cloud for prod\" with enterprise Dell servers and managed PostgreSQL, matching the tagline, and still the highest fully counted engagement on a single on-topic post: 138 visible likes plus reposts from an account with about 1,172 followers. No new posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "AssemblyAI now on SageMaker",
+      "slug": "assemblyai-now-on-sagemaker",
+      "reason": "Seven on-topic pre-launch originals across 6 accounts about AssemblyAI real-time speech-to-text going live on Amazon SageMaker, matching the tagline. 51 visible likes plus reposts. Largest posting account about 56,023 followers. No new on-topic posts in the 00:05-02:00 PT window. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Buildrship",
+      "slug": "buildrship-2",
+      "reason": "Four on-topic pre-launch originals across 4 accounts, including a Product Hunt pre-announce, plus a new official \"live on Product Hunt\" post after 00:10, matching the launch-directory tagline. 70 visible likes plus reposts cumulative (58 pre-launch, of which 39 are on a 94-directory list that only names Buildrship among many others, plus 12 on the new launch post). Largest posting account about 1,709 followers."
+    },
+    {
+      "rank": 8,
+      "name": "Wellows 2.0",
+      "slug": "wellows-2-0",
+      "reason": "Three on-topic pre-launch originals across 2 accounts about AI-citation tracking, including a Product Hunt pre-announce, plus two new \"live on Product Hunt\" posts after 00:10, matching the tagline. 8 visible likes plus reposts cumulative (2 pre-launch, 6 new). Largest posting account about 2,348 followers."
+    },
+    {
+      "rank": 9,
+      "name": "Ritemark",
+      "slug": "ritemark",
+      "reason": "Seven on-topic pre-launch originals across 4 accounts about editing documents with ChatGPT and Claude in one window, including a Product Hunt pre-announce, matching the tagline. 8 visible likes plus reposts. Largest posting account about 1,195 followers. No new posts in the 00:05-02:00 PT window."
+    },
+    {
+      "rank": 10,
+      "name": "HRun",
+      "slug": "hrun",
+      "reason": "Three launch-day maker posts in the 00:10 file, including a Product Hunt go-live and a walkthrough of one-click AI coding sessions across Mac and SSH hosts, plus one new v2.1.0 maker post after 00:10, matching the tagline. 1 visible like plus repost; posting account about 337 followers. No pre-launch on-topic posts. Ranked above other small launch-day conversations (Singularity, HobCrew, Landbase, syndication-only shares) on the on-the-day maker posts plus the allowed lineup text."
+    }
+  ]
+}

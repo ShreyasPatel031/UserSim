@@ -1,0 +1,97 @@
+{
+  "day": "2026-11-18",
+  "point": "0200",
+  "written_at": "2026-11-18T10:12:00Z",
+  "window_start": "2026-11-16T08:00:00Z",
+  "window_end": "2026-11-18T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-18/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-18/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-18/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-11-18T08:22:30Z",
+      "end": "2026-11-18T10:00:00Z"
+    },
+    "x_reads_used_this_run": 51,
+    "x_label": "Samples capped at 25 results (X's own limit) are lower bounds. Generic-name products (Kino, ICONS, Arcade, uRun) returned name-collision noise and were not used for ranking.",
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ]
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "GPT-6.2 Astra and Sol",
+      "slug": "gpt-6-2-astra-and-sol",
+      "reason": "Still the heaviest conversation: 29,133 pre-launch posts and 423 in the first 22 minutes, plus 81 more original posts 00:22-02:00 PT (count API); sampled new posts came from 25 accounts."
+    },
+    {
+      "rank": 2,
+      "name": "Qwen4-Max",
+      "slug": "qwen4-max",
+      "reason": "8,734 pre-launch posts and 23 launch-morning posts, plus 51 more original posts through 02:00 PT (count API); largest new sampled account 77,689 followers."
+    },
+    {
+      "rank": 3,
+      "name": "Tencent Hy4 flash",
+      "slug": "tencent-hy4-flash",
+      "reason": "3,999 pre-launch and 26 launch-morning posts; 4 more through 02:00 PT with 83 likes+reposts, largest account 85,389 followers."
+    },
+    {
+      "rank": 4,
+      "name": "dusk bot",
+      "slug": "dusk-bot",
+      "reason": "228 pre-launch posts (2,322 likes+reposts); 2 new posts with 115 likes+reposts at a 11,955-follower account."
+    },
+    {
+      "rank": 5,
+      "name": "Microsoft IQ",
+      "slug": "microsoft-iq",
+      "reason": "214 pre-launch and 4 launch-morning posts; 8 more from 8 accounts through 02:00 PT."
+    },
+    {
+      "rank": 6,
+      "name": "Stringman",
+      "slug": "stringman",
+      "reason": "17 pre-launch posts incl. a 611,897-follower account (116 likes+reposts); nothing new overnight."
+    },
+    {
+      "rank": 7,
+      "name": "lepoly",
+      "slug": "lepoly",
+      "reason": "10 pre-launch posts (215 likes+reposts, 62,514-follower account) plus 1 new post with 22 likes+reposts."
+    },
+    {
+      "rank": 8,
+      "name": "AssemblyAI-STT-3.7",
+      "slug": "assemblyai-stt-3-7",
+      "reason": "14 pre-launch posts and 2 new from 2 small accounts; low engagement."
+    },
+    {
+      "rank": 9,
+      "name": "Polylane for CI",
+      "slug": "polylane-for-ci",
+      "reason": "7 pre-launch posts incl. a 44,058-follower account; no new posts after 00:22 PT."
+    },
+    {
+      "rank": 10,
+      "name": "KaDeep AI",
+      "slug": "kadeep-ai",
+      "reason": "5 pre-launch and 2 launch-morning posts, with a maker Product Hunt pre-announce; no new posts after 00:22 PT."
+    }
+  ]
+}

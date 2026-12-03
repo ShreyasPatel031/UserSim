@@ -1,0 +1,97 @@
+{
+  "day": "2026-11-19",
+  "point": "0200",
+  "written_at": "2026-11-19T10:07:00Z",
+  "window_start": "2026-11-17T08:00:00Z",
+  "window_end": "2026-11-19T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-19/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-19/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-19/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-11-19T08:16:52Z",
+      "end": "2026-11-19T10:00:00Z"
+    },
+    "x_reads_used_this_run": 36,
+    "x_label": "Samples capped at 25 results (X's own limit) are lower bounds. Generic-name products (Source, Cleared, Impractical) returned name-collision noise and were not used for ranking. Manufact/Nuko/Tecla counts may include name collisions.",
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ]
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Gemini 4 Neon",
+      "slug": "gemini-4-neon",
+      "reason": "15,452 pre-launch posts and 215 in the first 16 minutes, plus about 665 more original posts through 02:00 PT (count API; sample from 20+ accounts)."
+    },
+    {
+      "rank": 2,
+      "name": "HeyGen Avatar 6",
+      "slug": "heygen-avatar-6",
+      "reason": "1,430 pre-launch posts; 3 more through 02:00 PT with 21 likes+reposts at an account of 18,890 followers."
+    },
+    {
+      "rank": 3,
+      "name": "Adside",
+      "slug": "adside",
+      "reason": "156 pre-launch posts from 23 accounts and 2 launch-morning; no new posts since 00:17 PT."
+    },
+    {
+      "rank": 4,
+      "name": "Wispr Flow Notetaker for iPhone",
+      "slug": "wispr-flow-notetaker-for-iphone",
+      "reason": "98 pre-launch posts from 16 accounts; 1 launch-morning, none new since."
+    },
+    {
+      "rank": 5,
+      "name": "Netlify Server",
+      "slug": "netlify-server",
+      "reason": "50 pre-launch posts from 24 accounts (313 likes+reposts); 1 new post through 02:00 PT."
+    },
+    {
+      "rank": 6,
+      "name": "Alfred 6",
+      "slug": "alfred-6-7",
+      "reason": "33 pre-launch posts from 22 accounts; 3 more through 02:00 PT from 2 small accounts."
+    },
+    {
+      "rank": 7,
+      "name": "Manufact",
+      "slug": "manufact",
+      "reason": "Not in the 00:10 pre-launch set, but 11 new posts from 8 accounts (17 likes+reposts, largest 27,475 followers) overnight."
+    },
+    {
+      "rank": 8,
+      "name": "Meilisearch Searchandising",
+      "slug": "meilisearch-searchandising",
+      "reason": "Maker pre-announced the PH launch; 4 pre-launch posts and 1 new post from a 39,978-follower account."
+    },
+    {
+      "rank": 9,
+      "name": "Every Signal",
+      "slug": "every-signal",
+      "reason": "7 new posts from 7 accounts with 19 likes+reposts overnight, largest 12,575 followers; no earlier activity."
+    },
+    {
+      "rank": 10,
+      "name": "Room AI",
+      "slug": "room-ai-814aafc7-3daa-42db-8aef-ce7c21ca40c4",
+      "reason": "3 pre-launch posts incl. a 90,613-follower account; 2 new posts through 02:00 PT."
+    }
+  ]
+}

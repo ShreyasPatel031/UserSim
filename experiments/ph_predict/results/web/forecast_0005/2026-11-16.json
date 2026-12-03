@@ -1,0 +1,159 @@
+{
+ "day": "2026-11-16",
+ "written_at": "2026-12-03T10:19:22.748976+00:00",
+ "run_updated_at": "2026-11-16T08:15:04Z",
+ "forecast": [
+  {
+   "id": "1317659",
+   "predicted_rank": 1
+  },
+  {
+   "id": "1304602",
+   "predicted_rank": 2
+  },
+  {
+   "id": "1306136",
+   "predicted_rank": 3
+  },
+  {
+   "id": "1232008",
+   "predicted_rank": 4
+  },
+  {
+   "id": "1302625",
+   "predicted_rank": 5
+  },
+  {
+   "id": "1309589",
+   "predicted_rank": 6
+  },
+  {
+   "id": "1317996",
+   "predicted_rank": 7
+  },
+  {
+   "id": "1318221",
+   "predicted_rank": 8
+  },
+  {
+   "id": "1315610",
+   "predicted_rank": 9
+  },
+  {
+   "id": "1314780",
+   "predicted_rank": 10
+  },
+  {
+   "id": "1317488",
+   "predicted_rank": 11
+  },
+  {
+   "id": "1310294",
+   "predicted_rank": 12
+  },
+  {
+   "id": "1316986",
+   "predicted_rank": 13
+  },
+  {
+   "id": "1315749",
+   "predicted_rank": 14
+  },
+  {
+   "id": "1313301",
+   "predicted_rank": 15
+  },
+  {
+   "id": "1317965",
+   "predicted_rank": 16
+  },
+  {
+   "id": "1310302",
+   "predicted_rank": 17
+  },
+  {
+   "id": "1315509",
+   "predicted_rank": 18
+  },
+  {
+   "id": "1312517",
+   "predicted_rank": 19
+  },
+  {
+   "id": "1317349",
+   "predicted_rank": 20
+  },
+  {
+   "id": "1318136",
+   "predicted_rank": 21
+  },
+  {
+   "id": "1314397",
+   "predicted_rank": 22
+  },
+  {
+   "id": "1315063",
+   "predicted_rank": 23
+  },
+  {
+   "id": "1310845",
+   "predicted_rank": 24
+  },
+  {
+   "id": "1284505",
+   "predicted_rank": 25
+  },
+  {
+   "id": "1313617",
+   "predicted_rank": 26
+  },
+  {
+   "id": "1318234",
+   "predicted_rank": 27
+  },
+  {
+   "id": "1299547",
+   "predicted_rank": 28
+  },
+  {
+   "id": "1310152",
+   "predicted_rank": 29
+  },
+  {
+   "id": "1314686",
+   "predicted_rank": 30
+  },
+  {
+   "id": "1317855",
+   "predicted_rank": 31
+  },
+  {
+   "id": "1317334",
+   "predicted_rank": 32
+  },
+  {
+   "id": "1316851",
+   "predicted_rank": 33
+  },
+  {
+   "id": "1318205",
+   "predicted_rank": 34
+  },
+  {
+   "id": "1317504",
+   "predicted_rank": 35
+  },
+  {
+   "id": "1317299",
+   "predicted_rank": 36
+  },
+  {
+   "id": "1300172",
+   "predicted_rank": 37
+  },
+  {
+   "id": "1315778",
+   "predicted_rank": 38
+  }
+ ]
+}

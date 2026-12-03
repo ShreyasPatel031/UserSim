@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-18",
+  "written_at": "2026-11-18T08:27:24Z",
+  "window_start": "2026-11-16T08:00:00Z",
+  "window_end": "2026-11-18T08:22:06Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-18/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-18/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-16T08:00:00Z",
+        "end": "2026-11-18T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-18T08:00:00Z",
+        "end": "2026-11-18T08:22:06Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to 00:22 PT). Post totals for GPT-6.2, Qwen4-Max, Tencent Hy4 flash, dusk bot, and Microsoft IQ come from X's recent-count API; account/engagement samples on those queries are labeled as X's own 25-result limit. GPT-6.2 Astra is a second PH listing of the same OpenAI release and was not ranked separately."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "GPT-6.2 Astra and Sol",
+      "slug": "gpt-6-2-astra-and-sol",
+      "reason": "The heaviest X conversation of the day (29,133 pre-launch posts, plus 423 in the first ~22 minutes after 00:00 PT; count API) about OpenAI releasing GPT-6.2 Astra and Sol; sampled launch-morning posts included official announcement reposts (3,446 visible reposts) and same-day Snowflake Cortex availability (largest sampled pre-launch account had 47,184 followers)."
+    },
+    {
+      "rank": 2,
+      "name": "Qwen4-Max",
+      "slug": "qwen4-max",
+      "reason": "The next-heaviest thread (8,734 pre-launch posts and 23 launch-morning posts; count API) about Alibaba's Qwen4-Max flagship for long-running agent work, including coding tests and a note that the model opened on Nov 16 (largest sampled pre-launch account had 435,859 followers)."
+    },
+    {
+      "rank": 3,
+      "name": "Tencent Hy4 flash",
+      "slug": "tencent-hy4-flash",
+      "reason": "3,999 pre-launch posts and 26 launch-morning posts (count API) about Tencent releasing Hy4 flash as open-weight (224B / 12B active, 1M context), with heavy reposts of the official Hunyuan announcement (117 visible reposts in the launch-morning sample; largest sampled pre-launch account had 32,833 followers)."
+    },
+    {
+      "rank": 4,
+      "name": "dusk bot",
+      "slug": "dusk-bot",
+      "reason": "228 pre-launch posts (count API) introducing dusk bot as a free open-source Grok Bot alternative, including an official update with 212 likes and a reply from a 9,418,742-follower account; no on-topic posts in the first ~22 minutes after 00:00 PT."
+    },
+    {
+      "rank": 5,
+      "name": "Microsoft IQ",
+      "slug": "microsoft-iq",
+      "reason": "214 pre-launch posts and 4 launch-morning posts (count API) about Microsoft IQ, discussed around Ignite as a shared business-context layer for AI agents (largest sampled pre-launch account had 148,617 followers; a 70,541-follower account posted after 00:00 PT)."
+    },
+    {
+      "rank": 6,
+      "name": "Stringman",
+      "slug": "stringman",
+      "reason": "17 pre-launch posts about the open-source ceiling-mounted crane robot that tidies a room, including a GIGAZINE write-up from a 611,897-follower account (38 likes and 9 reposts)."
+    },
+    {
+      "rank": 7,
+      "name": "AssemblyAI-STT-3.7",
+      "slug": "assemblyai-stt-3-7",
+      "reason": "14 pre-launch posts about AssemblyAI releasing the STT-3.7 family (recordings, realtime meetings, and voice agents, 32 languages), with coverage of pricing and quality claims (largest account 3,557 followers)."
+    },
+    {
+      "rank": 8,
+      "name": "lepoly",
+      "slug": "lepoly",
+      "reason": "10 pre-launch posts of concentrated founder conversation introducing lepoly as 3D digital asset management from the Sketchfab makers, including a 154-like / 32-repost announcement and congratulations from a 62,514-follower account."
+    },
+    {
+      "rank": 9,
+      "name": "Polylane for CI",
+      "slug": "polylane-for-ci",
+      "reason": "Seven pre-launch posts about Polylane for CI and GCP issue remediation, including launch congratulations and a 44,058-follower account."
+    },
+    {
+      "rank": 10,
+      "name": "KaDeep AI",
+      "slug": "kadeep-ai",
+      "reason": "Five pre-launch posts and two launch-morning posts, including an explicit Product Hunt pre-announce that KaDeep Studio Pro would go live in a few hours and official 'we're live on Product Hunt' posts after 00:00 PT."
+    }
+  ]
+}

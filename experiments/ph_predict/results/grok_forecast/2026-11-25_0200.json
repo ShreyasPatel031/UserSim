@@ -1,0 +1,93 @@
+{
+ "day": "2026-11-25",
+ "point": "0200",
+ "written_at": "2026-11-25T10:05:51Z",
+ "window_start": "2026-11-25T08:00:00Z",
+ "window_end": "2026-11-25T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-25/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-25/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-25/x_buzz_0200.jsonl",
+  "x_reads_used_this_run": 32,
+  "x_label": "MAGI-2 hit the 25-result cap: lower bound. Common-word names (Blink, Hai, Hold'em, Qube, Tray, Eluna, Notely, Homa IR Test) returned only off-topic hits, counted zero. Koed and Canva MCP filtered by text for on-topic.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "MAGI-2",
+   "slug": "magi-2-3",
+   "reason": "at least 25 on-topic X posts 00:00-02:00 PT from 23 accounts, 20 likes+reposts, largest account 54198 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Canva MCP",
+   "slug": "canva-mcp-2",
+   "reason": "3 on-topic X posts 00:00-02:00 PT from 3 accounts, 7 likes+reposts, largest account 53153 followers."
+  },
+  {
+   "rank": 3,
+   "name": "MyClaw 3.0",
+   "slug": "myclaw-3-0",
+   "reason": "2 on-topic X posts 00:00-02:00 PT from 2 accounts, 11 likes+reposts, largest account 4231115 followers."
+  },
+  {
+   "rank": 4,
+   "name": "Falcon by Vybe",
+   "slug": "falcon-by-vybe",
+   "reason": "3 on-topic X posts 00:00-02:00 PT from 3 accounts, 0 likes+reposts, largest account 30344 followers."
+  },
+  {
+   "rank": 5,
+   "name": "PeerBand",
+   "slug": "peerband",
+   "reason": "2 on-topic X posts 00:00-02:00 PT from 2 accounts, 3 likes+reposts, largest account 57069 followers, maker pre-announce."
+  },
+  {
+   "rank": 6,
+   "name": "Airbot",
+   "slug": "airbots",
+   "reason": "2 on-topic X posts 00:00-02:00 PT from 2 accounts, 4 likes+reposts, largest account 117 followers, maker pre-announce."
+  },
+  {
+   "rank": 7,
+   "name": "Koed",
+   "slug": "koed",
+   "reason": "2 on-topic X posts 00:00-02:00 PT from 1 accounts, 6 likes+reposts, largest account 4 followers, maker pre-announce."
+  },
+  {
+   "rank": 8,
+   "name": "PartGenie 2.0",
+   "slug": "partgenie-2-0",
+   "reason": "1 on-topic X posts 00:00-02:00 PT from 1 accounts, 0 likes+reposts, largest account 12 followers."
+  },
+  {
+   "rank": 9,
+   "name": "Omi X 2.0",
+   "slug": "omi-x-2-0",
+   "reason": "0 on-topic X posts 00:00-02:00 PT from 0 accounts, 0 likes+reposts, largest account n/a followers, maker pre-announce."
+  },
+  {
+   "rank": 10,
+   "name": "Tendeck",
+   "slug": "tendeck",
+   "reason": "0 on-topic X posts 00:00-02:00 PT from 0 accounts, 0 likes+reposts, largest account n/a followers."
+  }
+ ]
+}

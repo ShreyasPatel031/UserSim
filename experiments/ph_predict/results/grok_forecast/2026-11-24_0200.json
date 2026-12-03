@@ -1,0 +1,97 @@
+{
+ "day": "2026-11-24",
+ "point": "0200",
+ "written_at": "2026-11-24T10:20:00Z",
+ "window_start": "2026-11-22T08:00:00Z",
+ "window_end": "2026-11-24T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-24/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-24/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-24/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-11-24T08:15:03Z",
+   "end": "2026-11-24T10:00:00Z"
+  },
+  "x_reads_used_this_run": 42,
+  "x_label": "Claude Ship hit the 25-result cap: lower bound. Many common-word names (Context, Astor, Umami, Valley, Pinned, Sotto, Infield, Prates, Tendor) returned only off-topic hits, counted as zero on-topic.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "HeroUI Pro 1.0",
+   "slug": "heroui-pro-1-0",
+   "reason": "14 on-topic X posts total (1 since 00:15 PT), 641 likes+reposts, largest account ~23,697 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Viktor Code",
+   "slug": "viktor-code",
+   "reason": "9 on-topic X posts total (0 since 00:15 PT), 236 likes+reposts, largest account ~435,535 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Kodak SlideTag",
+   "slug": "kodak-slidetag",
+   "reason": "at least 28 on-topic X posts total (3 since 00:15 PT), 76 likes+reposts, largest account ~820,996 followers."
+  },
+  {
+   "rank": 4,
+   "name": "Claude Ship",
+   "slug": "claude-ship",
+   "reason": "at least 26 on-topic X posts total (25 since 00:15 PT), 16 likes+reposts, largest account ~107,085 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Even G2 Enterprise SDK",
+   "slug": "even-g2-enterprise-sdk",
+   "reason": "2 on-topic X posts total (0 since 00:15 PT), 25 likes+reposts, largest account ~12,279 followers."
+  },
+  {
+   "rank": 6,
+   "name": "Sotto",
+   "slug": "sotto-c4140628-6f78-4661-8ed9-a73a28bdaaba",
+   "reason": "6 on-topic X posts total (0 since 00:15 PT), 6 likes+reposts, largest account ~50 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Wellbreak",
+   "slug": "wellbreak",
+   "reason": "3 on-topic X posts total (0 since 00:15 PT), 6 likes+reposts, largest account ~181 followers."
+  },
+  {
+   "rank": 8,
+   "name": "DeskMagic",
+   "slug": "deskmagic",
+   "reason": "5 on-topic X posts total (0 since 00:15 PT), 0 likes+reposts, largest account ~45 followers."
+  },
+  {
+   "rank": 9,
+   "name": "Fleetify",
+   "slug": "fleetify",
+   "reason": "3 on-topic X posts total (2 since 00:15 PT), 3 likes+reposts, largest account ~879 followers."
+  },
+  {
+   "rank": 10,
+   "name": "LayAuto 4",
+   "slug": "layauto-4",
+   "reason": "3 on-topic X posts total (0 since 00:15 PT), 0 likes+reposts, largest account ~45 followers."
+  }
+ ]
+}

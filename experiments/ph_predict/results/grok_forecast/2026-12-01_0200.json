@@ -1,0 +1,93 @@
+{
+ "day": "2026-12-01",
+ "point": "0200",
+ "written_at": "2026-12-01T10:08:35Z",
+ "window_start": "2026-12-01T08:24:44Z",
+ "window_end": "2026-12-01T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-01/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-01/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-01/x_buzz_0200.jsonl",
+  "x_reads_used_this_run": 69,
+  "x_label": "Launch-day window 00:25-02:00 PT (08:24:44Z-10:00Z) searched per product by name+launch terms and listed maker/hunter handles; counts cumulative with the 00:10 file. No relevant query hit the 25-result cap (25-cap hits on generic names like One/Obvious/Human+ were off-topic noise, excluded). Handles not stored.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "AWS Quick Docs, Sheets & Slides",
+   "slug": "aws-quick-docs-sheets-slides",
+   "reason": "19 pre-launch + 9 early launch posts, 78+ likes+reposts, largest account ~276,278 followers; 2 more launch-morning posts since 00:25 PT."
+  },
+  {
+   "rank": 2,
+   "name": "Mistral Clipstral",
+   "slug": "mistral-clipstral",
+   "reason": "21 pre + 12 early + 1 new posts (lower-bound pre counts), ~78 likes+reposts, largest ~94,666 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Apple Music Replay ’26",
+   "slug": "apple-music-replay-26",
+   "reason": "16+ pre/early posts plus 12 new in window from 12 accounts, ~24 likes+reposts, largest ~8,687 followers."
+  },
+  {
+   "rank": 4,
+   "name": "Xiaomi-Lens-0",
+   "slug": "xiaomi-lens-0",
+   "reason": "15 pre + 3 early + 1 new post, ~16 likes+reposts, largest ~42,566 followers."
+  },
+  {
+   "rank": 5,
+   "name": "OAuth Apps by Context.dev",
+   "slug": "oauth-apps-by-context-dev",
+   "reason": "3 pre-launch originals with 174 likes+reposts, largest ~19,401 followers; no new posts since 00:25 PT."
+  },
+  {
+   "rank": 6,
+   "name": "Besydr",
+   "slug": "besydr",
+   "reason": "Only maker pre-announce of a PH launch; 6 posts, 2 likes+reposts, largest ~1,089 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Hexby.ai",
+   "slug": "hexby-ai",
+   "reason": "1 pre + 4 launch posts incl. official go-live and a ~13,004-follower syndicator, 1 like+repost."
+  },
+  {
+   "rank": 8,
+   "name": "Upgaze",
+   "slug": "upgaze",
+   "reason": "1 pre-launch demo post plus a new 'live on Product Hunt' post; 7 likes+reposts, small accounts."
+  },
+  {
+   "rank": 9,
+   "name": "Browser Layer",
+   "slug": "browser-layer",
+   "reason": "New official launch post since 00:25 PT with 5 likes+reposts (~696 followers); no earlier buzz."
+  },
+  {
+   "rank": 10,
+   "name": "RecPix",
+   "slug": "recpix",
+   "reason": "6 maker posts incl. Product Hunt go-live and a new launch-day post; ~2 likes+reposts, ~97 followers."
+  }
+ ]
+}

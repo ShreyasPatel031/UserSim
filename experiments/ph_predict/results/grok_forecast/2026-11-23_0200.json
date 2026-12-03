@@ -1,0 +1,97 @@
+{
+ "day": "2026-11-23",
+ "point": "0200",
+ "written_at": "2026-11-23T10:03:32Z",
+ "window_start": "2026-11-21T08:00:00Z",
+ "window_end": "2026-11-23T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-23/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-23/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-23/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-11-23T08:15:08Z",
+   "end": "2026-11-23T10:00:00Z"
+  },
+  "x_reads_used_this_run": 37,
+  "x_label": "Tesla Self-Driving v15 and Inkling 2 Mini hit the 25-result cap: lower bounds. Other queries under cap.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Tesla Self-Driving V15",
+   "slug": "tesla-self-driving-v15",
+   "reason": "75+ on-topic X posts over 48h pre-launch to 02:00 PT (25 new since 00:15), 71716+ likes+reposts, largest account ~240,115,052 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Inkling 2 Mini",
+   "slug": "inkling-2-mini",
+   "reason": "75+ on-topic X posts over 48h pre-launch to 02:00 PT (25 new since 00:15), 470+ likes+reposts, largest account ~9,437,845 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Replit Missions",
+   "slug": "replit-missions",
+   "reason": "27+ on-topic X posts over 48h pre-launch to 02:00 PT (2 new since 00:15), 300+ likes+reposts, largest account ~9,437,823 followers."
+  },
+  {
+   "rank": 4,
+   "name": "Mobile Agent Testers",
+   "slug": "mobile-agent-testers",
+   "reason": "29+ on-topic X posts over 48h pre-launch to 02:00 PT (3 new since 00:15), 1257+ likes+reposts, largest account ~92,430 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Chat with Work",
+   "slug": "chat-with-work",
+   "reason": "25+ on-topic X posts over 48h pre-launch to 02:00 PT (0 new since 00:15), 119+ likes+reposts, largest account ~20,776 followers; maker pre-announced / launch-day PH post."
+  },
+  {
+   "rank": 6,
+   "name": "Strict",
+   "slug": "strict",
+   "reason": "2 on-topic X posts over 48h pre-launch to 02:00 PT (0 new since 00:15), 155 likes+reposts, largest account ~11,752 followers."
+  },
+  {
+   "rank": 7,
+   "name": "freddy",
+   "slug": "freddy-3",
+   "reason": "3 on-topic X posts over 48h pre-launch to 02:00 PT (3 new since 00:15), 6 likes+reposts, largest account ~52,213 followers; maker pre-announced / launch-day PH post."
+  },
+  {
+   "rank": 8,
+   "name": "Spikely",
+   "slug": "spikely",
+   "reason": "2 on-topic X posts over 48h pre-launch to 02:00 PT (2 new since 00:15), 8 likes+reposts, largest account ~27,665 followers; maker pre-announced / launch-day PH post."
+  },
+  {
+   "rank": 9,
+   "name": "LeanTake",
+   "slug": "leantake",
+   "reason": "6 on-topic X posts over 48h pre-launch to 02:00 PT (0 new since 00:15), 1 likes+reposts, largest account ~128,639 followers."
+  },
+  {
+   "rank": 10,
+   "name": "Motionflare",
+   "slug": "motionflare",
+   "reason": "2 on-topic X posts over 48h pre-launch to 02:00 PT (2 new since 00:15), 5 likes+reposts, largest account ~1,135 followers; maker pre-announced / launch-day PH post."
+  }
+ ]
+}

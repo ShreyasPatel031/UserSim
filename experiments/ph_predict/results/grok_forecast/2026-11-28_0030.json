@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-28",
+  "written_at": "2026-11-28T08:23:50Z",
+  "window_start": "2026-11-26T08:00:00Z",
+  "window_end": "2026-11-28T08:20:34Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-28/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-28/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-26T08:00:00Z",
+        "end": "2026-11-28T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-28T08:00:00Z",
+        "end": "2026-11-28T08:20:34Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, listed maker/hunter handles, and the overads.io name as a domain. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:20 PT). Off-topic name collisions (Polish slang and an NFT project for 'slopie'; Blythe-doll merch for DearDarling; wrestling and crypto 'gutcheck'; lunch-box, UI-layout, and sports uses of Bento; street-address and slang uses of 'ro 2'; stack traces in a different agent product; adult or figurative 'open crawl' phrasing; crypto newsletters and truncated posts that did not confirm SWE-2.1; political and markets posts plus a Microsoft-Decision-1 comparison that did not name 1.1) were counted as zero on-topic posts or excluded from the counts. Cognition SWE-2.1 is a lower-bound count because queries hit X's 25-result page limit. overads.io maker and product accounts pre-announced a Product Hunt launch in the 48-hour pre-launch window and posted 'live on Product Hunt' after 00:00 PT. No other maker Product Hunt pre-announce was found."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Cognition SWE-2.1",
+      "slug": "cognition-swe-2-1",
+      "reason": "The only high-volume public campaign: a lower-bound 88 pre-launch posts across 80 accounts (X's 25-result page limit) on Cognition's SWE-2.1 long-horizon coding model, matching the 10x-faster Ultrafast-mode tagline, including Terminal-Bench 4.1 moving from 24.2 to 50.0 and a free Devin Desktop/CLI window. Visible likes plus reposts on original posts retrieved were at least 124, with one post at 25 visible likes. Largest posting account about 738,960 followers (a news repost). No Product Hunt pre-announce in the posts retrieved. One on-topic launch-morning reply (1 visible like, about 6,103 followers) in the first ~20 minutes after 00:00 PT."
+    },
+    {
+      "rank": 2,
+      "name": "overads.io",
+      "slug": "overads-io",
+      "reason": "The only coordinated Product Hunt campaign: 16 on-topic pre-launch posts across seven accounts, including multiple maker/product pre-announces (live in 11 hours, tomorrow, and Saturday Nov 28) and a Thanksgiving note about 45 paying teams, plus six launch-morning 'live on Product Hunt' posts across five accounts. Visible likes plus reposts on original pre-launch posts retrieved were 13. Largest posting account about 287 followers. Launch-morning posts still had 0 visible likes in the first ~20 minutes after 00:00 PT."
+    },
+    {
+      "rank": 3,
+      "name": "Microsoft-Decision-1.1",
+      "slug": "microsoft-decision-1-1",
+      "reason": "Five on-topic pre-launch posts across five accounts on Microsoft-Decision-1.1, matching the calibrated decision-model / now-GA tagline, including a generally-available-in-Foundry reply (2 visible likes, about 23,097 followers), a support-triage routing test, a Decision Index comparison, and two reposts of a Decision Bench #1 post and a Japanese launch write-up. Visible likes plus reposts on original posts retrieved were 2. No Product Hunt pre-announce, and no on-topic posts in the first ~20 minutes after 00:00 PT."
+    },
+    {
+      "rank": 4,
+      "name": "OpenCrawl",
+      "slug": "opencrawl",
+      "reason": "One on-topic pre-launch post (5 visible likes, about 269 followers) thanking early installers 10 days after an earlier launch, consistent with the multiplayer-for-coding-agents tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Slopie",
+      "slug": "slopie",
+      "reason": "One on-topic pre-launch product post (0 visible likes, about 1 follower) describing a free 3D map of 4,000+ ski resorts with iPhone or Apple Watch recording and a Strava upload, matching the tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "GrayPass",
+      "slug": "graypass",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: verify who is in control before agents make sensitive actions."
+    },
+    {
+      "rank": 7,
+      "name": "Superrelay",
+      "slug": "superrelay",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: one inbox for every app you ship, never priced per ticket."
+    },
+    {
+      "rank": 8,
+      "name": "airoom",
+      "slug": "airoom",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: an open-source control room for Claude Code agents."
+    },
+    {
+      "rank": 9,
+      "name": "Dex Telemetry",
+      "slug": "dex-telemetry",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: open-source Datadog for analytics."
+    },
+    {
+      "rank": 10,
+      "name": "Stacktrace",
+      "slug": "stacktrace",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: real-time steering and guardrails for AI agents."
+    }
+  ]
+}

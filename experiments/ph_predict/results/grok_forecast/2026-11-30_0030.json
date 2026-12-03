@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-30",
+  "written_at": "2026-11-30T08:24:00Z",
+  "window_start": "2026-11-28T08:00:00Z",
+  "window_end": "2026-11-30T08:20:30Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-30/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-30/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-28T08:00:00Z",
+        "end": "2026-11-30T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-30T08:00:00Z",
+        "end": "2026-11-30T08:20:30Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, listed maker/hunter handles, and not24get.me as a domain-like product name. No Product Hunt pages were loaded. Each count is on-topic posts only. Generic-name queries (Episode, 6:30, Trophy 2.0, Afterbuzz, Adject, Desk Fit, Hey Dot) were tightened or filtered for collisions. Four official Fere AI link-only posts were excluded. No query hit X's 25-result page limit on on-topic results. SIGSHIP was the only Product Hunt pre-announce in the posts retrieved. No launch had on-topic posts in the first ~20 minutes after 00:00 PT."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "MAI Cyber 2 Flash",
+      "slug": "mai-cyber-2-flash-2",
+      "reason": "Six on-topic pre-launch posts across six accounts on Microsoft's MAI Cyber 2 Flash, matching the low-cost security-AI tagline, including an Ignite debut item in a daily briefing from an account with about 121,800 followers, a post on MAI Cyber already covering almost 40% of MDASH scans (19 visible likes plus reposts, about 80,305 followers), a long Microsoft–OpenAI essay citing MAI Cyber 2 Flash cost claims, a model-list post naming MAI-Cyber-2-Flash, a Chinese-language roadmap post, and a YouTube promo. Visible likes plus reposts on original posts retrieved were 49. Largest posting account about 121,800 followers. No Product Hunt pre-announce, and no on-topic posts in the first ~20 minutes after 00:00 PT."
+    },
+    {
+      "rank": 2,
+      "name": "HeyArlo",
+      "slug": "heyarlo",
+      "reason": "One on-topic pre-launch hunter launch post (1 visible like, about 3,972 followers): 'Today we're launching Hey Arlo,' a script-tag sales hire that answers buyers, runs live demos, sketches workflows, and checks orders, matching the tagline. The announcement did not mention a Product Hunt launch. No on-topic posts in the first ~20 minutes after 00:00 PT."
+    },
+    {
+      "rank": 3,
+      "name": "AEOsome",
+      "slug": "aeosome-2",
+      "reason": "Two on-topic pre-launch posts across two accounts, including an AppSumo note that AEOsome had crossed $100 in sales and an offer to introduce AEOsome to Shopify brands. Visible likes plus reposts on original posts retrieved were 0. Largest posting account about 57,895 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "SIGSHIP",
+      "slug": "sigship",
+      "reason": "Three on-topic pre-launch posts across two accounts, including the only Product Hunt pre-announce of the day: a maker post that 'Today SIGSHIP launches on Product Hunt and LiftOff,' plus an earlier npx sigship explainer and a MakerHunt listing, matching the go/no-go check tagline. Visible likes plus reposts on original posts retrieved were 0. Largest posting account about 273 followers."
+    },
+    {
+      "rank": 5,
+      "name": "Velocity CMS",
+      "slug": "velocity-cms",
+      "reason": "Six on-topic pre-launch posts across two accounts, the most maker-driven volume of the day: a Cloudflare Workers shipping note, four product-account replies pitching the open-source Astro CMS with on-page editing, MCP agents, and a built-in CRM, and one repost. Visible likes plus reposts on original posts retrieved were 0. Largest posting account about 12 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "Superserve",
+      "slug": "superserve",
+      "reason": "Four on-topic pre-launch posts across two accounts mentioning Superserve in agent-VM comparison lists (features and price) and in a short list of similar tools, matching the virtual-machines-for-long-running-agents tagline. Visible likes plus reposts on original posts retrieved were 0. Largest posting account about 257 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "fastn",
+      "slug": "fastn-2",
+      "reason": "One on-topic pre-launch product-account post (3 visible likes, about 6 followers) on Fastn Integration Agents adapting connectors when vendor APIs change, matching the customizable-integrations tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "nullfar",
+      "slug": "nullfar",
+      "reason": "One on-topic pre-launch post (0 visible likes, about 2 followers) describing nullfar as browser video calls with no sign-up and no app, matching the encrypted-WebRTC zero-setup tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "DeskFit",
+      "slug": "deskfit",
+      "reason": "One on-topic pre-launch product-account post (0 visible likes, about 2 followers) announcing a DeskFit iOS MVP and a 7-day free trial, matching the AI movement-alarm tagline. The iOS announcement did not mention a Product Hunt launch."
+    },
+    {
+      "rank": 10,
+      "name": "Fere AI 2.0",
+      "slug": "fere-ai-2-0",
+      "reason": "One on-topic pre-launch text post (0 visible likes, about 44 followers) about Fere AI doing 'the disciplined part for you,' matching the fund-an-agent-that-trades tagline. Four official product-account link-only posts were excluded because they had no usable text. No Product Hunt pre-announce. Ranked above the zero-buzz launches on the one counted mention plus the allowed lineup text."
+    }
+  ]
+}

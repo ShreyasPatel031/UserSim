@@ -1,0 +1,97 @@
+{
+ "day": "2026-11-22",
+ "point": "0200",
+ "written_at": "2026-11-22T10:06:55Z",
+ "window_start": "2026-11-20T08:00:00Z",
+ "window_end": "2026-11-22T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-22/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-22/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-22/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-11-22T08:18:00Z",
+   "end": "2026-11-22T10:00:00Z"
+  },
+  "x_reads_used_this_run": 17,
+  "x_label": "One search per launch, 25-result cap, none hit the cap in this window.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Yoroll",
+   "slug": "yoroll",
+   "reason": "25+ on-topic X posts total (lower bound, X 25-result cap) (00:18-02:00 PT added 1), 109 likes+reposts, largest account ~96,209 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Creavit Studio 4.0",
+   "slug": "creavit-studio-4-0",
+   "reason": "22 on-topic X posts total (00:18-02:00 PT added 0), 93 likes+reposts, largest account ~96,209 followers; maker/launch-day PH post."
+  },
+  {
+   "rank": 3,
+   "name": "Rankhog",
+   "slug": "rankhog",
+   "reason": "5 on-topic X posts total (00:18-02:00 PT added 1), 10 likes+reposts, largest account ~6,041 followers; maker/launch-day PH post."
+  },
+  {
+   "rank": 4,
+   "name": "TeaserKit",
+   "slug": "teaserkit",
+   "reason": "3 on-topic X posts total (00:18-02:00 PT added 0), 5 likes+reposts, largest account ~4,704 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Webless Agents",
+   "slug": "webless-agents",
+   "reason": "2 on-topic X posts total (00:18-02:00 PT added 0), 2 likes+reposts, largest account ~56 followers."
+  },
+  {
+   "rank": 6,
+   "name": "Daymaker",
+   "slug": "daymaker",
+   "reason": "1 on-topic X posts total (00:18-02:00 PT added 0), 4 likes+reposts, largest account ~600 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Slotify",
+   "slug": "slotify-2",
+   "reason": "No on-topic X activity through 02:00 PT; ordered by lineup tagline only (Schedule game nights without leaving Discord)."
+  },
+  {
+   "rank": 8,
+   "name": "Mockreel",
+   "slug": "mockreel",
+   "reason": "No on-topic X activity through 02:00 PT; ordered by lineup tagline only (your screen recording, but in a 3D phone. free, no signup)."
+  },
+  {
+   "rank": 9,
+   "name": "Copy Haste",
+   "slug": "copy-haste",
+   "reason": "No on-topic X activity through 02:00 PT; ordered by lineup tagline only (Your clipboard, sorted into Text, Code, Links, Media & more)."
+  },
+  {
+   "rank": 10,
+   "name": "Leapdeck",
+   "slug": "leapdeck",
+   "reason": "No on-topic X activity through 02:00 PT; ordered by lineup tagline only (Leap to any Mac Space from a key or your iPhone)."
+  }
+ ]
+}

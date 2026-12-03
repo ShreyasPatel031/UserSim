@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-27",
+  "written_at": "2026-11-27T08:35:55Z",
+  "window_start": "2026-11-25T08:00:00Z",
+  "window_end": "2026-11-27T08:29:58Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-27/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-27/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-25T08:00:00Z",
+        "end": "2026-11-27T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-27T08:00:00Z",
+        "end": "2026-11-27T08:29:58Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:30 PT). Off-topic name collisions (coffee, radio, and 'Morning Espresso' stock notes; hunter posts about other Product Hunt launches with no mention of Prosed AI; a one-word 'use Ploid' reply that could not be confirmed as this product; generic 'onset of' medical or mood wording and a Blade Runner #ONSET post; Spanish Contraloría posts and typo uses of 'contral' for 'contra' or 'control'; unrelated video-editing posts for Remove Silence) were counted as zero on-topic posts or excluded from the counts. Wizstar R1 is a lower-bound count because queries hit X's 25-result page limit. Pushary Calls posted 'Live on ProductHunt today' after 00:00 PT. No maker Product Hunt pre-announce was found in the 48-hour pre-launch window."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Wizstar R1",
+      "slug": "wizstar-r1",
+      "reason": "The only high-volume public campaign: a lower-bound 48 pre-launch posts across 43 accounts (X's 25-result page limit) on Wizstar / Wizstar R1 product-video generation, matching the Seedance 2.0-level product-videos tagline, including a Christmas 'created with Wizstar' post with 125 visible likes and 30 reposts (about 11,142 followers) and partner template posts with 25 and 23 likes. Visible likes plus reposts on original pre-launch posts retrieved were at least 212. Largest posting account about 77,090 followers. No Product Hunt pre-announce in the posts retrieved, and no further on-topic posts in the first ~30 minutes after 00:00 PT."
+    },
+    {
+      "rank": 2,
+      "name": "RightFont 2026",
+      "slug": "rightfont-2026",
+      "reason": "The strongest mid-tier official product posts: three on-topic pre-launch posts across two accounts on RightFont 2026, matching the font-picker tagline, including an official 'Try RightFont 2026 today!' Preview-in-Your-Design post (1 visible like, about 1,230 followers) and a Black Friday designer-deals list that included RightFont (3 visible likes, about 8,608 followers). Visible likes plus reposts on original posts retrieved were 4. Largest posting account about 8,608 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "Onset",
+      "slug": "onset",
+      "reason": "A clear maker launch post plus a large-account reply: two on-topic pre-launch posts across two accounts on Onset as a YouTube analytics, titles, and thumbnails tool, matching the tagline, including an 'Onset is live' post (1 visible like, about 619 followers) and a reply from an account with about 57,394 followers offering a YouTube-partner intro (1 visible like). Visible likes plus reposts on original posts retrieved were 2. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Pushary Calls",
+      "slug": "pushary-calls",
+      "reason": "The only launch-morning Product Hunt announcement: one on-topic pre-launch maker explainer (0 visible likes, about 204 followers) matching the miss-your-agent's-ping tagline, plus two official posts after 00:00 PT, including 'Live on ProductHunt today' (still 0 visible likes). No third-party launch-morning posts were retrieved."
+    },
+    {
+      "rank": 5,
+      "name": "slay",
+      "slug": "slay-4",
+      "reason": "One on-topic pre-launch product post (2 visible likes, about 6 followers) announcing the Slay iPhone camera app with an AI buddy for zoom, composition, and filters, matching the composition-guide tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "gpyou",
+      "slug": "gpyou",
+      "reason": "One on-topic pre-launch post from a product account (0 visible likes, 0 followers listed) about cheap GPU fine-tunes and a spend cap, matching the OpenRouter-for-compute / cheapest-GPU-in-stock tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Ploid",
+      "slug": "ploid-2",
+      "reason": "No confirmed on-topic X posts in either window (a one-word name-only reply was not counted). Ranked from the allowed lineup text: a distinctive people-search-for-AI-agents product claiming coverage across 2B+ profiles."
+    },
+    {
+      "rank": 8,
+      "name": "Spark AI",
+      "slug": "spark-ai-527138ee-268e-4831-84fb-c265bbbe1876",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: a specific B2B hook, AI-native permitting and diligence services for data centers."
+    },
+    {
+      "rank": 9,
+      "name": "Contral",
+      "slug": "contral-3",
+      "reason": "No on-topic X posts in either window (Spanish Contraloría and typo collisions were excluded). Ranked from the allowed lineup text: an AI coding agent that checks its work and teaches you."
+    },
+    {
+      "rank": 10,
+      "name": "ChickyTutor",
+      "slug": "chickytutor-5",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: a language tutor that knows you better daily, now on iOS."
+    }
+  ]
+}

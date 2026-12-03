@@ -1,0 +1,93 @@
+{
+ "day": "2026-11-29",
+ "point": "0200",
+ "written_at": "2026-11-29T10:08:00Z",
+ "window_start": "2026-11-29T08:00:00Z",
+ "window_end": "2026-11-29T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-29/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-29/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-29/x_buzz_0200.jsonl",
+  "x_reads_used_this_run": 22,
+  "x_label": "Launch-day window 00:00-02:00 PT is cumulative. Pre-launch counts come from the 00:10 file (GLM-5.4 pre-launch is a lower bound). Skillland dropped out of the top 10 (no on-topic X posts).",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "GLM-5.4",
+   "slug": "glm-5-4",
+   "reason": "90+ pre-launch posts (lower bound, 210+ likes+reposts, largest ~9.46M followers) plus 20 on-topic posts from 19 accounts 00:00-02:00 PT."
+  },
+  {
+   "rank": 2,
+   "name": "Voice Cursor",
+   "slug": "voice-cursor",
+   "reason": "20 pre-launch posts from 18 accounts incl. co-founder interview, plus an official 'live on Product Hunt' post after midnight (~1,154 followers); little engagement."
+  },
+  {
+   "rank": 3,
+   "name": "Nextcloud Office Desktop",
+   "slug": "nextcloud-office-desktop",
+   "reason": "9 pre-launch posts from 5 accounts (largest ~8,565 followers) plus 1 promo post after midnight."
+  },
+  {
+   "rank": 4,
+   "name": "IconJar 3",
+   "slug": "iconjar-3",
+   "reason": "6 pre-launch posts from 4 accounts with 12 likes+reposts (~8,608 followers); nothing new on-topic since midnight."
+  },
+  {
+   "rank": 5,
+   "name": "Scholar Search by Context.dev",
+   "slug": "scholar-search-by-context-dev",
+   "reason": "3 pre-launch posts with 36 likes+reposts (~4,561 followers); quiet since midnight."
+  },
+  {
+   "rank": 6,
+   "name": "Earth Now",
+   "slug": "earth-now",
+   "reason": "1 pre-launch product post with 13 likes+reposts (~15,042 followers); quiet since midnight."
+  },
+  {
+   "rank": 7,
+   "name": "AdsGroom",
+   "slug": "adsgroom",
+   "reason": "No pre-launch posts, but an official 'now on Product Hunt' post after midnight with 4 likes+reposts (~3,612 followers)."
+  },
+  {
+   "rank": 8,
+   "name": "Yalqen Browser",
+   "slug": "yalqen-browser",
+   "reason": "3 pre-launch maker posts, 4 likes+reposts, ~25 followers; quiet since midnight."
+  },
+  {
+   "rank": 9,
+   "name": "Munito AI",
+   "slug": "munito-ai",
+   "reason": "1 pre-launch post (~239 followers) plus a launch-morning product-title post from a ~14,911-follower account, 0 likes."
+  },
+  {
+   "rank": 10,
+   "name": "ContentIn for Agents",
+   "slug": "contentin-for-agents",
+   "reason": "1 pre-launch post about the LinkedIn MCP, 0 likes, ~1,145 followers; quiet since midnight."
+  }
+ ]
+}

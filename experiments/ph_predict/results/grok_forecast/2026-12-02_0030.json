@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-02",
+  "written_at": "2026-12-02T08:28:53Z",
+  "window_start": "2026-11-30T08:00:00Z",
+  "window_end": "2026-12-02T08:28:53Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-02/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-02/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-30T08:00:00Z",
+        "end": "2026-12-02T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-02T08:00:00Z",
+        "end": "2026-12-02T08:28:53Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, listed maker/hunter handles, and domain-like names (Localhero.ai, jager.social). No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (Friday, Rebound, SoKal, Singularity, Squire, But First, Tethered, GWork, withvibe, CodeSearch, HRun, Software Factory Security) were tightened or filtered for collisions. Amazon Ergo and REA Cloud hit X's 25-result page limit; pre-launch counts for those two are lower bounds. Wellows 2.0, Buildrship, and Ritemark were the Product Hunt pre-announces in the posts retrieved. A 94-directory list that mentioned Buildrship was counted, but its likes are not exclusive to that launch. REA Cloud posts usually named the REA (Reverse Engineer Anything) tool rather than \"REA Cloud\"."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Amazon Ergo",
+      "slug": "amazon-ergo-2",
+      "reason": "The day's largest X conversation: lower-bound on-topic originals in the pre-launch window (24 retrieved across 22 accounts) plus 22 launch-day originals about Amazon's open-weight coding model at 400+ tokens/sec, matching the tagline. Visible likes plus reposts on retrieved originals were modest (14 pre, 18 launch-day); largest posting account about 9,470,526 followers. Hit X's 25-result page limit pre-launch. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "REA Cloud",
+      "slug": "rea-cloud",
+      "reason": "Lower-bound pre-launch originals (17 across 17 accounts, 101 visible likes plus reposts) about REA (Reverse Engineer Anything), matching the reverse-engineer-in-your-browser tagline, plus one launch-day original from an account with about 679,766 followers. Largest pre-launch posting account about 30,086 followers. Posts more often name the REA tool than \"REA Cloud\". Hit X's 25-result page limit pre-launch. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "opencommerce for Muse",
+      "slug": "opencommerce-for-muse",
+      "reason": "Fourteen on-topic pre-launch originals across 12 accounts about adding OpenCommerce to Muse for price comparison and shopping, matching the tagline. 79 visible likes plus reposts, including a product explainer with 37. Largest posting account about 72,004 followers (a short reply in a product thread). No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Next Gen Zaps by Zapier",
+      "slug": "next-gen-zaps-by-zapier",
+      "reason": "Eleven on-topic pre-launch originals across 11 accounts about agent-built Next Gen Zaps and a Dec 1 task-billing change, matching the tagline. 34 visible likes plus reposts, including a product-team post with 31. Largest posting account about 113,824 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Cloud for prod",
+      "slug": "cloud-for-prod",
+      "reason": "One official pre-launch announcement of \"Cloud for prod\" with enterprise Dell servers and managed PostgreSQL, matching the tagline, and the day's highest fully counted engagement on a single on-topic post: 138 visible likes plus reposts from an account with about 1,172 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "AssemblyAI now on SageMaker",
+      "slug": "assemblyai-now-on-sagemaker",
+      "reason": "Seven on-topic pre-launch originals across 6 accounts about AssemblyAI real-time speech-to-text going live on Amazon SageMaker, matching the tagline. 51 visible likes plus reposts. Largest posting account about 56,023 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Buildrship",
+      "slug": "buildrship-2",
+      "reason": "Four on-topic pre-launch originals across 4 accounts, including a Product Hunt pre-announce and a post about placing in the top 3 on BuildrShip, matching the launch-directory tagline. 58 visible likes plus reposts, of which 39 are on a 94-directory list that only names Buildrship among many others. Largest posting account about 1,709 followers."
+    },
+    {
+      "rank": 8,
+      "name": "Ritemark",
+      "slug": "ritemark",
+      "reason": "Seven on-topic pre-launch originals across 4 accounts about editing documents with ChatGPT and Claude in one window, including a Product Hunt pre-announce, matching the tagline. 8 visible likes plus reposts. Largest posting account about 1,195 followers."
+    },
+    {
+      "rank": 9,
+      "name": "Wellows 2.0",
+      "slug": "wellows-2-0",
+      "reason": "Three on-topic pre-launch originals across 2 accounts about AI-citation tracking, including a Product Hunt pre-announce and a third-party SEO post that recommends Wellows, matching the tagline. 2 visible likes plus reposts. Largest posting account about 2,348 followers."
+    },
+    {
+      "rank": 10,
+      "name": "HRun",
+      "slug": "hrun",
+      "reason": "Three launch-day maker posts, including a Product Hunt go-live, describing one-click AI coding sessions across Mac and SSH hosts, matching the tagline. 1 visible like plus repost; posting account about 332 followers. No pre-launch on-topic posts. Ranked above other small pre-launch-only conversations (Squire, DeskBop, Kanbanq, Landbase, HobCrew) on the on-the-day launch posts plus the allowed lineup text."
+    }
+  ]
+}

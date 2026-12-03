@@ -1,0 +1,100 @@
+{
+    "day": "2026-11-21",
+    "written_at": "2026-11-21T08:21:08Z",
+    "window_start": "2026-11-19T08:00:00Z",
+    "window_end": "2026-11-21T08:17:08Z",
+    "inputs": {
+        "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-21/today_0005.json",
+        "lineup_fields_used": [
+            "name",
+            "tagline",
+            "slug",
+            "website",
+            "makers.twitterUsername",
+            "user.twitterUsername"
+        ],
+        "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-21/x_buzz_0010.jsonl",
+        "x_search_windows": {
+            "pre_launch": {
+                "start": "2026-11-19T08:00:00Z",
+                "end": "2026-11-21T08:00:00Z"
+            },
+            "launch_day": {
+                "start": "2026-11-21T08:00:00Z",
+                "end": "2026-11-21T08:17:08Z"
+            }
+        },
+        "excluded": [
+            "dailyRank",
+            "weeklyRank",
+            "monthlyRank",
+            "votesCount",
+            "commentsCount",
+            "any other Product Hunt rank or vote field",
+            "Product Hunt web pages"
+        ],
+        "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:17 PT). Off-topic name collisions (a naval/game 'Shipyard' search, Publicit as 'publicity', a different Hollr home-services project, Doddle slang, a loose 'any profile' search, and hunter posts about other launches for Codemany) were counted as zero on-topic posts or reduced to the on-topic subset. No launch had a maker Product Hunt pre-announce in the pre-launch window. No query that was used for a stored count exceeded X's 25-result page limit."
+    },
+    "forecast": [
+        {
+            "rank": 1,
+            "name": "Exa Websets V2",
+            "slug": "exa-websets-v2",
+            "reason": "The strongest on-topic pre-launch conversation (7 posts across 7 accounts, 46 visible likes plus reposts). Reposts of the official 'Introducing Exa Websets V2' announcement (4x faster and 2x lower cost, matching the tagline) and a 'speed and quality gains are live' update were already circulating, along with a product comparison and mentions of Websets lists. The largest posting account had about 9.4 million followers. No Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+        },
+        {
+            "rank": 2,
+            "name": "Glassmail",
+            "slug": "glassmail",
+            "reason": "The most active maker thread (11 pre-launch posts across 4 accounts, 47 visible likes plus reposts) about a fast Mac email app whose AI stays on-device, including Workspaces, a 1.1 release, a feedback channel, and work on an iPhone version after a recent Mac launch. Largest account 1,544 followers. No Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+        },
+        {
+            "rank": 3,
+            "name": "OpenVorld",
+            "slug": "openvorld",
+            "reason": "Two launch-morning maker posts just after 00:00 PT, including one saying the project is up on Product Hunt today and asking for likes, reposts, GitHub stars, and reviews (1,272-follower account). No pre-launch posts and no Product Hunt pre-announce in the 48 hours ending 00:00 PT."
+        },
+        {
+            "rank": 4,
+            "name": "Shipyard",
+            "slug": "shipyard",
+            "reason": "One on-topic pre-launch post about using Shipyard as a Claude connector to reach local agents from the cloud in Slack (234-follower account). Unrelated naval-yard and game-map mentions were not counted. No Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+        },
+        {
+            "rank": 5,
+            "name": "Backspin",
+            "slug": "backspin",
+            "reason": "One pre-launch maker post introducing BACKSPIN as a DJ rhythm game you play on a phone, laptop, or drum pad (50-follower account). No Product Hunt pre-announce, and no on-topic posts in the first ~17 minutes after 00:00 PT."
+        },
+        {
+            "rank": 6,
+            "name": "Codemany",
+            "slug": "codemany-2",
+            "reason": "No on-topic X posts in either window, so this is a tagline-only pick: a sharp, measurable hook — run GitHub Actions 3x faster — aimed at a core developer workflow."
+        },
+        {
+            "rank": 7,
+            "name": "AI Context Flow MCP",
+            "slug": "ai-context-flow-mcp",
+            "reason": "No on-topic X posts in either window. Ranked from the lineup text: 'memory you control, synced to every agent, tool and team' is a timely agent-memory pitch with an MCP framing."
+        },
+        {
+            "rank": 8,
+            "name": "Prompt Puncher",
+            "slug": "prompt-puncher",
+            "reason": "No on-topic X posts in either window. Ranked from the lineup text: 'The AI CEO Fighting Game' is a distinctive, easy-to-share consumer hook among a mostly tool-heavy slate."
+        },
+        {
+            "rank": 9,
+            "name": "AnyProfile",
+            "slug": "anyprofile",
+            "reason": "No on-topic X posts in either window. Ranked from the lineup text: a free, open-source antidetect browser for Mac and Windows is a concrete, usable product."
+        },
+        {
+            "rank": 10,
+            "name": "Publicit",
+            "slug": "publicit",
+            "reason": "No on-topic X posts in either window (name-search hits were 'publicity' typos). Ranked from the lineup text: omnichannel ad infrastructure for marketers and AI agents is a broader go-to-market pitch than the remaining zero-buzz launches."
+        }
+    ]
+}

@@ -1,0 +1,100 @@
+{
+    "day": "2026-11-22",
+    "written_at": "2026-11-22T08:20:26Z",
+    "window_start": "2026-11-20T08:00:00Z",
+    "window_end": "2026-11-22T08:18:00Z",
+    "inputs": {
+        "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-22/today_0005.json",
+        "lineup_fields_used": [
+            "name",
+            "tagline",
+            "slug",
+            "website",
+            "makers.twitterUsername",
+            "user.twitterUsername"
+        ],
+        "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-22/x_buzz_0010.jsonl",
+        "x_search_windows": {
+            "pre_launch": {
+                "start": "2026-11-20T08:00:00Z",
+                "end": "2026-11-22T08:00:00Z"
+            },
+            "launch_day": {
+                "start": "2026-11-22T08:00:00Z",
+                "end": "2026-11-22T08:18:00Z"
+            }
+        },
+        "excluded": [
+            "dailyRank",
+            "weeklyRank",
+            "monthlyRank",
+            "votesCount",
+            "commentsCount",
+            "any other Product Hunt rank or vote field",
+            "Product Hunt web pages"
+        ],
+        "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to about 00:18 PT). Off-topic name collisions (Minecraft/iPhone 'Notch' talk for DeNotch, political 'pushback', 'resurface' for Resurf, Tokyo Beauty Week for Ulika, generic 'do it for them' phrasing, and loose 'copy'/'haste' wording) were counted as zero on-topic posts. Yoroll's pre-launch count is a lower bound because the query hit X's 25-result page limit. Creavit Studio 4.0 and Rankhog had maker Product Hunt pre-announces in the pre-launch window."
+    },
+    "forecast": [
+        {
+            "rank": 1,
+            "name": "Yoroll",
+            "slug": "yoroll",
+            "reason": "The strongest pre-launch conversation, and the only launch that hit X's 25-result page limit (25+ posts across 23 accounts, 109+ visible likes plus reposts on the original posts retrieved). A campaign around Yoroll Code — turning a sentence into a shippable 3D game, matching the 'playable stories without a game engine' tagline — was already circulating, including original posts from accounts with tens of thousands of followers and many reposts of official and related threads. Largest posting account about 96,209 followers. No Product Hunt pre-announce in the posts retrieved, and no on-topic posts in the first ~18 minutes after 00:00 PT."
+        },
+        {
+            "rank": 2,
+            "name": "Creavit Studio 4.0",
+            "slug": "creavit-studio-4-0",
+            "reason": "The second-strongest on-topic thread (21 pre-launch posts across 18 accounts, 93 visible likes plus reposts) and a clear Product Hunt pre-announce: the maker posted that v4.0 was live on Product Hunt (68 likes, 12 reposts), then said the launch had been rescheduled and asked for upvotes after 11:00. Replies from large accounts circulated. One launch-morning maker post just after 00:00 PT again asked for Product Hunt upvotes (about 20,428-follower account). Largest pre-launch posting account about 96,209 followers."
+        },
+        {
+            "rank": 3,
+            "name": "Rankhog",
+            "slug": "rankhog",
+            "reason": "Four pre-launch posts across two accounts, including a maker Product Hunt pre-announce ('tomorrow' on Product Hunt, all-day livestream) and a later Sunday livestream ask to come in first, plus a product reply about device simulation and proxies. 10 visible likes; largest account 6,041 followers. No on-topic posts in the first ~18 minutes after 00:00 PT."
+        },
+        {
+            "rank": 4,
+            "name": "TeaserKit",
+            "slug": "teaserkit",
+            "reason": "Two pre-launch posts about traction (domain rating 1.5) and $30 MRR after building with Claude, plus one launch-morning post repeating the tagline that your coding agent directs your launch video (4,704-follower account). 5 visible pre-launch likes plus reposts. No Product Hunt pre-announce."
+        },
+        {
+            "rank": 5,
+            "name": "Daymaker",
+            "slug": "daymaker",
+            "reason": "One on-topic pre-launch post describing a 'cold caking' outreach campaign to 17 prospects and thanking Daymaker for help (4 likes, 600-follower account), which fits the tagline about gifts so personal that prospects take the meeting. No Product Hunt pre-announce, and no on-topic posts in the first ~18 minutes after 00:00 PT."
+        },
+        {
+            "rank": 6,
+            "name": "Webless Agents",
+            "slug": "webless-agents",
+            "reason": "Two pre-launch posts: an official product-account pitch matching the tagline (agents you want in front of customers — answer from your content, qualify visitors, book demos) and one repost. Accounts were small (largest 56 followers). No Product Hunt pre-announce, and no on-topic posts in the first ~18 minutes after 00:00 PT."
+        },
+        {
+            "rank": 7,
+            "name": "Mockreel",
+            "slug": "mockreel",
+            "reason": "No on-topic X posts in either window, so this is a tagline-only pick: a free, no-signup tool that drops a screen recording into a 3D phone is a concrete, easy-to-share consumer hook."
+        },
+        {
+            "rank": 8,
+            "name": "Ulika",
+            "slug": "ulika",
+            "reason": "No on-topic X posts in either window (the name-search hit was unrelated). Ranked from the lineup text: a visual editor for sites built with Claude, Cursor, or Codex is a timely hook for AI-built sites."
+        },
+        {
+            "rank": 9,
+            "name": "Pushback: Flight Tracker",
+            "slug": "pushback-flight-tracker",
+            "reason": "No on-topic X posts in either window (hits were unrelated political 'pushback'). Ranked from the lineup text: a flight tracker that knows which lounge you can use is a distinctive travel hook among the remaining zero-buzz launches."
+        },
+        {
+            "rank": 10,
+            "name": "Wispim",
+            "slug": "wispim",
+            "reason": "No on-topic X posts in either window. Ranked from the lineup text: 'The teleprompter that follows your voice' is a clear, easy-to-picture consumer hook."
+        }
+    ]
+}

@@ -1,0 +1,93 @@
+{
+ "day": "2026-11-30",
+ "point": "0200",
+ "written_at": "2026-11-30T10:09:40Z",
+ "window_start": "2026-11-30T08:00:00Z",
+ "window_end": "2026-11-30T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-30/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-30/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-30/x_buzz_0200.jsonl",
+  "x_reads_used_this_run": 30,
+  "x_label": "Launch-day window 00:20-02:00 PT searched with the same query style as 00:10; counts cumulative with the 00:10 file. No query hit the 25-result cap (no lower bounds). Handles not stored.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "MAI Cyber 2 Flash",
+   "slug": "mai-cyber-2-flash-2",
+   "reason": "6 pre-launch posts from 6 accounts, 49 likes+reposts, largest account ~121,800 followers; nothing new since 00:20 PT."
+  },
+  {
+   "rank": 2,
+   "name": "SIGSHIP",
+   "slug": "sigship",
+   "reason": "Only maker pre-announce; 3 pre-launch posts plus 6 new launch-morning posts from 5 accounts (10 likes+reposts, largest ~32,856 followers)."
+  },
+  {
+   "rank": 3,
+   "name": "AEOsome",
+   "slug": "aeosome-2",
+   "reason": "2 pre-launch posts (largest ~57,895 followers) plus 1 new launch post with 5 likes+reposts."
+  },
+  {
+   "rank": 4,
+   "name": "fastn",
+   "slug": "fastn-2",
+   "reason": "1 pre-launch post plus 2 official \"live on Product Hunt\" posts after midnight, 9 likes+reposts total, small accounts (~11 followers)."
+  },
+  {
+   "rank": 5,
+   "name": "Trophy 2.0",
+   "slug": "trophy-2-0",
+   "reason": "No pre-launch posts; official launch-day post with 2 likes+reposts (~428 followers)."
+  },
+  {
+   "rank": 6,
+   "name": "Velocity CMS",
+   "slug": "velocity-cms",
+   "reason": "6 pre-launch maker posts from 2 accounts, 0 likes+reposts, ~12 followers; quiet since midnight."
+  },
+  {
+   "rank": 7,
+   "name": "Superserve",
+   "slug": "superserve",
+   "reason": "4 pre-launch comparison mentions from 2 accounts, 0 likes+reposts (~257 followers); quiet since midnight."
+  },
+  {
+   "rank": 8,
+   "name": "HeyArlo",
+   "slug": "heyarlo",
+   "reason": "1 hunter launch post, 1 like+repost (~3,972 followers); quiet since midnight."
+  },
+  {
+   "rank": 9,
+   "name": "HeyDot",
+   "slug": "heydot",
+   "reason": "1 new Japanese-language post mentioning it was on Product Hunt (~16 followers), 0 likes+reposts."
+  },
+  {
+   "rank": 10,
+   "name": "nullfar",
+   "slug": "nullfar",
+   "reason": "1 pre-launch product-description post, 0 likes+reposts (~2 followers); quiet since midnight."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "day": "2026-11-26",
+ "point": "0200",
+ "written_at": "2026-11-26T10:16:00Z",
+ "window_start": "2026-11-26T08:00:00Z",
+ "window_end": "2026-11-26T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-26/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-26/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-26/x_buzz_0200.jsonl",
+  "x_reads_used_this_run": 35,
+  "x_label": "Launch-day window 00:00-02:00 PT is cumulative. Pre-launch counts come from the 00:10 file (Kagi Mail and Pax by Pydantic are lower bounds). NEXUS, Hub, Doodle, Mime, Remora, Monton, Ground, OpenChat, Clary and QA.tech MCP queries returned mostly off-topic name collisions and were counted zero except where on-topic posts were individually checked.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Kagi Mail",
+   "slug": "kagi-mail",
+   "reason": "47+ pre-launch posts (X 25-result lower bound, 73+ likes+reposts, largest account ~136,508 followers) plus 3 on-topic posts 00:00-02:00 PT, mostly news pickups of the public beta."
+  },
+  {
+   "rank": 2,
+   "name": "Pax by Pydantic",
+   "slug": "pax-by-pydantic",
+   "reason": "53+ pre-launch posts (lower bound), 231+ likes+reposts from an official intro with 191 likes; none new in 00:00-02:00 PT."
+  },
+  {
+   "rank": 3,
+   "name": "InfraThrone DevOps Park",
+   "slug": "infrathrone-devops-park-2",
+   "reason": "8 pre-launch posts with 26 likes+reposts plus 2 official 'live on Product Hunt today' posts after midnight (6 likes+reposts)."
+  },
+  {
+   "rank": 4,
+   "name": "Meboki",
+   "slug": "meboki",
+   "reason": "5 pre-launch posts with 32 likes+reposts, one write-up from a ~14,561-follower account; quiet since midnight."
+  },
+  {
+   "rank": 5,
+   "name": "DeskFleet",
+   "slug": "deskfleet",
+   "reason": "3 pre-launch posts with 25 likes+reposts, one 22-like discussion from a ~9,036-follower account; quiet since midnight."
+  },
+  {
+   "rank": 6,
+   "name": "Flurra",
+   "slug": "flurra-2",
+   "reason": "23 pre-launch posts from 8 accounts, 13 likes+reposts; content describes a creator-coach app, not the tagline's video editor; quiet since midnight."
+  },
+  {
+   "rank": 7,
+   "name": "SuperLoupe",
+   "slug": "superloupe",
+   "reason": "19 pre-launch posts, 9 likes+reposts, mostly official replies from a tiny account; quiet since midnight."
+  },
+  {
+   "rank": 8,
+   "name": "ExtraOrbital",
+   "slug": "extraorbital",
+   "reason": "4 pre-launch posts (7 likes+reposts) plus an official pitch and reply 00:00-02:00 PT (4 likes+reposts, ~684 followers), maker pre-announce."
+  },
+  {
+   "rank": 9,
+   "name": "Antipode",
+   "slug": "antipode",
+   "reason": "10 on-topic posts 00:00-02:00 PT from 2 accounts, nearly all reply promotion from a 2-follower official account, 0 likes+reposts, one launch post; weak engagement."
+  },
+  {
+   "rank": 10,
+   "name": "Chunkify",
+   "slug": "chunkify",
+   "reason": "1 pre-launch post plus 2 launch-day announcement posts from 2 accounts (2 likes+reposts, largest ~188 followers), maker pre-announce."
+  }
+ ]
+}

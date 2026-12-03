@@ -1,0 +1,100 @@
+{
+  "day": "2026-11-29",
+  "written_at": "2026-11-29T08:19:34Z",
+  "window_start": "2026-11-27T08:00:00Z",
+  "window_end": "2026-11-29T08:16:31Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-29/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-29/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-27T08:00:00Z",
+        "end": "2026-11-29T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-29T08:00:00Z",
+        "end": "2026-11-29T08:16:31Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, listed maker/hunter handles, Bobble.do and munito.ai as domain-like names, and context.dev from the product name. No Product Hunt pages were loaded. Each count is on-topic posts only. GLM-5.4 is a lower-bound count (X's 25-result page limit). No launch in this window had a Product Hunt pre-announce in the posts retrieved."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "GLM-5.4",
+      "slug": "glm-5-4",
+      "reason": "A lower-bound 90 on-topic pre-launch posts across 82 accounts (X's 25-result page limit) on Z.ai's GLM-5.4 Loop Transformer, matching the built-for-coding tagline, including 750B with 28 layers run twice, Coding Plan access, 3D/Blender demos, latency and missing-benchmark complaints, and a Deeprelay promo. Visible likes plus reposts on original posts retrieved were at least 210, with one post at 36 visible likes and another at 25. Largest posting account about 9,460,954 followers. No Product Hunt pre-announce. Eight on-topic launch-morning posts in the first ~16 minutes after 00:00 PT (2 visible likes plus reposts on originals; largest account about 3,441 followers)."
+    },
+    {
+      "rank": 2,
+      "name": "Voice Cursor",
+      "slug": "voice-cursor",
+      "reason": "20 on-topic pre-launch posts across 18 accounts, including a co-founder interview (ex-Palantir, ByteDance), a job-applicant product demo, a Typeless comparison question, and 15 reposts of Voice Cursor product posts (Android voice typing, Slack-tone rewrite, and a Portuguese clarity-from-speech post). Visible likes plus reposts on original posts retrieved were 0. Largest posting account about 32,462 followers (a product-post repost). No Product Hunt pre-announce, and no on-topic posts in the first ~16 minutes after 00:00 PT."
+    },
+    {
+      "rank": 3,
+      "name": "Nextcloud Office Desktop",
+      "slug": "nextcloud-office-desktop",
+      "reason": "Nine on-topic pre-launch posts across five accounts on the Windows/macOS/Linux desktop launch, including a PikaPods announcement, an explainer thread on offline versus collaborative editing, and a brief on office-suite competition. Visible likes plus reposts on original posts retrieved were 0. Largest posting account about 8,565 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "IconJar 3",
+      "slug": "iconjar-3",
+      "reason": "Six on-topic pre-launch posts across four accounts, including the product account's IconJar 3 update announcement (4 visible likes, 2 visible reposts) and a Black Friday deals post that included €10 off IconJar. Visible likes plus reposts on original posts retrieved were 12. Largest posting account about 8,608 followers. The update announcement did not mention a Product Hunt launch."
+    },
+    {
+      "rank": 5,
+      "name": "Scholar Search by Context.dev",
+      "slug": "scholar-search-by-context-dev",
+      "reason": "Three on-topic pre-launch posts across three accounts, including a hunter “We just released Scholar Search” post (13 visible likes, about 2,092 followers) and a Context.dev 30% off post (22 visible likes, about 4,561 followers). Visible likes plus reposts on original posts retrieved were 36. Largest posting account about 4,561 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "Earth Now",
+      "slug": "earth-now",
+      "reason": "One on-topic pre-launch post (13 visible likes, about 15,042 followers) describing a macOS live-Earth wallpaper driven by real date, time, and satellite weather data, matching the tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Yalqen Browser",
+      "slug": "yalqen-browser",
+      "reason": "Three on-topic pre-launch posts from one maker account (about 25 followers) asking people in browser-alternative threads whether they had tried Yalqen Browser. Visible likes plus reposts on original posts retrieved were 4. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "ContentIn for Agents",
+      "slug": "contentin-for-agents",
+      "reason": "One on-topic pre-launch post (0 visible likes, about 1,145 followers) describing Contentin's LinkedIn MCP for AI-agent posting in the user's voice, matching the tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "Munito AI",
+      "slug": "munito-ai",
+      "reason": "One on-topic pre-launch post (0 visible likes, about 239 followers) from a Munito teammate about an embeddings API shipped last week, matching the EU inference-API tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 10,
+      "name": "Skillland",
+      "slug": "skillland",
+      "reason": "No on-topic X posts in either window. Ranked from the allowed lineup text: agent skills, scored before you install them."
+    }
+  ]
+}

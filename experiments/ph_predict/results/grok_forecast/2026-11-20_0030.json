@@ -1,0 +1,100 @@
+{
+    "day": "2026-11-20",
+    "written_at": "2026-11-20T08:22:25Z",
+    "window_start": "2026-11-18T08:00:00Z",
+    "window_end": "2026-11-20T08:15:15Z",
+    "inputs": {
+        "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-20/today_0005.json",
+        "lineup_fields_used": [
+            "name",
+            "tagline",
+            "slug",
+            "website",
+            "makers.twitterUsername",
+            "user.twitterUsername"
+        ],
+        "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-20/x_buzz_0010.jsonl",
+        "x_search_windows": {
+            "pre_launch": {
+                "start": "2026-11-18T08:00:00Z",
+                "end": "2026-11-20T08:00:00Z"
+            },
+            "launch_day": {
+                "start": "2026-11-20T08:00:00Z",
+                "end": "2026-11-20T08:15:15Z"
+            }
+        },
+        "excluded": [
+            "dailyRank",
+            "weeklyRank",
+            "monthlyRank",
+            "votesCount",
+            "commentsCount",
+            "any other Product Hunt rank or vote field",
+            "Product Hunt web pages"
+        ],
+        "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to 00:15 PT). Volcano and Docker post totals come from X's recent-count API; account/engagement samples on those queries are labeled as X's own 25-result limit. Off-topic name collisions (Groundwork, Badya, Dozy, Kuc-kuc, Compass OS, Andromon, Interview Coach, Fack'd, Memanto Cloud, Megumi Planner, Telo, and a broad Stormi/Currents/AI Call name search) were counted as zero on-topic posts or reduced to the on-topic subset."
+    },
+    "forecast": [
+        {
+            "rank": 1,
+            "name": "Volcano",
+            "slug": "volcano-2",
+            "reason": "The heaviest on-topic X conversation of the day (131 pre-launch posts and 2 in the first ~15 minutes after 00:00 PT; count API) about Kong launching Volcano, a self-healing cloud for AI agents (sandboxes, durable workflows, LavaFlow fix PRs). The 25-post sample already included mid-size and large accounts (the largest sampled pre-launch account had 274,110 followers) and many reposts of announcement coverage. No Product Hunt pre-announce."
+        },
+        {
+            "rank": 2,
+            "name": "Docker",
+            "slug": "docker",
+            "reason": "The next-heaviest thread (34 pre-launch posts and 1 launch-morning post; count API) about Docker's 'Run on Trust' rebrand for the agentic era, including commentary on the new Moby mark, sandboxes, and AI governance. The largest sampled pre-launch account had about 9.4 million followers. No Product Hunt pre-announce."
+        },
+        {
+            "rank": 3,
+            "name": "Nova by Vybe",
+            "slug": "nova-by-vybe",
+            "reason": "Ten pre-launch posts about Vybe's Nova website-audit agent, including a hands-on demo from a 122,505-follower account (154 visible likes) and a maker repost of an intro thread (217 total likes plus reposts across 10 accounts). No on-topic posts in the first ~15 minutes after 00:00 PT, and no Product Hunt pre-announce."
+        },
+        {
+            "rank": 4,
+            "name": "Direct by Instagram",
+            "slug": "direct-by-instagram-2",
+            "reason": "Five pre-launch tech-news posts that Meta is testing a standalone Instagram Direct messaging app (chat without the feed or an Instagram account), including coverage of tests in Turkiye and Thailand (largest account 2,895 followers). No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 5,
+            "name": "Tripmojo",
+            "slug": "tripmojo-3",
+            "reason": "Ten pre-launch posts and one launch-morning post, including a coordinated Product Hunt pre-announce that the agentic travel app would go live on 20 Nov (with a 12 AM Pacific note) and a 'live on Product Hunt' post after 00:00 PT. Accounts were small (largest pre-launch account 178 followers), but this was the only launch with an explicit Product Hunt pre-announce."
+        },
+        {
+            "rank": 6,
+            "name": "Mailpipe",
+            "slug": "mailpipe-2",
+            "reason": "Three pre-launch posts in which the maker shipped Mailpipe as a macOS helper that drafts Apple Mail replies with a local AI agent CLI, plus a follow-up on Claude Code support (largest account 3,043 followers). No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 7,
+            "name": "Stormi",
+            "slug": "stormi",
+            "reason": "Three on-topic pre-launch posts and one launch-morning post about the Stormi iPhone AI-team product, including official updates that bots keep running when the phone is off and that a marketplace is open. A broader name search was almost entirely unrelated and was not counted. Accounts were small (largest pre-launch account 1,038 followers). No Product Hunt pre-announce."
+        },
+        {
+            "rank": 8,
+            "name": "Currents",
+            "slug": "currents-c25ab8bd-364c-40e8-bb1b-2df87aa9cc68",
+            "reason": "One on-topic pre-launch mention of Currents flagging flakes alongside CI MCP servers (1,201-follower account), plus an official 'We're live on Product Hunt' post just after 00:00 PT (205 followers). A broader 'Currents' query was mostly unrelated and was not counted. No Product Hunt pre-announce."
+        },
+        {
+            "rank": 9,
+            "name": "Tamekoshi",
+            "slug": "tamekoshi",
+            "reason": "Two pre-launch maker posts introducing Tamekoshi as a Tamagotchi-style AI companion connected to 450+ apps and described as out today (largest account 387 followers). No Product Hunt pre-announce, and no on-topic posts in the first ~15 minutes after 00:00 PT."
+        },
+        {
+            "rank": 10,
+            "name": "Zethos",
+            "slug": "zethos",
+            "reason": "One launch-morning 'live on Product Hunt today' post presenting Zethos as a ledger that catches promises from email, Slack and calendar and hands an AI the full picture (394-follower account). No on-topic pre-launch posts and no Product Hunt pre-announce."
+        }
+    ]
+}

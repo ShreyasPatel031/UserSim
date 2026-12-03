@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-03",
+ "point": "0200",
+ "written_at": "2026-12-03T10:11:22Z",
+ "window_start": "2026-12-01T08:00:00Z",
+ "window_end": "2026-12-03T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-03/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-03/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-03/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-03T08:19:08Z",
+   "end": "2026-12-03T10:00:00Z"
+  },
+  "x_reads_used_this_run": 40,
+  "x_label": "One search per product, capped at 25 results; Grok Build paged 8 pages (199 posts) and is a lower bound. Posts counted are on-topic originals/replies; reposts of others not counted.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Grok Build",
+   "slug": "grok-build-4",
+   "reason": "223+ on-topic X posts total (+199 since 00:10), 304+ likes+reposts, largest account ~26,448,831 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Rook for Agent Assurance",
+   "slug": "rook-for-agent-assurance",
+   "reason": "3 on-topic X posts total (+2 since 00:10), 53 likes+reposts, largest account ~13,002 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 3,
+   "name": "Muse Charm",
+   "slug": "muse-charm-2",
+   "reason": "26 on-topic X posts total (+23 since 00:10), 4 likes+reposts, largest account ~8,306 followers."
+  },
+  {
+   "rank": 4,
+   "name": "CreateOS Sandbox OSS",
+   "slug": "createos-sandbox-oss",
+   "reason": "5 on-topic X posts total (+1 since 00:10), 19 likes+reposts, largest account ~27,955 followers."
+  },
+  {
+   "rank": 5,
+   "name": "hiCreator",
+   "slug": "hicreator",
+   "reason": "4 on-topic X posts total (+4 since 00:10), 8 likes+reposts, largest account ~8 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 6,
+   "name": "Dark Studio",
+   "slug": "dark-studio",
+   "reason": "2 on-topic X posts total (+2 since 00:10), 5 likes+reposts, largest account ~6,370 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 7,
+   "name": "Faraday for iPhone",
+   "slug": "faraday-for-iphone",
+   "reason": "2 on-topic X posts total (+2 since 00:10), 1 likes+reposts, largest account ~13,002 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 8,
+   "name": "Firmable for Developers",
+   "slug": "firmable-for-developers",
+   "reason": "1 on-topic X posts total (+1 since 00:10), 3 likes+reposts, largest account ~2,153 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 9,
+   "name": "ArcDemo",
+   "slug": "arcdemo",
+   "reason": "1 on-topic X posts total (+1 since 00:10), 3 likes+reposts, largest account ~6 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 10,
+   "name": "MAI Realtime 1",
+   "slug": "mai-realtime-1",
+   "reason": "2 on-topic X posts total (+2 since 00:10), 1 likes+reposts, largest account ~13,002 followers."
+  }
+ ]
+}

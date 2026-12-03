@@ -1,0 +1,101 @@
+{
+  "day": "2026-11-16",
+  "point": "0030",
+  "written_at": "2026-11-16T08:23:33Z",
+  "window_start": "2026-11-14T08:00:00Z",
+  "window_end": "2026-11-16T08:19:59Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-16/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-16/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-14T08:00:00Z",
+        "end": "2026-11-16T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-11-16T08:00:00Z",
+        "end": "2026-11-16T08:19:59Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each launch has two count rows (pre_launch: 48 hours ending 00:00 PT, and launch_day: 00:00 PT to 00:20 PT)."
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Intelligent Eyewear",
+      "slug": "intelligent-eyewear",
+      "reason": "The heaviest X conversation of the day (4,473 pre-launch posts, plus 13 in the first ~20 minutes after 00:00 PT) about Samsung, Google, and Qualcomm Intelligent Eyewear opening for pre-order and previewed in New York, with sampled posts showing 100+ visible reposts."
+    },
+    {
+      "rank": 2,
+      "name": "ChatGPT Wallet",
+      "slug": "chatgpt-wallet",
+      "reason": "Nearly as heavy (4,184 pre-launch posts and 23 launch-morning posts) of international news about OpenAI rolling out ChatGPT Wallet so agents can pay with card tokens after approval; the largest sampled pre-launch account had 27,368 followers, and coverage was still arriving after 00:00 PT."
+    },
+    {
+      "rank": 3,
+      "name": "UI SDK",
+      "slug": "ui-sdk",
+      "reason": "463 pre-launch posts (and 1 launch-morning post) of concentrated developer conversation about Vercel's UI SDK giving coding agents building blocks for UI, matching the lineup tagline."
+    },
+    {
+      "rank": 4,
+      "name": "OpenBot",
+      "slug": "openbot-3",
+      "reason": "97 pre-launch posts discussing OpenBot as a free, open-source, self-hosted Grok Bot alternative, including comparison threads and a 9,407,905-follower account in the sample."
+    },
+    {
+      "rank": 5,
+      "name": "Freebuff",
+      "slug": "freebuff-3",
+      "reason": "47 pre-launch posts of real product usage, reviews, and mentions of Freebuff as a free coding agent, including a 5,477-follower account in the sample."
+    },
+    {
+      "rank": 6,
+      "name": "Pine Drama Studio",
+      "slug": "pine-drama-studio",
+      "reason": "11 pre-launch posts about Pine AI's open-source AI filmmaking studio, including a 27,826-follower account (15 likes) — genuine product conversation, but much smaller than the five heavier launches."
+    },
+    {
+      "rank": 7,
+      "name": "Zode",
+      "slug": "zode",
+      "reason": "Five pre-launch posts, including an official introducing-Zode note and a 32-like comparison that its agent sandboxes cost a fifth of E2B or Daytona (largest account 3,895 followers)."
+    },
+    {
+      "rank": 8,
+      "name": "Cal.com v7",
+      "slug": "cal-com-v7",
+      "reason": "Only three pre-launch posts, but the only explicit Product Hunt pre-announce in the lineup: a 40,617-follower hunter post (27 likes, two reposts) inviting people to tomorrow's launch of Cal.com v7, 'our biggest release yet.'"
+    },
+    {
+      "rank": 9,
+      "name": "OffiAI",
+      "slug": "offiai",
+      "reason": "Two pre-launch mentions, including a 65,683-follower BetaList listing of the free Mac app that shows AI agents as desks in a 3D office. Thin volume, but a clear product listing from a large account."
+    },
+    {
+      "rank": 10,
+      "name": "Zoom Slides",
+      "slug": "zoom-slides",
+      "reason": "The strongest of the single-post launches: one retweet of a 'Say hello to Zoom Slides!' intro (7 visible reposts). Ranked above the other one-post launches on that intro-style signal, not on lineup text alone."
+    }
+  ]
+}

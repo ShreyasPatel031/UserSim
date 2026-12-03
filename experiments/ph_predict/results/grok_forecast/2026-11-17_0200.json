@@ -1,0 +1,97 @@
+{
+  "day": "2026-11-17",
+  "point": "0200",
+  "written_at": "2026-11-17T10:16:00Z",
+  "window_start": "2026-11-15T08:00:00Z",
+  "window_end": "2026-11-17T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-11-17/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-17/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-11-17/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-11-17T08:15:30Z",
+      "end": "2026-11-17T10:00:00Z"
+    },
+    "x_reads_used_this_run": 43,
+    "x_label": "Samples capped at 25 results (X's own limit) are lower bounds. Generic-name products (Continuo, Trading Agents, Retriever, Ballet, Dialect, Lasso, Hako, VINC, Clamor) returned name-collision noise and were not used for ranking.",
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ]
+  },
+  "forecast": [
+    {
+      "rank": 1,
+      "name": "Liquid d1.2",
+      "slug": "liquid-d1-2",
+      "reason": "Heaviest X conversation: 496 pre-launch posts with 2,026 likes+reposts and 6 more in the first 15 minutes (853 likes+reposts); no new posts found by 02:00 PT."
+    },
+    {
+      "rank": 2,
+      "name": "AWS Emulator",
+      "slug": "aws-emulator",
+      "reason": "333 pre-launch posts from 21 accounts plus 1 early and 5 new by 02:00 PT; developer interest, though few likes."
+    },
+    {
+      "rank": 3,
+      "name": "Creatify Max",
+      "slug": "creatify-max",
+      "reason": "203 pre-launch posts from 20 accounts (1,191 likes+reposts, 836k-follower account) plus 5 early and 2 new."
+    },
+    {
+      "rank": 4,
+      "name": "superlog",
+      "slug": "superlog-5e098e1a-1343-46e2-a678-06cc4c16cbf3",
+      "reason": "4 pre-launch posts from 3 accounts with 44 likes+reposts, plus 1 new."
+    },
+    {
+      "rank": 5,
+      "name": "infaiw",
+      "slug": "infaiw",
+      "reason": "1 pre-launch post (3 likes+reposts) and 1 new post at 12k-follower account with 38 likes+reposts: small but high engagement."
+    },
+    {
+      "rank": 6,
+      "name": "Polyroom",
+      "slug": "polyroom",
+      "reason": "8 pre-launch posts and 2 in the first 15 minutes from 2 accounts; no new ones since."
+    },
+    {
+      "rank": 7,
+      "name": "EkLine",
+      "slug": "ekline",
+      "reason": "Maker pre-announced the PH launch; 3 posts total, one from a 16k-follower account."
+    },
+    {
+      "rank": 8,
+      "name": "Glass Page",
+      "slug": "glass-page",
+      "reason": "2 pre-launch posts from 2 accounts, 7 likes+reposts; nothing new."
+    },
+    {
+      "rank": 9,
+      "name": "TheBold",
+      "slug": "thebold",
+      "reason": "2 posts early on launch day from a 2.6k-follower account; nothing new."
+    },
+    {
+      "rank": 10,
+      "name": "Appxiom",
+      "slug": "appxiom",
+      "reason": "Maker pre-announced; 3 posts total (1 new) from a small account."
+    }
+  ]
+}

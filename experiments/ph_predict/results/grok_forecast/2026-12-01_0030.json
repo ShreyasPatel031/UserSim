@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-01",
+  "written_at": "2026-12-01T08:24:44Z",
+  "window_start": "2026-11-29T08:00:00Z",
+  "window_end": "2026-12-01T08:24:44Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-01/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-01/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-11-29T08:00:00Z",
+        "end": "2026-12-01T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-01T08:00:00Z",
+        "end": "2026-12-01T08:24:44Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, listed maker/hunter handles, and domain-like names (Hexby.ai, Corner.Cool, Context.dev). No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (Obvious, Gander, Human+, Wrap, Excellent, Dear Santa, Reckon, Tally, One, Tend, Nevermind, Orchestra, Papaya, Conviction, Hope You Come, ViNote, Watari, RELAI/relai, Busybee, Browser Layer, keypaste, Inba, Rho, VideoGen, Tably) were tightened or filtered for collisions. Apple Music Replay '26, Mistral Clipstral, Xiaomi-Lens-0, and AWS Quick Docs hit X's 25-result page limit; pre-launch counts for those four are lower bounds, and Apple Music Replay '26 launch-day is also a lower bound. A high-engagement daily AI brief was counted for both Clipstral and AWS because it matched both queries, but its likes are not exclusive to either launch. Official high-repost posts for Clipstral, Xiaomi-Lens-0, AWS, and Apple Music often appeared only as retweets and were not added to original-post totals. Besydr was the only Product Hunt pre-announce in the posts retrieved."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Apple Music Replay ’26",
+      "slug": "apple-music-replay-26",
+      "reason": "The day's largest X conversation: lower-bound on-topic originals in both windows as people shared Replay '26 listening charts right around 00:00 PT, plus a news post with about 170 reposts that appeared only as retweets. Matches the yearly-listening tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "Mistral Clipstral",
+      "slug": "mistral-clipstral",
+      "reason": "Lower-bound pre-launch originals about Mistral's open 1.2B multimodal embedder, plus 12 launch-day originals; 76 visible likes plus reposts on retrieved pre-launch originals (partly from a multi-topic daily brief) and an official post with about 258 reposts seen only as retweets. Largest posting account about 94,666 followers. Matches the multimodal-retrieval tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "AWS Quick Docs, Sheets & Slides",
+      "slug": "aws-quick-docs-sheets-slides",
+      "reason": "Lower-bound pre-launch originals on Amazon/AWS announcing AI-native Quick Docs, Sheets and Slides at re:Invent, plus 9 launch-day originals; 78 visible likes plus reposts on retrieved pre-launch originals (partly from a multi-topic daily brief) and official/news posts with tens of reposts seen only as retweets. Largest posting account about 276,278 followers. Matches the Office-alternative tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Xiaomi-Lens-0",
+      "slug": "xiaomi-lens-0",
+      "reason": "Lower-bound pre-launch originals about Xiaomi's open 4B model that points to objects at pixel level, plus 3 launch-day originals; 13 visible likes plus reposts on retrieved pre-launch originals and an official post with about 76 reposts seen only as retweets. Largest posting account about 42,566 followers. Matches the tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "OAuth Apps by Context.dev",
+      "slug": "oauth-apps-by-context-dev",
+      "reason": "Three on-topic pre-launch originals with the day's highest fully counted engagement among launches that did not hit X's page limit: a product introduction for OAuth apps (104 visible likes plus 3 reposts), a Cyber Monday thread using the product (57 plus 2), and a review (7 plus 1). Largest posting account about 19,401 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "Besydr",
+      "slug": "besydr",
+      "reason": "Five on-topic pre-launch posts across 3 accounts, including the only Product Hunt pre-announce of the day, plus one launch-day product post. Two visible likes plus reposts; largest account about 1,089 followers. Posts describe a self-learning supervisor for coding agents, matching the tagline."
+    },
+    {
+      "rank": 7,
+      "name": "Jinko",
+      "slug": "jinko",
+      "reason": "One on-topic pre-launch product-account post (6 visible likes, about 173 followers) describing travel search and booking infrastructure for AI agents, matching the tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "RecPix",
+      "slug": "recpix",
+      "reason": "Three on-topic pre-launch conversation posts plus three launch-day maker posts, including a Product Hunt go-live and a walkthrough of an AI agent recording product tutorials, matching the tagline. Two visible likes plus reposts; largest account about 96 followers. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "Hexby.ai",
+      "slug": "hexby-ai",
+      "reason": "One pre-launch directory listing plus four launch-day posts (official and supporter 'live on Product Hunt' posts and a syndicated mention). One visible like plus repost; largest account about 13,004 followers. Matches the design-in-your-codebase tagline. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 10,
+      "name": "Upgaze",
+      "slug": "upgaze",
+      "reason": "One on-topic pre-launch demo post (5 visible likes, about 6 followers) of a teleprompter in the MacBook notch, matching the tagline. A medical upgaze collision was excluded. No Product Hunt pre-announce. Ranked above other single-post or syndication-only launches on the counted likes plus the allowed lineup text."
+    }
+  ]
+}
