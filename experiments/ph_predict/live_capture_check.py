@@ -86,7 +86,10 @@ def check(day, T):
             expected = dict(zip(ts(V.snapshot_ts), pd.to_numeric(V.launches_expected, errors="coerce")))
         low = []
         for s, g in P.groupby("st"):
-            e = T.get("_expected_override") or expected.get(s) or exp_n
+            # launch-minute snapshot (the day's first): only the launches PH had listed by then exist; judge it against that
+            # recorded count (launches_expected), not the full-day roster. Every later snapshot keeps the full roster.
+            first = s == P.st.min() and expected.get(s)
+            e = (expected.get(s) if first else None) or T.get("_expected_override") or expected.get(s) or exp_n
             # launches PH stopped listing (unfeatured: fetch_status absent_from_source) are not expected in that snapshot
             e -= g[g.fetch_status.astype(str) == "absent_from_source"].launch_id.nunique()
             share = g[g.ok].launch_id.nunique() / e if e else 0
