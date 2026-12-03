@@ -538,7 +538,10 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
     os.makedirs(f"{out}/shots", exist_ok=True)
     t0 = time.time()
     binfo = next((b for b in lt_builds(_client_cfg(client).get("match", client)) if b["app_url"] == app), {})
-    build, bundle = binfo.get("build", ""), binfo.get("bundle", "")
+    build, bundle = binfo.get("build") or "", binfo.get("bundle", "")
+    if not build:  # app not matched in the build list (e.g. a fresh Bitrise import): take the build number from the test name
+        mb = re.search(r"\((\d{3,6})\)|\b(\d{4,5})\b", name or "")
+        build = (mb.group(1) or mb.group(2)) if mb else ""
     dev, err = None, ""
     while time.time() - t0 < 240:  # one device slot on the plan: wait for it
         try:
@@ -764,7 +767,7 @@ def ticket_text(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
         out.append("Works: " + ", ".join(works) + ".")
     if m.get("tested_on"):
         out.append(_sentence(m["tested_on"]))
-    out.append(f"Build {m.get('build', '')} on {m.get('device', 'iPhone')}.")
+    out.append((f"Build {m['build']} on " if m.get("build") else "On ") + f"{m.get('device') or 'iPhone'}.")
     return "\n".join(out).strip() + "\n"
 
 
