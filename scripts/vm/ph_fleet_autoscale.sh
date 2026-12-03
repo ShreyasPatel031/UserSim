@@ -213,7 +213,12 @@ art = Path(os.environ["ART"])
 rows = json.loads((art / "fleet_measure.json").read_text()).get("slots", []) if (art / "fleet_measure.json").exists() else []
 live = {int(ln.split("\t", 1)[0]) for ln in art.joinpath("slots.tsv").read_text().splitlines() if ln.strip() and not ln.startswith("#")}
 rows = [r for r in rows if int(r.get("slot", 0)) in live]
-idle = [r for r in rows if r.get("state") in ("cf_wall", "dead", "cold", "probe_fail")]
+skip = set()
+for env in ("FLEET_UPVOTE_SLOTS", "FLEET_LIVE_SLOTS", "FLEET_POOL_B_PINNED_SLOTS"):
+    for x in (__import__("os").environ.get(env) or "").split():
+        if str(x).strip().isdigit():
+            skip.add(int(x))
+idle = [r for r in rows if int(r.get("slot", 0)) not in skip and r.get("state") in ("cf_wall", "dead", "cold", "probe_fail")]
 if idle:
     print(max(idle, key=lambda r: int(r.get("slot", 0)))["slot"])
     raise SystemExit
@@ -377,9 +382,14 @@ print(d)
   echo "realized=$use_ppm cold=$cold_vms active=$active_vms prod=$productive_vms vms=$n desired=$desired target=[$TARGET_LO,$TARGET_HI] \$${cost_day}/day"
   # Shed idle: drop highest slots stuck on CF wall when over desired
   idle_drop="$(python3 -c "
-import json
+import json, os
+skip=set()
+for k, env in [('up','FLEET_UPVOTE_SLOTS'),('live','FLEET_LIVE_SLOTS'),('b','FLEET_POOL_B_PINNED_SLOTS')]:
+    for x in (os.environ.get(env) or '').split():
+        if x.strip().isdigit(): skip.add(int(x))
+skip.add(int(os.environ.get('FLEET_LIVE_SLOTS', '39') or 39))
 rows=json.load(open('$ART/fleet_measure.json')).get('slots',[])
-cand=sorted([r['slot'] for r in rows if r.get('state') in ('cf_wall','cold','dead','probe_fail') and (r.get('n') or 0)<=2], reverse=True)
+cand=sorted([r['slot'] for r in rows if int(r.get('slot') or 0) not in skip and r.get('state') in ('cf_wall','cold','dead','probe_fail') and (r.get('n') or 0)<=2], reverse=True)
 drop=max(0, int('$n')-int('$desired'))
 print(' '.join(str(s) for s in cand[:drop]))
 " 2>/dev/null || true)"
