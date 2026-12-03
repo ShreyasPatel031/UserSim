@@ -107,6 +107,11 @@ if python3 -c "exit(0 if float('${_complete_ppm}') < 1.0 else 1)" 2>/dev/null; t
   bash "$ROOT/scripts/vm/ph_fleet_boot_historical_slots.sh" >>"$ART/historical_boot.log" 2>&1 || true
   python3 "$ROOT/scripts/vm/ph_fleet_measure.py"
 fi
+_live_crit="$(bash "$ROOT/scripts/vm/ph_fleet_live_priority.sh" critical_stale 2>/dev/null || echo false)"
+if [[ "$_live_crit" != "true" ]] && [[ -x "$ROOT/scripts/vm/ph_fleet_autoscale.sh" ]]; then
+  bash "$ROOT/scripts/vm/ph_fleet_autoscale.sh" once >>"$ART/autoscale_tick.log" 2>&1 || true
+  python3 "$ROOT/scripts/vm/ph_fleet_measure.py"
+fi
 chmod +x "$ROOT/scripts/vm/ph_fleet_restart_pool_a_dead.sh" "$ROOT/scripts/vm/ph_fleet_stop_poolb_phsuper.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_fleet_restart_pool_a_dead.sh" >>"$ART/pool_a_restart.log" 2>&1 || true
 bash "$ROOT/scripts/vm/ph_fleet_stop_poolb_phsuper.sh" >>"$ART/pool_b_stop.log" 2>&1 || true

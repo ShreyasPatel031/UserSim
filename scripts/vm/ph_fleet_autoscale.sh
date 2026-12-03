@@ -347,7 +347,13 @@ avg_prod=float(m.get('avg_ppm_productive') or 0)
 # Prefer yield of VMs that are actually completing wholes.
 avg = avg_prod if avg_prod > 0.05 else ((r / n) if n > 0 else 0)
 if avg <= 0:
-    print(n); raise SystemExit
+    prod = float(m.get('productive_vms') or 0)
+    if prod < 8 and n > min_v:
+        # Paying for many idle VMs while none complete — right-size toward ~10+ pullers worth of boxes.
+        print(max(min_v, min(n, int(max(prod, 1) + 10))))
+    else:
+        print(n)
+    raise SystemExit
 cap = max(min_v, int(math.ceil(hi / avg)))
 floor = max(min_v, int(math.ceil(lo / avg)))
 aim = max(floor, min(cap, int(round(mid / avg))))
