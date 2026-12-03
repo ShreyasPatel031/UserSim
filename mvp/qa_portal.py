@@ -697,7 +697,7 @@ def run_outputs(client: str, rid: str) -> dict[str, Any]:
                 tickets.append(t)
             steps_since = []
     notes_all = [r for r in recs if r.get("kind") == "note"]
-    out = {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public, "post": standard_post(meta, notes_all, public)}
+    out = {"meta": meta, "flow": flow, "tickets": tickets, "share_url": public, "post": standard_post(meta, latest_notes(notes_all), public)}
     out["handoff_url"] = f"{public}/handoff" if public else ""
     out["handoff"] = handoff_markdown(out, notes_all)
     out["linear"] = linear_subticket(out, notes_all)
@@ -709,6 +709,7 @@ def handoff_markdown(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
     screenshot, expected, actual, likely fix). Only engineer-actionable findings; blocked / not tested items stay out
     (they go to the tester in chat)."""
     m, post = o["meta"], o["post"]
+    notes = latest_notes(notes)
     img = (lambda shot: f"{o['share_url']}/{shot}" if o["share_url"] and shot else "")
     checks = [n for n in notes if n.get("status") in ("pass", "fail", "confusing")]
     finds = [n for n in notes if n.get("status") in ("fail", "confusing")]
@@ -734,11 +735,24 @@ def _sentence(t: str) -> str:
     return t if not t or t[-1] in ".!?\"'" else t + "."
 
 
+def latest_notes(notes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One note per checklist item: a later note on the same item (e.g. a fail re-recorded as 'blocked' or 'pass' once
+    the tester finds it was not a bug) replaces the earlier one, in the earlier one's position."""
+    order, last = [], {}
+    for n in notes:
+        k = (n.get("item") or "").strip().lower()
+        if k not in last:
+            order.append(k)
+        last[k] = n
+    return [last[k] for k in order]
+
+
 def ticket_text(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
     """The developer ticket (Reframe's format, Dec 3): the two links, numbered bugs (title, how to get there, what
     happens and what it should do), small things, and what was tested and works. Plain words, nothing else; blocked or
     not-tested items never go here (they go to the tester in chat)."""
     m = o["meta"]
+    notes = latest_notes(notes)
     bugs = [n for n in notes if n.get("status") == "fail"]
     small = [n for n in notes if n.get("status") == "confusing"]
     works = [n.get("item", "") for n in notes if n.get("status") == "pass" and n.get("item")]
@@ -1077,7 +1091,8 @@ def register_tools(mcp: Any) -> None:
     async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "",
                       likely_fix: str = "", path: str = "", mark: list[float] | None = None) -> str:
         """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
-        checklist item, and one per visual-consistency problem. status 'fail' = a bug; 'confusing' = a small thing (polish,
+        checklist item, and one per visual-consistency problem. To correct a note (e.g. a fail that turns out not to be a
+        bug), call qa_note again with the same item: the newer note replaces the older one in the ticket. status 'fail' = a bug; 'confusing' = a small thing (polish,
         copy, minor visual). For fail / confusing also give: path = how to get there in plain words with › between steps
         (e.g. "Challenges › Have a code? › enter a wrong code › Done"); expected = what it should do; likely_fix = where the
         engineer should look and what to change; mark = [x, y, width, height] in points (from the elements list) around the
