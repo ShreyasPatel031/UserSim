@@ -101,6 +101,12 @@ bash "$ROOT/scripts/vm/ph_iproyal_ensure_slot_proxies.sh" >/dev/null 2>&1 || tru
 chmod +x "$ROOT/scripts/vm/ph_iproyal_block_rotate.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_iproyal_block_rotate.sh" >>"$ART/iproyal_block_rotate_tick.log" 2>&1 || true
 bash "$ROOT/scripts/vm/ph_fleet_utilization_recover.sh"
+_complete_ppm="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json')).get('complete_ppm',0))" 2>/dev/null || echo 0)"
+if python3 -c "exit(0 if float('${_complete_ppm}') < 1.0 else 1)" 2>/dev/null; then
+  chmod +x "$ROOT/scripts/vm/ph_fleet_boot_historical_slots.sh" 2>/dev/null || true
+  bash "$ROOT/scripts/vm/ph_fleet_boot_historical_slots.sh" >>"$ART/historical_boot.log" 2>&1 || true
+  python3 "$ROOT/scripts/vm/ph_fleet_measure.py"
+fi
 chmod +x "$ROOT/scripts/vm/ph_fleet_restart_pool_a_dead.sh" "$ROOT/scripts/vm/ph_fleet_stop_poolb_phsuper.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_fleet_restart_pool_a_dead.sh" >>"$ART/pool_a_restart.log" 2>&1 || true
 bash "$ROOT/scripts/vm/ph_fleet_stop_poolb_phsuper.sh" >>"$ART/pool_b_stop.log" 2>&1 || true
