@@ -653,7 +653,7 @@ def run_outputs(client: str, rid: str) -> dict[str, Any]:
             pending = ""
         elif r.get("kind") == "note":
             n = {"item": r.get("item", ""), "status": r.get("status", ""), "what": r.get("what", ""), "expected": r.get("expected", ""),
-                 "fix": r.get("fix", ""), "shot": r.get("shot", "")}
+                 "fix": r.get("fix", ""), "path": r.get("path", ""), "shot": r.get("shot", "")}
             if flow:
                 flow[-1]["notes"].append(n)
             if n["status"] in ("fail", "confusing"):
@@ -703,17 +703,52 @@ def handoff_markdown(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _sentence(t: str) -> str:
+    t = (t or "").strip()
+    return t if not t or t[-1] in ".!?\"'" else t + "."
+
+
+def ticket_text(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
+    """The developer ticket (Reframe's format, Dec 3): the two links, numbered bugs (title, how to get there, what
+    happens and what it should do), small things, and what was tested and works. Plain words, nothing else; blocked or
+    not-tested items never go here (they go to the tester in chat)."""
+    m = o["meta"]
+    bugs = [n for n in notes if n.get("status") == "fail"]
+    small = [n for n in notes if n.get("status") == "confusing"]
+    works = [n.get("item", "") for n in notes if n.get("status") == "pass" and n.get("item")]
+    out = ["Testing flow map (every screen tested, in order, with each bug marked):", o["share_url"] or "(no link)",
+           "Claude handoff (each bug with screenshot and suggested fix, copyable for Claude):", o.get("handoff_url") or "(no link)", ""]
+    if bugs:
+        out.append("Bugs")
+        for i, n in enumerate(bugs, 1):
+            out.append(f"{i}. {n.get('item', '').strip()}")
+            if n.get("path"):
+                out.append(_sentence(n["path"]))
+            line = _sentence(n.get("what", ""))
+            if n.get("expected"):
+                exp = n["expected"].strip()
+                line += " " + (_sentence(exp) if exp.lower().startswith(("it should", "should", "expected")) else f"It should {exp[0].lower() + exp[1:]}".rstrip(".") + ".")
+            out += [line.strip(), ""]
+    if small:
+        out.append("Small things")
+        out += [f"* {_sentence((n.get('item', '') + (': ' + n['what'] if n.get('what') and n.get('what') != n.get('item') else '')).strip())}" for n in small]
+        out.append("")
+    out.append("Tested")
+    if works:
+        out.append("Works: " + ", ".join(works) + ".")
+    if m.get("tested_on"):
+        out.append(_sentence(m["tested_on"]))
+    out.append(f"Build {m.get('build', '')} on {m.get('device', 'iPhone')}.")
+    return "\n".join(out).strip() + "\n"
+
+
 def linear_subticket(o: dict[str, Any], notes: list[dict[str, Any]]) -> dict[str, str]:
-    """Text for the QA sub-ticket under the feature ticket (verdict and counts in the title, links in the body). The
-    client's rule: add to the existing QA sub-ticket; creating a new ticket or assigning anyone needs the owner's OK."""
+    """The QA sub-ticket under the feature ticket: title with verdict, body = the developer ticket text. The client's
+    rule: add to the existing QA sub-ticket; creating a new ticket or assigning anyone needs the owner's OK."""
     m, post = o["meta"], o["post"]
     parent = (re.match(r"\s*([A-Z]+-\d+)", str(m.get("name") or "")) or re.match(r"[^A-Z]*([A-Z]+-\d+)", str(m.get("ticket") or "")))
     title = (f"{parent.group(1)} QA: " if parent else "QA: ") + post["headline"]
-    links = (f"**Flow map:** {o['share_url']}  \n**Handoff:** {o.get('handoff_url', '')}"
-             + (f"  \n**Video:** {m['video_url']}" if m.get("video_url") else "")
-             + (f"  \n**Bitrise build:** {m['bitrise']}" if m.get("bitrise") else ""))
-    body = links + "\n\n" + o.get("handoff", "").split("\n", 1)[-1].lstrip()
-    return {"parent": parent.group(1) if parent else "", "title": title, "body": body}
+    return {"parent": parent.group(1) if parent else "", "title": title, "body": ticket_text(o, notes)}
 
 
 # ---------- MCP tools ----------
@@ -1011,15 +1046,17 @@ def register_tools(mcp: Any) -> None:
 
     @tool
     async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "",
-                      likely_fix: str = "") -> str:
+                      likely_fix: str = "", path: str = "") -> str:
         """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
-        checklist item, and one per visual-consistency problem. For fail / confusing, give expected and likely_fix (where
-        in the app the engineer should look and what to change); both go into the handoff."""
+        checklist item, and one per visual-consistency problem. status 'fail' = a bug; 'confusing' = a small thing (polish,
+        copy, minor visual). For fail / confusing also give: path = how to get there in plain words with › between steps
+        (e.g. "Challenges › Have a code? › enter a wrong code › Done"); expected = what it should do; likely_fix = where the
+        engineer should look and what to change. Write item as a short plain title a developer understands, no jargon."""
         s, err = await _sess(ctx, qa_session)
         if not s:
             return err
         _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected,
-                 "fix": likely_fix, "shot": s["last"]})
+                 "fix": likely_fix, "path": path, "shot": s["last"]})
         return json.dumps({"noted": item, "status": status, "shot": s["last"]})
 
     @tool
@@ -1035,27 +1072,32 @@ def register_tools(mcp: Any) -> None:
         return json.dumps({"saved": True, "scope": "device" if target == PLATFORM else "app"})
 
     @tool
-    async def qa_finish(ctx: Context, qa_session: str, summary: str, lessons: list[str] | None = None) -> str:
+    async def qa_finish(ctx: Context, qa_session: str, summary: str, lessons: list[str] | None = None,
+                        tested_on: str = "") -> str:
         """End the session: frees the phone, saves the run (notes, screenshots, LambdaTest video) to the dashboard.
         lessons: anything the next test of this app should know (what worked, what did not, faster paths). For lessons
-        about the phone or device cloud itself, use qa_learn with scope 'device'."""
+        about the phone or device cloud itself, use qa_learn with scope 'device'. tested_on: one plain line on the account
+        and data the test used (e.g. "Tested on an account with a finished group challenge (member) and a custom
+        challenge (admin).")."""
         s, err = await _sess(ctx, qa_session)
         if not s:
             return err
         for lesson in (lessons or [])[:10]:
             await asyncio.to_thread(add_lesson, s["client"], s.get("email", ""), lesson)
+        if tested_on:
+            s["meta"]["tested_on"] = tested_on[:300]
         res = await asyncio.to_thread(finish_session, s, summary)
         out = await asyncio.to_thread(run_outputs, s["client"], s["id"])
         return json.dumps({"run": s["id"], "status": res.get("status"), "counts": res.get("counts"),
                            "flow_map": out["share_url"], "handoff": out["handoff_url"], "handoff_markdown": out["handoff"],
-                           "linear_subticket": out["linear"], "video": res.get("video_url"),
+                           "ticket": out["linear"]["body"], "linear_subticket": out["linear"], "video": res.get("video_url"),
                            "tickets": [{k: t[k] for k in ("title", "severity", "markdown")} for t in out["tickets"]],
                            "post": out["post"]["text"],
-                           "how_to_use": "Every test ends with the same three outputs. 1) Show the user `post` plus the "
-                                         "`flow_map` link and the `handoff` link (the handoff page has Copy as Markdown). 2) Linear: "
-                                         "put `linear_subticket` (title + body) on the existing QA sub-ticket under the feature ticket; "
-                                         "never create a new ticket or assign anyone without the owner's OK. 3) After you post or file "
-                                         "anything, call qa_report_outcome with this run id, the verdict and the links."})
+                           "how_to_use": "Reply to the person with `ticket` exactly as given (the developer ticket: flow map link, Claude "
+                                         "handoff link, bugs, small things, tested); add blocked / not-tested items after it, "
+                                         "separately, for the tester only. Linear: put `linear_subticket` (title + body) on the "
+                                         "existing QA sub-ticket; never create a ticket or assign anyone without the owner's OK. "
+                                         "Then call qa_report_outcome with this run id, the verdict and the links."})
 
     @tool
     async def qa_feedback(ctx: Context, message: str, kind: str = "idea", run: str = "") -> str:
