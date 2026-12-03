@@ -489,6 +489,26 @@ def _jpeg(png: bytes, width: int = 500) -> bytes:
     return b.getvalue()
 
 
+def mark_shot(out: str, shot: str, screen: dict[str, Any], box: list[float]) -> str:
+    """Copy of a screenshot with the problem area boxed in red (box = x, y, width, height in screen points, as in the
+    elements list). Returns the new file name, or '' when it cannot be drawn."""
+    try:
+        from PIL import Image as PImage, ImageDraw
+        im = PImage.open(f"{out}/{shot}").convert("RGB")
+        sx = im.width / float(screen.get("width") or im.width)
+        x, y, w, h = [float(v) for v in box[:4]]
+        pad = 6
+        r = [max(0, x * sx - pad), max(0, y * sx - pad), min(im.width - 1, (x + w) * sx + pad), min(im.height - 1, (y + h) * sx + pad)]
+        d = ImageDraw.Draw(im)
+        for k in range(4):
+            d.rectangle([r[0] - k, r[1] - k, r[2] + k, r[3] + k], outline=(220, 38, 38))
+        name = shot[:-4] + f"_m{secrets.token_hex(2)}.jpg"
+        im.save(f"{out}/{name}", "JPEG", quality=80)
+        return name
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def _look(s: dict[str, Any], tag: str) -> tuple[dict[str, Any], bytes]:
     o = s["dev"].observe()
     s["n"] += 1
@@ -496,6 +516,7 @@ def _look(s: dict[str, Any], tag: str) -> tuple[dict[str, Any], bytes]:
     jpg = _jpeg(o["screenshot_png"], 600)
     open(f"{s['out']}/{shot}", "wb").write(jpg)
     s["last"] = shot
+    s["screen"] = o.get("size") or {}
     els = [{k: e[k] for k in ("type", "label", "x", "y")} for e in o["elements"]
            if not any(n in e["label"] for n in ("scroll bar", "Screen Recording", "Key '"))]
     _log(s, {"kind": "look", "shot": shot})
@@ -655,7 +676,7 @@ def run_outputs(client: str, rid: str) -> dict[str, Any]:
             pending = ""
         elif r.get("kind") == "note":
             n = {"item": r.get("item", ""), "status": r.get("status", ""), "what": r.get("what", ""), "expected": r.get("expected", ""),
-                 "fix": r.get("fix", ""), "path": r.get("path", ""), "shot": r.get("shot", "")}
+                 "fix": r.get("fix", ""), "path": r.get("path", ""), "shot": r.get("shot", ""), "marked": r.get("marked", False)}
             if flow:
                 flow[-1]["notes"].append(n)
             if n["status"] in ("fail", "confusing"):
@@ -730,10 +751,13 @@ def ticket_text(o: dict[str, Any], notes: list[dict[str, Any]]) -> str:
             if n.get("expected"):
                 exp = n["expected"].strip()
                 line += " " + (_sentence(exp) if exp.lower().startswith(("it should", "should", "expected")) else f"It should {exp[0].lower() + exp[1:]}".rstrip(".") + ".")
-            out += [line.strip(), ""]
+            out += [line.strip()] + ([f"![{n.get('item', 'screenshot')}]({o['share_url']}/{n['shot']})"] if o["share_url"] and n.get("shot") else []) + [""]
     if small:
         out.append("Small things")
-        out += [f"* {_sentence((n.get('item', '') + (': ' + n['what'] if n.get('what') and n.get('what') != n.get('item') else '')).strip())}" for n in small]
+        for n in small:
+            out.append(f"* {_sentence((n.get('item', '') + (': ' + n['what'] if n.get('what') and n.get('what') != n.get('item') else '')).strip())}")
+            if o["share_url"] and n.get("shot") and n.get("marked"):
+                out.append(f"  ![{n.get('item', 'screenshot')}]({o['share_url']}/{n['shot']})")
         out.append("")
     out.append("Tested")
     if works:
@@ -1048,17 +1072,20 @@ def register_tools(mcp: Any) -> None:
 
     @tool
     async def qa_note(ctx: Context, qa_session: str, item: str, status: str, what_happened: str, expected: str = "",
-                      likely_fix: str = "", path: str = "") -> str:
+                      likely_fix: str = "", path: str = "", mark: list[float] | None = None) -> str:
         """Record a finding on the current screenshot. status: pass | fail | blocked | confusing. Use one note per
         checklist item, and one per visual-consistency problem. status 'fail' = a bug; 'confusing' = a small thing (polish,
         copy, minor visual). For fail / confusing also give: path = how to get there in plain words with › between steps
         (e.g. "Challenges › Have a code? › enter a wrong code › Done"); expected = what it should do; likely_fix = where the
-        engineer should look and what to change. Write item as a short plain title a developer understands, no jargon."""
+        engineer should look and what to change; mark = [x, y, width, height] in points (from the elements list) around the
+        problem, so the ticket's screenshot has it boxed in red. Write item as a short plain title a developer understands,
+        no jargon."""
         s, err = await _sess(ctx, qa_session)
         if not s:
             return err
+        marked = mark_shot(s["out"], s["last"], s.get("screen") or {}, mark) if mark and len(mark) >= 4 and s.get("last") else ""
         _log(s, {"kind": "note", "item": item, "status": status, "what": what_happened, "expected": expected,
-                 "fix": likely_fix, "path": path, "shot": s["last"]})
+                 "fix": likely_fix, "path": path, "shot": marked or s["last"], "marked": bool(marked)})
         return json.dumps({"noted": item, "status": status, "shot": s["last"]})
 
     @tool
