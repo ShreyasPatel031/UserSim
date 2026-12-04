@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-04",
+ "point": "0200",
+ "written_at": "2026-12-04T10:09:18Z",
+ "window_start": "2026-12-04T08:00:00Z",
+ "window_end": "2026-12-04T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-04/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-04/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-04/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-04T08:24:30Z",
+   "end": "2026-12-04T10:00:00Z"
+  },
+  "x_reads_used_this_run": 49,
+  "x_label": "One search per product, capped at 25 results per page. MiniMax M4 paged 8 pages (199 posts) and is a lower bound; Laravel Rust, Laravel Go, Dots, MAI Transcribe 2.5 paged to exhaustion. Posts counted are on-topic originals/replies; reposts of others not counted.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Rho SAFEs",
+   "slug": "rho-safes",
+   "reason": "24 on-topic X posts total (+0 since 00:10), 1374 likes+reposts, largest account ~737,090 followers."
+  },
+  {
+   "rank": 2,
+   "name": "MiniMax M4",
+   "slug": "minimax-m4-2",
+   "reason": "249+ on-topic X posts total (+199+ since 00:10), 415+ likes+reposts, largest account ~9,481,561 followers."
+  },
+  {
+   "rank": 3,
+   "name": "SoduWork",
+   "slug": "soduwork",
+   "reason": "21 on-topic X posts total (+2 since 00:10), 301 likes+reposts, largest account ~215,114 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 4,
+   "name": "Laravel Rust",
+   "slug": "laravel-rust",
+   "reason": "58 on-topic X posts total (+30 since 00:10), 74 likes+reposts, largest account ~107,747 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Dots for ChatGPT Plus",
+   "slug": "dots-for-chatgpt-plus",
+   "reason": "60 on-topic X posts total (+35 since 00:10), 25 likes+reposts, largest account ~1,577,984 followers."
+  },
+  {
+   "rank": 6,
+   "name": "MAI Transcribe 2.5",
+   "slug": "mai-transcribe-2-5",
+   "reason": "34 on-topic X posts total (+15 since 00:10), 71 likes+reposts, largest account ~873,088 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Laravel Go",
+   "slug": "laravel-go",
+   "reason": "37 on-topic X posts total (+12 since 00:10), 16 likes+reposts, largest account ~40,191 followers."
+  },
+  {
+   "rank": 8,
+   "name": "Google Search Console AI Insights",
+   "slug": "google-search-console-ai-insights",
+   "reason": "21 on-topic X posts total (+0 since 00:10), 11 likes+reposts, largest account ~7,303 followers."
+  },
+  {
+   "rank": 9,
+   "name": "Pictory",
+   "slug": "pictory-2",
+   "reason": "9 on-topic X posts total (+1 since 00:10), 6 likes+reposts, largest account ~42,529 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 10,
+   "name": "Thren",
+   "slug": "thren-2",
+   "reason": "8 on-topic X posts total (+0 since 00:10), 0 likes+reposts, largest account ~0 followers; maker pre-announced Product Hunt launch."
+  }
+ ]
+}

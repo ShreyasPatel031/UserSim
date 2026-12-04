@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-04",
+  "written_at": "2026-12-04T08:30:04Z",
+  "window_start": "2026-12-02T08:00:00Z",
+  "window_end": "2026-12-04T08:24:30Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-04/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-04/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-02T08:00:00Z",
+        "end": "2026-12-04T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-04T08:00:00Z",
+        "end": "2026-12-04T08:24:30Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (Glen, Notchy, Doodle, Loupe, Daymoon, Trotta, Invio, Capies, AI Mobile Testing, Stuck Hunt, Google Search Console, MAI, Dots, Rho, Pictory) were tightened or filtered for collisions. Pre-launch queries that hit X's 25-result page limit, with counts stored as lower bounds: Google Search Console AI Insights, MAI Transcribe 2.5, Dots for ChatGPT Plus, Laravel Rust, Laravel Go, MiniMax M4, Rho SAFEs. Launch-day queries that hit the same limit: MiniMax M4. Product Hunt pre-announces in the posts retrieved: Pictory, SoduWork, Thren. 1send and Heatglass had official Product Hunt go-lives in the launch-day window."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Rho SAFEs",
+      "slug": "rho-safes",
+      "reason": "Lower-bound pre-launch originals (24 across 23 accounts, 1374 visible likes plus reposts) about Rho's flow for sending, signing, and wiring SAFEs, matching the tagline, including official and widely quoted launch posts. Largest posting account about 737,090 followers. Hit X's 25-result page limit pre-launch. No on-topic posts in the first ~24 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "MiniMax M4",
+      "slug": "minimax-m4-2",
+      "reason": "The day's largest X conversation by volume: lower-bound on-topic originals in the pre-launch window (25 retrieved across 24 accounts, 32 visible likes plus reposts) plus lower-bound launch-day originals (25 across 24 accounts, 12 visible likes plus reposts) about the MiniMax M4 model release, matching the compute-constrained tagline. Largest pre-launch posting account about 10,253 followers; largest launch-day posting account about 167,505 followers. Hit X's 25-result page limit in both windows. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "SoduWork",
+      "slug": "soduwork",
+      "reason": "19 on-topic pre-launch originals across 9 accounts about SoduWork's multi-agent workspace, matching the tagline, including official Product Hunt comment-day posts. 301 visible likes plus reposts; largest posting account about 215,114 followers. No on-topic posts in the first ~24 minutes after 00:00 PT."
+    },
+    {
+      "rank": 4,
+      "name": "Laravel Rust",
+      "slug": "laravel-rust",
+      "reason": "Lower-bound pre-launch originals (21 across 16 accounts, 21 visible likes plus reposts) about Laravel Rust's beta, benchmarks, and package ecosystem, matching the tagline, plus 7 launch-day originals (1 visible likes plus reposts). Largest pre-launch posting account about 107,747 followers; largest launch-day posting account about 40,191 followers. Hit X's 25-result page limit pre-launch. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Laravel Go",
+      "slug": "laravel-go",
+      "reason": "Lower-bound pre-launch originals (17 across 15 accounts, 10 visible likes plus reposts) about Laravel Go's beta, ports, and benchmarks, matching the tagline, plus 8 launch-day originals (1 visible likes plus reposts). Largest pre-launch posting account about 2,388 followers; largest launch-day posting account about 40,191 followers. Hit X's 25-result page limit pre-launch. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "MAI Transcribe 2.5",
+      "slug": "mai-transcribe-2-5",
+      "reason": "Lower-bound pre-launch originals (8 across 8 accounts, 8 visible likes plus reposts) about Microsoft's MAI Transcribe 2.5, matching the 65-language / $0.10-per-hour tagline, plus 11 launch-day originals (8 visible likes plus reposts). Largest pre-launch posting account about 14,382 followers; largest launch-day posting account about 873,088 followers. Hit X's 25-result page limit pre-launch. Off-topic 'mai' collisions were filtered. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Dots for ChatGPT Plus",
+      "slug": "dots-for-chatgpt-plus",
+      "reason": "Lower-bound pre-launch originals (16 across 16 accounts, 2 visible likes plus reposts) about OpenAI rolling out always-on Dots agents to ChatGPT Plus, matching the tagline, plus 9 launch-day originals (0 visible likes plus reposts). Largest pre-launch posting account about 1,459 followers; largest launch-day posting account about 13,601 followers. Hit X's 25-result page limit pre-launch. Off-topic ChatGPT/Plus collisions were filtered. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "Pictory",
+      "slug": "pictory-2",
+      "reason": "8 on-topic pre-launch originals across 4 accounts about Pictory 3 / Pictory MCP video creation in ChatGPT and Claude, matching the tagline, including an official Product Hunt pre-announce (live tomorrow, Dec 4). 3 visible likes plus reposts; largest posting account about 42,529 followers. No on-topic posts in the first ~24 minutes after 00:00 PT."
+    },
+    {
+      "rank": 9,
+      "name": "Google Search Console AI Insights",
+      "slug": "google-search-console-ai-insights",
+      "reason": "Lower-bound pre-launch originals (17 across 17 accounts, 11 visible likes plus reposts) about Google Search Console adding AI search click and visibility metrics, matching the tagline, plus 4 launch-day originals. Largest pre-launch posting account about 7,303 followers. Hit X's 25-result page limit pre-launch. Generic SEO collisions were filtered. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 10,
+      "name": "1send",
+      "slug": "1send",
+      "reason": "2 on-topic launch-day originals across 2 accounts, including an official Product Hunt go-live for 1send, an email API for apps and agents, matching the tagline. 1 visible likes plus reposts; largest posting account about 13,001 followers. No pre-launch on-topic posts. Ranked above other small official go-lives (Heatglass) and small pre-launch-only conversations (NotchOne, Thren, Otari, Chrupio) on launch-day PH presence plus reach."
+    }
+  ]
+}
