@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-03T21:26:25.211081+00:00",
+ "computed_at": "2026-12-04T21:27:16.645178+00:00",
  "e5_rows": "merged 1 rows (computed_at 2026-12-03T11:47:09.800453+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
@@ -505,29 +505,29 @@
    "point": "prereveal",
    "model": "hybrid_vm (03:45 read)",
    "method": "leave-one-day-out replay, 03:45 recorder read, unranked launches kept in the order",
-   "top3": 88.2,
-   "top5": 83.5,
-   "top10": 83.5,
-   "n_days": 17,
+   "top3": 88.9,
+   "top5": 82.2,
+   "top10": 83.9,
+   "n_days": 18,
    "first_day": "2026-11-16",
-   "last_day": "2026-12-02",
+   "last_day": "2026-12-03",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/hybrid_lodo_ku_0345_orders.json",
    "ci95": {
     "top3": [
-     88.2,
-     80.4,
-     96.1
+     88.9,
+     81.5,
+     96.3
     ],
     "top5": [
-     83.5,
-     78.8,
-     88.2
+     82.2,
+     76.7,
+     87.8
     ],
     "top10": [
-     83.5,
-     79.4,
-     87.1
+     83.9,
+     80.0,
+     87.2
     ]
    },
    "edge_vs_hidden": {
@@ -543,10 +543,10 @@
     ],
     "top10": [
      0.0,
-     -2.9,
-     2.9
+     -2.8,
+     2.8
     ],
-    "n_days": 17
+    "n_days": 18
    },
    "producer": "PH"
   },
