@@ -907,3 +907,50 @@ def test_today_served_from_background_copy(monkeypatch):
     a, b = c.get("/api/ph/today"), c.get("/api/ph/today")
     assert a.json() == b.json() == {"day": "today", "n": 1} and calls == [None]   # second request: no recompute
     assert c.get("/api/ph/today?day=2026-11-25").json()["day"] == "2026-11-25"  # past days unchanged
+
+
+def test_write_json_cas_rereads_when_generation_replaced(monkeypatch):
+    """A parallel writer replaces the object between reload() and download: re-read, never start empty."""
+    pytest.importorskip("google.api_core")
+    from google.api_core.exceptions import NotFound, PreconditionFailed
+
+    from mvp.ph_site import gcs
+
+    class Blob:
+        def __init__(self):
+            self.store = {"gen": 5, "data": {"a": 1, "uses": {"people": 1}}}
+            self.generation = None
+            self.raced = False
+
+        def reload(self):
+            self.generation = self.store["gen"]
+
+        def download_as_bytes(self, if_generation_match=None):
+            if not self.raced:              # another step writes right after our reload
+                self.raced = True
+                self.store = {"gen": 6, "data": {"a": 1, "uses": {"people": 1, "reactions": 1}}}
+            if if_generation_match != self.store["gen"]:
+                raise NotFound("old generation gone")
+            return json.dumps(self.store["data"]).encode()
+
+        def upload_from_string(self, s, content_type=None, if_generation_match=None):
+            if if_generation_match != self.store["gen"]:
+                raise PreconditionFailed("moved")
+            self.store = {"gen": self.store["gen"] + 1, "data": json.loads(s)}
+
+    blob = Blob()
+
+    class Bucket:
+        def blob(self, _):
+            return blob
+
+    monkeypatch.setattr(gcs, "_bucket", lambda: Bucket())
+    monkeypatch.setattr(gcs.time, "sleep", lambda _s: None)
+
+    def upd(cur):
+        assert cur and "a" in cur, "started from an empty record"
+        cur["uses"]["asks"] = 1
+        return cur
+
+    out = gcs.write_json_cas("site/try_runs/x.json", upd)
+    assert out["uses"] == {"people": 1, "reactions": 1, "asks": 1}
