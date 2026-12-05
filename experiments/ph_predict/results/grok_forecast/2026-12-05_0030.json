@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-05",
+  "written_at": "2026-12-05T08:27:41Z",
+  "window_start": "2026-12-03T08:00:00Z",
+  "window_end": "2026-12-05T08:20:58Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-05/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-05/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-03T08:00:00Z",
+        "end": "2026-12-05T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-05T08:00:00Z",
+        "end": "2026-12-05T08:20:58Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (Burrow for Mac, still.boom, SHOTCOUNT, Naksa, posy, Toat, Catchy, AsoX, Little Guard, Personae, Lineage, Writer Mode, arewepostquantum.com, Quantum Guard, Furl) were tightened or filtered for collisions. Pre-launch queries that hit X's 25-result page limit, with counts stored as lower bounds: Notion Notetaker, Molmo 3. Product Hunt pre-announces in the posts retrieved: Writer Mode. posy, Little Guard, and Writer Mode had official Product Hunt go-lives in the launch-day window. Several other launches had only an automated Product Hunt lineup mention in that window."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Notion Notetaker",
+      "slug": "notion-notetaker",
+      "reason": "Lower-bound pre-launch originals (23 across 19 accounts, 55 visible likes plus reposts) about Notion launching Notion Notetaker, an in-workspace meeting notetaker with memory for teams and agents, matching the tagline, including news explainers. Largest posting account about 46,499 followers. Hit X's 25-result page limit pre-launch. One automated Product Hunt lineup mention in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "Molmo 3",
+      "slug": "molmo-3",
+      "reason": "The day's other large on-topic conversation: lower-bound pre-launch originals (23 across 22 accounts, 19 visible likes plus reposts) plus 5 launch-day originals (1 visible likes plus reposts) about Ai2's open 4B/8B Molmo 3 vision-language models with 3D grounding, matching the tagline. Largest pre-launch posting account about 13,247 followers; largest launch-day posting account about 1,314 followers. Hit X's 25-result page limit pre-launch. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "Wispr Flow Canto-2",
+      "slug": "wispr-flow-canto-2",
+      "reason": "3 on-topic pre-launch originals across 3 accounts about Wispr Flow's new Canto-2 speech model, matching the tagline, with the day's highest visible engagement among smaller conversations (79 visible likes plus reposts). Largest posting account about 3,975 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Writer Mode",
+      "slug": "writer-mode",
+      "reason": "4 on-topic pre-launch originals across 3 accounts (16 visible likes plus reposts) introducing Writer Mode as a calm, accessible workspace for writing, research, and AI, matching the tagline, including official posts and Product Hunt pre-announce well-wishes for the next day. Largest posting account about 1,867 followers. Plus an official Product Hunt go-live in the launch-day window (4 visible likes plus reposts)."
+    },
+    {
+      "rank": 5,
+      "name": "CybeDefend Open Source",
+      "slug": "cybedefend-open-source",
+      "reason": "3 on-topic pre-launch originals across 3 accounts about CybeDefend as an open-source Snyk alternative that runs audits inside a coding agent, matching the tagline. 5 visible likes plus reposts; largest posting account about 1,456 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "DockDoor Pro",
+      "slug": "dockdoor-pro",
+      "reason": "7 on-topic pre-launch originals across 7 accounts about DockDoor / DockDoor Pro replacing the macOS Dock with window previews, matching the tagline, including identical affiliate-style blurbs. 0 visible likes plus reposts; largest posting account about 3,032 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Marsell",
+      "slug": "marsell",
+      "reason": "6 on-topic pre-launch originals across 1 official account describing Marsell as an AI marketer on autopilot, matching the tagline. 15 visible likes plus reposts; largest posting account about 62 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "Toat",
+      "slug": "toat",
+      "reason": "1 on-topic pre-launch original across 1 account introducing Toat, an AI assistant with its own phone, matching the tagline. 9 visible likes plus reposts; largest posting account about 31 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "Little Guard",
+      "slug": "little-guard",
+      "reason": "1 on-topic launch-day original across 1 account, an official Product Hunt go-live for Little Guard, which keeps a Mac awake for agents and locks it if someone touches it, matching the tagline. 0 visible likes plus reposts; largest posting account about 2 followers. No pre-launch on-topic posts. Ranked above posy on a slightly clearer official go-live and account presence."
+    },
+    {
+      "rank": 10,
+      "name": "posy",
+      "slug": "posy-3",
+      "reason": "1 on-topic launch-day original across 1 account, an official Product Hunt go-live for posy, which grows flowers from how you feel, matching the tagline. 0 visible likes plus reposts; largest posting account about 0 followers. No pre-launch on-topic posts. Ranked above launches that had only an automated lineup mention after 00:00 PT."
+    }
+  ]
+}

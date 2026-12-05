@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-05",
+ "point": "0200",
+ "written_at": "2026-12-05T10:06:04Z",
+ "window_start": "2026-12-05T08:00:00Z",
+ "window_end": "2026-12-05T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-05/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-05/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-05/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-05T08:21:27Z",
+   "end": "2026-12-05T10:00:00Z"
+  },
+  "x_reads_used_this_run": 42,
+  "x_label": "One search per product, up to 25 results per page, paged to exhaustion (no search hit the page cap, so no lower bounds in the new window; lower-bound labels from the 00:10 pre-launch counts for Notion Notetaker and Molmo 3 carry over). Posts counted are on-topic originals/replies; reposts not counted.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Notion Notetaker",
+   "slug": "notion-notetaker",
+   "reason": "24+ on-topic X posts total (+0 since 00:10), 55+ likes+reposts, largest account ~46,499 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Molmo 3",
+   "slug": "molmo-3",
+   "reason": "30+ on-topic X posts total (+2 since 00:10), 20+ likes+reposts, largest account ~13,247 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Wispr Flow Canto-2",
+   "slug": "wispr-flow-canto-2",
+   "reason": "3 on-topic X posts total (+0 since 00:10), 79 likes+reposts, largest account ~3,975 followers."
+  },
+  {
+   "rank": 4,
+   "name": "CybeDefend Open Source",
+   "slug": "cybedefend-open-source",
+   "reason": "5 on-topic X posts total (+2 since 00:10), 28 likes+reposts, largest account ~104,783 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Writer Mode",
+   "slug": "writer-mode",
+   "reason": "5 on-topic X posts total (+0 since 00:10), 20 likes+reposts, largest account ~1,867 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 6,
+   "name": "Marsell",
+   "slug": "marsell",
+   "reason": "6 on-topic X posts total (+0 since 00:10), 15 likes+reposts, largest account ~62 followers."
+  },
+  {
+   "rank": 7,
+   "name": "DockDoor Pro",
+   "slug": "dockdoor-pro",
+   "reason": "7 on-topic X posts total (+0 since 00:10), 0 likes+reposts, largest account ~3,032 followers."
+  },
+  {
+   "rank": 8,
+   "name": "Toat",
+   "slug": "toat",
+   "reason": "1 on-topic X posts total (+0 since 00:10), 9 likes+reposts, largest account ~31 followers."
+  },
+  {
+   "rank": 9,
+   "name": "Quantum Guard for Mac",
+   "slug": "quantum-guard-for-mac",
+   "reason": "2 on-topic X posts total (+1 since 00:10), 0 likes+reposts, largest account ~12,999 followers."
+  },
+  {
+   "rank": 10,
+   "name": "Little Guard",
+   "slug": "little-guard",
+   "reason": "2 on-topic X posts total (+1 since 00:10), 0 likes+reposts, largest account ~170 followers."
+  }
+ ]
+}
