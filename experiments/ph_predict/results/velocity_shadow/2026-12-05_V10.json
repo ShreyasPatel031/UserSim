@@ -1,0 +1,250 @@
+{
+ "day": "2026-12-05",
+ "point": "V10",
+ "method": "velocity (ii): votes_h x M(h) x (1 + b x relative 1 h velocity)",
+ "frozen": "velocity_20261113.json",
+ "params": {
+  "hour_pt": 10,
+  "M": 1.1014,
+  "b": 0.1,
+  "fit_days": 12
+ },
+ "data_up_to": "2026-12-05T10:00:00-08:00",
+ "written_at": "2026-12-05T18:18:41.235486+00:00",
+ "label": "dailyRank",
+ "provisional": "5-9 backtest days",
+ "forecast": [
+  {
+   "id": "1322203",
+   "votes": 189,
+   "g1": 15,
+   "relv": 4.7802,
+   "score": 286.8554,
+   "pred_rank": 1
+  },
+  {
+   "id": "1329640",
+   "votes": 171,
+   "g1": 14,
+   "relv": 4.4615,
+   "score": 253.5338,
+   "pred_rank": 2
+  },
+  {
+   "id": "1338937",
+   "votes": 162,
+   "g1": 11,
+   "relv": 3.5055,
+   "score": 223.1315,
+   "pred_rank": 3
+  },
+  {
+   "id": "1310127",
+   "votes": 143,
+   "g1": 7,
+   "relv": 2.2308,
+   "score": 176.8848,
+   "pred_rank": 4
+  },
+  {
+   "id": "1343589",
+   "votes": 101,
+   "g1": 12,
+   "relv": 3.8242,
+   "score": 142.6579,
+   "pred_rank": 5
+  },
+  {
+   "id": "1339632",
+   "votes": 109,
+   "g1": 6,
+   "relv": 1.9121,
+   "score": 131.0025,
+   "pred_rank": 6
+  },
+  {
+   "id": "1342643",
+   "votes": 90,
+   "g1": 6,
+   "relv": 1.9121,
+   "score": 108.1672,
+   "pred_rank": 7
+  },
+  {
+   "id": "1294053",
+   "votes": 82,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 84.1615,
+   "pred_rank": 8
+  },
+  {
+   "id": "1342541",
+   "votes": 80,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 82.1088,
+   "pred_rank": 9
+  },
+  {
+   "id": "1325130",
+   "votes": 72,
+   "g1": 3,
+   "relv": 0.956,
+   "score": 78.9522,
+   "pred_rank": 10
+  },
+  {
+   "id": "1304365",
+   "votes": 74,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 75.9506,
+   "pred_rank": 11
+  },
+  {
+   "id": "1341502",
+   "votes": 70,
+   "g1": 2,
+   "relv": 0.6374,
+   "score": 74.3021,
+   "pred_rank": 12
+  },
+  {
+   "id": "1342905",
+   "votes": 72,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 73.8979,
+   "pred_rank": 13
+  },
+  {
+   "id": "1343014",
+   "votes": 67,
+   "g1": 3,
+   "relv": 0.956,
+   "score": 73.4694,
+   "pred_rank": 14
+  },
+  {
+   "id": "1323322",
+   "votes": 69,
+   "g1": 2,
+   "relv": 0.6374,
+   "score": 73.2407,
+   "pred_rank": 15
+  },
+  {
+   "id": "1326181",
+   "votes": 71,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 72.8715,
+   "pred_rank": 16
+  },
+  {
+   "id": "1337833",
+   "votes": 66,
+   "g1": 3,
+   "relv": 0.956,
+   "score": 72.3729,
+   "pred_rank": 17
+  },
+  {
+   "id": "1342138",
+   "votes": 67,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 68.7661,
+   "pred_rank": 18
+  },
+  {
+   "id": "1338518",
+   "votes": 68,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 67.4057,
+   "pred_rank": 19
+  },
+  {
+   "id": "1343495",
+   "votes": 67,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 66.4144,
+   "pred_rank": 20
+  },
+  {
+   "id": "1335803",
+   "votes": 64,
+   "g1": 1,
+   "relv": 0.3187,
+   "score": 65.687,
+   "pred_rank": 21
+  },
+  {
+   "id": "1322148",
+   "votes": 66,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 65.4232,
+   "pred_rank": 22
+  },
+  {
+   "id": "1335484",
+   "votes": 66,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 65.4232,
+   "pred_rank": 23
+  },
+  {
+   "id": "1339434",
+   "votes": 65,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 64.4319,
+   "pred_rank": 24
+  },
+  {
+   "id": "1343184",
+   "votes": 65,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 64.4319,
+   "pred_rank": 25
+  },
+  {
+   "id": "1343623",
+   "votes": 62,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 61.4581,
+   "pred_rank": 26
+  },
+  {
+   "id": "1328239",
+   "votes": 61,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 60.4669,
+   "pred_rank": 27
+  },
+  {
+   "id": "1337092",
+   "votes": 60,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 59.4756,
+   "pred_rank": 28
+  },
+  {
+   "id": "1337856",
+   "votes": 60,
+   "g1": 0,
+   "relv": 0.0,
+   "score": 59.4756,
+   "pred_rank": 29
+  }
+ ]
+}
