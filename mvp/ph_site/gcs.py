@@ -108,13 +108,18 @@ def write_json_cas(path: str, update, retries: int = 12) -> Any:
     for _ in range(retries):
         try:
             blob.reload()
-            gen = blob.generation
-            cur = json.loads(blob.download_as_bytes(if_generation_match=gen))
-        except NotFound:
+        except NotFound:             # no object yet: create it
             gen, cur = 0, {}
-        except PreconditionFailed:   # written between reload and download: re-read
-            time.sleep(0.05)
-            continue
+        else:
+            gen = blob.generation
+            try:
+                cur = json.loads(blob.download_as_bytes(if_generation_match=gen))
+            except (PreconditionFailed, NotFound):
+                # Written between reload and download. reload() pins the blob to that generation, so the
+                # download of a replaced generation is a 404, not "no object": re-read instead of starting
+                # empty (which made parallel try steps report "This run expired").
+                time.sleep(0.05)
+                continue
         new = update(cur)
         try:
             blob.upload_from_string(json.dumps(new), content_type="application/json", if_generation_match=gen)
