@@ -1042,6 +1042,70 @@ async def set_report_email(study_id: str, body: ReportEmailRequest):
     return {"ok": True, "email": email, "sent": sent, "configured": email_configured()}
 
 
+class StudyContactRequest(BaseModel):
+    contact: str = Field(min_length=2, max_length=200)
+
+
+def classify_contact(raw: str) -> tuple[str, str] | None:
+    """('email'|'linkedin'|'x', normalized value) for an email, a LinkedIn profile URL or an X handle/URL."""
+    v = (raw or "").strip()
+    if re.fullmatch(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}", v):
+        return "email", v
+    m = re.fullmatch(r"(?:https?://)?(?:[a-z]{2,3}\.)?linkedin\.com/(in|company)/([A-Za-z0-9_%.-]{2,100})/?(?:\?.*)?", v, flags=re.I)
+    if m:
+        return "linkedin", f"https://www.linkedin.com/{m.group(1).lower()}/{m.group(2)}"
+    m = re.fullmatch(r"(?:https?://)?(?:www\.)?(?:x|twitter)\.com/([A-Za-z0-9_]{1,15})/?(?:\?.*)?", v, flags=re.I) or re.fullmatch(
+        r"@?([A-Za-z0-9_]{1,15})", v
+    )
+    if m:
+        return "x", "@" + m.group(1)
+    return None
+
+
+@app.get("/api/studies/{study_id}/progress")
+async def get_study_progress(study_id: str):
+    """Status and phase only, for the try page's running indicator (the full study JSON is large)."""
+    from mvp.study import STUDIES
+
+    study = STUDIES.get(study_id)
+    if study is None:
+        return JSONResponse({"id": study_id, "status": "unknown"}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(
+        {"id": study_id, "status": str(study.status or ""), "phase": str(getattr(study, "phase", "") or "")[:200]},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/api/studies/{study_id}/contact")
+async def set_study_contact(study_id: str, body: StudyContactRequest):
+    """Where to send the finished report: an email (mailed by report_email) or a LinkedIn / X handle (sent by hand).
+
+    Every contact is also appended to site/study_contacts/<day>.json so a handle is never only in the browser.
+    """
+    if not re.fullmatch(r"[A-Za-z0-9-]{8,64}", study_id or ""):
+        raise HTTPException(status_code=400, detail="Unknown study")
+    got = classify_contact(body.contact)
+    if got is None:
+        raise HTTPException(status_code=400, detail="Enter an email, a LinkedIn profile link or an X handle")
+    kind, value = got
+    from mvp.study import STUDIES
+
+    study = STUDIES.get(study_id)
+    row = {"study_id": study_id, "url": getattr(study, "url", None), "kind": kind, "value": value,
+           "at": datetime.now(timezone.utc).isoformat()}
+    try:
+        from mvp.ph_site import gcs as _site_gcs
+
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        await asyncio.to_thread(_site_gcs.write_json_cas, f"site/study_contacts/{day}.json",
+                                lambda cur: {"rows": [*(cur or {}).get("rows", []), row][-5000:]})
+    except Exception as exc:  # noqa: BLE001
+        print(f"study contact log failed: {exc!r}", flush=True)
+    if kind == "email":
+        return await set_report_email(study_id, ReportEmailRequest(email=value))
+    return {"ok": True, "kind": kind, "value": value}
+
+
 @app.get("/api/studies/{study_id}/insight-layer")
 async def get_insight_layer(study_id: str):
     """Buyer and task groups, 3-line summary and 3 recommendations for a comparison study (cached)."""

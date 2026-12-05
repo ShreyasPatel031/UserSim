@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap">
-<link rel="stylesheet" href="/static/ph_site.css?v=4">
+<link rel="stylesheet" href="/static/ph_site.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -73,9 +73,19 @@
       <div id="ln"><p class="skeleton">Placing…</p></div>
     </section>
     <section class="block">
-      <header><h2>Go further</h2></header>
-      <p class="lede">Run the full live simulation on this URL: simulated users drive real browsers through your product and two competitors, with a report.</p>
-      <p><a id="full" class="tag" href="/app">Run the live product simulation →</a></p>
+      <header><h2>Run the full study</h2><span class="label">about 1–2 hours</span></header>
+      <p class="lede">Simulated users sign up and use your product and two competitors in real browsers: 6 people, 6 tasks each, 108 sessions, then a comparison report.</p>
+      <p id="st-idle"><button type="button" id="st-go" class="st-btn">Run the full study</button> <span class="small muted" id="st-nourl" hidden>Needs a public URL: enter one in the box at the top.</span></p>
+      <div id="st-run" hidden>
+        <p class="st-status" role="status" aria-live="polite"><span class="st-spin" aria-hidden="true"></span><span id="st-phase">Starting…</span></p>
+        <form id="st-contact" class="url" style="max-width:32rem;margin-top:14px">
+          <input id="st-to" maxlength="200" autocomplete="email" placeholder="Email, LinkedIn or X" aria-label="Email, LinkedIn profile or X handle to send the report to" required>
+          <button type="submit" id="st-send">Send me the report</button>
+        </form>
+        <p class="small" id="st-msg" style="margin:8px 0 0"></p>
+        <p class="small" style="margin:6px 0 0"><a id="st-link" href="/report">Open the report page →</a></p>
+      </div>
+      <a id="full" href="/app" hidden>Open app</a>
     </section>
   </div>
   <footer class="note label"><span id="caps">Limits: 20 simulations per hour, 100 per day per visitor</span><span>Atelier · not affiliated with Product Hunt</span></footer>
@@ -102,6 +112,8 @@ function renderProduct(a){
       <div class="card"><p class="label">PH visitors would like (read from the page; not validated)</p><ul>${(a.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     </div>`;
   $("#full").href = a.url ? "/app?url=" + encodeURIComponent(a.url) : "/app";
+  studyUrl = a.url || ($("#u").value || "").trim();
+  if(!studyId){ $("#st-go").disabled = !studyUrl; $("#st-nourl").hidden = !!studyUrl; }
 }
 const pct = (v)=> Math.max(0, Math.min(100, Number(v)||0));
 function renderAsks(j){
@@ -195,6 +207,49 @@ $("#f").onsubmit = (e) => { e.preventDefault(); simulate("/api/try/page", {url: 
 $("#paste").onsubmit = (e) => { e.preventDefault(); simulate("/api/try/text", {name: $("#pn").value, tagline: $("#pt").value, description: $("#pd").value}); };
 $("#paste-open").onclick = (e) => { e.preventDefault(); $("#paste").hidden = false; $("#pn").focus(); };
 const q = new URLSearchParams(location.search).get("url"); if(q){ $("#u").value = q; }
+
+// Full study: start it, show progress, take an email / LinkedIn / X to send the report to.
+let studyUrl = "", studyId = "", studyTimer = 0;
+function studyPhase(t){ $("#st-phase").textContent = t; }
+async function pollStudy(){
+  try{
+    const r = await fetch(`/api/studies/${encodeURIComponent(studyId)}/progress`, {cache:"no-store"});
+    const j = await r.json();
+    if(j.status === "complete"){
+      clearInterval(studyTimer); $(".st-spin").hidden = true;
+      studyPhase("Done. Your report is ready."); $("#st-link").textContent = "Open the report →"; return;
+    }
+    if(j.status === "failed" || j.status === "error"){ clearInterval(studyTimer); $(".st-spin").hidden = true; studyPhase("The study stopped early. The report shows what ran."); return; }
+    if(j.phase) studyPhase(j.phase);
+  }catch(_){ /* keep the last phase; try again next tick */ }
+}
+$("#st-go").onclick = async () => {
+  if(!studyUrl || studyId) return;
+  $("#st-go").disabled = true; $("#st-go").textContent = "Starting…";
+  try{
+    const j = await post("/api/studies", {url: studyUrl});
+    studyId = j.study_id;
+    $("#st-idle").hidden = true; $("#st-run").hidden = false;
+    $("#st-link").href = "/report?study=" + encodeURIComponent(studyId);
+    studyPhase(j.status === "queued" ? "Queued: waiting for a free browser…" : "Starting…");
+    studyTimer = setInterval(pollStudy, 15000); pollStudy();
+    $("#st-to").focus();
+  }catch(err){
+    $("#st-go").disabled = false; $("#st-go").textContent = "Run the full study";
+    $("#st-nourl").hidden = false; $("#st-nourl").textContent = "Couldn't start: " + err.message;
+  }
+};
+$("#st-contact").onsubmit = async (e) => {
+  e.preventDefault();
+  const v = $("#st-to").value.trim(); if(!v || !studyId) return;
+  $("#st-send").disabled = true;
+  try{
+    const j = await post(`/api/studies/${encodeURIComponent(studyId)}/contact`, {contact: v});
+    const where = j.kind === "linkedin" ? "on LinkedIn" : j.kind === "x" ? "on X" : "by email";
+    $("#st-msg").textContent = `Saved. We'll send the report to ${j.value || j.email || v} ${where} when it's done.`;
+    $("#st-contact").hidden = true;
+  }catch(err){ $("#st-msg").textContent = err.message; $("#st-send").disabled = false; }
+};
 </script>
 </body>
 </html>

@@ -35,7 +35,7 @@ form button:disabled{opacity:.5}
 .label{display:block;font:400 10.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .stats b{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:var(--s1)}
 .stats .big{font:300 22px/1.15 var(--sans)}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr 1fr}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:0.8fr 1fr 1.2fr}
 .col{min-height:0;overflow:auto;padding:0 var(--s5);border-left:1px solid var(--rule)}
 .col:first-child{padding-left:0;border-left:0}.col:last-child{padding-right:0}
 h2{font:400 22px/1.15 var(--serif);margin:0 0 var(--s2)}
@@ -83,8 +83,13 @@ ol.next{margin:0;padding-left:20px}ol.next li{padding:var(--s1) 0;font-size:13px
 .fade{animation:fd .35s ease}@keyframes fd{from{opacity:0}to{opacity:1}}
 .foot{font-size:11px;color:var(--soft);border-top:1px solid var(--rule);padding-top:var(--s2)}
 .md{overflow:auto}
+#why{display:flex;flex-direction:column;overflow:hidden}
+#why .why-scroll{flex:1;min-height:0;overflow:auto}
+#why .next{flex:none;border-top:1px solid var(--rule);padding-top:var(--s2);margin-top:var(--s2)}
+#why .next h3{margin-top:0}
 @media (max-width:980px){.app{height:auto}.grid{grid-template-columns:1fr}.col{border-left:0;padding:var(--s4) 0;border-top:1px solid var(--rule);overflow:visible}.head{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stats>div{border-left:0;padding:var(--s1) 0}}
-.hzs{display:grid;gap:var(--s2)}
+@media (max-width:980px){#why{display:block;overflow:visible}#why .why-scroll{overflow:visible}}
+.hzs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
 .hz{border:1px solid var(--rule);padding:6px var(--s3)}
 .hzh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-bottom:var(--s1)}
 .hzh b{font:400 15px/1.2 var(--serif)}
@@ -189,9 +194,9 @@ function whySec(){
   const boxes = PL&&PL.plan ? Object.keys(T).map(k=>`<div class="hz"><div class="hzh"><span class="label">${T[k][0]}</span><b>${T[k][1]}</b></div><p>${esc(PL.plan[k]?.action||"—")}</p>${PL.plan[k]?.because?`<p class="bc" title="${esc(PL.plan[k].because)}">Because ${esc((b=>b.charAt(0).toLowerCase()+b.slice(1))(PL.plan[k].because.replace(/^because\s+/i,"")))}</p>`:""}</div>`).join("")
     : PL&&PL.error ? `<div class="wait">Couldn't write the plan: ${esc(PL.error)}</div>`
     : `<div class="wait">${P.asks?"Writing your plan from these results…":"The plan is written once the results are in."}</div>${SK}`;
-  return `<h2>Why</h2><div class="legend label"><span><i style="background:var(--ok)"></i>helps</span><span><i style="background:var(--neg)"></i>holds it back</span><span>? unknown</span></div>`+
+  return `<div class="why-scroll"><h2>Why</h2><div class="legend label"><span><i style="background:var(--ok)"></i>helps</span><span><i style="background:var(--neg)"></i>holds it back</span><span>? unknown</span></div>`+
     F.map(row).join("")+(pending?`<div class="wait">More factors arriving…</div>`:"")+
-    `<h3 style="margin-top:var(--s3)">What to do next</h3><div class="hzs">${boxes}</div>`;
+    `</div><div class="next"><h3>What to do next</h3><div class="hzs">${boxes}</div></div>`;
 }
 function head(){
   const a=P.analysis, L=P.launch, Q=P.asks;
