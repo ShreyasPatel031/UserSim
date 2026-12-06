@@ -1053,6 +1053,9 @@ def register_tools(mcp: Any) -> None:
         {"action":"relaunch","language":"es","region":"es_ES"} (restart the app as if the phone were set to that language
         and region: the device cloud cannot change iOS Settings, which close at once, so use this for language tests) |
         {"action":"open_app"} (reopen the app if it closed or you see the iOS home screen: home icons cannot be tapped).
+        {"action":"say","text":"Three beers on Friday","x":X,"y":Y} (VOICE: speaks the text into the phone's microphone.
+        x,y = the mic button to tap first; leave them out if the app is already listening. Optional "language":"es-ES".
+        Use this for every voice feature instead of typing; allow the microphone prompt if iOS asks.)
         Typed text is never logged. To log in type "{{EMAIL}}" and "{{PASSWORD}}"
         (or "{{EMAIL:label}}" for another saved test account): the server fills in the saved login."""
         s, err = await _sess(ctx, qa_session)
@@ -1061,7 +1064,8 @@ def register_tools(mcp: Any) -> None:
 
         def run() -> tuple[dict[str, Any], bytes]:
             a = dict(action)
-            logged = {k: v for k, v in a.items() if k != "text"}
+            # typed text is never logged (it can hold logins); spoken text is kept for the flow map
+            logged = {k: v for k, v in a.items() if k != "text" or a.get("action") in ("say", "speak")}
             if isinstance(a.get("text"), str):
                 a["text"] = fill_logins(s["client"], a["text"])
             try:
