@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-06",
+  "written_at": "2026-12-06T08:25:17Z",
+  "window_start": "2026-12-04T08:00:00Z",
+  "window_end": "2026-12-06T08:20:46Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-06/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-06/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-04T08:00:00Z",
+        "end": "2026-12-06T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-06T08:00:00Z",
+        "end": "2026-12-06T08:20:46Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (HideTheRest, Mira, DirectConnect, Spelly, Human Required, HeyDock, 2026 Year in Code, GitHub Wrapped 2026, Nibbu, the kluc, Rex by Superlogical, Where Did I Go? Travel Recap, musicrank) were tightened or filtered for collisions. Pre-launch queries that hit X's 25-result page limit, with counts stored as lower bounds: Qwen4-35B-A3B, GitHub Wrapped 2026, Rex by Superlogical. Launch-day queries that hit the same limit: Qwen4-35B-A3B. Product Hunt pre-announces in the posts retrieved: dl.new. GitHub Wrapped 2026 had an official Product Hunt go-live in the launch-day window. 2026 Year in Code was kept separate from that go-live, which named GitHub Wrapped."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Qwen4-35B-A3B",
+      "slug": "qwen4-35b-a3b",
+      "reason": "The day's largest on-topic conversation, and the only launch that hit X's 25-result page limit in both windows. Lower-bound pre-launch originals (19 across 16 accounts in just the last minutes of the window, 26 visible likes plus reposts) about Alibaba's open-weight Qwen4-35B-A3B for local setups, matching the tagline, including hardware guides and a widely followed 'put Qwen4 on your computer' post. Largest pre-launch posting account about 9,490,436 followers (a general assistant account answering a memory question). Plus lower-bound launch-day originals (23 across 21 accounts, 7 visible likes plus reposts; largest posting account about 10,280 followers) continuing the same local-model conversation. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "GitHub Wrapped 2026",
+      "slug": "github-wrapped-2026-2027",
+      "reason": "Lower-bound pre-launch originals (25 across 23 accounts, 23 visible likes plus reposts) of people sharing 'My GitHub Wrapped 2026' year-in-code cards (commits, streaks, percentile), matching the tagline. Hit X's 25-result page limit pre-launch. Largest pre-launch posting account about 13,426 followers. Plus an official Product Hunt go-live in the launch-day window claiming almost 300,000 developers have generated their GitHub Wrapped (1 original / 1 visible likes plus reposts; largest posting account about 11,340 followers). No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "Rex by Superlogical",
+      "slug": "rex-by-superlogical",
+      "reason": "Lower-bound pre-launch originals (23 across 23 accounts, 12 visible likes plus reposts) about Rex by Superlogical as a modern terminal, matching the tagline, including daily-use praise and session/client discussion. Hit X's 25-result page limit pre-launch. Largest posting account about 6,645 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Mira",
+      "slug": "mira-e27a9fa4-e041-4713-ad55-440a168d0857",
+      "reason": "22 on-topic pre-launch originals across 15 accounts, with the day's highest visible engagement among complete (not page-capped) conversations (407 visible likes plus reposts), about Mira as an agent workspace for builders who can't stop shipping, matching the tagline, including official-account replies and long explainers. Largest posting account about 9,490,436 followers (a general assistant account; several advocate accounts were also in the 10k–33k range). No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Google Pillowfort",
+      "slug": "google-pillowfort",
+      "reason": "24 on-topic pre-launch originals across 22 accounts (10 visible likes plus reposts; largest posting account about 2,669 followers) about Google Labs' Pillowfort AI canvas for sketching and building playable games, matching the tagline, including people sharing games they made. Plus 5 launch-day originals across 4 accounts (9 visible likes plus reposts; largest posting account about 784 followers). Did not hit X's page limit, so the pre-launch count is complete. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "PandaProbe",
+      "slug": "pandaprobe-3",
+      "reason": "4 on-topic pre-launch originals across 4 accounts (6 visible likes plus reposts) about PandaProbe helping agents make fewer mistakes by learning from failures and revising rules, matching the tagline, including a technical-report drop. Largest posting account about 41,098 followers. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "dl.new",
+      "slug": "dl-new",
+      "reason": "14 on-topic pre-launch originals across 1 official account (23 visible likes plus reposts; largest posting account about 1,338 followers) describing dl.new as a model router with a flat bill for coding agents, matching the tagline, including a Product Hunt pre-announce ('launching again today') just before 00:00 PT. No on-topic posts in the first ~21 minutes after 00:00 PT."
+    },
+    {
+      "rank": 8,
+      "name": "2026 Year in Code",
+      "slug": "2026-year-in-code",
+      "reason": "2 on-topic pre-launch originals across 2 accounts (0 visible likes plus reposts; largest posting account about 258 followers) in a '2026 Year in Code' recap-card format, matching the tagline. Kept separate from the larger GitHub Wrapped 2026 share wave, whose official Product Hunt go-live named GitHub Wrapped. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "musicrank",
+      "slug": "musicrank",
+      "reason": "1 on-topic pre-launch original across 1 account (1 visible likes plus reposts; largest posting account about 846 followers) about a Music Rank weekly chart, consistent with adding streaming charts together, matching the tagline. No on-topic posts in the first ~21 minutes after 00:00 PT. No Product Hunt pre-announce. Ranked above launches with no on-topic posts."
+    },
+    {
+      "rank": 10,
+      "name": "HeyDock",
+      "slug": "heydock",
+      "reason": "No on-topic posts in either window about HeyDock, a Mac Dock that changes with whatever you're working on, matching the tagline. A listed maker handle was active in the pre-launch window on other Mac and AI topics but did not mention HeyDock or pre-announce a Product Hunt launch. Ranked last in the top 10 ahead of other zero-buzz launches because a maker handle was present and searched."
+    }
+  ]
+}

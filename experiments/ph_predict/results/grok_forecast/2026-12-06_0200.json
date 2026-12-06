@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-06",
+ "point": "0200",
+ "written_at": "2026-12-06T10:08:23Z",
+ "window_start": "2026-12-06T08:20:46Z",
+ "window_end": "2026-12-06T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-06/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-06/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-06/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-06T08:20:46Z",
+   "end": "2026-12-06T10:00:00Z"
+  },
+  "x_reads_used_this_run": 50,
+  "x_label": "One search per product, up to 25 results/page, up to 4 pages. Qwen4-35B-A3B hit the page cap (100 posts); its new-window post count is exact from X's counts endpoint (390) but likes/accounts are lower bounds. Lower-bound labels from 00:10 carry over for Qwen4, GitHub Wrapped 2026, Rex by Superlogical. Reposts not counted as posts.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Qwen4-35B-A3B",
+   "slug": "qwen4-35b-a3b",
+   "reason": "432+ on-topic X posts total (+390 since 00:10), 134+ likes+reposts, largest account ~9,490,851 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Mira",
+   "slug": "mira-e27a9fa4-e041-4713-ad55-440a168d0857",
+   "reason": "22 on-topic X posts total (+0 since 00:10), 407 likes+reposts, largest account ~9,490,436 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Google Pillowfort",
+   "slug": "google-pillowfort",
+   "reason": "34 on-topic X posts total (+5 since 00:10), 20 likes+reposts, largest account ~44,122 followers."
+  },
+  {
+   "rank": 4,
+   "name": "GitHub Wrapped 2026",
+   "slug": "github-wrapped-2026-2027",
+   "reason": "26+ on-topic X posts total (+0 since 00:10), 24+ likes+reposts, largest account ~13,426 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Rex by Superlogical",
+   "slug": "rex-by-superlogical",
+   "reason": "23+ on-topic X posts total (+0 since 00:10), 12+ likes+reposts, largest account ~6,645 followers."
+  },
+  {
+   "rank": 6,
+   "name": "dl.new",
+   "slug": "dl-new",
+   "reason": "14 on-topic X posts total (+0 since 00:10), 23 likes+reposts, largest account ~1,338 followers; maker pre-announced Product Hunt launch."
+  },
+  {
+   "rank": 7,
+   "name": "PandaProbe",
+   "slug": "pandaprobe-3",
+   "reason": "4 on-topic X posts total (+0 since 00:10), 6 likes+reposts, largest account ~41,098 followers."
+  },
+  {
+   "rank": 8,
+   "name": "musicrank",
+   "slug": "musicrank",
+   "reason": "1 on-topic X posts total (+0 since 00:10), 1 likes+reposts, largest account ~846 followers."
+  },
+  {
+   "rank": 9,
+   "name": "HideTheRest",
+   "slug": "hidetherest",
+   "reason": "1 on-topic X posts total (+1 since 00:10), 0 likes+reposts, largest account ~3,430 followers."
+  },
+  {
+   "rank": 10,
+   "name": "2026 Year in Code",
+   "slug": "2026-year-in-code",
+   "reason": "2 on-topic X posts total (+0 since 00:10), 0 likes+reposts, largest account ~258 followers."
+  }
+ ]
+}
