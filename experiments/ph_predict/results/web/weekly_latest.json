@@ -2,9 +2,9 @@
  "week_monday": "2026-11-30",
  "points": {
   "dayend": {
-   "day": "2026-12-04",
-   "written_at": "2026-12-05T08:19:21.725425+00:00",
-   "file": "results/weekly_live/2026-11-30_2026-12-04_dayend.json"
+   "day": "2026-12-05",
+   "written_at": "2026-12-06T08:18:58.255194+00:00",
+   "file": "results/weekly_live/2026-11-30_2026-12-05_dayend.json"
   },
   "est": {
    "day": "2026-12-05",
@@ -17,5 +17,5 @@
    "file": "results/weekly_live/2026-11-30_2026-12-05_R4.json"
   }
  },
- "updated_at": "2026-12-05T16:19:20.312617+00:00"
+ "updated_at": "2026-12-06T08:18:58.255194+00:00"
 }
