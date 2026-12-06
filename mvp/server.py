@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import secrets
+import time
+from typing import Any
 import os
 import re
 import sys
@@ -28,7 +31,7 @@ IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
 
 app = FastAPI(title="UserSim MVP", version="0.1.0")
 
-# MCP endpoint (/mcp): a coding agent drives one simulated user on our Browserbase.
+# MCP endpoint (/mcp): a coding agent drives one simulated user on our seed VM browsers.
 if os.environ.get("MVP_MCP", "1").lower() not in {"0", "false", "no"}:
     from mvp.sim_mcp.server import mount as _mount_mcp
 
@@ -576,8 +579,94 @@ async def list_studies(limit: int = 40):
     return {"studies": rows[: max(1, min(limit, 100))]}
 
 
+_SEED_RUNNERS: dict[str, Any] = {}  # study id -> runner process (kept so it is not garbage-collected)
+
+
+async def _start_seed_study(body: StudyRequest) -> dict[str, Any]:
+    """Run a website full study on our seed VMs: the same 108-cell MCP study clients run (docs/E2E_TEST.md).
+
+    Starts scripts/mcp_study_runner.py against this server's /mcp (usersim_start_study plans the competitors,
+    personas and tasks with the website's planner; every cell runs on a seed browser) and returns the study id as
+    soon as the runner prints it. The report is the usual /report?study=<id>.
+    """
+    import sys
+    import tempfile
+
+    from mvp.e2e_study import E2EStudyRejected, reject_disallowed_flags, validate_supplied_counts
+
+    try:
+        reject_disallowed_flags(test_mode=body.test_mode, skip_competitors=body.skip_competitors)
+        validate_supplied_counts(body.competitors, None, body.tasks)
+    except E2EStudyRejected as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    url = await _landing_url(_normalize_url(body.url))
+    root = Path(os.environ.get("MVP_RUNNER_ROOT") or (Path(tempfile.gettempdir()) / "usersim_runner"))
+    root.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "PYTHONPATH": f"{ROOT / 'src'}:{ROOT}"}
+    if os.environ.get("MVP_RUNNER_MCP_URL"):
+        env["USERSIM_MCP_URL"] = os.environ["MVP_RUNNER_MCP_URL"]
+    token = ""
+    try:
+        from mvp.sim_mcp.server import current_tokens
+
+        token = next((t for t, role in current_tokens() if role in {"user", "admin"}), "")
+    except Exception:  # noqa: BLE001 - no tokens configured: anonymous caps apply
+        token = ""
+    if token:
+        env["MCP_CLIENT_TOKEN"] = token
+    args = [sys.executable, os.environ.get("MVP_RUNNER_SCRIPT") or str(ROOT / "scripts" / "mcp_study_runner.py"), url, "--out", str(root),
+            "--parallel", os.environ.get("MVP_RUNNER_PARALLEL") or ("12" if token else "5")]
+    comps = [c.strip() for c in body.competitors if c and c.strip()]
+    if comps:
+        args += ["--competitors", ",".join(comps)]
+    log_path = root / f"runner_{int(time.time())}_{secrets.token_hex(3)}.log"
+    logf = open(log_path, "w", buffering=1)  # noqa: SIM115 - closed by the drain task
+    proc = await asyncio.create_subprocess_exec(
+        *args, cwd=str(ROOT), env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+        start_new_session=True)
+    study_id, tail = "", []
+    deadline = time.monotonic() + float(os.environ.get("MVP_RUNNER_START_S") or 300)
+    while not study_id and time.monotonic() < deadline:
+        try:
+            raw = await asyncio.wait_for(proc.stdout.readline(), timeout=max(1.0, deadline - time.monotonic()))
+        except asyncio.TimeoutError:
+            break
+        if not raw:
+            break
+        line = raw.decode("utf-8", "replace")
+        logf.write(line)
+        tail = (tail + [line.strip()])[-6:]
+        m = re.search(r"\] study ([0-9a-f-]{8,}) ", line)
+        if m:
+            study_id = m.group(1)
+
+    async def _drain() -> None:
+        try:
+            while True:
+                raw = await proc.stdout.readline()
+                if not raw:
+                    break
+                logf.write(raw.decode("utf-8", "replace"))
+            await proc.wait()
+        finally:
+            logf.close()
+            _SEED_RUNNERS.pop(study_id, None)
+
+    if not study_id:
+        if proc.returncode is None:
+            proc.kill()
+        await _drain()
+        print(f"seed study runner failed for {url}: {' | '.join(tail)}", flush=True)
+        raise HTTPException(status_code=502, detail="Couldn't start the study: " + (" ".join(tail)[-300:] or "no answer"))
+    _SEED_RUNNERS[study_id] = (proc, asyncio.create_task(_drain()))
+    print(f"seed study {study_id} for {url}: runner pid {proc.pid}, log {log_path}", flush=True)
+    return {"study_id": study_id, "status": "running", "engine": "seed_vm"}
+
+
 @app.post("/api/studies")
 async def start_study(body: StudyRequest, background: BackgroundTasks, request: Request):
+    if os.environ.get("MVP_WEBSITE_STUDY_ENGINE", "seed_vm") != "legacy":
+        return await _start_seed_study(body)
     from mvp.e2e_study import E2EStudyRejected, reject_disallowed_flags, validate_supplied_counts
 
     try:
