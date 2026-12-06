@@ -1974,7 +1974,7 @@ async def usersim_solve_captcha(ctx: Context, session_id: str) -> list[Any] | st
             state = await S.captcha_state(sim.page) or {}
             if state.get("kind") == "turnstile" and not state.get("token_ready"):
                 # Turnstile: click the widget's checkbox like a person if it is visible, then wait for the token
-                # (Browserbase's built-in solver also works on it while we wait).
+                # (some widgets pass on their own while we wait).
                 import asyncio as _a
 
                 try:
@@ -2002,8 +2002,8 @@ async def usersim_solve_captcha(ctx: Context, session_id: str) -> list[Any] | st
                 except Exception as exc:  # noqa: BLE001
                     result["audio_error"] = repr(exc)[:200]
                 if not (result.get("audio") or {}).get("ok"):
-                    # Loop 14 Featurebase: the audio route found no audio, but Browserbase's built-in solver cleared the
-                    # image challenge a few seconds later and the site moved on. Wait for that before reporting.
+                    # Loop 14 Featurebase: the audio route found no audio, but the image challenge cleared a few seconds
+                    # later and the site moved on. Wait for that before reporting.
                     import asyncio as _a2
 
                     for _ in range(16):
@@ -2578,14 +2578,13 @@ def mount(app: Any) -> None:
         import asyncio
 
         from mvp.sim_mcp import seed_backend
-        from mvp.sim_mcp.sessions import browser_backend
 
         try:
             seeds = await asyncio.wait_for(asyncio.to_thread(seed_backend.status, True), timeout=15)
         except Exception as exc:  # noqa: BLE001
             seeds = {"error": repr(exc)[:200]}
         return JSONResponse({**L.snapshot(), "secrets": secrets_snapshot(),
-                             "browsers": {"backend": browser_backend(), **seeds}})
+                             "browsers": {"backend": "seed_vm", **seeds}})
 
     app.router.routes.insert(0, Route("/api/mcp/limits", endpoint=_limits, methods=["GET"]))
 

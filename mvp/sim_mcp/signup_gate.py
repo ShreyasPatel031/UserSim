@@ -49,9 +49,8 @@ class Blocked(Exception):
 
 def active() -> bool:
     from mvp.sim_mcp import site_states
-    from mvp.sim_mcp.sessions import browser_backend
 
-    return browser_backend() == "seed_vm" and site_states.enabled()
+    return site_states.enabled()
 
 
 def is_signup_task(prompt: str) -> bool:

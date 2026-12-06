@@ -30,7 +30,7 @@ log "main moved ${DEPLOYED:-<none>} -> $SHA ($SHORT)"
 
 elapsed=0
 while [ "$elapsed" -lt "$WAIT_BUSY_S" ]; do
-  busy=$(curl -sf --max-time 15 "$BUSY_URL" 2>/dev/null | python3 -c "import sys,json;d=json.load(sys.stdin);print(int(d.get('local_studies_running',0))+int(d.get('browserbase_running',0)))" 2>/dev/null || echo 0)
+  busy=$(curl -sf --max-time 15 "$BUSY_URL" 2>/dev/null | python3 -c "import sys,json;d=json.load(sys.stdin);print(int(d.get('local_studies_running',0)))" 2>/dev/null || echo 0)
   if [ "${busy:-0}" = "0" ]; then
     break
   fi

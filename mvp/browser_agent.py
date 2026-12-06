@@ -13,7 +13,6 @@ from typing import Any
 from urllib.parse import urlparse
 
 from capability import CAPABLE_AGENT_PREAMBLE, USER_AGENT, VIEWPORT, location_for
-from capability.browserbase_client import close_session, create_session
 from auth import vertex_credentials
 from config import GCP_PROJECT, MODEL
 
@@ -73,12 +72,6 @@ def _nav_semaphore() -> asyncio.Semaphore:
     if _NAV_SEMAPHORE is None:
         _NAV_SEMAPHORE = asyncio.Semaphore(nav_concurrency())
     return _NAV_SEMAPHORE
-
-
-def _study_bb_owner() -> str:
-    from capability.browserbase_client import study_session_owner
-
-    return study_session_owner()
 
 
 def _png_is_blankish(path: Path) -> bool:
@@ -194,28 +187,6 @@ def _result_text(result: Any) -> str:
             continue
         parts.append(str(item)[:300])
     return " | ".join(parts)
-
-
-def _browserbase_profile(cdp_url: str):
-    from browser_use.browser.profile import BrowserProfile
-
-    from mvp.captcha import captcha_solver_enabled
-
-    return BrowserProfile(
-        cdp_url=cdp_url,
-        is_local=False,
-        viewport=VIEWPORT,
-        user_agent=USER_AGENT,
-        disable_security=True,
-        cross_origin_iframes=False,
-        enable_default_extensions=False,
-        captcha_solver=captcha_solver_enabled(),
-        highlight_elements=False,
-        dom_highlight_elements=True,
-        minimum_wait_page_load_time=float(os.environ.get("BROWSERBB_MIN_WAIT", "2.0")),
-        wait_for_network_idle_page_load_time=float(os.environ.get("BROWSERBB_NETWORK_IDLE", "2.0")),
-        wait_between_actions=0.5,
-    )
 
 
 def _local_browser_profile(
@@ -366,15 +337,6 @@ def action_model_name(explicit: str | None = None) -> str:
         return chosen
     base = (os.environ.get("MVP_BROWSER_MODEL") or os.environ.get("MVP_LLM_MODEL") or MODEL or "").strip()
     return base or MODEL
-
-
-def _product_session_call_kwargs() -> dict[str, Any]:
-    """Signup's richest Browserbase flags. ``create_session`` walks the ladder.
-
-    Proxies + captcha solve, then solve without proxies, then bare.
-    ``advanced_stealth`` stays off (Hobby returns 403).
-    """
-    return {"proxies": True, "solve_captchas": True, "advanced_stealth": False}
 
 
 _PAGE_STATE_JS = """() => {
@@ -993,7 +955,7 @@ async def _emit_opening_frame(
             await asyncio.wait_for(page.wait_for_load_state("domcontentloaded"), timeout=15)
         except Exception:
             pass
-        # Extra settle — 24-way Browserbase fleets often still show splash at DOMContentLoaded.
+        # Extra settle — under 24-way parallel load pages often still show a splash at DOMContentLoaded.
         try:
             await asyncio.sleep(2.5)
         except Exception:
@@ -1064,7 +1026,7 @@ async def _emit_opening_frame(
 
     ok = False
     # Heavy marketing / SPA landings (Linear, etc.) often stay on a ~32KB logo
-    # splash for several seconds under parallel Browserbase load — wait longer.
+    # splash for several seconds under parallel browser load — wait longer.
     for attempt in range(8):
         await asyncio.sleep(1.2 if attempt == 0 else 2.5)
         if not await _snap_once():
@@ -1150,222 +1112,6 @@ def _history_to_trace(
     ]
 
 
-def _urls_match(a: str, b: str) -> bool:
-    def norm(u: str) -> str:
-        p = urlparse((u or "").strip())
-        host = (p.hostname or "").lower().removeprefix("www.")
-        path = (p.path or "/").rstrip("/") or "/"
-        return f"{host}{path}"
-
-    return bool(a and b and norm(a) == norm(b))
-
-
-async def _page_block_reason(browser_session: Any) -> str | None:
-    """Return a classify_page_block reason if the open tab is a WAF/deny interstitial."""
-    try:
-        from capability.site_preflight import classify_page_block
-
-        page = await asyncio.wait_for(browser_session.get_current_page(), timeout=5)
-        title = ""
-        final_url = ""
-        body = ""
-        try:
-            title = await asyncio.wait_for(page.title(), timeout=3)
-        except Exception:
-            pass
-        try:
-            final_url = str(page.url or "")
-        except Exception:
-            pass
-        try:
-            body = await asyncio.wait_for(
-                page.evaluate(
-                    "() => (document.body && (document.body.innerText || '')) "
-                    ".slice(0, 4000)"
-                ),
-                timeout=5,
-            )
-            body = str(body or "")
-        except Exception:
-            body = ""
-        blocked, reason = classify_page_block(
-            final_url=final_url, title=title or "", body=body or ""
-        )
-        return reason if blocked else None
-    except Exception as exc:  # noqa: BLE001
-        print(f"[warm] block classify skipped: {exc!r}", flush=True)
-        return None
-
-
-async def warm_opening_session(
-    *, study_id: str, url: str, proxies: bool = False
-) -> dict[str, Any] | None:
-    """Create Browserbase + navigate + screenshot while brief LLMs run.
-
-    Returns a live browser_session already on ``url`` with bbox_0.png written under
-    ``MVP_RUNS_DIR / study_id / _warm``. Caller must either hand this to
-    ``run_browser_agent(..., warm=...)`` or ``close_warm_opening``.
-
-    If the landing page is a WAF/access-denied interstitial, retries once with
-    residential proxies (generic — not site-specific).
-    """
-    if os.environ.get("MVP_FORCE_LOCAL_BROWSER", "").lower() in {"1", "true", "yes"}:
-        return None
-    run_dir = MVP_RUNS_DIR / study_id / "_warm"
-    screenshot_dir = run_dir / "screenshots"
-    run_dir.mkdir(parents=True, exist_ok=True)
-    screenshot_dir.mkdir(parents=True, exist_ok=True)
-    bb_session = None
-    browser_session = None
-    t0 = time.time()
-    t_bb_create: float | None = None
-    t_navigate_done: float | None = None
-    t_paint: float | None = None
-    try:
-        from browser_use import BrowserSession
-
-        bb_session = await asyncio.to_thread(
-            create_session,
-            keep_alive=True,
-            owner=_study_bb_owner(),
-            study_id=study_id,
-            **_product_session_call_kwargs(),
-        )
-        t_bb_create = time.time() - t0
-        connect = getattr(bb_session, "connect_url", None)
-        if not connect:
-            raise RuntimeError("Browserbase session missing connect_url")
-        browser_session = BrowserSession(browser_profile=_browserbase_profile(connect))
-        await browser_session.start()
-        t_nav0 = time.time()
-        # YouTube signed-out home is often an empty splash in automation —
-        # warm a search-results URL so we get a real product frame for e2e.
-        paint_url = url
-        try:
-            host = (urlparse(url).hostname or "").lower()
-            if "youtube.com" in host or "youtu.be" in host:
-                from mvp.auth_state import youtube_bootstrap_url
-
-                paint_url = youtube_bootstrap_url("videos to watch", "warm")
-                print(f"[warm] YouTube bootstrap paint via {paint_url}", flush=True)
-        except Exception as yt_exc:  # noqa: BLE001
-            print(f"[warm] YouTube bootstrap skipped: {yt_exc!r}", flush=True)
-            paint_url = url
-        await _emit_opening_frame(
-            browser_session,
-            screenshot_dir=screenshot_dir,
-            study_id=study_id,
-            agent_id="_warm",
-            url=paint_url,
-            on_step=None,
-        )
-        t_navigate_done = time.time() - t_nav0
-        shot = screenshot_dir / "bbox_0.png"
-        if not shot.is_file() or shot.stat().st_size < 100:
-            raise RuntimeError("warm opening screenshot missing")
-        block_reason = await _page_block_reason(browser_session)
-        if block_reason and not proxies:
-            print(
-                f"[warm] blocked interstitial for {url}: {block_reason} — "
-                "retrying with proxies",
-                flush=True,
-            )
-            try:
-                await close_warm_opening(
-                    {
-                        "bb_session": bb_session,
-                        "browser_session": browser_session,
-                        "owns_session": True,
-                    }
-                )
-            except Exception:
-                pass
-            bb_session = None
-            browser_session = None
-            return await warm_opening_session(
-                study_id=study_id, url=url, proxies=True
-            )
-        t_paint = time.time() - t0
-        live_view = None
-        try:
-            from capability.browserbase_client import session_live_view_url
-
-            sid = getattr(bb_session, "id", None)
-            if sid:
-                live_view = await asyncio.to_thread(session_live_view_url, str(sid))
-        except Exception as live_exc:  # noqa: BLE001
-            print(f"[warm] live view url failed: {live_exc!r}", flush=True)
-        timing = {
-            "bb_create_s": round(t_bb_create, 3) if t_bb_create is not None else None,
-            "navigate_and_paint_s": round(t_navigate_done, 3)
-            if t_navigate_done is not None
-            else None,
-            "first_paint_total_s": round(t_paint, 3) if t_paint is not None else None,
-            "blankish": _png_is_blankish(shot),
-            "blocked": bool(block_reason),
-            "block_reason": block_reason,
-            "proxies": bool(proxies),
-        }
-        print(
-            f"[warm] first pixels ready for {url} "
-            f"bb_create={timing['bb_create_s']}s "
-            f"nav+paint={timing['navigate_and_paint_s']}s "
-            f"total={timing['first_paint_total_s']}s "
-            f"blankish={timing['blankish']} blocked={timing['blocked']} "
-            f"proxies={timing['proxies']}",
-            flush=True,
-        )
-        return {
-            "url": url,
-            "bb_session": bb_session,
-            "browser_session": browser_session,
-            "shot_path": shot,
-            "owns_session": True,
-            "live_view_url": live_view,
-            "browserbase_session_id": getattr(bb_session, "id", None),
-            "timing": timing,
-            "blocked": bool(block_reason),
-            "block_reason": block_reason,
-        }
-    except Exception as exc:  # noqa: BLE001
-        print(f"[warm] opening session failed: {exc!r}", flush=True)
-        if browser_session is not None:
-            try:
-                await browser_session.kill()
-            except Exception:
-                pass
-        if bb_session is not None:
-            sid = getattr(bb_session, "id", None)
-            if sid:
-                try:
-                    await asyncio.to_thread(close_session, sid)
-                except Exception:
-                    pass
-        return None
-
-
-async def close_warm_opening(warm: dict[str, Any] | None) -> None:
-    if not warm:
-        return
-    browser_session = warm.get("browser_session")
-    bb_session = warm.get("bb_session")
-    if browser_session is not None:
-        try:
-            await browser_session.kill()
-        except Exception:
-            pass
-        warm["browser_session"] = None
-    if warm.get("owns_session") and bb_session is not None:
-        sid = getattr(bb_session, "id", None)
-        if sid:
-            try:
-                await asyncio.to_thread(close_session, sid)
-            except Exception:
-                pass
-        warm["bb_session"] = None
-        warm["owns_session"] = False
-
-
 async def run_browser_agent(
     *,
     study_id: str,
@@ -1377,17 +1123,14 @@ async def run_browser_agent(
     model: str | None = None,
     max_steps: int = MVP_MAX_STEPS,
     on_step: Callable[[dict[str, Any]], Awaitable[None] | None] | None = None,
-    bb_session: Any | None = None,
-    local: bool = False,
-    warm: dict[str, Any] | None = None,
+    local: bool = True,
     wall_s: float | None = None,
 ) -> dict[str, Any]:
-    """Run Browser Use (Browserbase or local Chromium) and return a bbox screenshot trace.
+    """Run Browser Use in local Chromium and return a bbox screenshot trace.
 
     First real pixels are emitted as soon as the target URL is open — before the
     LLM agent loop, and (for non-YouTube) before waiting on auth vault I/O.
-    If ``warm`` is a matching pre-opened session from ``warm_opening_session``,
-    the landing screenshot is published immediately and the LLM continues on it.
+    ``local`` is kept for callers; the browser is always local.
     """
     if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
         home = Path("/tmp/usersim-home")
@@ -1427,20 +1170,7 @@ async def run_browser_agent(
     host = (urlparse(url).hostname or "").lower()
     is_youtube = "youtube.com" in host or "youtu.be" in host
 
-    force_local = local or os.environ.get("MVP_FORCE_LOCAL_BROWSER", "").lower() in {
-        "1",
-        "true",
-        "yes",
-    }
-
-    use_warm = (
-        not force_local
-        and isinstance(warm, dict)
-        and warm.get("browser_session") is not None
-        and _urls_match(str(warm.get("url") or ""), url)
-        and warm.get("shot_path")
-        and Path(warm["shot_path"]).is_file()
-    )
+    _ = local
 
     # YouTube: never block the UI on vault I/O before first pixels.
     # Load disk cookies fast → open browser → screenshot; refresh auth in parallel.
@@ -1493,7 +1223,7 @@ async def run_browser_agent(
             await _pulse("Signed-in cookies ready — opening YouTube…")
         else:
             await _pulse("Opening YouTube…")
-    elif not use_warm:
+    else:
         await _pulse(f"Opening {url}…")
         auth_task = asyncio.create_task(asyncio.to_thread(ensure_site_auth, url))
 
@@ -1503,196 +1233,68 @@ async def run_browser_agent(
         state_path.write_text(json.dumps(storage_state))
         storage_state = str(state_path)
 
-    owns_session = False
-    session_url: str | None = None
     profile_clone = None
     browser_session = None
     history = None
-    backend = "browserbase"
-    warm_live_url = None
-    warm_bb_id = None
-
-    if use_warm:
-        browser_session = warm["browser_session"]
-        bb_session = warm.get("bb_session") or bb_session
-        owns_session = bool(warm.get("owns_session", True))
-        session_url = getattr(bb_session, "session_url", None) if bb_session else None
-        backend = "browserbase"
-        warm_live_url = warm.get("live_view_url")
-        warm_bb_id = warm.get("browserbase_session_id") or getattr(bb_session, "id", None)
-        # Publish warm pixels under this agent id immediately.
-        dest = screenshot_dir / "bbox_0.png"
-        try:
-            if Path(warm["shot_path"]) != dest:
-                shutil.copy2(warm["shot_path"], dest)
-        except Exception as exc:  # noqa: BLE001
-            print(f"[{agent_id}] warm shot copy failed: {exc!r}", flush=True)
-            use_warm = False
-            if not is_youtube and auth_task is None:
-                auth_task = asyncio.create_task(asyncio.to_thread(ensure_site_auth, url))
-        if use_warm:
-            step = {
-                "step": 0,
-                "action": f"Opened {url}",
-                "observation": "Landing page screenshot",
-                "thought": "",
-                "thought_detail": {},
-                "url": url,
-                "screenshot_url": (
-                    f"/api/studies/{study_id}/agents/{agent_id}/screenshots/bbox_0.png"
-                ),
-                "boxes": [],
-                "outcome": "neutral",
-                "evidence_label": "Opening frame · before agent steps",
-            }
-            if on_step is not None:
-                maybe = on_step(step)
-                if asyncio.iscoroutine(maybe):
-                    await maybe
-            # Stash live URL and turn live view ON immediately — page is open.
-            if on_step is not None and (warm_live_url or bb_session is not None):
-                maybe = on_step(
-                    {
-                        "step": None,
-                        "progress_only": True,
-                        "live_active": True,
-                        "live_view_url": warm_live_url,
-                        "browserbase_session_id": warm_bb_id,
-                        "action": "Page open — live browser on",
-                        "thought": "Page is open. Starting the simulated user…",
-                        "thought_detail": {},
-                        "observation": "",
-                        "url": url,
-                        "screenshot_url": None,
-                        "outcome": "neutral",
-                    }
-                )
-                if asyncio.iscoroutine(maybe):
-                    await maybe
-            print(f"[{agent_id}] warm opening frame published immediately", flush=True)
-            # Prevent double-close if caller also holds the warm dict.
-            warm["browser_session"] = None
-            warm["bb_session"] = None
-            warm["owns_session"] = False
+    backend = "local_playwright"
 
     # Only a few navigations at once. The run slot above this stays held so
     # the model loop can overlap once the page is actually open.
-    hold_nav = not use_warm
-    if hold_nav:
-        await _nav_semaphore().acquire()
+    await _nav_semaphore().acquire()
     try:
-        if not use_warm:
-            if force_local:
-                # A cloned signed-in profile beats cookie injection: Google binds session
-                # cookies to the profile, so transplanted cookies report LOGGED_IN=false.
-                profile_clone = await asyncio.to_thread(clone_for_url, url)
-                if profile_clone:
-                    cookie_state = None
-                    if auth_task is not None and not auth_task.done():
-                        auth_task.cancel()
-                        try:
-                            await auth_task
-                        except Exception:
-                            pass
-                        auth_task = None
-                    start_url = url
-                    yt_hint = (
-                        "You are signed in on this site. Use the personalized home feed, "
-                        "subscriptions, and account UI as a real logged-in user would.\n"
-                    )
-                profile = _local_browser_profile(
-                    storage_state=None
-                    if profile_clone
-                    else (storage_state if isinstance(storage_state, str) else None),
-                    user_data_dir=str(profile_clone) if profile_clone else None,
-                )
-                backend = "local_playwright"
-            else:
-                # create_session may contend on a threading lock; off-loop so parallel agents progress.
-                owns_session = bb_session is None
-                if owns_session:
-                    # keep_alive=True so parallel agents don't lose CDP mid-run (410 Gone).
-                    bb_session = await asyncio.to_thread(
-                        create_session,
-                        keep_alive=True,
-                        owner=_study_bb_owner(),
-                        study_id=study_id,
-                        **_product_session_call_kwargs(),
-                    )
-                    print(
-                        f"[{agent_id}] browserbase flags={getattr(bb_session, 'flags', None)}",
-                        flush=True,
-                    )
-                session_url = getattr(bb_session, "session_url", None)
-                connect = getattr(bb_session, "connect_url", None)
-                if not connect:
-                    raise RuntimeError("Browserbase session missing connect_url")
-                profile = _browserbase_profile(connect)
-                backend = "browserbase"
-                await _pulse("Browser ready — loading the page…")
+        # A cloned signed-in profile beats cookie injection: Google binds session
+        # cookies to the profile, so transplanted cookies report LOGGED_IN=false.
+        profile_clone = await asyncio.to_thread(clone_for_url, url)
+        if profile_clone:
+            cookie_state = None
+            if auth_task is not None and not auth_task.done():
+                auth_task.cancel()
+                try:
+                    await auth_task
+                except Exception:
+                    pass
+                auth_task = None
+            start_url = url
+            yt_hint = (
+                "You are signed in on this site. Use the personalized home feed, "
+                "subscriptions, and account UI as a real logged-in user would.\n"
+            )
+        profile = _local_browser_profile(
+            storage_state=None
+            if profile_clone
+            else (storage_state if isinstance(storage_state, str) else None),
+            user_data_dir=str(profile_clone) if profile_clone else None,
+        )
+        backend = "local_playwright"
 
-            try:
-                from browser_use import BrowserSession
+        try:
+            from browser_use import BrowserSession
 
-                # Own the session before agent.run so we navigate + show a frame
-                # the moment the task URL is known — not after the LLM's first thought.
-                browser_session = BrowserSession(browser_profile=profile)
-                await browser_session.start()
+            # Own the session before agent.run so we navigate + show a frame
+            # the moment the task URL is known — not after the LLM's first thought.
+            browser_session = BrowserSession(browser_profile=profile)
+            await browser_session.start()
 
-                await _emit_opening_frame(
-                    browser_session,
-                    screenshot_dir=screenshot_dir,
-                    study_id=study_id,
-                    agent_id=agent_id,
-                    url=start_url,
-                    on_step=on_step,
-                )
-                # Flip live view ON immediately — don't wait for LLM / agent.run.
-                if on_step is not None and bb_session is not None and not force_local:
-                    live_url = None
-                    try:
-                        from capability.browserbase_client import session_live_view_url
-
-                        sid = getattr(bb_session, "id", None)
-                        if sid:
-                            live_url = await asyncio.to_thread(session_live_view_url, str(sid))
-                    except Exception:
-                        live_url = None
-                    maybe = on_step(
-                        {
-                            "step": None,
-                            "progress_only": True,
-                            "live_active": True,
-                            "live_view_url": live_url,
-                            "browserbase_session_id": getattr(bb_session, "id", None),
-                            "action": "Live browser on",
-                            "thought": "Page is open — live view connected.",
-                            "thought_detail": {},
-                            "observation": "",
-                            "url": start_url,
-                            "screenshot_url": None,
-                            "outcome": "neutral",
-                        }
-                    )
-                    if asyncio.iscoroutine(maybe):
-                        await maybe
-                await _pulse("First screenshot captured — starting the simulated user…", thinking=True)
-            except Exception:
-                if browser_session is not None:
-                    try:
-                        await browser_session.kill()
-                    except Exception:
-                        pass
-                if profile_clone is not None:
-                    await asyncio.to_thread(discard_profile, profile_clone)
-                if owns_session and bb_session is not None:
-                    sid = getattr(bb_session, "id", None)
-                    if sid:
-                        await asyncio.to_thread(close_session, sid)
-                raise
+            await _emit_opening_frame(
+                browser_session,
+                screenshot_dir=screenshot_dir,
+                study_id=study_id,
+                agent_id=agent_id,
+                url=start_url,
+                on_step=on_step,
+            )
+            await _pulse("First screenshot captured — starting the simulated user…", thinking=True)
+        except Exception:
+            if browser_session is not None:
+                try:
+                    await browser_session.kill()
+                except Exception:
+                    pass
+            if profile_clone is not None:
+                await asyncio.to_thread(discard_profile, profile_clone)
+            raise
     finally:
-        if hold_nav:
-            _nav_semaphore().release()
+        _nav_semaphore().release()
 
     page_state: dict[str, Any] = {
         "sigs": {},
@@ -1702,8 +1304,7 @@ async def run_browser_agent(
         "first_action_s": None,
     }
     try:
-        # Auth/cookies after first pixels (non-YouTube, non-warm).
-        # Warm sessions skip this — first click should not wait on vault I/O.
+        # Auth/cookies after first pixels (non-YouTube).
         # Build the LLM in parallel with any remaining auth wait.
         def _build_llm() -> Any:
             from browser_use import ChatGoogle
@@ -1828,38 +1429,6 @@ async def run_browser_agent(
                 "or another captcha API."
             ),
         )
-        # Signal UI: agent loop is starting — replace screenshot with live view now.
-        if on_step is not None and bb_session is not None:
-            live_url = warm_live_url
-            if not live_url:
-                try:
-                    from capability.browserbase_client import session_live_view_url
-
-                    sid = getattr(bb_session, "id", None)
-                    if sid:
-                        live_url = await asyncio.to_thread(session_live_view_url, str(sid))
-                except Exception:
-                    live_url = None
-            maybe = on_step(
-                {
-                    "step": None,
-                    "progress_only": True,
-                    "live_active": True,
-                    "live_view_url": live_url,
-                    "browserbase_session_id": getattr(bb_session, "id", None) or warm_bb_id,
-                    "action": "Agent started — live browser on",
-                    "thought": "I'm on the page now. Looking around before I click…",
-                    "thought_detail": {
-                        "thinking": "Landing page is open. Reading what's visible and choosing a first action."
-                    },
-                    "observation": "",
-                    "url": start_url,
-                    "screenshot_url": None,
-                    "outcome": "neutral",
-                }
-            )
-            if asyncio.iscoroutine(maybe):
-                await maybe
         page_state["t0"] = time.monotonic()
         if browser_session is not None:
             try:
@@ -1891,7 +1460,7 @@ async def run_browser_agent(
         print(
             f"[{agent_id}] agent.run starting model={model} provider=google-vertex "
             f"llm_timeout={MVP_LLM_TIMEOUT_S}s step_timeout={MVP_STEP_TIMEOUT_S}s "
-            f"(warm={use_warm}, max_steps={max_steps}, study_budget={_budget}s)",
+            f"(max_steps={max_steps}, study_budget={_budget}s)",
             flush=True,
         )
         history = None
@@ -1920,15 +1489,6 @@ async def run_browser_agent(
                 )
             except Exception:
                 pass
-        if owns_session and bb_session is not None:
-            sid = getattr(bb_session, "id", None)
-            if sid:
-                try:
-                    await asyncio.wait_for(
-                        asyncio.to_thread(close_session, sid), timeout=8
-                    )
-                except Exception:
-                    pass
 
     actions = _history_to_actions(history) if history is not None else []
     trace = (
@@ -1995,7 +1555,6 @@ async def run_browser_agent(
         if step_url and step_url not in visited_urls:
             visited_urls.append(step_url)
 
-    bb_flags = getattr(bb_session, "flags", None) if bb_session is not None else None
     captcha = page_state.get("captcha")
     first_action_s = page_state.get("first_action_s")
 
@@ -2012,8 +1571,6 @@ async def run_browser_agent(
                 "visited_urls": visited_urls,
                 "completed": is_done,
                 "backend": backend,
-                "browserbase_session_url": session_url,
-                "browserbase_flags": bb_flags,
                 "model": model,
                 "model_provider": "google-vertex",
                 "captcha": captcha,
@@ -2034,8 +1591,6 @@ async def run_browser_agent(
         "actions": actions,
         "trace": trace,
         "backend": backend,
-        "browserbase_session_url": session_url,
-        "browserbase_flags": bb_flags,
         "model": model,
         "model_provider": "google-vertex",
         "captcha": captcha,

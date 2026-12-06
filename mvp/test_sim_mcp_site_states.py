@@ -106,7 +106,7 @@ class RoutingTests(Base):
 class SaveBackTests(Base):
     def _sim(self, verified=False):
         row = {"signup_email": "a@x"} if verified else {}
-        return SimpleNamespace(bb=seed_backend.SeedSlot(endpoint="http://127.0.0.1:19221", ws_url="ws://x"),
+        return SimpleNamespace(slot=seed_backend.SeedSlot(endpoint="http://127.0.0.1:19221", ws_url="ws://x"),
                                saved_state=_state("clickup.com"), row=row, product_url="https://app.clickup.com/",
                                study=SimpleNamespace(id="st"), inbox=SimpleNamespace(address="a@x"))
 
@@ -146,9 +146,9 @@ class SaveBackTests(Base):
         # marketing-only cookies for fillout.com are not a fillout login once the app is known to be zite
         self.assertFalse(SS.usable({**saved, "storage_state": _state("fillout.com")}, "fillout.com"))
 
-    def test_browserbase_never_saves(self):
+    def test_no_seed_slot_never_saves(self):
         sim = self._sim()
-        sim.bb = SimpleNamespace(backend="")
+        sim.slot = SimpleNamespace(backend="")
         self.assertFalse(asyncio.run(R.save_signed_in_state(sim, {"signed_in_app_page": True})))
 
 

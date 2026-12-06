@@ -166,7 +166,7 @@ def main() -> int:
             break
         time.sleep(0.35)
 
-    # Kill to save Browserbase $
+    # Kill the study so it stops using browsers
     try:
         req = urllib.request.Request(
             f"{BASE}/api/runtime/kill",

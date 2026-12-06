@@ -1,4 +1,4 @@
-"""Offline tests for the MCP simulated-user path (no Browserbase, no judge calls)."""
+"""Offline tests for the MCP simulated-user path (no browsers, no judge calls)."""
 
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ class ProofAndReportTests(unittest.TestCase):
             "persona_bio": "teacher",
             "trace": trace,
             "last_action": steps[-1][0],
-            "live_view_url": "https://www.browserbase.com/devtools-fullscreen/x" if live else "",
+            "live_view_url": "https://live.example/devtools-fullscreen/x" if live else "",
         }
         study = {"id": sid, "url": row["site_url"], "driver": S.DRIVER, "test_mode": False, "status": "complete"}
         return study, row

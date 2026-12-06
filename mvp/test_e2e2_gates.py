@@ -21,7 +21,7 @@ from mvp.e2e2_gates import (
     build_early_failures,
     evaluate_strict_gates,
     has_click_type_scroll,
-    is_browserbase_or_concurrency_loss,
+    is_browser_or_concurrency_loss,
     is_click_type_scroll,
     render_markdown,
     stuck_no_progress,
@@ -160,7 +160,7 @@ def _run(
     return row
 
 
-def _matrix(product_flags: list[bool], *, bb_at: int | None = None) -> dict:
+def _matrix(product_flags: list[bool], *, loss_at: int | None = None) -> dict:
     """4 personas × 2 tasks × 3 sites. product_flags length 8, True = goal reached."""
     tasks = ["Find how to create a new issue", "Look for pricing or how to get started"]
     runs = []
@@ -168,9 +168,9 @@ def _matrix(product_flags: list[bool], *, bb_at: int | None = None) -> dict:
     for task_i, task in enumerate(tasks, start=1):
         for persona_i in range(1, 5):
             aid = f"t{task_i}__p{persona_i}__product"
-            if bb_at is not None and i == bb_at:
+            if loss_at is not None and i == loss_at:
                 runs.append(
-                    _run(aid, task=task, browser_error="Browserbase create concurrency cap busy")
+                    _run(aid, task=task, browser_error="browser create concurrency cap busy")
                 )
             else:
                 runs.append(_run(aid, task=task, success=product_flags[i]))
@@ -319,20 +319,20 @@ class SyntheticGateTests(unittest.TestCase):
         for key in ("type", "judge_reason", "trace_link", "final_screenshot"):
             self.assertTrue(sample.get(key), key)
 
-    def test_browserbase_loss_counts_against_the_product_rate(self) -> None:
+    def test_browser_loss_counts_against_the_product_rate(self) -> None:
         flags = [True, True, True, True, False, False, False, False]
-        study = _matrix(flags, bb_at=7)
-        bb = [r for r in study["agent_results"] if is_browserbase_or_concurrency_loss(r)]
-        self.assertEqual(len(bb), 1)
-        self.assertIn(bb[0]["agent_id"], {row["agent_id"] for row in study["summary"]["insights"]["run_issues"]})
+        study = _matrix(flags, loss_at=7)
+        losses = [r for r in study["agent_results"] if is_browser_or_concurrency_loss(r)]
+        self.assertEqual(len(losses), 1)
+        self.assertIn(losses[0]["agent_id"], {row["agent_id"] for row in study["summary"]["insights"]["run_issues"]})
         vision = {
             r["agent_id"]: True
             for r in study["agent_results"]
-            if r["site_key"] == "product" and not is_browserbase_or_concurrency_loss(r) and r["num_steps"] == 4
+            if r["site_key"] == "product" and not is_browser_or_concurrency_loss(r) and r["num_steps"] == 4
         }
         result = _evaluate(study, vision_goal=vision)
         self.assertEqual(result["product_task_success"]["value"], "4/8")
-        self.assertEqual(result["browserbase_concurrency_losses"], [bb[0]["agent_id"]])
+        self.assertEqual(result["browser_concurrency_losses"], [losses[0]["agent_id"]])
         self.assertTrue(_gate(result, "infra_honesty")["pass"])
         # Silent exclusion: the report drops the loss and the gate must fail.
         study["summary"]["insights"]["run_issues"] = []
@@ -650,9 +650,9 @@ class EarlyFailureTests(unittest.TestCase):
         self.assertIn("a0", cdp["reason"])
         drops = [_opened(f"a{i}") for i in range(24)]
         for run in drops[:6]:
-            run["browser_error"] = "Browserbase session closed"
+            run["browser_error"] = "browser session closed"
         self.assertFalse(assess_infrastructure_abort(drops)["abort"])
-        drops[6]["browser_error"] = "Browserbase session dropped"
+        drops[6]["browser_error"] = "browser session dropped"
         over = assess_infrastructure_abort(drops)
         self.assertTrue(over["abort"])
         self.assertEqual(over["drop_n"], 7)

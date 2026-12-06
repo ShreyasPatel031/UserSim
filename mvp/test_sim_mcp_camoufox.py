@@ -52,7 +52,7 @@ class ConnectTests(unittest.TestCase):
         self.assertEqual(asyncio.run(S._connect(pw, cam)), "ff")
         pw.firefox.connect.assert_awaited_once_with("ws://127.0.0.1:19320/usersim", timeout=30000)
         self.assertEqual(asyncio.run(S._connect(pw, cdp)), "cr")
-        self.assertEqual(asyncio.run(S._connect(pw, SimpleNamespace(connect_url="wss://bb"))), "cr")  # Browserbase
+        self.assertEqual(asyncio.run(S._connect(pw, SimpleNamespace(connect_url="wss://cdp"))), "cr")  # any non-Camoufox slot
 
     def test_cdp_fallbacks_skip_firefox(self):
         page = mock.MagicMock()

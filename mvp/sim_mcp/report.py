@@ -500,18 +500,18 @@ def proof_checks(study: dict[str, Any], row: dict[str, Any], judge_status: str) 
 
 
 def _watchable_check(row: dict[str, Any], steps: list[dict[str, Any]], bad_shots: list[int]) -> tuple[str, bool, str, str]:
-    """Could a person watch the run? Browserbase: its live view URL. seed_vm (our own seed VMs, Nov 17): there is no
-    hosted live view; the watch page streams every step's recorded frame as it happens, so the run is watchable when
-    every step has a real rendered screenshot. Requiring a Browserbase URL failed proof on all 108 cells of study
-    ab3c9656, the first seed study. The name stays live_view_offered for stored studies and report readers."""
+    """Could a person watch the run? Browsers run on our own seed VMs (Nov 17), which have no hosted live view: the
+    watch page streams every step's recorded frame as it happens, so the run is watchable when every step has a real
+    rendered screenshot. Older stored rows may carry a hosted live_view_url, which also counts. The name stays
+    live_view_offered for stored studies and report readers."""
     if row.get("live_view_url"):
-        return ("live_view_offered", True, "Browserbase live view was available to watch", "")
+        return ("live_view_offered", True, "a hosted live view was available to watch", "")
     if row.get("browser_backend") == "seed_vm":
         ok = bool(steps) and not bad_shots
         return ("live_view_offered", ok,
                 f"seed_vm: all {len(steps)} steps streamed to the watch page as recorded frames (no hosted live view on seeds)",
                 f"seed_vm: the watch page had no recorded frame for steps {bad_shots or 'all (no steps)'}")
-    return ("live_view_offered", False, "", "no Browserbase live view URL was recorded")
+    return ("live_view_offered", False, "", "no live view URL or seed_vm recorded frames for this cell")
 
 
 def _first_screen_check(row: dict[str, Any], site: Any) -> tuple[str, bool, str, str]:
@@ -537,7 +537,7 @@ async def save_signed_in_state(sim: SimSession, verdict: dict[str, Any] | None) 
 
     from mvp.sim_mcp import site_states
 
-    if getattr(sim.bb, "backend", "") != "seed_vm" or not sim.saved_state or not site_states.enabled():
+    if getattr(sim.slot, "backend", "") != "seed_vm" or not sim.saved_state or not site_states.enabled():
         return False
     row = sim.row
     final_url = str(row.get("final_url") or getattr(getattr(sim, "page", None), "url", "") or "")
@@ -547,7 +547,7 @@ async def save_signed_in_state(sim: SimSession, verdict: dict[str, Any] | None) 
     if not (verdict or {}).get("signed_in_app_page") or site_states.looks_signed_out(final_url):
         return False
     domain = site_states.domain_of(sim.product_url)
-    seed = str(getattr(sim.bb, "seed_label", "") or "")
+    seed = str(getattr(sim.slot, "seed_label", "") or "")
     address = sim.inbox.address if getattr(sim, "inbox", None) is not None else ""
     ok = await asyncio.to_thread(site_states.save, domain, sim.saved_state, seed=seed, study_id=sim.study.id,
                                  address=address, source="study", app_url=final_url)

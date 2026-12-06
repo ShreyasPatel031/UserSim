@@ -656,8 +656,8 @@ def _usersim_failure(result: dict[str, Any], start_url: str) -> dict[str, str] |
         and not result.get("page_open_at_ts")
         and not result.get("first_action_at_ts")
     ):
-        # The browser never opened the page (no Browserbase session, e.g. the
-        # account's concurrency limit). Nothing here is about the site.
+        # The browser never opened the page (no browser session, e.g. every
+        # browser slot was busy). Nothing here is about the site.
         return {
             "kind": "session",
             "reason": "The browser session never opened the page. That is infrastructure, not a product result.",

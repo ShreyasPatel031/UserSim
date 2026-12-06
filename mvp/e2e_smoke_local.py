@@ -108,7 +108,7 @@ def _image_stats(png: bytes) -> dict:
 
 
 def _looks_blank(png: bytes) -> bool:
-    """A mounted-but-unpainted Browserbase iframe is a flat #0a0a0a rectangle.
+    """A mounted-but-unpainted live-view iframe is a flat #0a0a0a rectangle.
 
     Checking only that the <iframe> exists rewards mounting, not painting, so a
     stage that swapped a real screenshot for a dead black box scored as live.
@@ -372,11 +372,11 @@ async def run(args: argparse.Namespace) -> dict:
         # #stage-section screenshot (UserSim chrome, captions, thought ticker)
         # made a frozen page look like progress, because the chrome changed.
         prev_site_raw = raw0
-        # Did the backend ever actually offer a live view? If Browserbase is not
-        # configured no live_view_url is ever emitted, and demanding the iframe
+        # Did the backend ever actually offer a live view? On the seed VMs
+        # no live_view_url is ever emitted, and demanding the iframe
         # would be a guaranteed failure that says nothing about the UI.
         live_offered = False
-        # Liveness, not existence. A frozen Browserbase embed keeps its src and
+        # Liveness, not existence. A frozen live-view embed keeps its src and
         # keeps painting the same pixels forever, so "the iframe was mounted"
         # says nothing about whether the agent is still moving.
         live_hashes: set[str] = set()
@@ -597,7 +597,7 @@ async def run(args: argparse.Namespace) -> dict:
                 "the whole run; the embed was mounted and painted but static"
             )
         elif not live_offered:
-            _log("  live view not offered by backend (no Browserbase) — live check skipped")
+            _log("  live view not offered by backend (seed VMs have none) — live check skipped")
         if not saw_progress:
             report["fails"].append("never saw visual progress vs previous frame")
 
@@ -766,7 +766,7 @@ def main() -> int:
     ap.add_argument("--brief-timeout-s", type=int, default=120)
     # A public URL must paint fast. This is a product requirement, not a knob to
     # loosen when it fails: warm runs already hit ~1.2s, so >2s is a real
-    # regression (the Browserbase warm lost its race with the brief).
+    # regression (the warm browser lost its race with the brief).
     ap.add_argument("--after-tasks-s", type=float, default=2.0)
     ap.add_argument("--steps-timeout-s", type=int, default=240)
     ap.add_argument(

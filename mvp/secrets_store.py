@@ -24,7 +24,6 @@ REFRESH_S = max(60.0, float(os.environ.get("USERSIM_SECRETS_REFRESH_S", "300")))
 # Env vars treated as secrets (values loaded from GSM or the env file).
 SECRET_VARS: tuple[str, ...] = (
     "GMAIL_APP_PASSWORD",
-    "BROWSERBASE_API_KEY",
     "MVP_CAPTCHA_API_KEY",
     "CAPSOLVER_API_KEY",
     "APIFY_TOKEN",
@@ -44,7 +43,6 @@ SECRET_VARS: tuple[str, ...] = (
 
 _ABOUT: dict[str, str] = {
     "GMAIL_APP_PASSWORD": "Gmail IMAP app password for usersim.signups inbox (signup + verification mail).",
-    "BROWSERBASE_API_KEY": "Browserbase API key for cloud browsers (MCP and website studies).",
     "MVP_CAPTCHA_API_KEY": "CapSolver (or compatible) API key for paid captcha tokens.",
     "CAPSOLVER_API_KEY": "Alias some tools use for the same CapSolver key as MVP_CAPTCHA_API_KEY.",
     "APIFY_TOKEN": "Apify token for live review scrapes in usersim_predict_experience.",

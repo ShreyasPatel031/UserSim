@@ -119,78 +119,6 @@ def _kill_port(port: int) -> None:
     time.sleep(0.8)
 
 
-def _create_signup_browserbase_session():
-    """Create the best Browserbase session this account's plan allows.
-
-    Ideal: residential proxies + captcha solve + advanced stealth. Free tier
-    rejects proxies (402) and verified/advanced stealth (403), so walk down the
-    ladder instead of failing the whole signup.
-    """
-    from capability.browserbase_client import create_session
-
-    attempts = [
-        {"proxies": True, "solve_captchas": True, "advanced_stealth": False},
-        {"proxies": False, "solve_captchas": True, "advanced_stealth": False},
-        {"proxies": False, "solve_captchas": False, "advanced_stealth": False},
-    ]
-    # Invisible hCaptcha (Supabase) often fails on datacenter/proxy fingerprints;
-    # allow forcing no-proxy first via MVP_BB_PROXIES=0.
-    prefer = (os.environ.get("MVP_BB_PROXIES") or "").strip().lower()
-    if prefer in {"0", "false", "no", "off"}:
-        attempts = [
-            {"proxies": False, "solve_captchas": True, "advanced_stealth": False},
-            {"proxies": True, "solve_captchas": True, "advanced_stealth": False},
-            {"proxies": False, "solve_captchas": False, "advanced_stealth": False},
-        ]
-    elif prefer in {"1", "true", "yes", "on"}:
-        attempts = [
-            {"proxies": True, "solve_captchas": True, "advanced_stealth": False},
-            {"proxies": False, "solve_captchas": True, "advanced_stealth": False},
-            {"proxies": False, "solve_captchas": False, "advanced_stealth": False},
-        ]
-    last_exc: BaseException | None = None
-    for kwargs in attempts:
-        try:
-            # Shared Browserbase project with e2e studies — tag so their
-            # leftover cleanup never REQUEST_RELEASEs our signup sessions.
-            session = create_session(
-                keep_alive=False, owner="signup", study_id="signup", **kwargs
-            )
-            print(
-                f"Browserbase create ok with {kwargs}",
-                flush=True,
-                file=__import__("sys").stderr,
-            )
-            return session, kwargs
-        except Exception as exc:  # noqa: BLE001
-            last_exc = exc
-            print(
-                f"Browserbase create refused {kwargs}: {type(exc).__name__}: {exc}"[:240],
-                flush=True,
-                file=__import__("sys").stderr,
-            )
-    assert last_exc is not None
-    raise last_exc
-
-
-def _signup_uses_browserbase() -> bool:
-    """Signup via Browserbase when enabled and not forced local.
-
-    Local Chrome on a GCP seed shares a datacenter ASN and fails captchas that a
-    residential Browserbase session often clears. Opt in with
-    ``MVP_SIGNUP_BROWSERBASE=1`` (or ``USE_BROWSERBASE=1``); ``MVP_FORCE_LOCAL_BROWSER=1``
-    always wins for debugging.
-    """
-    if os.environ.get("MVP_FORCE_LOCAL_BROWSER", "").lower() in {"1", "true", "yes"}:
-        return False
-    raw = (
-        os.environ.get("MVP_SIGNUP_BROWSERBASE")
-        or os.environ.get("USE_BROWSERBASE")
-        or ""
-    )
-    return raw.strip().lower() in {"1", "true", "yes"}
-
-
 def _launch_chrome(
     start_url: str,
     profile: Path,
@@ -293,7 +221,7 @@ SIGNUP_START: dict[str, str] = {
 }
 
 # Login deep-links for recovering sessions when signup created the account
-# but the cookie jar was lost (common with Browserbase close races).
+# but the cookie jar was lost (common with browser close races).
 SIGNIN_START: dict[str, str] = {
     "notion.so": "https://www.notion.so/login",
     "clickup.com": "https://app.clickup.com/login",
@@ -909,7 +837,7 @@ def _build_signup_tools(ctx: dict[str, Any]):
 
     @tools.registry.action(
         "Attempt to solve a CAPTCHA on the current page "
-        "(Browserbase native solver, open-source local solvers, CapSolver/2Captcha, then human). "
+        "(open-source local solvers, CapSolver/2Captcha, then human). "
         "Call when detect_captcha says blocked, or when you see a checkbox/image challenge. "
         "If this returns an error twice, call report_blocked(captcha_unsolved) — do not wait-loop.",
         param_model=EmptyParams,
@@ -941,7 +869,6 @@ def _build_signup_tools(ctx: dict[str, Any]):
         if result.get("ok") and not await _page_has_captcha_token(page):
             # Downgrade soft clears so the agent retries / reports blocked.
             if (result.get("method") or "") in {
-                "browserbase",
                 "self_cleared",
                 "click",
                 "checkbox",
@@ -1180,9 +1107,7 @@ async def sign_up(
         start_url = SIGNUP_START[host_key]
 
     max_steps = max_steps or int(os.environ.get("MVP_SIGNUP_MAX_STEPS", "40"))
-    use_bb = _signup_uses_browserbase()
     proc: subprocess.Popen | None = None
-    bb_session = None
     cdp_url = f"http://127.0.0.1:{port}"
     result: dict[str, Any] = {
         "ok": False,
@@ -1194,28 +1119,13 @@ async def sign_up(
         "mode": "signin" if signin else "signup",
     }
 
-    if use_bb:
-        from capability.browserbase_client import close_session
-
-        # Best available session for this Browserbase plan (proxies may 402 on free).
-        bb_session, bb_flags = await asyncio.to_thread(_create_signup_browserbase_session)
-        cdp_url = bb_session.connect_url
-        result["backend"] = "browserbase"
-        result["browserbase_session_url"] = bb_session.session_url
-        result["browserbase_flags"] = bb_flags
-        print(
-            f"Browserbase session={bb_session.id} url={bb_session.session_url} flags={bb_flags}",
-            flush=True,
-            file=__import__("sys").stderr,
-        )
-    else:
-        proc = _launch_chrome(start_url, profile, headed=headed, cdp_port=port)
-        result["backend"] = "local_chrome"
-        print(
-            f"Chrome pid={proc.pid} profile={profile} port={port}",
-            flush=True,
-            file=__import__("sys").stderr,
-        )
+    proc = _launch_chrome(start_url, profile, headed=headed, cdp_port=port)
+    result["backend"] = "local_chrome"
+    print(
+        f"Chrome pid={proc.pid} profile={profile} port={port}",
+        flush=True,
+        file=__import__("sys").stderr,
+    )
 
     ctx: dict[str, Any] = {
         "identity": identity,
@@ -1242,76 +1152,6 @@ async def sign_up(
 
             pw_ctx = browser.contexts[0] if browser.contexts else await browser.new_context()
             page = pw_ctx.pages[0] if pw_ctx.pages else await pw_ctx.new_page()
-            # Browserbase starts on about:blank — land on the signup URL ourselves.
-            if use_bb:
-                try:
-                    await page.goto(start_url, wait_until="domcontentloaded", timeout=60000)
-                except Exception as exc:
-                    detail = str(exc)
-                    tunnelish = any(
-                        tok in detail
-                        for tok in (
-                            "ERR_TUNNEL_CONNECTION_FAILED",
-                            "ERR_PROXY_CONNECTION_FAILED",
-                            "ERR_SOCKS_CONNECTION_FAILED",
-                            "ERR_CONNECTION_CLOSED",
-                            "ERR_CONNECTION_RESET",
-                        )
-                    )
-                    # Residential proxy often black-holes signup.* CDNs (Grammarly).
-                    # Recreate the Browserbase session without proxies once.
-                    used_proxy = bool((result.get("browserbase_flags") or {}).get("proxies"))
-                    if tunnelish and used_proxy and bb_session is not None:
-                        print(
-                            f"navigate tunnel fail with proxies; retrying no-proxy: {detail[:120]}",
-                            flush=True,
-                            file=__import__("sys").stderr,
-                        )
-                        try:
-                            from capability.browserbase_client import (
-                                close_session,
-                                create_session,
-                            )
-
-                            await asyncio.to_thread(close_session, bb_session.id)
-                        except Exception:
-                            pass
-                        try:
-                            bb_session = await asyncio.to_thread(
-                                create_session,
-                                proxies=False,
-                                solve_captchas=True,
-                                advanced_stealth=False,
-                            )
-                            cdp_url = bb_session.connect_url
-                            result["browserbase_session_url"] = bb_session.session_url
-                            result["browserbase_flags"] = {
-                                "proxies": False,
-                                "solve_captchas": True,
-                                "advanced_stealth": False,
-                            }
-                            browser = await p.chromium.connect_over_cdp(cdp_url)
-                            pw_ctx = (
-                                browser.contexts[0]
-                                if browser.contexts
-                                else await browser.new_context()
-                            )
-                            page = (
-                                pw_ctx.pages[0]
-                                if pw_ctx.pages
-                                else await pw_ctx.new_page()
-                            )
-                            await page.goto(
-                                start_url, wait_until="domcontentloaded", timeout=60000
-                            )
-                        except Exception as exc2:
-                            result["reason"] = f"navigate_failed:{type(exc2).__name__}"
-                            result["detail"] = str(exc2)[:200]
-                            return result
-                    else:
-                        result["reason"] = f"navigate_failed:{type(exc).__name__}"
-                        result["detail"] = detail[:200]
-                        return result
             ctx["page_getter"] = lambda: page
 
             # Fresh signup: drop whatever the first paint stored. A marketing
@@ -1353,10 +1193,8 @@ async def sign_up(
                 viewport={"width": 1440, "height": 900},
                 disable_security=True,
                 highlight_elements=False,
-                captcha_solver=True if use_bb else (
-                    os.environ.get("MVP_CAPTCHA_SOLVER", "").lower()
-                    in {"1", "true", "yes"}
-                ),
+                captcha_solver=os.environ.get("MVP_CAPTCHA_SOLVER", "").lower()
+                in {"1", "true", "yes"},
             )
             id_blob = json.dumps(
                 {
@@ -1542,11 +1380,10 @@ async def sign_up(
                 ctx["auto_captcha_runs"] = runs + 1
                 try:
                     result = await solve_captcha_on_page(page_now)
-                    # Match solve_captcha tool: soft BB clears without a real
+                    # Match solve_captcha tool: soft clears without a real
                     # response token are not success (Loom/Supabase reject them).
                     if result.get("ok") and not await _page_has_captcha_token(page_now):
                         if (result.get("method") or "") in {
-                            "browserbase",
                             "self_cleared",
                             "click",
                             "checkbox",
@@ -1565,7 +1402,7 @@ async def sign_up(
                         flush=True,
                     )
                     # Paid-solver gap: stop burning agent steps on a captcha we
-                    # cannot clear with Browserbase+OSS alone.
+                    # cannot clear with the free solvers alone.
                     if (
                         not result.get("ok")
                         and (result.get("method") or "") == "need_solver_api"
@@ -1632,7 +1469,7 @@ async def sign_up(
             except Exception:
                 pass
 
-            # Always snapshot cookies before judging — Browserbase sessions die in
+            # Always snapshot cookies before judging — the browser dies in
             # ``finally``, so a false-negative signed-in heuristic used to throw away
             # a real account (Todoist completed signup then reported not_signed_in).
             state: dict[str, Any] | None = ctx.get("last_state")
@@ -1754,13 +1591,6 @@ async def sign_up(
         if number is not None:
             try:
                 await asyncio.to_thread(release, number)
-            except Exception:
-                pass
-        if bb_session is not None:
-            try:
-                from capability.browserbase_client import close_session
-
-                await asyncio.to_thread(close_session, bb_session.id)
             except Exception:
                 pass
         if proc is not None and proc.poll() is None:
