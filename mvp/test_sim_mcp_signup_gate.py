@@ -74,6 +74,9 @@ class GateTests(Base):
         self.assertEqual(row["gate"], "signed_in")
         self.assertTrue(row["post_signup_only"])  # the signup task's other personas do the post-signup part
         other = self.cells("https://tally.so", task=1, persona=1)[0]
+        # a state saved before this study: the first cell checks it signs in, the rest wait for that
+        self.assertEqual(self.start(other), "held")
+        G.state_checked(self.study, row, signed_in=True)
         self.assertEqual(self.start(other), "run")
         self.assertNotIn("post_signup_only", self.study.live_sessions[other])
 

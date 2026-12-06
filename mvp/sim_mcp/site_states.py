@@ -11,6 +11,10 @@ as {"domain", "storage_state": {"cookies", "origins"}, "seed", "saved_at", "addr
   the seed that saved it when that seed has a free slot (same egress IP the site has seen).
 - Saved back at finalize when the judge saw a signed-in app page, so the next cell and the next study reuse it.
 - Seeded from the seeds' identity disks (site_states/ and Chrome profiles/) by scripts/vm/export_seed_states.py.
+- Only states whose "address" is one of UserSim's own signup aliases (mvp/signup_tools.inbox_allowed) are ever loaded
+  or saved: a state with no address, or someone else's, would start a cell inside an account no study created (study
+  5dbe7b5f, Dec 6: kamari.amplify.app cell t1__p1 opened signed in to a stranger's "Mateo" account and signed out of
+  it). Google's own cookies (the signups Google session merged into token cells) are never written here.
 limits.json seed_saved_accounts=false turns all of it off.
 """
 
@@ -85,6 +89,32 @@ def app_domain_of(entry: dict[str, Any] | None, domain: str) -> str:
     return str((entry or {}).get("app_domain") or domain)
 
 
+def own_address(address: Any) -> bool:
+    """True for an alias of UserSim's signup inbox (the only accounts a saved state may hold)."""
+    from mvp.signup_tools import inbox_allowed
+
+    return isinstance(address, str) and "@" in address and inbox_allowed(address.strip())
+
+
+# Google's own hosts: the signups Google session (google_signin.merge) rides in every token cell's context. It must never
+# be copied into seed_states/, which every cell (anonymous ones too) loads (docs/mcp/OPERATIONS.md, Google state).
+_GOOGLE_HOST_RE = re.compile(r"(?:^|\.)(?:google\.[a-z]{2,3}(?:\.[a-z]{2})?|youtube\.com|googleusercontent\.com|"
+                             r"googleapis\.com|gstatic\.com|gmail\.com)$", re.I)
+
+
+def without_google(state: dict[str, Any], domain: str = "") -> dict[str, Any]:
+    """The storage_state minus Google's cookies and origins (unless the site itself is a Google property)."""
+    if _GOOGLE_HOST_RE.search(domain or ""):
+        return state
+
+    def google(host: str) -> bool:
+        return bool(_GOOGLE_HOST_RE.search(host.lstrip(".").lower()))
+
+    cookies = [c for c in state.get("cookies") or [] if not google(str(c.get("domain") or ""))]
+    origins = [o for o in state.get("origins") or [] if not google(urlsplit(str(o.get("origin") or "")).hostname or "")]
+    return {**state, "cookies": cookies, "origins": origins}
+
+
 def usable(entry: dict[str, Any] | None, domain: str) -> bool:
     state = (entry or {}).get("storage_state")
     return (isinstance(state, dict) and not (entry or {}).get("dead")
@@ -104,6 +134,11 @@ def load(domain: str) -> dict[str, Any] | None:
 
         got = gcs_download_json(uri(domain))
         entry = got if isinstance(got, dict) and usable(got, domain) else None
+        if entry is not None and not own_address(entry.get("address")):
+            # not an account a UserSim signup alias created (an export with no address, or a stranger's account): start
+            # empty rather than inside it (study 5dbe7b5f "Mateo")
+            print(f"[site_states] {domain}: saved state ignored, not a UserSim signup account", flush=True)
+            entry = None
     except Exception as exc:  # noqa: BLE001
         print(f"[site_states] load {domain} failed: {exc!r}"[:200], flush=True)
     with _LOCK:
@@ -117,7 +152,12 @@ def save(domain: str, storage_state: dict[str, Any], *, seed: str, study_id: str
     may differ from the product's (fillout.com -> app.zite.com). False when nothing is worth saving or GCS fails."""
     parts = urlsplit(app_url or "")
     app_domain = domain_of(parts.hostname or "") if parts.hostname else domain
-    if not isinstance(storage_state, dict) or not live_cookies(storage_state, app_domain):
+    if not own_address(address):
+        return False  # load() would never use it, and it would overwrite a state that does sign in
+    if not isinstance(storage_state, dict):
+        return False
+    storage_state = without_google(storage_state, app_domain)
+    if not live_cookies(storage_state, app_domain):
         return False
     entry = {"domain": domain, "storage_state": storage_state, "seed": seed, "saved_at": time.time(),
              "study_id": study_id, "address": address, "source": source}
@@ -233,12 +273,24 @@ SIGNED_IN_JS = r"""() => {
     + 'img[alt*="avatar" i],img[alt*="profile" i],[aria-label*="workspace" i],[data-testid*="workspace" i]');
   const html = (document.body && document.body.innerHTML || '').slice(0, 2000000);
   const logout = /log ?out|sign ?out|logout|signout/i.test(html);
-  return {account: account, logout: logout};
+  // An email-only sign-in form (magic link / emailed code: no password box, so looks_signed_out cannot see it).
+  // Study 5dbe7b5f (kamari.amplify.app, Dec 6): "Enter your email and we'll send you a link" on the app's root URL.
+  const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const emailBox = Array.from(document.querySelectorAll(
+    'input[type=email],input[autocomplete*="email" i],input[name*="email" i],input[placeholder*="email" i]')).some(visible);
+  const text = (document.body && document.body.innerText || '').slice(0, 20000);
+  const signinText = /\b(sign|log) ?in\b|magic link|(sign-?in|log-?in|login) link|send (me |you )?(a |the )?(link|code)|email me a|continue with email/i.test(text);
+  return {account: account, logout: logout, signin_form: emailBox && signinText};
 }"""
 
 
 def signed_in_signals(signals: dict[str, Any] | None) -> bool:
     return bool(signals) and bool(signals.get("account") or signals.get("logout"))
+
+
+def signed_out_signals(signals: dict[str, Any] | None) -> bool:
+    """The page is an email sign-in form and shows no account / log-out control."""
+    return bool(signals) and bool(signals.get("signin_form")) and not signed_in_signals(signals)
 
 
 def looks_signed_out(url: str, password_field: bool = False) -> bool:

@@ -1053,6 +1053,7 @@ async def _open_browser(sim: SimSession) -> None:
         if saved:
             sim.row["saved_account"] = {"domain": saved.get("domain"), "seed": saved.get("seed"),
                                         "saved_at": saved.get("saved_at"), "source": saved.get("source"),
+                                        "address": saved.get("address"), "study_id": saved.get("study_id"),
                                         "on_saving_seed": bool(prefer) and sim.bb.endpoint == prefer}
     else:
         sim.context = sim.browser.contexts[0] if sim.browser.contexts else await sim.browser.new_context()
@@ -1103,38 +1104,58 @@ async def _wire_context(sim: SimSession) -> None:
     sim.page.set_default_timeout(10000)
 
 
+CHECK_POLLS = 4  # x 1.5 s: an app shell can take a few seconds to show its account menu or its sign-in form
+
+
 async def _check_saved_session(sim: SimSession) -> None:
     """The cell started from a saved signed-in state on the app URL. If the site still shows a login / signup page the
     state is dead: flag it in the bucket, drop its cookies and start this cell like any other (marketing homepage,
-    sign up). Check studies Nov 17: Sep-Oct states were loaded but never tested."""
+    sign up). Check studies Nov 17: Sep-Oct states were loaded but never tested.
+    An email-only sign-in form (magic link: no password box, the app's own root URL) is a login page too (study
+    5dbe7b5f). In a study the result goes to the signup gate: a state that does not sign in makes this cell the site's
+    one sign-in, and the other cells wait for its state."""
     from mvp.sim_mcp import site_states
 
-    await asyncio.sleep(1.5)  # app shells redirect to /login a moment after domcontentloaded
-    try:
-        pw_box = await sim.page.locator("input[type=password]:visible").count() > 0
-    except Exception:  # noqa: BLE001
-        pw_box = False
-    url = sim.page.url or ""
-    info = sim.row["saved_account"]
-    if not site_states.looks_signed_out(url, pw_box):
+    url, pw_box, signals = "", False, {}
+    for i in range(CHECK_POLLS):
+        await asyncio.sleep(1.5)  # app shells redirect to /login a moment after domcontentloaded
         try:
-            info["signals"] = await sim.page.evaluate(site_states.SIGNED_IN_JS)
+            pw_box = await sim.page.locator("input[type=password]:visible").count() > 0
         except Exception:  # noqa: BLE001
-            info["signals"] = {}
+            pw_box = False
+        url = sim.page.url or ""
+        if site_states.looks_signed_out(url, pw_box):
+            break
+        try:
+            signals = await sim.page.evaluate(site_states.SIGNED_IN_JS) or {}
+        except Exception:  # noqa: BLE001
+            signals = {}
+        if site_states.signed_in_signals(signals) or site_states.signed_out_signals(signals):
+            break
+    info = sim.row["saved_account"]
+    if not site_states.looks_signed_out(url, pw_box) and not site_states.signed_out_signals(signals):
+        info["signals"] = signals
         # no signed-out evidence: keep the state; signed_in records whether the page also showed an account control
-        info["signed_in"] = site_states.signed_in_signals(info["signals"])
+        info["signed_in"] = site_states.signed_in_signals(signals)
         host = (urlsplit(url).hostname or "").lower()
         domain = site_states.domain_of(sim.product_url)
         if info["signed_in"] or host not in (domain, "www." + domain):
+            if sim.matrix:
+                from mvp.sim_mcp import signup_gate
+
+                signup_gate.state_checked(sim.study, sim.row, signed_in=bool(info["signed_in"]))
             return
         # Landed on the bare marketing site with no sign of an account: the state does not sign in (38eb4d03 fillout).
         info["landed"] = url[:200]
+    if signals:
+        info["signals"] = signals
     info.update(signed_in=False, dead=True, landed=url[:200])
     await asyncio.to_thread(site_states.mark_dead, site_states.domain_of(sim.product_url), f"opened {url[:150]}")
     if sim.matrix:
         from mvp.sim_mcp import signup_gate
 
-        signup_gate.state_died(sim.study, sim.product_url)  # the site needs its signup run again
+        # the site needs its sign-in again: this cell does it, the others wait for its state
+        signup_gate.state_checked(sim.study, sim.row, signed_in=False, dead=True)
     sim.saved_state = None
     try:
         await sim.context.clear_cookies()
@@ -1147,6 +1168,40 @@ async def _check_saved_session(sim: SimSession) -> None:
         if not (sim.page.url or "").startswith("http"):
             raise
     await _settle(sim.page)
+
+
+async def adopt_site_state(sim: SimSession) -> bool:
+    """A running study cell that is not signed in moves onto the site's saved state once another cell of the study
+    saved it (signup_gate.ready_state): a fresh context from that state, opened on the app URL and checked like a
+    start. Instead of asking the site for another emailed link to the study's one address (study 5dbe7b5f: every
+    request voided the previous link). True when the cell is now signed in. Call under sim.lock."""
+    from mvp.sim_mcp import site_states
+
+    if getattr(sim.bb, "backend", "") != "seed_vm" or sim.browser is None or not site_states.enabled():
+        return False
+    domain = site_states.domain_of(sim.product_url)
+    entry = await asyncio.to_thread(site_states.load, domain)
+    if not entry:
+        return False
+    old = sim.context
+    await _new_seed_context(sim, storage_state=entry["storage_state"])
+    try:
+        await asyncio.wait_for(old.close(), timeout=5)
+    except Exception:  # noqa: BLE001
+        pass
+    sim.saved_state = entry["storage_state"]
+    start_url = site_states.app_url_for(entry, domain) or sim.product_url
+    sim.row["saved_account"] = {"domain": entry.get("domain"), "seed": entry.get("seed"), "saved_at": entry.get("saved_at"),
+                                "source": entry.get("source"), "address": entry.get("address"),
+                                "study_id": entry.get("study_id"), "start_url": start_url, "adopted_mid_run": True}
+    try:
+        await sim.page.goto(start_url, wait_until="domcontentloaded", timeout=25000)
+    except Exception:  # noqa: BLE001
+        if not (sim.page.url or "").startswith("http"):
+            raise
+    await _settle(sim.page)
+    await _check_saved_session(sim)
+    return saved_session_active(sim)
 
 
 def saved_session_active(sim: Any) -> bool:

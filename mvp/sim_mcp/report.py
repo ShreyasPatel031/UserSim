@@ -549,7 +549,16 @@ async def save_signed_in_state(sim: SimSession, verdict: dict[str, Any] | None) 
     domain = site_states.domain_of(sim.product_url)
     seed = str(getattr(sim.bb, "seed_label", "") or "")
     address = sim.inbox.address if getattr(sim, "inbox", None) is not None else ""
-    ok = await asyncio.to_thread(site_states.save, domain, sim.saved_state, seed=seed, study_id=sim.study.id,
+    if not address:
+        address = str(row.get("login_email") or row.get("signup_email") or "")
+    if not address and any(isinstance(g, dict) and g.get("ok") for g in row.get("google_login") or []):
+        from mvp.sim_mcp import google_signin
+
+        address = str((await asyncio.to_thread(google_signin.load) or {}).get("account") or "")
+    if not address and row.get("gate") == "signed_in":
+        # started signed in from the study's saved state and stayed signed in: the same account
+        address = str((row.get("saved_account") or {}).get("address") or "")
+    ok =await asyncio.to_thread(site_states.save, domain, sim.saved_state, seed=seed, study_id=sim.study.id,
                                  address=address, source="study", app_url=final_url)
     if ok:
         row["saved_account_written"] = {"domain": domain, "seed": seed}
@@ -569,6 +578,16 @@ async def finalize(sim: SimSession, *, outcome: str, notes: str) -> dict[str, An
         from mvp.sim_mcp.sessions import settle_final
 
         await settle_final(sim)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        # The state saved for the next cells is the browser's state at the END. It used to be the snapshot after the
+        # last usersim_act step: a cell that signed in by opening an emailed link and then finished saved its
+        # signed-out state from before the link (study 5dbe7b5f, kamari.amplify.app: the next cells opened signed out).
+        from mvp.sim_mcp.sessions import save_seed_state
+
+        if not sim.closed:
+            await save_seed_state(sim)
     except Exception:  # noqa: BLE001
         pass
     await close(sim, reason=f"finished: {outcome}")

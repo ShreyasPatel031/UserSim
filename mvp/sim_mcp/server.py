@@ -1543,6 +1543,10 @@ async def usersim_signup_identity(ctx: Context, session_id: str, no_plus: bool =
                                "next": "Only if the site shows a login page on every app URL, call this again to sign up."})
         if S.saved_session_active(sim):
             sim.row["saved_account"].update(dead=True, expired_mid_run=True)
+        if getattr(sim, "matrix", False):
+            turn = await _study_signin_turn(sim)
+            if turn:
+                return turn
         if sim.inbox is None:
             shared = _study_account_for(sim, owner)
             if shared:
@@ -1593,6 +1597,42 @@ async def usersim_signup_identity(ctx: Context, session_id: str, no_plus: bool =
         return json.dumps({**ident, "next": "Type these into the signup form (use username / workspace for any username, team or subdomain field), submit, then wait for the verification mail."})
     except Exception as exc:  # noqa: BLE001
         return _fail(exc)
+
+
+SIGNIN_BUSY_NEXT = ("Do not request a sign-in link or code now: each new request voids the link already sent. Wait about a "
+                    "minute (usersim_act {\"type\":\"wait\",\"ms\":30000}, twice), then call usersim_signup_identity "
+                    "again. When that user is signed in, your browser is moved onto their signed-in session.")
+
+
+async def _study_signin_turn(sim: S.SimSession) -> str | None:
+    """Study cells share one account per site, and an emailed sign-in link is voided by the next request (study
+    5dbe7b5f, kamari.amplify.app: 36 cells typed the same address, every link opened as 'invalid', then the site
+    rate-limited them). Before a cell is handed an address: if another cell of the study already saved a signed-in
+    state for the site, move this cell onto it; if another cell is signing in by email right now, tell this one to
+    wait. None: go ahead (this cell holds the site's turn)."""
+    from mvp.sim_mcp import signup_gate
+
+    if not isinstance(getattr(sim.study, "live_sessions", None), dict) or sim.row.get("gate") == "signup":
+        return None
+    if not signup_gate.active():
+        return None
+    if signup_gate.ready_state(sim.study, sim.product_url) and not sim.row.get("adopt_state_tried"):
+        sim.row["adopt_state_tried"] = True
+        async with sim.lock:
+            S._check_open(sim)
+            adopted = await S.adopt_site_state(sim)
+        if adopted:
+            start = (sim.row.get("saved_account") or {}).get("start_url") or sim.product_url
+            return json.dumps({"signed_in": True, "note": SAVED_ACCOUNT_NOTE,
+                               "next": f"Another simulated user of this study signed in to this site; your browser now "
+                                       f"uses that signed-in session ({start}). Do not sign up or ask for a sign-in "
+                                       "link: call usersim_observe and continue the task."})
+    holder = signup_gate.mail_turn(sim.study, sim.row)
+    if holder:
+        sim.row["signin_turn_waits"] = int(sim.row.get("signin_turn_waits") or 0) + 1
+        return json.dumps({"error": f"busy: another simulated user of this study ({holder}) is signing in to this site "
+                                    "by email right now", "next": SIGNIN_BUSY_NEXT})
+    return None
 
 
 def _reuse_account(sim: S.SimSession, prev_id: str, owner: str) -> str:
@@ -1786,6 +1826,7 @@ async def usersim_open_verification_link(ctx: Context, session_id: str, url: str
             await S._settle(sim.page)
             obs = await S.record_step(sim, kind="navigate", action_text="open verification link from email",
                                       args={"url": url[:200]}, thought=thought, error=err)
+            await S.save_seed_state(sim)  # a magic link signs the user in here: keep that state (study 5dbe7b5f)
         return _obs_content(sim, obs)
     except Exception as exc:  # noqa: BLE001
         return _fail(exc)
@@ -1904,6 +1945,7 @@ async def usersim_google_signin(ctx: Context, session_id: str) -> list[Any] | st
             obs = await S.record_step(sim, kind="google_signin", action_text="sign in with Google (server)",
                                       args={}, thought="I sign in with my Google account.",
                                       error="" if result.get("ok") else f"Google sign-in: {result.get('reason')}")
+            await S.save_seed_state(sim)
         return _obs_content(sim, obs, {"google_signin": {"ok": result.get("ok"), "reason": result.get("reason"),
                                                         "steps": result.get("actions")}})
     except Exception as exc:  # noqa: BLE001
