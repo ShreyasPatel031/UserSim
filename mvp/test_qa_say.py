@@ -43,4 +43,4 @@ def test_say_injects_taps_then_plays():
 def test_say_without_audio_injection_explains():
     dev = lt.LTDevice.__new__(lt.LTDevice)
     dev.audio = False
-    assert "no audio injection" in dev.act({"action": "say", "text": "x"})
+    assert "audio injection is not enabled" in dev.act({"action": "say", "text": "x"})
