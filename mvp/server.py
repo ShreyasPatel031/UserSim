@@ -143,7 +143,8 @@ class StudyRequest(BaseModel):
     segment: str | None = Field(default=None, max_length=2000)
     customers: str | None = Field(default=None, max_length=2000)
     competitors: list[str] = Field(default_factory=list)
-    tasks: list[str] = Field(default_factory=list)
+    tasks: list[str | dict[str, Any]] = Field(default_factory=list)
+    personas: list[dict[str, Any]] = Field(default_factory=list)  # 6 x {name, bio}; empty = planned from the page
     test_mode: bool = False  # rejected — see docs/E2E_TEST.md
     skip_competitors: bool = False  # rejected — see docs/E2E_TEST.md
     max_agents: int | None = Field(default=None, ge=1, le=75)
@@ -596,7 +597,12 @@ async def _start_seed_study(body: StudyRequest) -> dict[str, Any]:
 
     try:
         reject_disallowed_flags(test_mode=body.test_mode, skip_competitors=body.skip_competitors)
-        validate_supplied_counts(body.competitors, None, body.tasks)
+        validate_supplied_counts(body.competitors, body.personas, body.tasks)
+        if bool(body.personas) != bool(body.tasks):
+            raise E2EStudyRejected("Give both 6 personas and 6 tasks, or neither (then they are planned from the page).")
+        for p in body.personas:
+            if not str((p or {}).get("bio") or "").strip():
+                raise E2EStudyRejected("Every persona needs a bio.")
     except E2EStudyRejected as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     url = await _landing_url(_normalize_url(body.url))
@@ -619,6 +625,11 @@ async def _start_seed_study(body: StudyRequest) -> dict[str, Any]:
     comps = [c.strip() for c in body.competitors if c and c.strip()]
     if comps:
         args += ["--competitors", ",".join(comps)]
+    if body.personas:
+        plan_path = root / f"plan_{int(time.time())}_{secrets.token_hex(3)}.json"
+        tasks = [t if isinstance(t, dict) else {"prompt": str(t)} for t in body.tasks]
+        plan_path.write_text(json.dumps({"personas": body.personas, "tasks": tasks}))
+        args += ["--plan", str(plan_path)]
     log_path = root / f"runner_{int(time.time())}_{secrets.token_hex(3)}.log"
     logf = open(log_path, "w", buffering=1)  # noqa: SIM115 - closed by the drain task
     proc = await asyncio.create_subprocess_exec(
@@ -703,7 +714,7 @@ async def start_study(body: StudyRequest, background: BackgroundTasks, request: 
     # Only skip when the client explicitly opts out.
     study.skip_competitors = False
     study.max_agents = int(body.max_agents or 0)
-    study.tasks_override = [t.strip() for t in body.tasks if t and t.strip()]
+    study.tasks_override = [str(t.get("prompt") if isinstance(t, dict) else t).strip() for t in body.tasks if t]
     # Create and navigate the product agents' browsers while the plan is written.
     try:
         from mvp.preopen import start_preopen
