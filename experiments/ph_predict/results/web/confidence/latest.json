@@ -1,18 +1,18 @@
 {
- "day": "2026-11-15",
+ "day": "2026-12-06",
  "applies_to": "clean shadow model",
  "stable": true,
  "rule": "conf_v2",
- "launches": 15,
+ "launches": 20,
  "source": "from the clean shadow model (clean_v3, 00:05 inputs; results/shadow_makerfix pred_clean); never the published ranking",
  "label": "open_field",
- "p_clear_leader": 0.74,
+ "p_clear_leader": 0.727,
  "cutoff": 0.7787,
  "features": {
-  "g12z": 0.63,
-  "z1": 2.132,
-  "t3z": 1.965,
-  "ln": 2.708
+  "g12z": 0.348,
+  "z1": 2.217,
+  "t3z": 2.265,
+  "ln": 2.996
  },
  "text": "Open field today: on past days like this our #1 finished in the final top 3 about 68% of the time (85 of 125 days).",
  "validated_rates": {
@@ -34,74 +34,74 @@
  "picks": [
   {
    "pick": 1,
-   "id": "1307742",
-   "p_top3": 0.772,
-   "p_top5": 0.906,
-   "p_top10": 0.977
+   "id": "1332839",
+   "p_top3": 0.697,
+   "p_top5": 0.853,
+   "p_top10": 0.959
   },
   {
    "pick": 2,
-   "id": "1310949",
-   "p_top3": 0.617,
-   "p_top5": 0.796,
-   "p_top10": 0.956
+   "id": "1321414",
+   "p_top3": 0.612,
+   "p_top5": 0.766,
+   "p_top10": 0.943
   },
   {
    "pick": 3,
-   "id": "1317198",
-   "p_top3": 0.397,
-   "p_top5": 0.668,
-   "p_top10": 0.92
+   "id": "1342478",
+   "p_top3": 0.486,
+   "p_top5": 0.718,
+   "p_top10": 0.93
   },
   {
    "pick": 4,
-   "id": "1317137",
-   "p_top3": 0.402,
-   "p_top5": 0.697,
-   "p_top10": 0.92
+   "id": "1343080",
+   "p_top3": 0.49,
+   "p_top5": 0.754,
+   "p_top10": 0.934
   },
   {
    "pick": 5,
-   "id": "1313220",
-   "p_top3": 0.269,
-   "p_top5": 0.545,
-   "p_top10": 0.818
+   "id": "1342770",
+   "p_top3": 0.212,
+   "p_top5": 0.453,
+   "p_top10": 0.747
   },
   {
    "pick": 6,
-   "id": "1316064",
-   "p_top3": 0.219,
-   "p_top5": 0.468,
-   "p_top10": 0.831
+   "id": "1343135",
+   "p_top3": 0.151,
+   "p_top5": 0.346,
+   "p_top10": 0.738
   },
   {
    "pick": 7,
-   "id": "1313926",
-   "p_top3": 0.208,
-   "p_top5": 0.486,
-   "p_top10": 0.857
+   "id": "1329293",
+   "p_top3": 0.112,
+   "p_top5": 0.275,
+   "p_top10": 0.686
   },
   {
    "pick": 8,
-   "id": "1315641",
-   "p_top3": 0.092,
-   "p_top5": 0.209,
-   "p_top10": 0.606
+   "id": "1342788",
+   "p_top3": 0.152,
+   "p_top5": 0.302,
+   "p_top10": 0.699
   },
   {
    "pick": 9,
-   "id": "1315819",
-   "p_top3": 0.056,
-   "p_top5": 0.197,
-   "p_top10": 0.651
+   "id": "1338542",
+   "p_top3": 0.048,
+   "p_top5": 0.159,
+   "p_top10": 0.572
   },
   {
    "pick": 10,
-   "id": "1308240",
-   "p_top3": 0.039,
-   "p_top5": 0.096,
-   "p_top10": 0.463
+   "id": "1330050",
+   "p_top3": 0.036,
+   "p_top5": 0.08,
+   "p_top10": 0.397
   }
  ],
- "written_at": "2026-11-15T12:25:14.684247+00:00"
+ "written_at": "2026-12-06T10:19:24.166940+00:00"
 }
