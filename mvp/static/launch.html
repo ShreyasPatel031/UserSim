@@ -142,6 +142,7 @@ const HTTP=/^\/launch\/?$/.test(location.pathname); // served by the UserSim ser
 if(HTTP){const t=document.querySelector('.tabs'); if(t) t.remove();}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ord=n=>{n=Number(n);const t=n%100,u=n%10;return n+((t>10&&t<14)?"th":u===1?"st":u===2?"nd":u===3?"rd":"th");};
 const fmt=n=>Number(n||0).toLocaleString("en-US");
 const addHelp=`To run it, add the UserSim server as a connector once: claude.ai → Settings → Connectors → <b>Add custom connector</b>, name <b>UserSim</b>, URL <code>${MCP_URL}</code> with your token. Then reload.`;
 function setupMsg(h){const s=$("setup");s.innerHTML=h;s.hidden=false;}
@@ -223,7 +224,7 @@ function head(){
   const rb=L?.rank_band?.likely, pct=L?.percentile;
   $("stats").innerHTML=`<div><span class="label">Top worry</span>${Q?`<b class="clamp" title="${esc((Q.concerns||[])[0]||Q.question||"")}">${esc((Q.concerns||[])[0]||Q.question||"—")}</b>`:SK}</div>
     <div><span class="label">Likely rank</span>${L?`<b class="big">${rb?esc(rb[0]+"–"+rb[1]):"—"}</b>`:SK}</div>
-    <div><span class="label">Percentile</span>${L?`<b class="big">${pct!=null?esc(pct)+"th":"—"}</b>`:SK}</div>`;
+    <div><span class="label">Percentile</span>${L?`<b class="big">${pct!=null?esc(ord(pct)):"—"}</b>`:SK}</div>`;
 }
 function paint(){ $("res").hidden=false;$("grid").hidden=false;$("md").hidden=true; head(); $("who").innerHTML=who(); $("comp").innerHTML=compSec(); $("why").innerHTML=whySec(); }
 function render(p){ // a whole saved run (or the launch card)
@@ -319,7 +320,7 @@ async function pollStudy(){ try{ const j=await (await fetch(`/api/studies/${enco
   if(j.status==="failed"||j.status==="error"){ clearInterval(studyTimer); $("st-spin").hidden=true; $("st-phase").textContent="The study stopped early. The report shows what ran."; return; }
   if(j.phase) $("st-phase").textContent=j.phase; }catch{} }
 $("st-go").onclick=async()=>{ if(!studyUrl||studyId) return; const b=$("st-go"); b.disabled=true; b.textContent="Starting…"; $("st-msg").textContent="";
-  try{ const j=await jpost("/api/studies",{url:studyUrl}); studyId=j.id; b.hidden=true; $("st-run").hidden=false; $("st-contact").hidden=false;
+  try{ const j=await jpost("/api/studies",{url:studyUrl}); studyId=j.study_id||j.id; b.hidden=true; $("st-run").hidden=false; $("st-contact").hidden=false;
     const l=$("st-link"); l.href="/report?study="+encodeURIComponent(studyId); l.hidden=false; pollStudy(); studyTimer=setInterval(pollStudy,15000); $("st-to").focus(); }
   catch(e){ b.disabled=false; b.textContent="Run the full study"; $("st-msg").textContent="Couldn't start: "+e.message; } };
 $("st-contact").onsubmit=async e=>{ e.preventDefault(); const v=$("st-to").value.trim(); if(!v||!studyId) return; $("st-send").disabled=true;
