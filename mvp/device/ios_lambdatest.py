@@ -23,6 +23,8 @@ from mvp.device.ios_browserstack import IOSDevice
 HUB = "https://mobile-hub.lambdatest.com/wd/hub"
 UPLOAD = "https://manual-api.lambdatest.com/app/upload/realDevice"
 SESSIONS = "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions"
+MEDIA = "https://api.lambdatest.com/mfs/v1.0/media/upload"
+TTS = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 
 def creds() -> tuple[str, str]:
@@ -35,6 +37,32 @@ def creds() -> tuple[str, str]:
     return os.environ["LT_USERNAME"], os.environ["LT_ACCESS_KEY"]
 
 
+def speech_wav(text: str, language: str = "en-US", voice: str = "") -> bytes:
+    """Text to a 16 kHz mono WAV (Google Cloud Text-to-Speech, the VM's own credentials), with half a second of silence
+    in front so the app's recorder is listening before the first word."""
+    import google.auth
+    from google.auth.transport.requests import AuthorizedSession
+    cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    body = {"input": {"text": text}, "voice": {"languageCode": language, **({"name": voice} if voice else {})},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 16000}}
+    r = AuthorizedSession(cred).post(TTS, json=body, timeout=60)
+    r.raise_for_status()
+    wav = base64.b64decode(r.json()["audioContent"])
+    pcm = b"\0" * 16000 + wav[44:]   # 0.5 s of silence (16-bit samples), then the speech
+    import struct
+    head = b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, 16000, 32000, 2, 16) \
+        + b"data" + struct.pack("<I", len(pcm))
+    return head + pcm
+
+
+def upload_audio(wav: bytes, name: str = "qa-voice.wav") -> str:
+    """Put an audio file on LambdaTest's media store; returns its lt://MEDIA... url for audio injection."""
+    r = requests.post(MEDIA, auth=creds(), files={"media_file": (name, wav, "audio/wav")},
+                      data={"type": "audio", "custom_id": name.rsplit(".", 1)[0]}, timeout=120)
+    r.raise_for_status()
+    return r.json()["media_url"]
+
+
 def upload(ipa: str, name: str | None = None) -> str:
     with open(ipa, "rb") as f:
         r = requests.post(UPLOAD, auth=creds(), files={"appFile": f},
@@ -45,7 +73,8 @@ def upload(ipa: str, name: str | None = None) -> str:
 
 class LTDevice(IOSDevice):
     def __init__(self, app: str, device: str = "iPhone 15", os_version: str = "17", name: str = "usersim-qa",
-                 build: str = "usersim-qa", network: str = "", language: str = "", locale: str = ""):
+                 build: str = "usersim-qa", network: str = "", language: str = "", locale: str = "",
+                 audio: bool = True):
         from appium import webdriver
         from appium.options.ios import XCUITestOptions
         user, key = creds()
@@ -64,11 +93,41 @@ class LTDevice(IOSDevice):
         if locale:
             opts.set_capability("appium:locale", locale)
         opts.set_capability("appium:waitForQuiescence", False)
-        self.d = webdriver.Remote(HUB, options=opts)
+        # audio injection: lets the "say" action play speech into the phone's microphone (voice features)
+        self.audio = audio
+        if audio:
+            opts.set_capability("enableAudioInjection", True)
+        try:
+            self.d = webdriver.Remote(HUB, options=opts)
+        except Exception as e:  # noqa: BLE001
+            if not audio or not any(w in str(e).lower() for w in ("audio", "inject", "plan")):
+                raise
+            # the plan does not allow audio injection: start the phone without it ("say" then explains)
+            opts.set_capability("enableAudioInjection", False)
+            self.audio = False
+            self.d = webdriver.Remote(HUB, options=opts)
         self.size = self.d.get_window_size()
         self.session_id = self.d.session_id
 
+    def say(self, a: dict[str, Any]) -> str:
+        """Speak text into the microphone: make the speech, inject it, optionally tap the mic button at x,y, then play
+        it and wait until it has finished."""
+        if not self.audio:
+            return "error: this phone has no audio injection (the device-cloud plan does not allow it)"
+        wav = speech_wav(a["text"], a.get("language") or "en-US", a.get("voice") or "")
+        url = upload_audio(wav)
+        self.d.execute_script(f"lambda-audio-injection={url}")
+        if a.get("x") is not None and a.get("y") is not None:
+            super().act({"action": "tap", "x": a["x"], "y": a["y"]})
+            time.sleep(float(a.get("lead", 1.0)))
+        self.d.execute_script("lambda-audio-start")
+        secs = (len(wav) - 44) / 32000
+        time.sleep(secs + float(a.get("tail", 1.0)))
+        return f"ok: spoke {secs:.1f} s"
+
     def act(self, a: dict[str, Any]) -> str:
+        if a.get("action") in ("say", "speak"):
+            return self.say(a)
         if a.get("action") == "type_into":
             # field: "password" -> the secure field; otherwise a label / placeholder / value to match. Clears first.
             f = (a.get("field") or "").strip()
