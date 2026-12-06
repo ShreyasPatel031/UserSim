@@ -80,11 +80,17 @@ class LTDevice(IOSDevice):
         user, key = creds()
         opts = XCUITestOptions()
         opts.platform_name = "ios"
-        opts.set_capability("lt:options", {
+        lt_opts = {
             "username": user, "accessKey": key, "w3c": True, "isRealMobile": True,
             "deviceName": device, "platformVersion": os_version, "platformName": "ios", "app": app,
             "build": build, "name": name, "video": True, "visual": True, "devicelog": True, "network": True,
-            "autoAcceptAlerts": False, "idleTimeout": 600, **({"networkProfile": network} if network else {})})
+            "autoAcceptAlerts": False, "idleTimeout": 600, **({"networkProfile": network} if network else {})}
+        # audio injection: lets the "say" action play speech into the phone's microphone (voice features). It must go
+        # in lt:options: a bare capability is renamed "appium:enableAudioInjection" by the client and LambdaTest ignores it
+        self.audio = audio
+        if audio:
+            lt_opts["enableAudioInjection"] = True
+        opts.set_capability("lt:options", lt_opts)
         opts.set_capability("appium:newCommandTimeout", 600)
         # never wait for the app to go idle: a spinner or animation otherwise stalls every command for minutes
         opts.set_capability("appium:waitForIdleTimeout", 0)
@@ -93,17 +99,15 @@ class LTDevice(IOSDevice):
         if locale:
             opts.set_capability("appium:locale", locale)
         opts.set_capability("appium:waitForQuiescence", False)
-        # audio injection: lets the "say" action play speech into the phone's microphone (voice features)
-        self.audio = audio
-        if audio:
-            opts.set_capability("enableAudioInjection", True)
         try:
             self.d = webdriver.Remote(HUB, options=opts)
         except Exception as e:  # noqa: BLE001
-            if not audio or not any(w in str(e).lower() for w in ("audio", "inject", "plan")):
+            if not audio or "audio injection" not in str(e).lower():
                 raise
-            # the plan does not allow audio injection: start the phone without it ("say" then explains)
-            opts.set_capability("enableAudioInjection", False)
+            # "Audio injection is not enabled for this organization": the LambdaTest account does not include it (a
+            # Real Device Plus feature). Start the phone without it; "say" then explains.
+            lt_opts.pop("enableAudioInjection", None)
+            opts.set_capability("lt:options", lt_opts)
             self.audio = False
             self.d = webdriver.Remote(HUB, options=opts)
         self.size = self.d.get_window_size()
@@ -113,7 +117,8 @@ class LTDevice(IOSDevice):
         """Speak text into the microphone: make the speech, inject it, optionally tap the mic button at x,y, then play
         it and wait until it has finished."""
         if not self.audio:
-            return "error: this phone has no audio injection (the device-cloud plan does not allow it)"
+            return ("error: this phone cannot hear speech: audio injection is not enabled on the LambdaTest account. "
+                    "Report voice checks as blocked (no microphone input on the device cloud).")
         wav = speech_wav(a["text"], a.get("language") or "en-US", a.get("voice") or "")
         url = upload_audio(wav)
         self.d.execute_script(f"lambda-audio-injection={url}")
