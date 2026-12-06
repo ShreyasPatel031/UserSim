@@ -36,7 +36,7 @@ Each row has a `value` (read at **use time** so hot reload applies without resta
 | `max_sessions` | `10` | Max open browser sessions server-wide (all callers). ↑ cost/RAM. |
 | `max_per_client` | `8` | Max open sessions per IP for token callers. |
 | `anon_max_concurrent_sessions_per_ip` | `3` | Max open sessions per IP without a token. |
-| `max_steps` | `90` | Max browser steps per session (Brevo/ClickUp signups used ~24–25 steps alone). ↑ Browserbase + model cost; each step counts `est_usd_per_step` for anonymous budgets. |
+| `max_steps` | `90` | Max browser steps per session (Brevo/ClickUp signups used ~24–25 steps alone). ↑ seed VM time + model cost; each step counts `est_usd_per_step` for anonymous budgets. |
 | `budget_s` | `900` | Wall-clock session limit (15 min). |
 | `idle_s` | `300` | Close session after this many seconds without a tool call. |
 | `max_cells` | `108` | Max runs per study (108 = full e2e 6×6×3). |
@@ -48,14 +48,12 @@ Each row has a `value` (read at **use time** so hot reload applies without resta
 | `captcha_max_calls_per_page` | `6` | `usersim_solve_captcha` calls per URL before it refuses (was fixed at 3). |
 | `captcha_stuck_steps` | `12` | Steps with an image grid still open before the agent is told to finish `blocked`; refused at twice this. `0` = off. |
 | `probe_sites` | `true` | TLS/DNS check before opening a product URL. `false` = faster, may waste browsers. |
-| `browser_backend` | `seed_vm` | Where browsers run: `seed_vm` (our signup seed VMs over IAP tunnels, see OPERATIONS.md) or `browserbase` (fallback; free plan is out of minutes). |
 | `browser_engine` | `camoufox` | Browser on the seeds: `camoufox` (Firefox Playwright server, one fixed fingerprint per seed) or `chromium` (CDP; rollback). Both run on every seed. |
 | `seed_camoufox_endpoints` | seeds 0–2 | `ws://127.0.0.1:1932N/usersim` (tunnel to the seed's 127.0.0.1:9333). `#N` caps a seed. |
 | `seed_cdp_endpoints` | seeds 0–2 | Local ends of the seed tunnels on the MCP host; seed N = port 19220+N. `url#N` caps that seed at N users. Down or wedged seeds fail the deep probe and are skipped. |
 | `seed_sessions_per_seed` | `4` | Simulated users (isolated contexts) per seed at once, unless the endpoint has `#N`. |
 | `seed_wait_s` | `45` | Seconds `usersim_start_session` waits for a free seed slot before answering "busy, retry" (cell stays queued). |
-| `seed_saved_accounts` | `true` | seed_vm: non-signup cells start signed in from the site's saved state (bucket `seed_states/`); signed-in cells save it back. `false` = empty contexts. |
-| `bb_proxies` | `true` | Browserbase only: residential proxies (better signups, higher cost). Ignored on `seed_vm`. |
+| `seed_saved_accounts` | `true` | Non-signup cells start signed in from the site's saved state (bucket `seed_states/`); signed-in cells save it back. `false` = empty contexts. |
 | `anon_daily_usd_per_ip` | `6.0` | Estimated $ budget per IP per day (no token). |
 | `anon_daily_usd_global` | `20.0` | Estimated $ budget for all anonymous callers per day. |
 | `est_usd_per_session` | `0.10` | Budget units charged at session start (estimate, not metered). |

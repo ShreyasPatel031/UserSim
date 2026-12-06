@@ -27,7 +27,7 @@ An e2e test is a **full UserSim comparison study**:
 
 ## One signup per site (seed browsers)
 
-On UserSim's own seed browsers (`browser_backend = seed_vm`, `seed_saved_accounts` on), the server runs **one** signup
+On UserSim's own seed browsers (with `seed_saved_accounts` on), the server runs **one** signup
 per site per study and starts every other cell signed in from it (`mvp/sim_mcp/signup_gate.py`):
 
 1. If the site already has a live saved signed-in state from before this study, **one** cell starts from it and checks at

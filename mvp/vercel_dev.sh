@@ -2,9 +2,9 @@
 # Local Vercel-mode test before push.
 #
 # Default: uvicorn with VERCEL=1 + vercel.json env (same code paths as
-# production: sync/stream POST, skip empty competitors, Browserbase).
+# production: sync/stream POST, skip empty competitors).
 #
-# Real `vercel dev` Fun often OOMs here under 5 parallel Browserbase sessions
+# Real `vercel dev` Fun often OOMs here under parallel load
 # (FUNCTION_INVOCATION_FAILED). Opt in with USE_REAL_VERCEL_DEV=1 if you have
 # a linked project and want the Fun runtime.
 set -euo pipefail
@@ -31,7 +31,6 @@ if command -v vercel >/dev/null 2>&1 && [[ "${USE_VERCEL_SHIM:-0}" != "1" ]]; th
   echo "UserSim → vercel dev --listen 127.0.0.1:${PORT}"
   export MVP_GCP_FLEET="${MVP_GCP_FLEET:-0}"
   export MVP_PREFER_GCP_FLEET="${MVP_PREFER_GCP_FLEET:-0}"
-  export USE_BROWSERBASE="${USE_BROWSERBASE:-1}"
   export MVP_QUICK="${MVP_QUICK:-0}"
   exec vercel dev --listen "127.0.0.1:${PORT}" --yes
 fi

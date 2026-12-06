@@ -159,7 +159,7 @@ export MVP_MCP=0 MVP_A11Y_LOOP=0 USERSIM_SECRETS_OFF=1
 PYTHONPATH=src uvicorn mvp.server:app --port 8787        # open http://localhost:8787/discovery
 ```
 
-If the server's startup hooks fail on missing study dependencies (Browserbase etc.), start it from a small script that
+If the server's startup hooks fail on missing study dependencies (seed tunnels, Gmail etc.), start it from a small script that
 clears `app.router.on_startup` before `uvicorn.run(app)`.
 
 Checks without the LLM: `python scripts/discovery_sources_check.py --product Linear --competitors Jira Shortcut`.

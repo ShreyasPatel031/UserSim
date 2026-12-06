@@ -14,7 +14,6 @@ def _client(monkeypatch, tmp_path, script: str):
     monkeypatch.setenv("MVP_RUNNER_SCRIPT", str(fake))
     monkeypatch.setenv("MVP_RUNNER_ROOT", str(tmp_path / "runs"))
     monkeypatch.setenv("MVP_RUNNER_START_S", "20")
-    monkeypatch.delenv("MVP_WEBSITE_STUDY_ENGINE", raising=False)
     import mvp.server as srv
 
     async def _same(u):

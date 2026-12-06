@@ -1,7 +1,6 @@
-"""Saved signed-in accounts for the seed_vm backend.
+"""Saved signed-in accounts on the seed VMs.
 
-Browserbase gave every user a residential IP and a built-in captcha solver; the seeds are GCP datacenter IPs with fresh
-contexts, so signup walls (hCaptcha, reCAPTCHA scoring, disabled signup buttons) now stop many cells before the task
+The seeds are GCP datacenter IPs with fresh contexts and no residential proxy or built-in captcha solver, so signup walls (hCaptcha, reCAPTCHA scoring, disabled signup buttons) now stop many cells before the task
 (Asana study 42a925dd, Nov 17). Most study tasks are not signups: those cells can start signed in.
 
 One Playwright storage_state per registrable domain lives in the bucket at

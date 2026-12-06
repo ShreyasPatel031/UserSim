@@ -67,12 +67,12 @@ let _shotLoaded = {};
 /** Live iframe painted for this agent — only then hide the website screenshot. */
 let _liveReady = {};
 let _liveFailed = {};
-/** Last live_view_url we mounted per agent — remount when BB refreshes the debugger. */
+/** Last live_view_url we mounted per agent — remount when the live view URL changes. */
 let _liveMountedSrc = {};
-/** Periodic remount timers — BB DevTools WS dies mid-run without a remount. */
+/** Periodic remount timers — a hosted DevTools WS can die mid-run without a remount. */
 let _liveKeepAlive = {};
 // Only used when a live frame has already failed — blind periodic remounts
-// tear down healthy Browserbase DevTools websockets ("WebSocket disconnected").
+// tear down healthy DevTools websockets ("WebSocket disconnected").
 const LIVE_RECONNECT_MS = 45000;
 let _activeTraceIdx = 0;
 let _userPickedTrace = false;
@@ -1415,7 +1415,7 @@ function paintStageBody(body, session, idx) {
     return;
   }
   if (sameAgent && (liveImg || liveFrame)) {
-    // Remount when BB refreshes the debugger URL or keep-alive busts it —
+    // Remount when the live view URL changes or keep-alive busts it —
     // otherwise the iframe stays on a dead WebSocket ("Reconnect DevTools").
     if (wantLive && liveSrc && liveFrame) {
       const cur = liveWrap?.dataset.liveSrc || liveFrame.getAttribute("src") || "";
@@ -1600,7 +1600,6 @@ function saveReportAndOfferLink(data) {
         summary: data.summary,
         agent_results: data.agent_results || [],
         access_backend: data.access_backend,
-        browserbase_session_url: data.browserbase_session_url,
         notify_email: _notifyEmail || "",
         study_id: studyId,
         url: data.url || "",
@@ -1680,19 +1679,15 @@ function updateReportCta(data, startedAt) {
   }
 }
 
-function renderSummary(summary, accessBackend, browserbaseSessionUrl) {
+function renderSummary(summary, accessBackend) {
   // Full report lives on /report — only fill inline nodes if present/visible.
   if (!document.getElementById("headline")) return;
   if (!summary) return;
   const infoEl = document.getElementById("access-info");
   const backend = accessBackend || summary.access_backend;
-  const sessionUrl = browserbaseSessionUrl || summary.browserbase_session_url;
   if (backend) {
     infoEl.hidden = false;
-    const msg = `Page loaded via ${backend}.`;
-    infoEl.innerHTML = sessionUrl
-      ? `${msg} <a href="${escapeHtml(sessionUrl)}" target="_blank" rel="noopener">View Browserbase session</a>`
-      : msg;
+    infoEl.textContent = `Page loaded via ${backend}.`;
   } else {
     infoEl.hidden = true;
   }

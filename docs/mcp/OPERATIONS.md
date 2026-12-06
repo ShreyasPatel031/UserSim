@@ -14,7 +14,7 @@ Anyone with **repo access** or **GCP access** to project `project-amer-scs-sandb
 
 Production VM `usersim-grokbot-web` runs **`usersim-pull-deploy.timer`**: every **~3 minutes** it compares GitHub `main`’s SHA to `/var/lib/usersim/deployed_sha`. When `main` moves, it:
 
-1. Waits until **no studies / Browserbase sessions** are running (polls `/api/runtime/status`, up to **~10 minutes**).
+1. Waits until **no studies** are running (polls `/api/runtime/status`, up to **~10 minutes**).
 2. Downloads the public tarball from GitHub (`codeload.github.com/.../tar.gz/main`).
 3. Syncs into `/opt/usersim/app`, updates `mvp/static/build.txt`, `pip install`s if needed, and **`systemctl restart usersim`**.
 
@@ -42,10 +42,10 @@ curl -fsSL https://raw.githubusercontent.com/ShreyasPatel031/UserSim/main/mvp/de
 
 This installs `/opt/usersim/bin/vm_pull_deploy.sh`, enables the timer, and **migrates** secret values from `/etc/usersim/env` into Secret Manager (`usersim-<VAR>`).
 
-## Browsers: seed VMs (`browser_backend = seed_vm`)
+## Browsers: seed VMs
 
-Since Nov 17 the engine's browsers run on our own GCP signup seeds, not Browserbase (`browser_backend` in
-`limits.json`; `browserbase` is kept only as a fallback path).
+Every simulated user's browser runs on our own GCP signup seeds (since Nov 17). There is no other browser backend:
+MCP sessions and website studies (`POST /api/studies` starts the same MCP study runner) both use the seeds.
 
 - **Seeds:** `usersim-signup-seed-N` (us-central1-a, e2-standard-8 (seed 0: e2-standard-2 until resized), standard provisioning, VPC `usersim-seed-network`,
   static egress IP on the NIC, durable identity disk). Create / start: `scripts/vm/create_signup_seed.sh`
@@ -82,8 +82,8 @@ Since Nov 17 the engine's browsers run on our own GCP signup seeds, not Browserb
   page cannot be reattached. The engine saves cookies + localStorage + URL after every step and, on the next tool
   call, reconnects to the same seed, rebuilds the context from that state and reloads the URL (up to 3 times per
   session; the step says so, and unsaved form input is lost).
-- **Saved accounts** (`seed_saved_accounts`, `mvp/sim_mcp/site_states.py`): seeds are datacenter IPs without
-  Browserbase's residential egress or captcha solver, so signup walls stop many cells. A cell whose task is not itself
+- **Saved accounts** (`seed_saved_accounts`, `mvp/sim_mcp/site_states.py`): seeds are datacenter IPs with no residential
+  egress or built-in captcha solver, so signup walls stop many cells. A cell whose task is not itself
   a signup starts signed in from `gs://usersim-bakeoff-347838016394/seed_states/<domain>.json`, on the seed that saved
   it when free; the start_session reply carries `signed_in`. A cell that ends on a signed-in page (judge) or with a
   verified signup writes its state back (its state at the end, so a sign-in by emailed link is kept). Only states whose `address` is a UserSim signup alias are loaded or written; Google's own cookies are never written. Fill the bucket from a seed's identity disk (site_states/ + profiles/):
@@ -140,7 +140,6 @@ The VM service account needs **Secret Manager Secret Accessor** on these secrets
 | Secret (`usersim-…`) | Purpose |
 |----------------------|---------|
 | `GMAIL_APP_PASSWORD` | IMAP app password for the dedicated signup Gmail inbox |
-| `BROWSERBASE_API_KEY` | Browserbase API key (MCP + website browsers) |
 | `MVP_CAPTCHA_API_KEY` | CapSolver / paid captcha API key |
 | `CAPSOLVER_API_KEY` | Alias used by some code paths for the same key |
 | `APIFY_TOKEN` | Apify token for `usersim_predict_experience` scrapes |

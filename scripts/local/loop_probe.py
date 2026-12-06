@@ -1,7 +1,7 @@
 """Run the generic step loop on (url, task) pairs in local Chromium, in parallel.
 
 Usage: python scripts/local/loop_probe.py URL "task" [URL "task" ...]
-Prints each step and the stop reason. No Browserbase session is opened.
+Prints each step and the stop reason.
 """
 
 from __future__ import annotations

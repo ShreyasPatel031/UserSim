@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Small-VM bakeoff: real OSS Browserbase-class backends vs chromium_headless.
+# Small-VM bakeoff: real OSS cloud-browser backends vs chromium_headless.
 # Hosts = the 32 still blocked on headless (from prior merge), unless LIMIT_HOSTS set.
 #
-#   ./scripts/vm/run_om2w_bb_class_small_vm.sh
+#   ./scripts/vm/run_om2w_oss_browsers_small_vm.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -74,7 +74,7 @@ python3 -m venv .venv
 .venv/bin/playwright install --with-deps chromium
 .venv/bin/python -m patchright install chromium || true
 
-# Steel self-host (Browserbase-class OSS CDP)
+# Steel self-host (OSS cloud-browser CDP)
 sudo docker pull ghcr.io/steel-dev/steel-browser:latest
 sudo docker rm -f steel-browser 2>/dev/null || true
 sudo docker run -d --name steel-browser \

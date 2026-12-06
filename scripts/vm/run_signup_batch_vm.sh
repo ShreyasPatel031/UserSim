@@ -134,7 +134,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="\$HOME/.local/bin:\$PATH"
 uv venv .venv --python 3.12
 uv pip install -q 'fastapi>=0.115' 'uvicorn[standard]>=0.32' 'httpx>=0.28' 'pyotp>=2.9' \
-  playwright 'browser-use==0.13.8' 'browserbase>=1.0' pydantic
+  playwright 'browser-use==0.13.8' pydantic
 
 echo "==> playwright chromium"
 .venv/bin/playwright install chromium

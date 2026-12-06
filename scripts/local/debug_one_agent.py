@@ -26,7 +26,7 @@ async def main() -> None:
     print("steps       :", len(trace))
     print("screenshots :", len(shots))
     print("visited     :", run["visited_urls"])
-    print("session     :", run["browserbase_session_url"])
+    print("backend     :", run["backend"])
     print("run_dir     :", run["run_dir"])
 
 

@@ -1,4 +1,4 @@
-"""OM2W OSS Browserbase-class unblock bakeoff (preflight only, no LLM).
+"""OM2W OSS cloud-browser unblock bakeoff (preflight only, no LLM).
 
 Baseline: chromium_headless (current fleet default).
 Alternatives: camoufox (anti-detect Firefox), steel (self-host Docker CDP),
@@ -129,7 +129,7 @@ def _steel_http(method: str, path: str, body: dict | None = None) -> dict:
 
 
 async def probe_steel(start_url: str, timeout_ms: int = 25000) -> PreflightResult:
-    """Self-hosted Steel Browser via local API + CDP (Browserbase-class OSS)."""
+    """Self-hosted Steel Browser via local API + CDP (OSS cloud browser)."""
     from playwright.async_api import async_playwright
 
     with _STEEL_LOCK:
@@ -300,7 +300,7 @@ def summarize(rows: list[dict]) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="OM2W OSS Browserbase-class unblock bakeoff")
+    ap = argparse.ArgumentParser(description="OM2W OSS cloud-browser unblock bakeoff")
     ap.add_argument(
         "--backends",
         default="chromium_headless,camoufox,steel,patchright",
@@ -344,7 +344,7 @@ def main() -> None:
     out = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "benchmark": "Online-Mind2Web",
-        "focus": "browserbase_class_oss_vs_chromium_headless",
+        "focus": "oss_cloud_browser_vs_chromium_headless",
         "n_hosts": len(hosts),
         "backends": backends,
         "workers": args.workers,

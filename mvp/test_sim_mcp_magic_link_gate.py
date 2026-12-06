@@ -171,7 +171,7 @@ class IdentityToolTests(GateBase):
     def _sim(self, cid):
         sim = S.SimSession(id=cid.replace("_", "")[:32].ljust(32, "0"), study=self.study, product_url=SITE, task="t",
                            persona="p", cell_id=cid)
-        sim.bb = SimpleNamespace(backend="seed_vm")
+        sim.slot = SimpleNamespace(backend="seed_vm")
         return sim
 
     def test_busy_reply_while_another_cell_signs_in_then_moved_onto_its_state(self):
@@ -319,7 +319,7 @@ class SnapshotAtTheEndTests(unittest.TestCase):
 
     def test_saved_with_the_account_the_cell_used(self):
         row = {"login_email": OURS}
-        sim = SimpleNamespace(bb=SimpleNamespace(backend="seed_vm", seed_label="seed-1"), saved_state=_kamari_state(),
+        sim = SimpleNamespace(slot=SimpleNamespace(backend="seed_vm", seed_label="seed-1"), saved_state=_kamari_state(),
                               row=row, product_url=SITE, study=SimpleNamespace(id="st"), inbox=None)
         with mock.patch.object(SS, "enabled", return_value=True), \
                 mock.patch.object(SS, "save", return_value=True) as save:

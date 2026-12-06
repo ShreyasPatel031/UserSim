@@ -239,7 +239,7 @@ class RunIssueTests(unittest.TestCase):
                 "task_title": "Skim",
                 "task_prompt": "Skim",
                 "mode": "browser_partial",
-                "browser_error": "Browserbase create concurrency cap busy",
+                "browser_error": "browser create concurrency cap busy",
                 "friction_points": ["Browser session ended before the task finished"],
             }
         )

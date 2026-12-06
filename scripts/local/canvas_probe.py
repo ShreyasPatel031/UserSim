@@ -1,7 +1,7 @@
 """Run one task per fresh local Chrome page through the real step loop and print each step.
 
 Usage: python scripts/local/canvas_probe.py URL "task" [--reps N] [--headless]
-No Browserbase. Uses patchright headed Chrome on $DISPLAY when available.
+Uses patchright headed Chrome on $DISPLAY when available.
 """
 from __future__ import annotations
 
