@@ -51,3 +51,36 @@ def test_partial_competitors_rejected_before_runner(monkeypatch, tmp_path):
     c, _ = _client(monkeypatch, tmp_path, "raise SystemExit('should not run')\n")
     r = c.post("/api/studies", json={"url": "https://example.com/", "competitors": ["https://a.com"]})
     assert r.status_code == 400
+
+
+_P = [{"name": f"P{i}", "bio": f"Owner of venue {i}"} for i in range(6)]
+_T = [{"prompt": f"Task {i}"} for i in range(6)]
+_OK = """
+    import sys
+    print(f"[{sys.argv[1]}] study 1234abcd-0000-4000-8000-000000000002 108 cells  watch x", flush=True)
+"""
+
+
+def test_personas_and_tasks_go_to_the_runner(monkeypatch, tmp_path):
+    import json
+    c, _ = _client(monkeypatch, tmp_path, _OK)
+    r = c.post("/api/studies", json={"url": "https://kamari.amplify.app/", "personas": _P, "tasks": _T,
+                                     "competitors": ["https://www.punchh.com/", "https://www.thanx.com/"]})
+    assert r.status_code == 200, r.text
+    plans = list((tmp_path / "runs").glob("plan_*.json"))
+    assert len(plans) == 1
+    plan = json.loads(plans[0].read_text())
+    assert [p["bio"] for p in plan["personas"]] == [p["bio"] for p in _P]
+    assert [t["prompt"] for t in plan["tasks"]] == [t["prompt"] for t in _T]
+
+
+def test_personas_without_tasks_rejected(monkeypatch, tmp_path):
+    c, _ = _client(monkeypatch, tmp_path, _OK)
+    r = c.post("/api/studies", json={"url": "https://example.com/", "personas": _P})
+    assert r.status_code == 400
+
+
+def test_runner_plan_flag_reaches_start_study():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "scripts" / "mcp_study_runner.py").read_text()
+    assert '"--plan"' in src and '(plan or {}).get("personas")' in src
