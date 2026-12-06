@@ -14,6 +14,7 @@ from mvp.sim_mcp import sessions as S
 from mvp.sim_mcp import site_states as SS
 
 FUTURE = time.time() + 86400
+OURS = "u.sersimsignups+asana1a2b3c@gmail.com"  # an alias of the UserSim signup inbox
 
 
 def _state(domain="asana.com", expires=FUTURE):
@@ -55,12 +56,13 @@ class StoreTests(Base):
         self.assertEqual(len(SS.live_cookies(session_cookie, "asana.com")), 1)
 
     def test_save_then_load_round_trip_and_expired_reads_as_none(self):
-        self.assertTrue(SS.save("asana.com", _state(), seed="seed-1", study_id="s1", address="a@x"))
+        self.assertTrue(SS.save("asana.com", _state(), seed="seed-1", study_id="s1", address=OURS))
         SS._CACHE.clear()
         got = SS.load("asana.com")
         self.assertEqual((got["seed"], got["study_id"]), ("seed-1", "s1"))
-        self.assertFalse(SS.save("clickup.com", _state("asana.com"), seed="seed-0"))  # no clickup cookie: not saved
-        self.gcs.store["gs://b/seed_states/basecamp.com.json"] = {"storage_state": _state("basecamp.com", time.time() - 1)}
+        self.assertFalse(SS.save("clickup.com", _state("asana.com"), seed="seed-0", address=OURS))  # no clickup cookie: not saved
+        self.gcs.store["gs://b/seed_states/basecamp.com.json"] = {"storage_state": _state("basecamp.com", time.time() - 1),
+                                                                "address": OURS}
         self.assertIsNone(SS.load("basecamp.com"))
 
     def test_gcs_error_reads_as_no_state(self):
@@ -94,7 +96,7 @@ class RoutingTests(Base):
             self.assertEqual(seed_backend.acquire(wait_s=0, prefer="http://127.0.0.1:19220").seed_label, "seed-1")
 
     def test_saved_account_for(self):
-        SS.save("asana.com", _state(), seed="usersim-signup-seed-0")
+        SS.save("asana.com", _state(), seed="usersim-signup-seed-0", address=OURS)
         sim = SimpleNamespace(task="Build a custom sales CRM", product_url="https://app.asana.com/")
         entry, prefer = S._saved_account_for(sim)
         self.assertEqual((entry["domain"], prefer), ("asana.com", "http://127.0.0.1:19220"))
@@ -105,16 +107,16 @@ class RoutingTests(Base):
 
 class SaveBackTests(Base):
     def _sim(self, verified=False):
-        row = {"signup_email": "a@x"} if verified else {}
+        row = {"signup_email": OURS} if verified else {}
         return SimpleNamespace(slot=seed_backend.SeedSlot(endpoint="http://127.0.0.1:19221", ws_url="ws://x"),
                                saved_state=_state("clickup.com"), row=row, product_url="https://app.clickup.com/",
-                               study=SimpleNamespace(id="st"), inbox=SimpleNamespace(address="a@x"))
+                               study=SimpleNamespace(id="st"), inbox=SimpleNamespace(address=OURS))
 
     def test_signed_in_run_saves_state(self):
         sim = self._sim()
         self.assertTrue(asyncio.run(R.save_signed_in_state(sim, {"signed_in_app_page": True})))
         saved = self.gcs.store["gs://b/seed_states/clickup.com.json"]
-        self.assertEqual((saved["seed"], saved["study_id"], saved["address"]), ("seed-1", "st", "a@x"))
+        self.assertEqual((saved["seed"], saved["study_id"], saved["address"]), ("seed-1", "st", OURS))
         self.assertEqual(sim.row["saved_account_written"]["domain"], "clickup.com")
 
     def test_not_signed_in_saves_nothing(self):

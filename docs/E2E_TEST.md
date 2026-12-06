@@ -30,7 +30,10 @@ An e2e test is a **full UserSim comparison study**:
 On UserSim's own seed browsers (with `seed_saved_accounts` on), the server runs **one** signup
 per site per study and starts every other cell signed in from it (`mvp/sim_mcp/signup_gate.py`):
 
-1. If the site already has a live saved signed-in state, every cell on it starts signed in, on the app URL.
+1. If the site already has a live saved signed-in state from before this study, **one** cell starts from it and checks at
+   open that it really signs in (account menu / log-out on the page); every other cell is held until it does. If the
+   page is a login or email sign-in form instead, that cell becomes the site's signup cell (step 2 onward). A state
+   saved by this study's own signup cell is trusted at once: every cell starts signed in, on the app URL.
 2. Otherwise exactly **one** signup cell runs first: the study's signup task, first persona. Every other cell on that
    site is held (`usersim_start_session` answers "busy … call again"; the cell stays queued) until it ends.
 3. When it ends signed in (or with a verified signup), its state is saved and the held cells start signed in from it.
@@ -38,6 +41,10 @@ per site per study and starts every other cell signed in from it (`mvp/sim_mcp/s
    **blocked at signup**: a finding about that site in the report, not a failed run, and no more cells are spent on it.
 5. The signup task's other persona cells do **not** sign up again: they start signed in and are judged on the part
    after signup (first-run onboarding / setup). The report counts them as such.
+6. Emailed sign-in links (magic link / login code, no password) count as the signup: the cell that opened the link is
+   saved in the state it ended in. Only one cell per site may be signing in by email at a time (a new link request voids
+   the last one); a running cell that asks for the account meanwhile is told to wait, then moved onto the saved state.
+7. Only states whose account is a UserSim signup alias are used; any other saved state is ignored (start empty).
 
 The signup requirement above is met by that one signup run per site. Clients should start signup-task cells first
 (`scripts/mcp_study_runner.py` does).
