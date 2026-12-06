@@ -22,9 +22,9 @@
    "late_min": null
   },
   "monthly dayend": {
-   "day": "2026-12-04",
+   "day": "2026-12-05",
    "data_cut": null,
-   "written_at": "2026-12-05T10:18:43.279616+00:00",
+   "written_at": "2026-12-06T08:22:51.606234+00:00",
    "status": "missing read",
    "late_min": null
   },
@@ -190,5 +190,5 @@
    "late_min": 19.4
   }
  },
- "updated_at": "2026-12-06T08:19:00.393343+00:00"
+ "updated_at": "2026-12-06T08:22:51.606234+00:00"
 }
