@@ -86,9 +86,9 @@ Since Nov 17 the engine's browsers run on our own GCP signup seeds, not Browserb
   Browserbase's residential egress or captcha solver, so signup walls stop many cells. A cell whose task is not itself
   a signup starts signed in from `gs://usersim-bakeoff-347838016394/seed_states/<domain>.json`, on the seed that saved
   it when free; the start_session reply carries `signed_in`. A cell that ends on a signed-in page (judge) or with a
-  verified signup writes its state back. Fill the bucket from a seed's identity disk (site_states/ + profiles/):
+  verified signup writes its state back (its state at the end, so a sign-in by emailed link is kept). Only states whose `address` is a UserSim signup alias are loaded or written; Google's own cookies are never written. Fill the bucket from a seed's identity disk (site_states/ + profiles/):
   `gcloud compute ssh ubuntu@usersim-signup-seed-N --zone=us-central1-a --tunnel-through-iap --command='~/usersim/.venv/bin/python ~/usersim/scripts/vm/export_seed_states.py --upload'`
-  (dry run without `--upload`; `--force` overwrites domains already in the bucket).
+  (dry run without `--upload`; `--force` overwrites domains already in the bucket). Exported states carry no `address`, so cells ignore them (start empty) until a study cell saves the site again.
   A signed-in cell opens the app URL the state implies (`app.<domain>` or a workspace subdomain), not the marketing
   homepage, and the simulate-user prompt and every observation say it is already signed in. If that page is a
   login/signup page the state is dead: it is flagged `dead` in the bucket, its cookies are cleared and the cell starts
