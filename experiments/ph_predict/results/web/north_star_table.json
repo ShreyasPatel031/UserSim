@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-06T21:27:19.040226+00:00",
- "e5_rows": "merged 1 rows (computed_at 2026-12-06T11:33:21.647901+00:00)",
+ "computed_at": "2026-12-07T21:27:31.388058+00:00",
+ "e5_rows": "merged 1 rows (computed_at 2026-12-07T11:38:34.862963+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
   {
@@ -505,29 +505,29 @@
    "point": "prereveal",
    "model": "hybrid_vm (03:45 read)",
    "method": "leave-one-day-out replay, 03:45 recorder read, unranked launches kept in the order",
-   "top3": 88.3,
-   "top5": 82.0,
-   "top10": 84.0,
-   "n_days": 20,
+   "top3": 87.3,
+   "top5": 81.0,
+   "top10": 84.3,
+   "n_days": 21,
    "first_day": "2026-11-16",
-   "last_day": "2026-12-05",
+   "last_day": "2026-12-06",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/hybrid_lodo_ku_0345_orders.json",
    "ci95": {
     "top3": [
-     88.3,
-     81.7,
-     95.0
+     87.3,
+     79.4,
+     93.7
     ],
     "top5": [
-     82.0,
-     77.0,
-     87.0
+     81.0,
+     75.2,
+     86.7
     ],
     "top10": [
-     84.0,
-     80.5,
-     87.0
+     84.3,
+     81.0,
+     87.1
     ]
    },
    "edge_vs_hidden": {
@@ -543,10 +543,10 @@
     ],
     "top10": [
      0.0,
-     -2.5,
-     2.5
+     -2.4,
+     2.4
     ],
-    "n_days": 20
+    "n_days": 21
    },
    "producer": "PH"
   },
@@ -630,17 +630,17 @@
    "paired_vs_raw": {
     "CF-only": [
      -10.7,
-     -15.4,
+     -15.3,
      -6.7
     ],
     "A7": [
      -10.8,
-     -15.6,
+     -15.5,
      -6.5
     ],
     "CF+back": [
      -10.4,
-     -14.8,
+     -14.7,
      -6.2
     ],
     "CF+intensity": [
@@ -669,7 +669,7 @@
    "n_days": null,
    "producer": "E5",
    "merged_from": "results/web/north_star_rows_e5.json",
-   "merged_computed_at": "2026-12-06T11:33:21.647901+00:00"
+   "merged_computed_at": "2026-12-07T11:38:34.862963+00:00"
   }
  ]
 }
