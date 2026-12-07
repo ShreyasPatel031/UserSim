@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-07",
+  "written_at": "2026-12-07T08:20:55Z",
+  "window_start": "2026-12-05T08:00:00Z",
+  "window_end": "2026-12-07T08:16:37Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-07/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-07/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-05T08:00:00Z",
+        "end": "2026-12-07T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-07T08:00:00Z",
+        "end": "2026-12-07T08:16:37Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X url: queries cannot include '/'; searches used product names, slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Each count is on-topic original posts only (retweets excluded from post, account, and likes-plus-reposts totals). Generic-name queries (Morrow, Cruise, Opaline, Motn, HippO, Alesia, Dimble, Miga, Hook Demo, FirstRun) were tightened or filtered for collisions. Pre-launch queries that hit X's 25-result page limit, with counts stored as lower bounds: Gemini 4 Live & Live Translate, SubQ Savant. No launch-day query hit that limit. Product Hunt pre-announces in the posts retrieved: Refgrow 3.0. Refgrow 3.0 also had an official go-live in the launch-day window. A different Product Hunt Hippo (a water-habit app) appeared in HippO search results and was excluded."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini 4 Live & Live Translate",
+      "slug": "gemini-4-live-live-translate",
+      "reason": "The day's largest on-topic conversation, and one of two launches that hit X's 25-result page limit pre-launch. Lower-bound pre-launch originals (19 across 19 accounts, 59 visible likes plus reposts) about Google's Gemini 4 Live (about 0.39s to first audio, over 3x faster) and Gemini 4 Live Translate (70+ languages, under-2s start), matching the tagline. Largest pre-launch posting account about 3,115 followers. Plus 9 complete launch-day originals across 8 accounts (2 visible likes plus reposts; largest posting account about 1,724 followers) continuing the same voice and translation conversation. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "SubQ Savant",
+      "slug": "subq-savant",
+      "reason": "The other launch that hit X's 25-result page limit pre-launch, with the day's highest visible pre-launch engagement among those page-capped conversations. Lower-bound pre-launch originals (24 across 18 accounts, 133 visible likes plus reposts) about SubQ Savant 1.4 as a 4M-token reasoning model, free for a limited time on OpenCode and via API, matching the tagline, including provider drop posts. Largest pre-launch posting account about 9,494,589 followers. Plus 1 launch-day original (6 visible likes plus reposts; largest posting account about 873,058 followers) repeating the free OpenCode availability. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "OpenBase by Afterfault",
+      "slug": "openbase-by-afterfault",
+      "reason": "15 on-topic pre-launch originals across 6 accounts, with the day's highest visible engagement among complete (not page-capped) conversations (204 visible likes plus reposts), about Openbase as browser infrastructure for AI agents, matching the tagline, including an official introduction and a 'Meet Openbase' thread. Largest posting account about 9,494,589 followers. Did not hit X's page limit, so the pre-launch count is complete. No on-topic posts in the first ~17 minutes after 00:00 PT. A maker post said browser infra was 'launching soon' but did not name Product Hunt. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "OpenPencil",
+      "slug": "openpencil-2",
+      "reason": "12 on-topic pre-launch originals across 6 accounts (122 visible likes plus reposts; largest posting account about 2,076 followers) about OpenPencil as an open-source, Figma-compatible design workspace, matching the tagline, including an official v0.18.0 release and people using it for agent lint rules and UI work. Complete (not page-capped). No on-topic posts in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Refgrow 3.0",
+      "slug": "refgrow-3-0",
+      "reason": "The only launch with a Product Hunt pre-announce in the posts retrieved, plus an official go-live in the launch-day window. 2 on-topic pre-launch originals across 2 accounts (11 visible likes plus reposts; largest posting account about 275,788 followers), including 'Tomorrow I'm launching Refgrow 3.0 on Product Hunt' and a reply about the new design, matching the tagline. Plus 1 launch-day official 'Just launched Refgrow 3.0' post (0 visible likes plus reposts; largest posting account about 12,641 followers). Smaller conversation than the four above, but the only clear Product Hunt launch signal."
+    },
+    {
+      "rank": 6,
+      "name": "JetBrains Air in IDEs",
+      "slug": "jetbrains-air-in-ides",
+      "reason": "7 on-topic pre-launch originals across 7 accounts (13 visible likes plus reposts; largest posting account about 9,494,590 followers) about JetBrains Air in IDEs, matching the tagline, including people trying Air with coding agents in IntelliJ, Junie Lite, and company comments that JetBrains will keep investing in Air. Complete. No on-topic posts in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Virtual Audio Cable",
+      "slug": "virtual-audio-cable",
+      "reason": "3 on-topic pre-launch originals across 3 accounts (18 visible likes plus reposts; largest posting account about 1,116 followers) about using Virtual Audio Cable to route or monitor audio between apps, matching the tagline. Existing-product usage, not a launch thread. No on-topic posts in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "Featurebase",
+      "slug": "featurebase-3",
+      "reason": "3 on-topic pre-launch originals across 3 accounts (2 visible likes plus reposts; largest posting account about 78,435 followers) about Featurebase as an existing customer-facing toolkit (changelog emails, a roadmap being phased out), matching the tagline. No on-topic posts in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "Motn 2.0",
+      "slug": "motn-2-0",
+      "reason": "2 on-topic pre-launch originals across 2 accounts (2 visible likes plus reposts; largest posting account about 29 followers) about Motn creating fully editable video ads, now with an MCP server, matching the tagline, including an official explain-itself demo. India Mood of the Nation poll collisions were excluded. No on-topic posts in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 10,
+      "name": "egomemo",
+      "slug": "egomemo",
+      "reason": "2 on-topic pre-launch originals across 1 account (3 visible likes plus reposts; largest posting account about 3 followers) from a maker introducing egomemo, a Mac notes app that keeps references beside the draft, matching the tagline. Ranked above Miga (1 maker comparison post, 0 visible likes plus reposts) and other launches with no on-topic posts. No on-topic posts in the first ~17 minutes after 00:00 PT. No Product Hunt pre-announce."
+    }
+  ]
+}

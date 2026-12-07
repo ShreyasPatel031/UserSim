@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-07",
+ "point": "0200",
+ "written_at": "2026-12-07T10:10:18Z",
+ "window_start": "2026-12-05T08:00:00Z",
+ "window_end": "2026-12-07T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-07/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-07/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-07/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-07T08:17:07Z",
+   "end": "2026-12-07T10:00:00Z"
+  },
+  "x_reads_used_this_run": 33,
+  "x_label": "One search per product (29), paging when a next token was returned for the two busiest (SubQ Savant, Gemini 4 Live); no delta query hit the 25-result cap with more pages left. Lower-bound labels from 00:10 carry over. Reposts excluded.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "SubQ Savant",
+   "slug": "subq-savant",
+   "reason": "50+ on-topic X posts total (+25 since 00:10), 183+ likes+reposts, largest account ~9,494,589 followers."
+  },
+  {
+   "rank": 2,
+   "name": "OpenBase by Afterfault",
+   "slug": "openbase-by-afterfault",
+   "reason": "16 on-topic X posts total (+1 since 00:10), 212 likes+reposts, largest account ~9,494,589 followers; maker posted a 'live on Product Hunt' pre-announce."
+  },
+  {
+   "rank": 3,
+   "name": "Gemini 4 Live & Live Translate",
+   "slug": "gemini-4-live-live-translate",
+   "reason": "46+ on-topic X posts total (+18 since 00:10), 68+ likes+reposts, largest account ~95,759 followers."
+  },
+  {
+   "rank": 4,
+   "name": "OpenPencil",
+   "slug": "openpencil-2",
+   "reason": "15 on-topic X posts total (+3 since 00:10), 130 likes+reposts, largest account ~2,076 followers; maker posted a 'live on Product Hunt' pre-announce."
+  },
+  {
+   "rank": 5,
+   "name": "Featurebase",
+   "slug": "featurebase-3",
+   "reason": "5 on-topic X posts total (+2 since 00:10), 25 likes+reposts, largest account ~78,435 followers; maker posted a 'live on Product Hunt' pre-announce."
+  },
+  {
+   "rank": 6,
+   "name": "JetBrains Air in IDEs",
+   "slug": "jetbrains-air-in-ides",
+   "reason": "7 on-topic X posts total (+0 since 00:10), 13 likes+reposts, largest account ~9,494,590 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Virtual Audio Cable",
+   "slug": "virtual-audio-cable",
+   "reason": "3 on-topic X posts total (+0 since 00:10), 18 likes+reposts, largest account ~1,116 followers."
+  },
+  {
+   "rank": 8,
+   "name": "egomemo",
+   "slug": "egomemo",
+   "reason": "5 on-topic X posts total (+3 since 00:10), 8 likes+reposts, largest account ~4 followers; maker posted a 'live on Product Hunt' pre-announce."
+  },
+  {
+   "rank": 9,
+   "name": "Refgrow 3.0",
+   "slug": "refgrow-3-0",
+   "reason": "4 on-topic X posts total (+1 since 00:10), 11 likes+reposts, largest account ~275,788 followers; maker posted a 'live on Product Hunt' pre-announce."
+  },
+  {
+   "rank": 10,
+   "name": "Motn 2.0",
+   "slug": "motn-2-0",
+   "reason": "2 on-topic X posts total (+0 since 00:10), 2 likes+reposts, largest account ~29 followers."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "day": "2026-12-07",
+ "written_at": "2026-12-07T10:19:06.936727+00:00",
+ "run_updated_at": "2026-12-07T08:20:13Z",
+ "forecast": [
+  {
+   "id": "1339401",
+   "predicted_rank": 1
+  },
+  {
+   "id": "1340596",
+   "predicted_rank": 2
+  },
+  {
+   "id": "1331833",
+   "predicted_rank": 3
+  },
+  {
+   "id": "1336386",
+   "predicted_rank": 4
+  },
+  {
+   "id": "1340510",
+   "predicted_rank": 5
+  },
+  {
+   "id": "1336939",
+   "predicted_rank": 6
+  },
+  {
+   "id": "1340730",
+   "predicted_rank": 7
+  },
+  {
+   "id": "1341842",
+   "predicted_rank": 8
+  },
+  {
+   "id": "1345497",
+   "predicted_rank": 9
+  },
+  {
+   "id": "1345959",
+   "predicted_rank": 10
+  },
+  {
+   "id": "1346519",
+   "predicted_rank": 11
+  },
+  {
+   "id": "1340495",
+   "predicted_rank": 12
+  },
+  {
+   "id": "1343753",
+   "predicted_rank": 13
+  },
+  {
+   "id": "1346193",
+   "predicted_rank": 14
+  },
+  {
+   "id": "1346975",
+   "predicted_rank": 15
+  },
+  {
+   "id": "1346292",
+   "predicted_rank": 16
+  },
+  {
+   "id": "1345786",
+   "predicted_rank": 17
+  },
+  {
+   "id": "1346828",
+   "predicted_rank": 18
+  },
+  {
+   "id": "1346720",
+   "predicted_rank": 19
+  },
+  {
+   "id": "1335159",
+   "predicted_rank": 20
+  },
+  {
+   "id": "1341048",
+   "predicted_rank": 21
+  },
+  {
+   "id": "1346205",
+   "predicted_rank": 22
+  },
+  {
+   "id": "1314875",
+   "predicted_rank": 23
+  },
+  {
+   "id": "1346759",
+   "predicted_rank": 24
+  },
+  {
+   "id": "1346700",
+   "predicted_rank": 25
+  },
+  {
+   "id": "1346293",
+   "predicted_rank": 26
+  },
+  {
+   "id": "1346704",
+   "predicted_rank": 27
+  },
+  {
+   "id": "1346337",
+   "predicted_rank": 28
+  }
+ ]
+}
