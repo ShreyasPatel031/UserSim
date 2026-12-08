@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-08",
+ "point": "0200",
+ "written_at": "2026-12-08T10:08:00Z",
+ "window_start": "2026-12-06T08:00:00Z",
+ "window_end": "2026-12-08T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-08/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-08/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-08/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-08T08:20:00Z",
+   "end": "2026-12-08T10:00:00Z"
+  },
+  "x_reads_used_this_run": 78,
+  "x_label": "One search per product (75 launches), plus one extra HappyWan page and one empty next-page check. Delta starts at the 00:10 launch-day window end (2026-12-08T08:20:00Z, 00:20 PT), not 00:05 PT, so posts already counted in the 00:10 launch-day window are not double-counted. No delta query ended on a full 25-result page with more pages left. Lower-bound labels from 00:10 carry over for HappyWan, Cohere Transcribe 2, Buffy by Freebuff, Echoes, MagicOS by Magic Patterns, Sparkle, Issued, and Intent. Reposts excluded from queries (-is:retweet). Counts only, no handles.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "HappyWan",
+   "slug": "happywan-4",
+   "reason": "97+ on-topic X posts total (+48 since 00:10), 45+ likes+reposts, largest account ~93,884 followers. Still the day's largest on-topic conversation by post volume; both earlier windows were page-capped, so the total is a lower bound."
+  },
+  {
+   "rank": 2,
+   "name": "coemic",
+   "slug": "coemic",
+   "reason": "15 on-topic X posts total (+1 since 00:10), 882 likes+reposts, largest account ~802,990 followers. Highest visible engagement, well above the higher-volume conversations below."
+  },
+  {
+   "rank": 3,
+   "name": "Zo Cloud",
+   "slug": "zo-cloud",
+   "reason": "18 on-topic X posts total (+1 since 00:10), 361 likes+reposts, largest account ~41,431 followers, about the Zo Cloud launch and Series A."
+  },
+  {
+   "rank": 4,
+   "name": "Cohere Transcribe 2",
+   "slug": "cohere-transcribe-2",
+   "reason": "52+ on-topic X posts total (+21 since 00:10), 80+ likes+reposts, largest account ~95,628 followers. Second by post volume, but visible engagement is far below coemic and Zo Cloud. Pre-launch count was page-capped."
+  },
+  {
+   "rank": 5,
+   "name": "Buffy by Freebuff",
+   "slug": "buffy-by-freebuff",
+   "reason": "31+ on-topic X posts total (+8 since 00:10), 34+ likes+reposts, largest account ~26,202 followers, including a launch-day 'support our launch on Product Hunt' post. Pre-launch count was page-capped. Low engagement relative to post count."
+  },
+  {
+   "rank": 6,
+   "name": "paidpost",
+   "slug": "paidpost",
+   "reason": "8 on-topic X posts total (+4 since 00:10), 53 likes+reposts, largest account ~9,498,998 followers. Clear Product Hunt launch-day posts, including a creator saying it is live on Product Hunt today."
+  },
+  {
+   "rank": 7,
+   "name": "Fish Audio Transcribe Stream 2",
+   "slug": "fish-audio-transcribe-stream-2",
+   "reason": "3 on-topic X posts total (+0 since 00:10), 90 likes+reposts, largest account ~6,279 followers. No new delta posts, but visible engagement stays above the smaller launch-day conversations."
+  },
+  {
+   "rank": 8,
+   "name": "Sayo",
+   "slug": "sayo",
+   "reason": "6 on-topic X posts total (+5 since 00:10), 36 likes+reposts, largest account ~1,747 followers. Several new Product Hunt launch-day posts about the real-time translator. Song and Tagalog collisions excluded."
+  },
+  {
+   "rank": 9,
+   "name": "ProhostAI",
+   "slug": "prohostai-2",
+   "reason": "15 on-topic X posts total (+3 since 00:10), 16 likes+reposts, largest account ~5,155 followers, including 'We're live on Product Hunt'. High post count is concentrated in few accounts."
+  },
+  {
+   "rank": 10,
+   "name": "Evals by Agnost AI",
+   "slug": "evals-by-agnost-ai",
+   "reason": "8 on-topic X posts total (+0 since 00:10), 43 likes+reposts, largest account ~9,498,998 followers, including the earlier launch-day Product Hunt live post. No new delta posts."
+  }
+ ]
+}

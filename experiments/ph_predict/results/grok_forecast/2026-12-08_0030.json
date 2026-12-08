@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-08",
+  "written_at": "2026-12-08T08:27:59Z",
+  "window_start": "2026-12-06T08:00:00Z",
+  "window_end": "2026-12-08T08:20:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-08/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-08/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-06T08:00:00Z",
+        "end": "2026-12-08T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-08T08:00:00Z",
+        "end": "2026-12-08T08:20:00Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Website fields in the lineup were Product Hunt API redirect URLs, not product domains. X searches used product names, slugs, producthunt.com/posts links, and listed maker/hunter handles. No Product Hunt pages were loaded. Counts are on-topic original posts only (retweets excluded from the query). Generic-name collisions were filtered (Sparkle, Sayo, Signal, Echoes, Kitsune, MagicOS, Chord, Issued, Intent, and similar). Pre-launch queries that hit X's 25-result page limit: Sparkle, Buffy by Freebuff, HappyWan, Echoes, MagicOS by Magic Patterns, Issued, Cohere Transcribe 2, Intent. Of those, on-topic lower bounds are Buffy by Freebuff (22), HappyWan (25), and Cohere Transcribe 2 (23); the others were collisions, stored as lower bound 0. Launch-day query that hit the 25-result page limit: HappyWan (24 on-topic). No maker pre-announced a Product Hunt launch in the pre-launch posts retrieved. A non-maker reply said support had notified that paidpost would be on Product Hunt tomorrow. Launch-day Product Hunt go-live posts: Sayo, Evals by Agnost AI, SpikeCut, paidpost."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "HappyWan",
+      "slug": "happywan-4",
+      "reason": "The day's largest on-topic conversation, and the only launch that hit X's 25-result page limit in both windows. Lower-bound pre-launch originals (25 across 24 accounts, 18 visible likes plus reposts; largest posting account about 93,884 followers) about HappyWan as Alibaba's next-generation video model, including platform rollouts and Seedance comparisons. Plus lower-bound launch-day originals (24 across 24 accounts, 8 visible likes plus reposts; largest posting account about 42,719 followers) continuing that rollout. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 2,
+      "name": "coemic",
+      "slug": "coemic",
+      "reason": "Highest visible pre-launch engagement among complete (not page-capped) conversations: 14 on-topic pre-launch originals across 14 accounts, 882 visible likes plus reposts, largest posting account about 802,990 followers, about the coemic voice-comic release, matching the tagline, including press-release posts. No on-topic posts in the first ~20 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 3,
+      "name": "Zo Cloud",
+      "slug": "zo-cloud",
+      "reason": "17 on-topic pre-launch originals across 11 accounts, 361 visible likes plus reposts, largest posting account about 41,431 followers, about the Zo Cloud launch and a $20M Series A, matching the tagline of infrastructure for autonomous software. Complete. No on-topic posts in the first ~20 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 4,
+      "name": "Cohere Transcribe 2",
+      "slug": "cohere-transcribe-2",
+      "reason": "The other large page-capped pre-launch conversation: lower-bound 23 on-topic originals across 20 accounts, 64 visible likes plus reposts, largest posting account about 63,191 followers, about Cohere Transcribe 2 and the 450M Nano open-weight ASR, matching the tagline. Plus 8 complete launch-day originals across 8 accounts (2 visible likes plus reposts; largest posting account about 960 followers). Ranked below coemic and Zo Cloud because visible engagement is much lower despite the high post count. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 5,
+      "name": "Buffy by Freebuff",
+      "slug": "buffy-by-freebuff",
+      "reason": "Lower-bound 22 on-topic pre-launch originals across 16 accounts, but only 2 visible likes plus reposts (largest posting account about 26,202 followers), mostly Freebuff coding-streak and free-agent posts. Plus 1 launch-day streak post. Page-capped pre-launch, so the count is a lower bound. Ranked below the higher-engagement conversations above. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 6,
+      "name": "paidpost",
+      "slug": "paidpost",
+      "reason": "Clearest Product Hunt launch-day signal: the maker posted that paidpost is live on Product Hunt (1 launch-day original, 35 visible likes plus reposts; largest posting account about 768 followers). Pre-launch: 3 on-topic originals across 2 accounts (2 visible likes plus reposts) about PaidPost connecting creators with brands. A non-maker reply said support had notified that paidpost would be on Product Hunt tomorrow; the maker's own earlier post said tomorrow is a big day without naming Product Hunt, so this is not counted as a maker pre-announce."
+    },
+    {
+      "rank": 7,
+      "name": "Fish Audio Transcribe Stream 2",
+      "slug": "fish-audio-transcribe-stream-2",
+      "reason": "3 on-topic pre-launch originals across 3 accounts, 90 visible likes plus reposts, largest posting account about 6,279 followers, about Fish Audio Transcribe Stream 2 for voice-agent speech-to-text, matching the tagline. Other Fish Audio TTS posts were excluded. No on-topic posts in the first ~20 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 8,
+      "name": "ProhostAI",
+      "slug": "prohostai-2",
+      "reason": "12 on-topic pre-launch originals, all replies from 1 account, 1 visible like plus repost, largest posting account about 5,155 followers, promoting ProhostAI as team chat and tasks for AI agents, matching the tagline. High post count but one account and almost no engagement. No on-topic posts in the first ~20 minutes after 00:00 PT. No Product Hunt pre-announce."
+    },
+    {
+      "rank": 9,
+      "name": "Evals by Agnost AI",
+      "slug": "evals-by-agnost-ai",
+      "reason": "7 on-topic pre-launch originals across 4 accounts, 36 visible likes plus reposts, about Agnost AI and its evals. Plus 1 launch-day original saying self-maintaining evals by Agnost AI are live on Product Hunt (7 visible likes plus reposts; largest posting account about 4,287 followers). Smaller conversation than the launches above, but a clear launch-day Product Hunt post."
+    },
+    {
+      "rank": 10,
+      "name": "simpane",
+      "slug": "simpane",
+      "reason": "6 on-topic pre-launch originals from 1 maker account, 4 visible likes plus reposts, largest posting account about 144 followers, about simpane running the iOS Simulator and Android Emulator in a terminal pane, matching the tagline. Ranked above Offiz (6 on-topic, 6 visible likes plus reposts, tiny accounts), ArchLang (5), and Jolt (4). No on-topic posts in the first ~20 minutes after 00:00 PT. No Product Hunt pre-announce."
+    }
+  ]
+}
