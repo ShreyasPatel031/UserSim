@@ -1,0 +1,30 @@
+{
+ "day": "2026-12-08",
+ "status": "PASS",
+ "counts": {
+  "posts": 308,
+  "board": 319,
+  "coverage": 5,
+  "fallback_post_rows": 0,
+  "snapshots": 5,
+  "launches": 75,
+  "absent_unread": 0,
+  "byid_rows": 0,
+  "vote_drops": 0,
+  "board_api_rows": 319,
+  "board_missing": 0,
+  "roster": 75,
+  "roster_source": "pipeline list (createdAt in PT day)",
+  "not_this_day_rows": 11,
+  "not_this_day_launches": 6
+ },
+ "fail": [],
+ "warn": [
+  "comments_ts.jsonl missing",
+  "people_ts.jsonl missing",
+  "products_ts.jsonl missing",
+  "board: no homepage / leaderboard page views (only the API ranking) - missing, route 4 off",
+  "api_comments/ missing"
+ ],
+ "checked_at": "2026-12-08T09:09:11Z"
+}
