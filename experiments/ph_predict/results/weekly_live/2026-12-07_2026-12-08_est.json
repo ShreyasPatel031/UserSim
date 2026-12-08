@@ -1,0 +1,227 @@
+{
+ "week_monday": "2026-12-07",
+ "day": "2026-12-08",
+ "point": "est",
+ "written_at": "2026-12-08T12:18:48.219386+00:00",
+ "launches": 106,
+ "days_covered": [
+  "2026-12-07",
+  "2026-12-08"
+ ],
+ "data_up_to": "2026-12-08T11:45:00+00:00",
+ "earlier_source": "dayend",
+ "factor": "growth.json est (3.75 h x position x weekday/weekend)",
+ "dropped_not_featured": 0,
+ "forecast": [
+  {
+   "id": "1347360",
+   "day": "2026-12-08",
+   "pred_rank": 1,
+   "est": 321.06,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1343924",
+   "day": "2026-12-08",
+   "pred_rank": 2,
+   "est": 279.49,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1344231",
+   "day": "2026-12-08",
+   "pred_rank": 3,
+   "est": 279.49,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1341842",
+   "day": "2026-12-07",
+   "pred_rank": 4,
+   "est": 263.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1336386",
+   "day": "2026-12-07",
+   "pred_rank": 5,
+   "est": 233.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1340596",
+   "day": "2026-12-07",
+   "pred_rank": 6,
+   "est": 225.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1335159",
+   "day": "2026-12-07",
+   "pred_rank": 7,
+   "est": 218.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1303551",
+   "day": "2026-12-07",
+   "pred_rank": 8,
+   "est": 147.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1342458",
+   "day": "2026-12-08",
+   "pred_rank": 9,
+   "est": 146.37,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1340602",
+   "day": "2026-12-08",
+   "pred_rank": 10,
+   "est": 137.84,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1339389",
+   "day": "2026-12-08",
+   "pred_rank": 11,
+   "est": 137.84,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348678",
+   "day": "2026-12-08",
+   "pred_rank": 12,
+   "est": 133.14,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1345497",
+   "day": "2026-12-07",
+   "pred_rank": 13,
+   "est": 128.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1347906",
+   "day": "2026-12-08",
+   "pred_rank": 14,
+   "est": 118.27,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1349009",
+   "day": "2026-12-08",
+   "pred_rank": 15,
+   "est": 113.57,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348283",
+   "day": "2026-12-08",
+   "pred_rank": 16,
+   "est": 113.57,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1340510",
+   "day": "2026-12-07",
+   "pred_rank": 17,
+   "est": 111.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1346710",
+   "day": "2026-12-08",
+   "pred_rank": 18,
+   "est": 107.12,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1347937",
+   "day": "2026-12-08",
+   "pred_rank": 19,
+   "est": 107.12,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348626",
+   "day": "2026-12-08",
+   "pred_rank": 20,
+   "est": 105.62,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348285",
+   "day": "2026-12-08",
+   "pred_rank": 21,
+   "est": 103.36,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1345791",
+   "day": "2026-12-08",
+   "pred_rank": 22,
+   "est": 99.63,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348010",
+   "day": "2026-12-08",
+   "pred_rank": 23,
+   "est": 98.13,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1346193",
+   "day": "2026-12-07",
+   "pred_rank": 24,
+   "est": 97.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1342443",
+   "day": "2026-12-08",
+   "pred_rank": 25,
+   "est": 95.87,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1345873",
+   "day": "2026-12-08",
+   "pred_rank": 26,
+   "est": 95.87,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1346277",
+   "day": "2026-12-08",
+   "pred_rank": 27,
+   "est": 95.87,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348857",
+   "day": "2026-12-08",
+   "pred_rank": 28,
+   "est": 95.87,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348215",
+   "day": "2026-12-08",
+   "pred_rank": 29,
+   "est": 95.87,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348309",
+   "day": "2026-12-08",
+   "pred_rank": 30,
+   "est": 95.87,
+   "src": "est_votes x fitted m"
+  }
+ ]
+}
