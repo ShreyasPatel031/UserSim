@@ -1,0 +1,93 @@
+{
+ "day": "2026-12-10",
+ "point": "0200",
+ "written_at": "2026-12-10T10:13:14.248Z",
+ "window_start": "2026-12-10T08:05:00Z",
+ "window_end": "2026-12-10T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-10/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "hunter.twitterUsername"
+  ],
+  "x_buzz_0010": "missing (not written; lineup was absent at 00:10 run)",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-10/x_buzz_0200.jsonl",
+  "x_reads_used_this_run": 48,
+  "x_label": "Counts cover 00:05-02:00 PT only, no 00:10 baseline. One search per product (29), no query hit the 25-result cap. Name collisions (Bond, Spark, Ink, Recap) excluded. Original posts only. Counts only, no handles.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "MiniMax Code",
+   "slug": "minimax-code",
+   "reason": "22 on-topic X posts (17 accounts), 216 likes+reposts, largest account ~35,082 followers."
+  },
+  {
+   "rank": 2,
+   "name": "Ideogram 4.6 Dev",
+   "slug": "ideogram-4-6-dev",
+   "reason": "35 on-topic X posts (29 accounts), 45 likes+reposts, largest account ~35,908 followers."
+  },
+  {
+   "rank": 3,
+   "name": "Gemini Minis",
+   "slug": "gemini-minis",
+   "reason": "22 on-topic X posts (22 accounts), 36 likes+reposts, largest account ~9,506,497 followers."
+  },
+  {
+   "rank": 4,
+   "name": "Kilo Desktop",
+   "slug": "kilo-desktop",
+   "reason": "1 on-topic X posts (1 accounts), 2 likes+reposts, largest account ~29,264 followers."
+  },
+  {
+   "rank": 5,
+   "name": "Nothing Ear (note)",
+   "slug": "nothing-ear-note",
+   "reason": "3 on-topic X posts (3 accounts), 0 likes+reposts, largest account ~6 followers."
+  },
+  {
+   "rank": 6,
+   "name": "Programmable Tooltip for Mac",
+   "slug": "programmable-tooltip-for-mac-3",
+   "reason": "1 on-topic X posts (1 accounts), 0 likes+reposts, largest account ~1,096 followers."
+  },
+  {
+   "rank": 7,
+   "name": "Paranormal Activity Monitor",
+   "slug": "paranormal-activity-monitor",
+   "reason": "1 on-topic X posts (1 accounts), 0 likes+reposts, largest account ~6,230 followers, maker pre-announced."
+  },
+  {
+   "rank": 8,
+   "name": "SendMQ",
+   "slug": "sendmq",
+   "reason": "1 on-topic X posts (1 accounts), 0 likes+reposts, largest account ~15 followers."
+  },
+  {
+   "rank": 9,
+   "name": "Tavus PAL Portal",
+   "slug": "tavus-pal-portal",
+   "reason": "1 on-topic X posts (1 accounts), 0 likes+reposts, largest account ~6,230 followers."
+  },
+  {
+   "rank": 10,
+   "name": "Dotmail by OpenAI",
+   "slug": "dotmail-by-openai-2",
+   "reason": "No X activity found in window; placed on lineup text only (OpenAI-branded agent email product)."
+  }
+ ]
+}

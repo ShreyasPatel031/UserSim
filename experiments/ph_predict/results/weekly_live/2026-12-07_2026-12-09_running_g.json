@@ -1,0 +1,226 @@
+{
+ "week_monday": "2026-12-07",
+ "day": "2026-12-09",
+ "point": "running_g",
+ "written_at": "2026-12-10T10:19:07.384638+00:00",
+ "launches": 124,
+ "days_covered": [
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09"
+ ],
+ "source": "warehouse launches.votes after the next ranks step x growth by age to Sunday close (weekly_growth.json)",
+ "dropped_not_featured": 0,
+ "forecast": [
+  {
+   "id": "1344231",
+   "day": "2026-12-08",
+   "pred_rank": 1,
+   "est": 503.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1350899",
+   "day": "2026-12-09",
+   "pred_rank": 2,
+   "est": 369.9,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1340782",
+   "day": "2026-12-09",
+   "pred_rank": 3,
+   "est": 330.26,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1343924",
+   "day": "2026-12-08",
+   "pred_rank": 4,
+   "est": 329.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1347360",
+   "day": "2026-12-08",
+   "pred_rank": 5,
+   "est": 326.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1343882",
+   "day": "2026-12-09",
+   "pred_rank": 6,
+   "est": 321.12,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1310522",
+   "day": "2026-12-09",
+   "pred_rank": 7,
+   "est": 316.04,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1341842",
+   "day": "2026-12-07",
+   "pred_rank": 8,
+   "est": 284.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1348678",
+   "day": "2026-12-08",
+   "pred_rank": 9,
+   "est": 275.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1340596",
+   "day": "2026-12-07",
+   "pred_rank": 10,
+   "est": 237.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1335159",
+   "day": "2026-12-07",
+   "pred_rank": 11,
+   "est": 234.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1336386",
+   "day": "2026-12-07",
+   "pred_rank": 12,
+   "est": 231.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1342244",
+   "day": "2026-12-09",
+   "pred_rank": 13,
+   "est": 184.95,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1342458",
+   "day": "2026-12-08",
+   "pred_rank": 14,
+   "est": 173.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1350573",
+   "day": "2026-12-09",
+   "pred_rank": 15,
+   "est": 161.58,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1348626",
+   "day": "2026-12-08",
+   "pred_rank": 16,
+   "est": 158.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1346538",
+   "day": "2026-12-08",
+   "pred_rank": 17,
+   "est": 154.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1303551",
+   "day": "2026-12-07",
+   "pred_rank": 18,
+   "est": 152.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1341904",
+   "day": "2026-12-09",
+   "pred_rank": 19,
+   "est": 139.22,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1348283",
+   "day": "2026-12-08",
+   "pred_rank": 20,
+   "est": 138.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1345497",
+   "day": "2026-12-07",
+   "pred_rank": 21,
+   "est": 135.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1340602",
+   "day": "2026-12-08",
+   "pred_rank": 22,
+   "est": 128.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1350952",
+   "day": "2026-12-09",
+   "pred_rank": 23,
+   "est": 127.02,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1322435",
+   "day": "2026-12-08",
+   "pred_rank": 24,
+   "est": 125.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1343617",
+   "day": "2026-12-09",
+   "pred_rank": 25,
+   "est": 124.99,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1337406",
+   "day": "2026-12-09",
+   "pred_rank": 26,
+   "est": 120.93,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1348309",
+   "day": "2026-12-08",
+   "pred_rank": 27,
+   "est": 120.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1348603",
+   "day": "2026-12-08",
+   "pred_rank": 28,
+   "est": 117.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1349009",
+   "day": "2026-12-08",
+   "pred_rank": 29,
+   "est": 117.0,
+   "src": "running_votes_x_growth"
+  },
+  {
+   "id": "1349157",
+   "day": "2026-12-08",
+   "pred_rank": 30,
+   "est": 115.0,
+   "src": "running_votes_x_growth"
+  }
+ ]
+}

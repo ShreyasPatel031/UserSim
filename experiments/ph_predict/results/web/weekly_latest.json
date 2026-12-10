@@ -15,7 +15,17 @@
    "day": "2026-12-08",
    "written_at": "2026-12-08T16:18:40.402233+00:00",
    "file": "results/weekly_live/2026-12-07_2026-12-08_R4.json"
+  },
+  "running": {
+   "day": "2026-12-09",
+   "written_at": "2026-12-10T10:19:00.389140+00:00",
+   "file": "results/weekly_live/2026-12-07_2026-12-09_running.json"
+  },
+  "running_g": {
+   "day": "2026-12-09",
+   "written_at": "2026-12-10T10:19:07.384638+00:00",
+   "file": "results/weekly_live/2026-12-07_2026-12-09_running_g.json"
   }
  },
- "updated_at": "2026-12-10T08:18:33.838925+00:00"
+ "updated_at": "2026-12-10T10:19:07.384638+00:00"
 }
