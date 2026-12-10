@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-09T21:26:39.844474+00:00",
- "e5_rows": "merged 1 rows (computed_at 2026-12-08T11:34:31.998344+00:00)",
+ "computed_at": "2026-12-10T21:26:46.673508+00:00",
+ "e5_rows": "merged 1 rows (computed_at 2026-12-10T11:35:12.118759+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
   {
@@ -314,29 +314,29 @@
    "point": "0005",
    "model": "arm2",
    "method": "published 00:05 rows (live + late writes)",
-   "top3": 49.3,
-   "top5": 58.3,
-   "top10": 67.0,
-   "n_days": 23,
+   "top3": 48.6,
+   "top5": 59.2,
+   "top10": 66.7,
+   "n_days": 24,
    "first_day": "2026-11-15",
-   "last_day": "2026-12-07",
+   "last_day": "2026-12-08",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/web/scoreboard_orders.json",
    "ci95": {
     "top3": [
-     49.3,
-     42.0,
-     58.0
+     48.6,
+     41.7,
+     56.9
     ],
     "top5": [
-     58.3,
-     50.4,
-     66.1
+     59.2,
+     50.8,
+     66.7
     ],
     "top10": [
-     67.0,
-     62.6,
-     71.7
+     66.7,
+     62.1,
+     70.8
     ]
    },
    "producer": "PH"
@@ -345,29 +345,29 @@
    "point": "0005",
    "model": "arm2",
    "method": "published 00:05 rows (live writes only)",
-   "top3": 49.3,
-   "top5": 58.3,
-   "top10": 67.0,
-   "n_days": 23,
+   "top3": 48.6,
+   "top5": 59.2,
+   "top10": 66.7,
+   "n_days": 24,
    "first_day": "2026-11-15",
-   "last_day": "2026-12-07",
+   "last_day": "2026-12-08",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/web/scoreboard_orders.json",
    "ci95": {
     "top3": [
-     49.3,
-     42.0,
-     58.0
+     48.6,
+     41.7,
+     56.9
     ],
     "top5": [
-     58.3,
-     50.4,
-     66.1
+     59.2,
+     50.8,
+     66.7
     ],
     "top10": [
-     67.0,
-     62.6,
-     71.7
+     66.7,
+     62.1,
+     70.8
     ]
    },
    "producer": "PH"
@@ -669,7 +669,7 @@
    "n_days": null,
    "producer": "E5",
    "merged_from": "results/web/north_star_rows_e5.json",
-   "merged_computed_at": "2026-12-08T11:34:31.998344+00:00"
+   "merged_computed_at": "2026-12-10T11:35:12.118759+00:00"
   }
  ]
 }
