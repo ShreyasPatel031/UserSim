@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-11",
+ "point": "0200",
+ "written_at": "2026-12-11T10:08:28Z",
+ "window_start": "2026-12-09T08:00:00Z",
+ "window_end": "2026-12-11T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-11/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-11/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-11/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-11T08:23:00Z",
+   "end": "2026-12-11T10:00:00Z"
+  },
+  "x_reads_used_this_run": 29,
+  "x_label": "Delta starts at the 00:10 launch-day window end (2026-12-11T08:23:00Z, 00:23 PT), not 00:05 PT, so posts already counted in the 00:10 launch-day window are not double-counted. Requested span 00:05-02:00 PT is covered by the 00:10 launch-day counts plus this delta. Claude Duet search hit the 25-result page cap; its new post count uses the recent-count API (437), while distinct accounts, likes+reposts and largest sampled account are lower bounds. Other delta queries stayed under 25 results. Reposts excluded (-is:retweet). Counts only, no handles. Original 00:10 file left intact.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Claude Duet",
+   "slug": "claude-duet-4",
+   "reason": "About 489+ on-topic X posts total (+437 since the 00:10 window, from the count API), still the day's largest conversation as Claude Duet left research preview. Earlier windows were page-capped, so the cumulative post total is a lower bound; sample engagement stayed modest."
+  },
+  {
+   "rank": 2,
+   "name": "Nico",
+   "slug": "nico-2",
+   "reason": "65+ on-topic posts total (+20 since 00:10) from the coordinated promo wave for the AI desktop buddy, including the app account saying Nico is live on Product Hunt. Second by volume, with 140 visible likes plus reposts."
+  },
+  {
+   "rank": 3,
+   "name": "Tacit Headphones",
+   "slug": "tacit-headphones",
+   "reason": "30+ on-topic posts (+2) but by far the highest visible engagement, about 1,129 likes plus reposts, with very large accounts discussing silent-speech headphones."
+  },
+  {
+   "rank": 4,
+   "name": "Qwen-SVG",
+   "slug": "qwen-svg-2",
+   "reason": "50+ on-topic posts total (+19 since 00:10) of continued multilingual coverage of Alibaba's Qwen-SVG. High volume, low engagement (about 25 likes plus reposts)."
+  },
+  {
+   "rank": 5,
+   "name": "Claude Explore",
+   "slug": "claude-explore",
+   "reason": "37+ on-topic posts total (+9) about Anthropic's Claude Explore beta, 40 visible likes plus reposts, largest earlier posting account about 98k followers."
+  },
+  {
+   "rank": 6,
+   "name": "Exa 3.1",
+   "slug": "exa-3-1",
+   "reason": "37+ on-topic posts total (+12), mostly continued coverage of Exa's $500M raise rather than the 3.1 release itself, with little engagement (about 14 likes plus reposts)."
+  },
+  {
+   "rank": 7,
+   "name": "Lumo Code",
+   "slug": "lumo-code",
+   "reason": "29+ on-topic posts total (+4) about Proton open-sourcing Lumo Code, modest engagement (about 18 likes plus reposts)."
+  },
+  {
+   "rank": 8,
+   "name": "Solar Mini 4.5 by Upstage",
+   "slug": "solar-mini-4-5-by-upstage",
+   "reason": "14+ on-topic posts total (+2) and about 75 likes plus reposts, including earlier free-access and benchmark discussion. Lower volume than the launches above."
+  },
+  {
+   "rank": 9,
+   "name": "Texthyper",
+   "slug": "texthyper",
+   "reason": "6 on-topic pre-launch posts and 72 likes plus reposts from the maker's Dec 10 X launch of the open-source read-it-later app. Nothing new in the delta window."
+  },
+  {
+   "rank": 10,
+   "name": "Pane",
+   "slug": "pane-4",
+   "reason": "3 on-topic posts total (+1) about Pane, the living wallpaper for Mac. Small, but ahead of the launches with only 1-2 posts (frugl, Altertable, Koyal TTS, Hronika, Brandfetch, Upcycle, TouchBar Layers)."
+  }
+ ]
+}

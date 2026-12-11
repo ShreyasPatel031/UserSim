@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-11",
+  "written_at": "2026-12-11T08:23:40Z",
+  "window_start": "2026-12-09T08:00:00Z",
+  "window_end": "2026-12-11T08:23:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-11/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-11/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-09T08:00:00Z",
+        "end": "2026-12-11T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-11T08:00:00Z",
+        "end": "2026-12-11T08:23:00Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Lineup has 22 launches. Website fields were Product Hunt API redirect URLs, not product domains, so searches used product names, slugs, producthunt.com/posts links, and listed maker/hunter handles. No Product Hunt pages were loaded. Counts are on-topic original posts (retweets excluded); generic-name collisions were filtered (Nico, Koyal, Hronika, Pane, Solar Mini, Sarastus, Vibe Kids, SKYWALL, OpenNetMeter). Lower-bound windows that hit X's 25-result page limit: Nico pre-launch, Exa 3.1 pre-launch, Qwen-SVG pre-launch, Claude Explore pre-launch, Solar Mini 4.5 pre-launch, Claude Duet pre-launch and launch-day, Tacit Headphones pre-launch, Lumo Code pre-launch. Hronika's broad query also hit the page limit but every retrieved post was an off-topic collision, and a narrowed query found nothing on-topic, so it is stored as 0. No maker pre-announced a Product Hunt launch. Promo accounts pre-announced Nico's Product Hunt launch before 00:00 PT, but they were not listed maker or hunter handles."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Claude Duet",
+      "slug": "claude-duet-4",
+      "reason": "Largest conversation on the board and the only launch that hit X's 25-result page limit in both windows: lower-bound 25 pre-launch posts from 24 accounts, then lower-bound 27 launch-day posts from 26 accounts in about 20 minutes, as Claude Duet left research preview globally. The hunter posted the Product Hunt launch after 00:00 PT."
+    },
+    {
+      "rank": 2,
+      "name": "Nico",
+      "slug": "nico-2",
+      "reason": "Coordinated promo campaign for the AI desktop buddy: lower-bound 28 pre-launch posts from 25 accounts with 119 visible likes plus reposts, plus 17 launch-day posts from 17 accounts, including a 'live on Product Hunt' post. Promo posts pre-announced the Product Hunt launch, though not from a listed maker handle."
+    },
+    {
+      "rank": 3,
+      "name": "Tacit Headphones",
+      "slug": "tacit-headphones",
+      "reason": "Highest visible pre-launch engagement: lower-bound 28 posts from 20 accounts and about 1,127 likes plus reposts, with large accounts discussing silent-speech headphones. Much of it is category discussion rather than launch promotion, and there were no launch-day posts by the read time."
+    },
+    {
+      "rank": 4,
+      "name": "Lumo Code",
+      "slug": "lumo-code",
+      "reason": "Lower-bound 24 pre-launch posts from 23 accounts about Proton open-sourcing its privacy-first terminal coding agent, plus 1 launch-day post. Broad coverage, modest engagement (17 visible likes plus reposts)."
+    },
+    {
+      "rank": 5,
+      "name": "Qwen-SVG",
+      "slug": "qwen-svg-2",
+      "reason": "Lower-bound 24 pre-launch posts from 16 accounts about Alibaba's Qwen-SVG, plus 7 launch-day posts from 7 accounts. Steady multilingual coverage, low engagement."
+    },
+    {
+      "rank": 6,
+      "name": "Claude Explore",
+      "slug": "claude-explore",
+      "reason": "Lower-bound 23 pre-launch posts from 23 accounts and 36 visible likes plus reposts (largest posting account about 98k followers) about Anthropic's Claude Explore beta, plus 5 launch-day posts including a Product Hunt post."
+    },
+    {
+      "rank": 7,
+      "name": "Exa 3.1",
+      "slug": "exa-3-1",
+      "reason": "Lower-bound 25 pre-launch posts from 23 accounts, mostly about Exa's $500M raise with some specifically on Exa 3.1; only 11 visible likes plus reposts. No launch-day posts by the read time."
+    },
+    {
+      "rank": 8,
+      "name": "Solar Mini 4.5 by Upstage",
+      "slug": "solar-mini-4-5-by-upstage",
+      "reason": "Lower-bound 12 on-topic pre-launch posts from 12 accounts and 71 visible likes plus reposts, about free access, OpenRouter usage and benchmarks. Page was capped but partly filled by solar mini-grid collisions. No launch-day posts."
+    },
+    {
+      "rank": 9,
+      "name": "Texthyper",
+      "slug": "texthyper",
+      "reason": "6 pre-launch posts from 3 accounts and 72 visible likes plus reposts, led by the maker (about 92k followers) launching the open-source read-it-later app on X on Dec 10. Complete count, no launch-day posts."
+    },
+    {
+      "rank": 10,
+      "name": "Pane",
+      "slug": "pane-4",
+      "reason": "2 pre-launch posts about Pane, the living wallpaper for Mac, including the maker's intro. Small but on-topic; ranked above Upcycle and TouchBar Layers, which had 1 tiny pre-launch post each."
+    }
+  ]
+}
