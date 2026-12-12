@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-12",
+  "written_at": "2026-12-12T08:18:27Z",
+  "window_start": "2026-12-10T08:00:00Z",
+  "window_end": "2026-12-12T08:17:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-12/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-12/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-10T08:00:00Z",
+        "end": "2026-12-12T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-12T08:00:00Z",
+        "end": "2026-12-12T08:17:00Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Lineup has 25 launches. Website fields were Product Hunt API redirect URLs, not product domains, so searches used product names, tagline phrases, and listed maker/hunter handles. No Product Hunt pages were loaded. Counts are on-topic original posts (retweets excluded); generic-name collisions were filtered (Wenya, ScreenRide, Echoes, Athletica, Plooi, Hipshot, Floodlight, ScreenFit). Lower-bound windows that hit X's 25-result page limit: GPT-6.3 Astra pre-launch and launch-day, Amazon Trainium3SR pre-launch, SidePulse pre-launch, Weaver pre-launch. Weaver's product account pre-announced its Product Hunt launch for Dec 12; listed maker handles for Weaver were empty."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "GPT-6.3 Astra",
+      "slug": "gpt-6-3-astra-2",
+      "reason": "By far the largest X conversation: lower-bound 34 pre-launch posts from 34 accounts with about 240 likes plus reposts, and lower-bound 25 launch-day posts from 24 accounts within minutes, with very large accounts involved. OpenAI flagship release with global multilingual coverage."
+    },
+    {
+      "rank": 2,
+      "name": "Amazon Trainium3SR",
+      "slug": "amazon-trainium3sr",
+      "reason": "Lower-bound 16 pre-launch posts from 16 accounts and 26 likes plus reposts, broad tech and news coverage of the AWS inference chip including large news accounts. No launch-day posts by the read time."
+    },
+    {
+      "rank": 3,
+      "name": "SidePulse",
+      "slug": "sidepulse",
+      "reason": "Lower-bound 13 pre-launch posts from 4 accounts, mostly the maker answering questions about the SD-slot status light, plus mentions including one very large account. More posts than Weaver but concentrated in fewer accounts and almost no engagement."
+    },
+    {
+      "rank": 4,
+      "name": "Weaver",
+      "slug": "weaver-6",
+      "reason": "10 pre-launch posts from 5 accounts and 21 likes plus reposts, a small coordinated pre-launch push. The product account pre-announced the Product Hunt launch for Dec 12. Lower bound due to the page limit."
+    },
+    {
+      "rank": 5,
+      "name": "Roma",
+      "slug": "roma-2",
+      "reason": "6 pre-launch posts from 2 accounts and 9 likes plus reposts, mostly Roma's own account describing the to-do list for AI agents. Complete count."
+    },
+    {
+      "rank": 6,
+      "name": "Wenya",
+      "slug": "wenya",
+      "reason": "2 pre-launch promo posts from one app-deals account (about 8.9k followers) featuring the Wenya scheduling app, 4 likes plus reposts."
+    },
+    {
+      "rank": 7,
+      "name": "Floodlight",
+      "slug": "floodlight",
+      "reason": "2 launch-day intro posts from one account at about 00:08 PT presenting the local photo and video search app; no pre-launch buzz."
+    },
+    {
+      "rank": 8,
+      "name": "PdfMaker",
+      "slug": "pdfmaker",
+      "reason": "2 pre-launch posts from one tiny account about HTML to CMYK PDF/X, no engagement."
+    },
+    {
+      "rank": 9,
+      "name": "BugSnap",
+      "slug": "bugsnap-2",
+      "reason": "1 launch-day post from the maker saying BugSnap is live on Product Hunt; no pre-launch buzz."
+    },
+    {
+      "rank": 10,
+      "name": "Veinote",
+      "slug": "veinote",
+      "reason": "1 pre-launch post from the product account about its multilingual rhyme engine. Ranked just above Tappla, whose only post was a launch-day listing-bot announcement, and the other launches, which had no on-topic X posts."
+    }
+  ]
+}

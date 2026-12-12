@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-12",
+ "point": "0200",
+ "written_at": "2026-12-12T10:08:48Z",
+ "window_start": "2026-12-10T08:00:00Z",
+ "window_end": "2026-12-12T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-12/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "hunter.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-12/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-12/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-12T08:17:00Z",
+   "end": "2026-12-12T10:00:00Z"
+  },
+  "x_reads_used_this_run": 29,
+  "x_label": "Delta starts at the 00:10 launch-day window end (00:17 PT). Astra delta hit the 25-result cap so its post count uses the recent-count API; its accounts/likes/follower are lower bounds. Reposts excluded. Counts only, no handles. Original 00:10 file intact.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "GPT-6.3 Astra",
+   "slug": "gpt-6-3-astra-2",
+   "reason": "About 2,300 on-topic X posts total (+2,237 in the 00:17–02:00 PT delta): by far the biggest conversation by volume and reach, even though recent posts carry little engagement."
+  },
+  {
+   "rank": 2,
+   "name": "Amazon Trainium3SR",
+   "slug": "amazon-trainium3sr",
+   "reason": "16 posts from 16 accounts with 26 likes+reposts, including an account with 3.4M followers; no new posts since 00:10 so momentum is flat."
+  },
+  {
+   "rank": 3,
+   "name": "Weaver",
+   "slug": "weaver-6",
+   "reason": "10 posts from 5 accounts with 21 likes+reposts and the maker pre-announced the launch; no new activity in the delta."
+  },
+  {
+   "rank": 4,
+   "name": "SidePulse",
+   "slug": "sidepulse",
+   "reason": "13+ posts earlier plus the maker posting 'featured on Product Hunt' in the delta; modest engagement."
+  },
+  {
+   "rank": 5,
+   "name": "Roma",
+   "slug": "roma-2",
+   "reason": "6 posts from 2 accounts and 9 likes+reposts pre-launch; nothing new on-topic after 00:17 (the delta matches were the city of Rome)."
+  },
+  {
+   "rank": 6,
+   "name": "horin",
+   "slug": "horin",
+   "reason": "Maker posted that horin is live on Product Hunt in the delta, 4 likes+reposts; small but direct launch signal."
+  },
+  {
+   "rank": 7,
+   "name": "BugSnap",
+   "slug": "bugsnap-2",
+   "reason": "Maker posted that BugSnap is live (about 2 posts total, one at 2.6K followers); thin engagement."
+  },
+  {
+   "rank": 8,
+   "name": "Wenya",
+   "slug": "wenya",
+   "reason": "2 promo posts from one app-deals account (4 likes+reposts) before launch; nothing since."
+  },
+  {
+   "rank": 9,
+   "name": "Floodlight",
+   "slug": "floodlight",
+   "reason": "3 posts total including one new in the delta from a 1.3K-follower account; 1 like+repost."
+  },
+  {
+   "rank": 10,
+   "name": "Pocket Clear",
+   "slug": "pocket-clear-4",
+   "reason": "2 new posts in the delta from accounts up to ~40K followers praising the app; 2 likes+reposts."
+  }
+ ]
+}
