@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-11T21:26:46.656664+00:00",
- "e5_rows": "merged 1 rows (computed_at 2026-12-11T11:34:22.809293+00:00)",
+ "computed_at": "2026-12-12T21:25:56.385334+00:00",
+ "e5_rows": "merged 1 rows (computed_at 2026-12-12T11:36:26.050110+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
   {
@@ -669,7 +669,7 @@
    "n_days": null,
    "producer": "E5",
    "merged_from": "results/web/north_star_rows_e5.json",
-   "merged_computed_at": "2026-12-11T11:34:22.809293+00:00"
+   "merged_computed_at": "2026-12-12T11:36:26.050110+00:00"
   }
  ]
 }
