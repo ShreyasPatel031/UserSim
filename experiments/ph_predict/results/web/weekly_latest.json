@@ -7,9 +7,9 @@
    "file": "results/weekly_live/2026-12-07_2026-12-12_dayend.json"
   },
   "est": {
-   "day": "2026-12-12",
-   "written_at": "2026-12-12T12:18:32.322897+00:00",
-   "file": "results/weekly_live/2026-12-07_2026-12-12_est.json"
+   "day": "2026-12-13",
+   "written_at": "2026-12-13T12:18:41.569675+00:00",
+   "file": "results/weekly_live/2026-12-07_2026-12-13_est.json"
   },
   "R4": {
    "day": "2026-12-11",
@@ -27,5 +27,5 @@
    "file": "results/weekly_live/2026-12-07_2026-12-10_running_g.json"
   }
  },
- "updated_at": "2026-12-13T08:18:42.358519+00:00"
+ "updated_at": "2026-12-13T12:18:41.569675+00:00"
 }
