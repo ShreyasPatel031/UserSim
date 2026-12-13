@@ -1,0 +1,100 @@
+{
+  "day": "2026-12-13",
+  "written_at": "2026-12-13T08:24:53Z",
+  "window_start": "2026-12-11T08:00:00Z",
+  "window_end": "2026-12-13T08:20:28Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-13/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-13/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-11T08:00:00Z",
+        "end": "2026-12-13T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-13T08:00:00Z",
+        "end": "2026-12-13T08:20:28Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "note": "Lineup has 33 launches. Website fields were Product Hunt API redirect URLs, not product domains, so searches used product names, launch-link slugs, and listed maker/hunter handles. No Product Hunt pages were loaded. Counts are on-topic original posts (retweets excluded); generic-name collisions were filtered (Kite, Quite Handy, Trash Day, VORP, Collections, Wormhole, Bloop, Magnitude, Nimbra, Metroskop). Lower-bound windows that hit X's 25-result page limit: Gemini Transcribe 1 & Live 1 pre-launch, Google MedGemma 2 pre-launch, Magnitude pre-launch. No listed maker or hunter pre-announced a Product Hunt launch. PATCH SHELF had one pre-launch podium mention and is just outside the top 10."
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini Transcribe 1 & Live 1",
+      "slug": "gemini-transcribe-1-live-1",
+      "reason": "Largest X conversation: lower-bound 24 pre-launch posts from 22 accounts plus 3 launch-day posts, with broad multilingual coverage of Google's new transcription models."
+    },
+    {
+      "rank": 2,
+      "name": "Google MedGemma 2",
+      "slug": "google-medgemma-2",
+      "reason": "Lower-bound 23 pre-launch posts from 20 accounts and 28 likes plus reposts about Google's open health model, plus a launch-day post from an account with about 147k followers."
+    },
+    {
+      "rank": 3,
+      "name": "Magnitude",
+      "slug": "magnitude-6",
+      "reason": "Lower-bound 17 pre-launch posts from 17 accounts and 34 likes plus reposts as the open local-inference engine topped GitHub trending, plus 2 launch-day posts."
+    },
+    {
+      "rank": 4,
+      "name": "Nimbra",
+      "slug": "nimbra",
+      "reason": "Three pre-launch posts from the maker promoting the native email client, with 12 likes plus reposts."
+    },
+    {
+      "rank": 5,
+      "name": "DocsAlot Support Widget",
+      "slug": "docsalot-support-widget-3",
+      "reason": "Two pre-launch posts from the maker, including the product announcement, with 6 likes and about 1.2k maker followers."
+    },
+    {
+      "rank": 6,
+      "name": "LocalBrief",
+      "slug": "localbrief",
+      "reason": "Two pre-launch posts from the product account about the offline meeting recorder, with 3 likes."
+    },
+    {
+      "rank": 7,
+      "name": "SoftSync",
+      "slug": "softsync",
+      "reason": "One pre-launch post from the product account about the AI CRM, with 6 likes plus reposts."
+    },
+    {
+      "rank": 8,
+      "name": "yPrompt",
+      "slug": "yprompt",
+      "reason": "Two small pre-launch posts from the maker mentioning the teleprompter app."
+    },
+    {
+      "rank": 9,
+      "name": "Sitepeel",
+      "slug": "sitepeel",
+      "reason": "Two pre-launch mentions from one small account, a hackathon project crediting Sitepeel for UI inspiration."
+    },
+    {
+      "rank": 10,
+      "name": "Termphin",
+      "slug": "termphin-2",
+      "reason": "One pre-launch mention from a product-watch account; no maker handles were listed."
+    }
+  ]
+}

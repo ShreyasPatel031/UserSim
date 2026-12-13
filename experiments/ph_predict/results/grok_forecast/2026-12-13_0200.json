@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-13",
+ "point": "0200",
+ "written_at": "2026-12-13T10:10:36Z",
+ "window_start": "2026-12-11T08:00:00Z",
+ "window_end": "2026-12-13T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-13/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "hunter.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-13/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-13/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-13T08:20:28Z",
+   "end": "2026-12-13T10:00:00Z"
+  },
+  "x_reads_used_this_run": 33,
+  "x_label": "One search_posts_all call per launch (33 total), originals only (retweets excluded), counts only, no handles. No call hit the 25-result cap in the delta. 00:10 pre-launch lower bounds carry over. Original 00:10 file intact.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Gemini Transcribe 1 & Live 1",
+   "slug": "gemini-transcribe-1-live-1",
+   "reason": "Largest conversation by far: 24+ pre-launch posts (lower bound) plus 19 since 00:00 PT, 16 of them in the 00:20-02:00 delta, including an account with ~100K followers; engagement is low."
+  },
+  {
+   "rank": 2,
+   "name": "Google MedGemma 2",
+   "slug": "google-medgemma-2",
+   "reason": "23+ pre-launch posts with 28 likes+reposts and a ~147K-follower account introducing it at launch; only 2 small posts in the delta."
+  },
+  {
+   "rank": 3,
+   "name": "Magnitude",
+   "slug": "magnitude-6",
+   "reason": "17 pre-launch posts from 17 accounts with 34 likes+reposts (top account ~11.6K followers) and 3 launch-day posts; delta adds one ambiguous post."
+  },
+  {
+   "rank": 4,
+   "name": "DocsAlot Support Widget",
+   "slug": "docsalot-support-widget-3",
+   "reason": "Maker posted 'we are live on Product Hunt today' in the delta, the only listed maker with a direct launch signal; 7 likes+reposts overall, ~1.2K followers."
+  },
+  {
+   "rank": 5,
+   "name": "Nimbra",
+   "slug": "nimbra",
+   "reason": "3 maker promo posts pre-launch with 12 likes+reposts, plus a new news-style post in the delta; small audiences."
+  },
+  {
+   "rank": 6,
+   "name": "LocalBrief",
+   "slug": "localbrief",
+   "reason": "2 pre-launch posts from the product account (3 likes+reposts, ~800 followers); nothing new in the delta."
+  },
+  {
+   "rank": 7,
+   "name": "SoftSync",
+   "slug": "softsync",
+   "reason": "One pre-launch product-account post with 6 likes+reposts; nothing new in the delta."
+  },
+  {
+   "rank": 8,
+   "name": "yPrompt",
+   "slug": "yprompt",
+   "reason": "2 maker posts pre-launch (2 likes+reposts, ~59 followers); nothing on-topic in the delta."
+  },
+  {
+   "rank": 9,
+   "name": "LittlePost",
+   "slug": "littlepost",
+   "reason": "New in the delta: one origin-story post (~470 followers), no engagement; first X signal for this launch."
+  },
+  {
+   "rank": 10,
+   "name": "VORP",
+   "slug": "vorp",
+   "reason": "New in the delta: a post sharing the Product Hunt link from a tiny account (3 followers); weak signal."
+  }
+ ]
+}
