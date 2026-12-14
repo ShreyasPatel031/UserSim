@@ -34,3 +34,5 @@ gsutil -q cp $B/raw/population/_salt $W/_salt_fs && python3 -I "$REPO/tools/popu
 # 07:5xZ Nov 18: every run's snapshot is kept in GCS (_hist/, gzip); the local copies are pruned to the newest 6 by the caller
 gsutil -q cp $W/quality_$TS.md $B/raw/_babysitter/quality/$TS.md  # per-cycle report goes to the bucket, not git (Nov 15: no commit per cycle)
 cat $W/quality_$TS.out | tail -20
+# Dec 14: every quality_*.jsonl/follows_whole_*.jsonl is already in GCS; keep only the newest few locally (539 copies filled the disk, 28G)
+( cd $W && ls -t quality_*.jsonl 2>/dev/null | tail -n +5 | xargs -r rm -f; ls -t follows_whole_*.jsonl 2>/dev/null | tail -n +3 | xargs -r rm -f )
