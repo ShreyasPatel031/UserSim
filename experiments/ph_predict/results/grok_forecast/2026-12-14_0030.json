@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-14",
+  "written_at": "2026-12-14T08:21:18Z",
+  "window_start": "2026-12-12T08:00:00Z",
+  "window_end": "2026-12-14T08:19:11Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-14/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-14/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-12T08:00:00Z",
+        "end": "2026-12-14T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-14T08:00:00Z",
+        "end": "2026-12-14T08:19:11Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 24
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Instinct app",
+      "slug": "instinct-app",
+      "reason": "lower-bound 20 pre-launch posts from 15 accounts and 1 launch-day posts, 17 likes+reposts, largest poster ~51540 followers; tagline appeal 1.0198122674264316/4 (\"Message-first personal AI agent, now with its own app\")."
+    },
+    {
+      "rank": 2,
+      "name": "Brandy",
+      "slug": "brandy-6",
+      "reason": "lower-bound 12 pre-launch posts from 12 accounts and 3 launch-day posts, 6 likes+reposts, largest poster ~7853 followers; tagline appeal 0.4955627474934806/4 (\"See what ChatGPT, Gemini and Perplexity say about you\")."
+    },
+    {
+      "rank": 3,
+      "name": "Lumier",
+      "slug": "lumier",
+      "reason": "lower-bound 16 pre-launch posts from 10 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~637 followers, maker pre-announced; tagline appeal 1.7012225265175946/4 (\"Chat any idea into a studio-quality video\")."
+    },
+    {
+      "rank": 4,
+      "name": "Filament",
+      "slug": "filament-8fc84e66-38cd-47f9-afeb-7dc75ee80cb1",
+      "reason": "lower-bound 8 pre-launch posts from 7 accounts and 2 launch-day posts, 6 likes+reposts, largest poster ~71858 followers; tagline appeal 1.6999866847473708/4 (\"The free group chat for friends and their agents\")."
+    },
+    {
+      "rank": 5,
+      "name": "Voyager",
+      "slug": "voyager-11",
+      "reason": "lower-bound 4 pre-launch posts from 4 accounts and 2 launch-day posts, 1 likes+reposts, largest poster ~9519378 followers; tagline appeal 0.842863700562398/4 (\"The AI studio for video, animation, music and 3D\")."
+    },
+    {
+      "rank": 6,
+      "name": "Enio",
+      "slug": "enio",
+      "reason": "lower-bound 8 pre-launch posts from 8 accounts and 0 launch-day posts, 15 likes+reposts, largest poster ~5923 followers; tagline appeal 0.9139393055313356/4 (\"A local AI agent that does things on your computer\")."
+    },
+    {
+      "rank": 7,
+      "name": "Searchlight",
+      "slug": "searchlight-4",
+      "reason": "lower-bound 5 pre-launch posts from 5 accounts and 0 launch-day posts, 3 likes+reposts, largest poster ~2789 followers; tagline appeal 0.5979616193692837/4 (\"Search Mac apps, files and your Codex and Claude threads\")."
+    },
+    {
+      "rank": 8,
+      "name": "Doc2Doodle",
+      "slug": "doc2doodle",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 15 likes+reposts, largest poster ~3973 followers, maker pre-announced; tagline appeal 1.301745306684056/4 (\"Turn any document into an AI explainer video in minutes\")."
+    },
+    {
+      "rank": 9,
+      "name": "Arcjet",
+      "slug": "arcjet-2",
+      "reason": "lower-bound 3 pre-launch posts from 3 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~59036 followers; tagline appeal 1.8982389639938873/4 (\"One set of rules for every AI agent your company runs\")."
+    },
+    {
+      "rank": 10,
+      "name": "PixVerse V7",
+      "slug": "pixverse-v7",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 0 launch-day posts, 8 likes+reposts, largest poster ~4531 followers; tagline appeal 1.0496491146514235/4 (\"A flagship AI video model for fast, precise production\")."
+    }
+  ]
+}

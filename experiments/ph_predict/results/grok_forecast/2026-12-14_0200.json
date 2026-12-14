@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-14",
+ "point": "0200",
+ "written_at": "2026-12-14T10:12:50Z",
+ "window_start": "2026-12-12T08:00:00Z",
+ "window_end": "2026-12-14T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-14/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "hunter.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-14/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-14/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-14T08:19:11Z",
+   "end": "2026-12-14T10:00:00Z",
+   "note": "Additional activity after the 00:10 launch-day read (which already covered 00:00-00:19 PT). Requested span is 00:05-02:00 PT; 00:05-00:19 PT was already counted in the 00:10 launch_day window."
+  },
+  "x_reads_used_this_run": 31,
+  "x_label": "search_posts_all per launch for the delta, originals only (retweets excluded), counts only, no handles. Instinct app delta hit the 25-result cap and is a lower bound. Follow-up queries for own.page, Brandy, Lumier, Antigravity, Product Hunt launch posts, plus one post lookup for link-only Antigravity posts. 00:10 pre-launch lower bounds carry over. Original 00:10 file intact.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ]
+ },
+ "forecast": [
+  {
+   "rank": 1,
+   "name": "Instinct app",
+   "slug": "instinct-app",
+   "reason": "Still far ahead: lower-bound 20 pre-launch posts from 15 accounts, plus at least 21 more on-topic posts from 20 accounts in the 00:19-02:00 PT delta about Instinct leaving WhatsApp and moving to its own app, including a reply from an account with ~9.5M followers."
+  },
+  {
+   "rank": 2,
+   "name": "Brandy",
+   "slug": "brandy-6",
+   "reason": "Lower-bound 12 pre-launch posts from 12 accounts and 3 launch-day posts, 6 likes+reposts; nothing on-topic added in the delta (bare-name matches were off-topic)."
+  },
+  {
+   "rank": 3,
+   "name": "Filament",
+   "slug": "filament-8fc84e66-38cd-47f9-afeb-7dc75ee80cb1",
+   "reason": "Lower-bound 8 pre-launch posts from 7 accounts with a ~72K-follower poster, 2 early launch-day posts, plus 1 delta post saying it is launching on Product Hunt today."
+  },
+  {
+   "rank": 4,
+   "name": "Lumier",
+   "slug": "lumier",
+   "reason": "Lower-bound 16 pre-launch posts from 10 accounts and a maker pre-announcement of the Product Hunt launch; no new on-topic posts in the delta."
+  },
+  {
+   "rank": 5,
+   "name": "Enio",
+   "slug": "enio",
+   "reason": "Lower-bound 8 pre-launch posts from 8 accounts with 15 likes+reposts, plus 1 delta post from an account with ~7.1K followers."
+  },
+  {
+   "rank": 6,
+   "name": "Voyager",
+   "slug": "voyager-11",
+   "reason": "Lower-bound 4 pre-launch posts and 2 early launch-day posts; a pre-launch poster had ~9.5M followers. No on-topic delta posts (one spacecraft match filtered)."
+  },
+  {
+   "rank": 7,
+   "name": "own.page 2.0",
+   "slug": "own-page-2-0",
+   "reason": "New in the delta: 3 on-topic posts, including the maker's Product Hunt launch announcement (~9.9K followers, 59 likes + 2 reposts), the strongest engagement of the morning. No earlier X posts."
+  },
+  {
+   "rank": 8,
+   "name": "Searchlight",
+   "slug": "searchlight-4",
+   "reason": "Lower-bound 5 pre-launch posts from 5 accounts, plus the maker posting in the delta that Searchlight for Mac is live on Product Hunt."
+  },
+  {
+   "rank": 9,
+   "name": "Doc2Doodle",
+   "slug": "doc2doodle",
+   "reason": "Maker pre-announced the Product Hunt launch; 1 pre-launch post with 15 likes+reposts, plus 1 delta description post from an account with ~7.1K followers."
+  },
+  {
+   "rank": 10,
+   "name": "Monid: Free Social API",
+   "slug": "monid-free-social-api",
+   "reason": "1 pre-launch post, plus 3 delta posts about the social API and search credits (7 likes+reposts, largest ~5.8K followers). Edges out PixVerse V7, which added 2 small launch posts with no engagement."
+  }
+ ]
+}
