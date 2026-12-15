@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-14T21:26:07.576561+00:00",
- "e5_rows": "merged 1 rows (computed_at 2026-12-14T11:34:02.136707+00:00)",
+ "computed_at": "2026-12-15T21:26:20.894726+00:00",
+ "e5_rows": "merged 1 rows (computed_at 2026-12-15T11:36:12.997289+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
   {
@@ -314,29 +314,29 @@
    "point": "0005",
    "model": "arm2",
    "method": "published 00:05 rows (live + late writes)",
-   "top3": 51.9,
+   "top3": 51.2,
    "top5": 60.0,
-   "top10": 67.8,
-   "n_days": 27,
+   "top10": 67.9,
+   "n_days": 28,
    "first_day": "2026-11-15",
-   "last_day": "2026-12-12",
+   "last_day": "2026-12-13",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/web/scoreboard_orders.json",
    "ci95": {
     "top3": [
-     51.9,
-     44.4,
-     60.5
+     51.2,
+     44.0,
+     59.5
     ],
     "top5": [
      60.0,
-     52.6,
-     66.7
+     52.9,
+     66.4
     ],
     "top10": [
-     67.8,
-     63.7,
-     71.9
+     67.9,
+     63.9,
+     71.8
     ]
    },
    "producer": "PH"
@@ -345,28 +345,28 @@
    "point": "0005",
    "model": "arm2",
    "method": "published 00:05 rows (live writes only)",
-   "top3": 51.3,
+   "top3": 50.6,
    "top5": 60.0,
-   "top10": 67.3,
-   "n_days": 26,
+   "top10": 67.4,
+   "n_days": 27,
    "first_day": "2026-11-15",
-   "last_day": "2026-12-12",
+   "last_day": "2026-12-13",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/web/scoreboard_orders.json",
    "ci95": {
     "top3": [
-     51.3,
-     43.6,
-     59.0
+     50.6,
+     43.2,
+     58.0
     ],
     "top5": [
      60.0,
-     52.3,
-     66.9
+     52.6,
+     66.7
     ],
     "top10": [
-     67.3,
-     63.1,
+     67.4,
+     63.3,
      71.5
     ]
    },
@@ -669,7 +669,7 @@
    "n_days": null,
    "producer": "E5",
    "merged_from": "results/web/north_star_rows_e5.json",
-   "merged_computed_at": "2026-12-14T11:34:02.136707+00:00"
+   "merged_computed_at": "2026-12-15T11:36:12.997289+00:00"
   }
  ]
 }
