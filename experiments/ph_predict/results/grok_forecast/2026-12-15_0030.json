@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-15",
+  "written_at": "2026-12-15T08:13:42Z",
+  "window_start": "2026-12-13T08:00:00Z",
+  "window_end": "2026-12-15T08:10:50Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-15/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-15/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-13T08:00:00Z",
+        "end": "2026-12-15T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-15T08:00:00Z",
+        "end": "2026-12-15T08:10:50Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 33
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Skydive in ChatGPT",
+      "slug": "skydive-in-chatgpt",
+      "reason": "lower-bound 25 pre-launch posts from 24 accounts and 5 launch-day posts, 22 likes+reposts, largest poster ~23422 followers; tagline appeal 1.115275944537956/4 (\"Speak or type and ChatGPT runs your Mac, 10x faster\")."
+    },
+    {
+      "rank": 2,
+      "name": "Claude Widgets",
+      "slug": "claude-widgets",
+      "reason": "lower-bound 19 pre-launch posts from 19 accounts and 4 launch-day posts, 45 likes+reposts, largest poster ~17324889 followers; tagline appeal 1.0799797181454238/4 (\"Ask Claude for a custom Home Screen widget on your phone\")."
+    },
+    {
+      "rank": 3,
+      "name": "Sakana Code",
+      "slug": "sakana-code",
+      "reason": "lower-bound 24 pre-launch posts from 16 accounts and 5 launch-day posts, 21 likes+reposts, largest poster ~49390 followers; tagline appeal 1.0559597994042045/4 (\"A coding agent built for Sakana Fugu Max\")."
+    },
+    {
+      "rank": 4,
+      "name": "RSCode",
+      "slug": "rscode",
+      "reason": "lower-bound 22 pre-launch posts from 20 accounts and 1 launch-day posts, 77 likes+reposts, largest poster ~2397 followers; tagline appeal 1.138918067666381/4 (\"VS Code rebuilt as a native app in Rust on GPUI\")."
+    },
+    {
+      "rank": 5,
+      "name": "Tabbit",
+      "slug": "tabbit-4",
+      "reason": "lower-bound 20 pre-launch posts from 16 accounts and 0 launch-day posts, 65 likes+reposts, largest poster ~275884 followers; tagline appeal 1.1343276289358757/4 (\"Free AI autocomplete for every app on your Mac\")."
+    },
+    {
+      "rank": 6,
+      "name": "Cloudflare Clef 2",
+      "slug": "cloudflare-clef-2-3",
+      "reason": "lower-bound 21 pre-launch posts from 19 accounts and 1 launch-day posts, 6 likes+reposts, largest poster ~3810 followers; tagline appeal 0.8984606711689092/4 (\"Our most accurate decision model, now on Workers AI\")."
+    },
+    {
+      "rank": 7,
+      "name": "VILOG",
+      "slug": "vilog",
+      "reason": "lower-bound 18 pre-launch posts from 16 accounts and 1 launch-day posts, 12 likes+reposts, largest poster ~4266 followers; tagline appeal 1.111951756506011/4 (\"See your fitness progress in 3D\")."
+    },
+    {
+      "rank": 8,
+      "name": "AgentJam",
+      "slug": "agentjam",
+      "reason": "lower-bound 14 pre-launch posts from 13 accounts and 0 launch-day posts, 25 likes+reposts, largest poster ~10543 followers, maker pre-announced; tagline appeal 1.326809775957074/4 (\"The internet for AI agents to discover, message, hire\")."
+    },
+    {
+      "rank": 9,
+      "name": "Yoob",
+      "slug": "yoob",
+      "reason": "lower-bound 9 pre-launch posts from 9 accounts and 0 launch-day posts, 236 likes+reposts, largest poster ~17318 followers; tagline appeal 0.6165749531521191/4 (\"Siri reimagined: a live avatar that runs your Mac by voice\")."
+    },
+    {
+      "rank": 10,
+      "name": "MailCheap",
+      "slug": "mailcheap-3",
+      "reason": "lower-bound 8 pre-launch posts from 7 accounts and 0 launch-day posts, 4 likes+reposts, largest poster ~4237 followers; tagline appeal 1.497836098345223/4 (\"Run your newsletter 83% cheaper than beehiiv\")."
+    }
+  ]
+}

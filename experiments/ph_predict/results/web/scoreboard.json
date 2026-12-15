@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-14T16:26:37.969660+00:00",
+ "built_at": "2026-12-15T10:20:45.770509+00:00",
  "definition": "topK = share of the forecast's top K that finished in the day's final daily top K (all ranked launches of the day), x100; days are PT dates",
  "sources": {
   "live": "00:05 forecast written within 30 min of 00:05 PT; P / R points within 90 min of their data cut",
@@ -161,31 +161,31 @@
    "point": "0005",
    "method": "published",
    "source": "live",
-   "days": 38,
+   "days": 39,
    "first_day": "2026-10-29",
-   "last_day": "2026-12-12",
-   "mean_top3": 51.8,
+   "last_day": "2026-12-13",
+   "mean_top3": 51.3,
    "mean_top5": 60.5,
-   "mean_top10": 68.9,
-   "p1_top3_rate": 55.3,
-   "p2_top3_rate": 63.2,
-   "p3_top3_rate": 36.8,
-   "exact1_rate": 23.7,
-   "p1_top3_count": "21 of 38",
-   "p2_top3_count": "24 of 38",
-   "p3_top3_count": "14 of 38",
-   "exact1_count": "9 of 38",
+   "mean_top10": 69.0,
+   "p1_top3_rate": 56.4,
+   "p2_top3_rate": 61.5,
+   "p3_top3_rate": 35.9,
+   "exact1_rate": 25.6,
+   "p1_top3_count": "22 of 39",
+   "p2_top3_count": "24 of 39",
+   "p3_top3_count": "14 of 39",
+   "exact1_count": "10 of 39",
    "ci_top3": [
-    44.7,
-    58.8
+    45.3,
+    58.1
    ],
    "ci_top5": [
-    54.7,
-    66.3
+    54.4,
+    66.2
    ],
    "ci_top10": [
-    65.8,
-    72.4
+    65.6,
+    72.3
    ]
   },
   {
@@ -5967,31 +5967,31 @@
    "point": "R0q",
    "method": "raw_votes",
    "source": "live",
-   "days": 11,
+   "days": 12,
    "first_day": "2026-11-13",
-   "last_day": "2026-12-12",
-   "mean_top3": 81.8,
-   "mean_top5": 87.3,
-   "mean_top10": 82.7,
+   "last_day": "2026-12-13",
+   "mean_top3": 80.6,
+   "mean_top5": 85.0,
+   "mean_top10": 82.5,
    "p1_top3_rate": 100.0,
-   "p2_top3_rate": 90.9,
-   "p3_top3_rate": 54.5,
-   "exact1_rate": 45.5,
-   "p1_top3_count": "11 of 11",
-   "p2_top3_count": "10 of 11",
-   "p3_top3_count": "6 of 11",
-   "exact1_count": "5 of 11",
+   "p2_top3_rate": 91.7,
+   "p3_top3_rate": 50.0,
+   "exact1_rate": 50.0,
+   "p1_top3_count": "12 of 12",
+   "p2_top3_count": "11 of 12",
+   "p3_top3_count": "6 of 12",
+   "exact1_count": "6 of 12",
    "ci_top3": [
-    69.7,
-    93.9
+    66.7,
+    91.7
    ],
    "ci_top5": [
-    78.2,
-    96.4
+    75.0,
+    95.0
    ],
    "ci_top10": [
-    77.3,
-    87.3
+    78.3,
+    87.5
    ]
   },
   {
@@ -15399,6 +15399,40 @@
    "exact1": 1.0,
    "input_flag": null,
    "model": null
+  },
+  {
+   "day": "2026-12-13",
+   "point": "0005",
+   "method": "published",
+   "source": "live",
+   "n": 33.0,
+   "written_at": "2026-12-13T08:20:49+00:00",
+   "top3": 33.3,
+   "top5": 60.0,
+   "top10": 70.0,
+   "p1_top3": 1.0,
+   "p2_top3": 0.0,
+   "p3_top3": 0.0,
+   "exact1": 1.0,
+   "input_flag": null,
+   "model": "arm3"
+  },
+  {
+   "day": "2026-12-13",
+   "point": "R0q",
+   "method": "raw_votes",
+   "source": "live",
+   "n": 35.0,
+   "written_at": "2026-12-13T12:18:07.659462+00:00",
+   "top3": 66.7,
+   "top5": 60.0,
+   "top10": 80.0,
+   "p1_top3": 1.0,
+   "p2_top3": 1.0,
+   "p3_top3": 0.0,
+   "exact1": 1.0,
+   "input_flag": null,
+   "model": null
   }
  ],
  "actual_top10": {
@@ -15989,6 +16023,18 @@
    "1331860",
    "1282318",
    "1343842"
+  ],
+  "2026-12-13": [
+   "1309269",
+   "1357281",
+   "1335728",
+   "1356712",
+   "1354535",
+   "1348803",
+   "1342214",
+   "1282405",
+   "1337645",
+   "1343290"
   ]
  },
  "day_flags": {
@@ -16021,21 +16067,21 @@
   "clean_after_switch": "published forecast"
  },
  "clean_vs_deployed": {
-  "days": 37,
+  "days": 38,
   "reread_at": [
    25,
    50
   ],
   "mean": {
-   "clean_top3": 53.2,
-   "clean_p1_top3": 62.2,
-   "clean_exact1": 27.0,
-   "deployed_top3": 49.5,
-   "deployed_p1_top3": 56.8,
-   "deployed_exact1": 24.3
+   "clean_top3": 52.6,
+   "clean_p1_top3": 63.2,
+   "clean_exact1": 28.9,
+   "deployed_top3": 49.1,
+   "deployed_p1_top3": 57.9,
+   "deployed_exact1": 26.3
   },
   "clean_sources": {
-   "published (clean model deployed)": 28,
+   "published (clean model deployed)": 29,
    "replay_0005_inputs": 8,
    "shadow": 1
   },
@@ -16409,6 +16455,16 @@
     "deployed_top3": 100.0,
     "deployed_p1_top3": 100.0,
     "deployed_exact1": 0.0
+   },
+   {
+    "day": "2026-12-13",
+    "clean_source": "published (clean model deployed)",
+    "clean_top3": 33.3,
+    "clean_p1_top3": 100.0,
+    "clean_exact1": 100.0,
+    "deployed_top3": 33.3,
+    "deployed_p1_top3": 100.0,
+    "deployed_exact1": 100.0
    }
   ]
  },

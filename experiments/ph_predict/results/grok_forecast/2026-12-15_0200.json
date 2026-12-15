@@ -1,0 +1,99 @@
+{
+ "day": "2026-12-15",
+ "point": "0200",
+ "written_at": "2026-12-15T10:15:27Z",
+ "window_start": "2026-12-13T08:00:00Z",
+ "window_end": "2026-12-15T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-15/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "hunter.twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-15/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-15/x_buzz_0200.jsonl",
+  "x_search_window_delta": {
+   "start": "2026-12-15T08:10:50Z",
+   "end": "2026-12-15T10:00:00Z",
+   "note": "Additional activity after the 00:10 launch-day read (which already covered 00:00-00:10 PT). Requested span is 00:05-02:00 PT; 00:05-00:10 PT was already counted in the 00:10 launch_day window."
+  },
+  "x_reads_used_this_run": 45,
+  "x_label": "search_posts_all per launch for the delta, originals only (retweets excluded), counts only, no handles. Skydive in ChatGPT, Claude Widgets and Sakana Code delta queries hit the 25-result cap and are lower bounds. LILY broad query hit the cap with only off-topic matches. Follow-up phrase/context queries for LILY, Tabbit, Duplo, Stack Overflow for Agents, Cloudflare Clef 2 and postmote, plus post lookups for truncated text. 00:10 pre-launch lower bounds carry over. Original 00:10 file intact.",
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ],
+  "method": "Ranked from X activity and allowed lineup text only. Score combines distinct accounts (launch-day and delta weighted 1.5x), posts, likes+reposts, largest posting account, and maker pre-announcement, continuing the 00:30 order except where the delta changed it."
+ },
+ "top10": [
+  {
+   "rank": 1,
+   "name": "Skydive in ChatGPT",
+   "slug": "skydive-in-chatgpt",
+   "reason": "Still first: lower-bound 25 pre-launch posts from 24 accounts and 5 early launch-day posts, plus at least 25 more on-topic posts from 25 accounts in the 00:10-02:00 PT delta about OpenAI Skydive in ChatGPT, including a reply from an account with ~9.5M followers."
+  },
+  {
+   "rank": 2,
+   "name": "Claude Widgets",
+   "slug": "claude-widgets",
+   "reason": "Lower-bound 19 pre-launch posts from 19 accounts and 4 early launch-day posts, 45 likes+reposts, and a pre-launch poster with ~17.3M followers, plus at least 25 delta posts from 25 accounts (34 likes+reposts), including one from an account with ~9.5M followers."
+  },
+  {
+   "rank": 3,
+   "name": "Sakana Code",
+   "slug": "sakana-code",
+   "reason": "Lower-bound 24 pre-launch posts from 16 accounts and 5 early launch-day posts, plus at least 25 delta posts from 23 accounts (23 likes+reposts) about the open-source coding agent, including a news post from an account with ~9.5M followers."
+  },
+  {
+   "rank": 4,
+   "name": "RSCode",
+   "slug": "rscode",
+   "reason": "Lower-bound 22 pre-launch posts from 20 accounts and 77 likes+reposts, plus 6 on-topic delta posts from 5 accounts about the Rust rebuild of VS Code."
+  },
+  {
+   "rank": 5,
+   "name": "Cloudflare Clef 2",
+   "slug": "cloudflare-clef-2-3",
+   "reason": "Lower-bound 21 pre-launch posts from 19 accounts and 1 early launch-day post, plus 3 on-topic delta posts from 2 accounts about Clef 2. Moves ahead of Tabbit, which added no on-topic delta posts."
+  },
+  {
+   "rank": 6,
+   "name": "Tabbit",
+   "slug": "tabbit-4",
+   "reason": "Lower-bound 20 pre-launch posts from 16 accounts, 65 likes+reposts, and a pre-launch poster with ~276K followers. No on-topic delta posts; 3 retrieved Tabbit posts were about a different AI browser."
+  },
+  {
+   "rank": 7,
+   "name": "AgentJam",
+   "slug": "agentjam",
+   "reason": "Lower-bound 14 pre-launch posts from 13 accounts, 25 likes+reposts, and a maker pre-announcement, plus 2 on-topic delta posts from 2 accounts. Edges ahead of VILOG, which added nothing on-topic."
+  },
+  {
+   "rank": 8,
+   "name": "VILOG",
+   "slug": "vilog",
+   "reason": "Lower-bound 18 pre-launch posts from 16 accounts and 1 early launch-day post. No on-topic delta posts; 11 retrieved vilog matches were unrelated."
+  },
+  {
+   "rank": 9,
+   "name": "Yoob",
+   "slug": "yoob",
+   "reason": "Lower-bound 9 pre-launch posts from 9 accounts and 236 likes+reposts, the strongest pre-launch engagement, plus 1 delta post saying Yoob is live on Product Hunt today."
+  },
+  {
+   "rank": 10,
+   "name": "CtrlOps 2.0",
+   "slug": "ctrlops-2-0",
+   "reason": "Maker pre-announced the Product Hunt launch, with 2 pre-launch posts, plus 3 delta posts from 3 accounts saying CtrlOps 2.0 is live on Product Hunt (7 likes+reposts). Edges out MailCheap, which had 8 pre-launch posts but no delta activity."
+  }
+ ]
+}
