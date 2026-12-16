@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-16",
+  "written_at": "2026-12-16T08:20:57Z",
+  "window_start": "2026-12-14T08:00:00Z",
+  "window_end": "2026-12-16T08:18:31Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-16/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-16/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-14T08:00:00Z",
+        "end": "2026-12-16T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-16T08:00:00Z",
+        "end": "2026-12-16T08:18:31Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 28
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Insta360 Toast",
+      "slug": "insta360-toast",
+      "reason": "lower-bound 25 pre-launch posts from 24 accounts and 1 launch-day posts, 68 likes+reposts, largest poster ~87743 followers; tagline appeal 0.725782086668011/4 (\"A tiny color E Ink photo frame you can update from anywhere\")."
+    },
+    {
+      "rank": 2,
+      "name": "AWS Amplify",
+      "slug": "aws-amplify-3",
+      "reason": "lower-bound 21 pre-launch posts from 18 accounts and 0 launch-day posts, 352 likes+reposts, largest poster ~347499 followers; tagline appeal 1.064731827501162/4 (\"Fast Hosting, Postgres, and auth for web apps on AWS.\")."
+    },
+    {
+      "rank": 3,
+      "name": "Google Lyria 4",
+      "slug": "google-lyria-4",
+      "reason": "lower-bound 19 pre-launch posts from 18 accounts and 5 launch-day posts, 0 likes+reposts, largest poster ~12543 followers; tagline appeal 1.3269292040899134/4 (\"Make, edit and remix songs with stems and a song plan\")."
+    },
+    {
+      "rank": 4,
+      "name": "Crustdata",
+      "slug": "crustdata-4",
+      "reason": "lower-bound 19 pre-launch posts from 12 accounts and 0 launch-day posts, 26 likes+reposts, largest poster ~15943 followers; tagline appeal 0.8487350023946492/4 (\"Real-Time B2B Data Provider for AI Agents\")."
+    },
+    {
+      "rank": 5,
+      "name": "Sunflower",
+      "slug": "sunflower-e6bf4557-445a-40f6-a606-148848daf847",
+      "reason": "lower-bound 9 pre-launch posts from 9 accounts and 4 launch-day posts, 27 likes+reposts, largest poster ~14780 followers; tagline appeal 0.7524631771379352/4 (\"A calm inbox that works, for you\")."
+    },
+    {
+      "rank": 6,
+      "name": "Zots",
+      "slug": "zots",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 1 launch-day posts, 7 likes+reposts, largest poster ~3305 followers, maker pre-announced; tagline appeal 1.2331015135221337/4 (\"The agent-to-agent layer for your coding agents\")."
+    },
+    {
+      "rank": 7,
+      "name": "Cra",
+      "slug": "cra",
+      "reason": "lower-bound 5 pre-launch posts from 5 accounts and 0 launch-day posts, 2 likes+reposts, largest poster ~3769 followers; tagline appeal 0.6711679923951375/4 (\"The open-source browser with the same features from Arc\")."
+    },
+    {
+      "rank": 8,
+      "name": "G-MOS",
+      "slug": "g-mos-2",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 0 launch-day posts, 3 likes+reposts, largest poster ~837 followers, maker pre-announced; tagline appeal 1.417391573861136/4 (\"Create self-updating ad creatives from your product feed\")."
+    },
+    {
+      "rank": 9,
+      "name": "Paradev Cloud",
+      "slug": "paradev-cloud",
+      "reason": "lower-bound 0 pre-launch posts from 0 accounts and 2 launch-day posts, 13 likes+reposts, largest poster ~8364 followers; tagline appeal 1.8682239101420133/4 (\"Run your coding agents in cloud workspaces\")."
+    },
+    {
+      "rank": 10,
+      "name": "viewtower.ai",
+      "slug": "viewtower-ai",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 2 likes+reposts, largest poster ~3305 followers, maker pre-announced; tagline appeal 1.1044228507206344/4 (\"Manage and Sync AI Agent Skills across your team and agents.\")."
+    }
+  ]
+}

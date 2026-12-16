@@ -1,0 +1,98 @@
+{
+  "day": "2026-12-16",
+  "point": "0200",
+  "written_at": "2026-12-16T10:09:01Z",
+  "window_start": "2026-12-14T08:00:00Z",
+  "window_end": "2026-12-16T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-16/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "hunter.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-16/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-16/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-12-16T08:18:31Z",
+      "end": "2026-12-16T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:18:31Z (00:18 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "Ranked from X activity and allowed lineup text only. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + likes+reposts + largest posting account + maker pre-announcement + tagline appeal. Delta posts judged on-topic vs name collisions. Queries that hit the 25-result cap are lower bounds.",
+    "launches": 28
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Google Lyria 4",
+      "slug": "google-lyria-4",
+      "reason": "Moves to first: lower-bound 19 pre-launch posts from 18 accounts and 5 early launch-day posts, plus at least 24 on-topic delta posts from 24 accounts about Lyria 4, including a reply from an account with ~9.5M followers."
+    },
+    {
+      "rank": 2,
+      "name": "Sunflower",
+      "slug": "sunflower-e6bf4557-445a-40f6-a606-148848daf847",
+      "reason": "Lower-bound 9 pre-launch posts from 9 accounts and 4 early launch-day posts, plus at least 25 on-topic delta posts from 21 accounts about the Sunflower inbox (12 likes+reposts, largest delta poster ~42K followers)."
+    },
+    {
+      "rank": 3,
+      "name": "Insta360 Toast",
+      "slug": "insta360-toast",
+      "reason": "Still strong pre-launch buzz: lower-bound 25 pre-launch posts from 24 accounts and 68 likes+reposts, largest poster ~88K followers, plus 1 early launch-day post and 2 on-topic delta posts from 2 accounts."
+    },
+    {
+      "rank": 4,
+      "name": "AWS Amplify",
+      "slug": "aws-amplify-3",
+      "reason": "Lower-bound 21 pre-launch posts from 18 accounts, 352 likes+reposts, and a pre-launch poster with ~347K followers. Only 1 delta post mentioned AWS Amplify, in a security-fix roundup, so it slips behind the launches that gained launch-morning buzz."
+    },
+    {
+      "rank": 5,
+      "name": "Crustdata",
+      "slug": "crustdata-4",
+      "reason": "Lower-bound 19 pre-launch posts from 12 accounts, 26 likes+reposts, largest poster ~16K followers. No on-topic delta posts."
+    },
+    {
+      "rank": 6,
+      "name": "Cra",
+      "slug": "cra",
+      "reason": "Lower-bound 5 pre-launch posts from 5 accounts, plus at least 8 on-topic delta posts from 6 accounts (25 likes+reposts), including posts saying Cra is on Product Hunt today. Moves ahead of Zots, which added nothing."
+    },
+    {
+      "rank": 7,
+      "name": "Paradev Cloud",
+      "slug": "paradev-cloud",
+      "reason": "2 early launch-day posts, plus 2 on-topic delta posts from 2 accounts about Paradev Cloud (largest delta poster ~7.4K followers). Tagline: \"Run your coding agents in cloud workspaces\"."
+    },
+    {
+      "rank": 8,
+      "name": "Zots",
+      "slug": "zots",
+      "reason": "Maker pre-announced the Product Hunt launch, with lower-bound 2 pre-launch posts from 2 accounts and 1 early launch-day post. No on-topic delta posts."
+    },
+    {
+      "rank": 9,
+      "name": "G-MOS",
+      "slug": "g-mos-2",
+      "reason": "Maker pre-announced the Product Hunt launch, with lower-bound 2 pre-launch posts from 2 accounts. No on-topic delta posts; retrieved G-MOS matches were unrelated GMO posts."
+    },
+    {
+      "rank": 10,
+      "name": "viewtower.ai",
+      "slug": "viewtower-ai",
+      "reason": "Maker pre-announced the Product Hunt launch, with 1 pre-launch post. No on-topic delta posts. Edges out Tempo, which had 2 early launch-day posts but no maker pre-announcement and no delta posts."
+    }
+  ]
+}
