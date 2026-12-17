@@ -35,6 +35,7 @@ def main():
     rows = []; src = {}
     for d in pd.date_range("2026-11-02", os.environ.get("END_DAY", "2026-11-13")).strftime("%Y-%m-%d"):   # END_DAY (orchestrator 21:29Z Nov 18): the live _ku_0345 run extends to yesterday; default keeps the backtest rows
         V = pd.DataFrame([json.loads(l) for l in gcat(f"{B}/raw/vote_snapshots/{d}.jsonl").stdout.splitlines() if l.strip()])
+        if V.empty: continue   # no vote snapshots that day (orchestrator Dec 17: Dec 9 capture was down); that day gets no replay row
         V["launch_id"] = V.launch_id.astype(str); V["a"] = pd.to_datetime(V["at"], utc=True); V = V.drop_duplicates(["launch_id", "at"]).dropna(subset=["rank_now"])
         t0 = pd.Timestamp(d + " 00:00", tz="America/Los_Angeles").tz_convert("UTC"); truth = R[R.day == d].sort_values("daily_rank")
         fc = tempfile.mkdtemp(dir=TMP) + "/f.parquet"; subprocess.run(["gsutil", "-q", "cp", f"{B}/raw/daily/{d}/forecast_{d}.parquet", fc], capture_output=True)
