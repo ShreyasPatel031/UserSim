@@ -215,7 +215,7 @@ def main() -> int:
             else:
                 empty.append(prof.name)
 
-    # Browserbase signups persist Playwright storage_state, not a Chrome profile.
+    # Some signups persist Playwright storage_state, not a Chrome profile.
     if states_dir.is_dir():
         for state_path in sorted(states_dir.glob("*.json")):
             host = state_path.stem

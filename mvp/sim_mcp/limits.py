@@ -44,7 +44,6 @@ DEFAULTS: dict[str, Any] = {
     "captcha_max_calls_per_page": 6,
     "captcha_stuck_steps": 12,
     "probe_sites": True,
-    "bb_proxies": True,
     "anon_daily_usd_per_ip": 5.0,
     "anon_daily_usd_global": 100.0,
     "est_usd_per_session": 0.05,
@@ -71,9 +70,7 @@ DEFAULTS: dict[str, Any] = {
     "est_usd_per_device_session": 0.5,
     "est_usd_per_device_step": 0.01,
     "anon_daily_app_uploads_per_ip": 5,
-    # Where simulated users' browsers run: "seed_vm" (our own seed VMs, reached over an IAP SSH tunnel) or
-    # "browserbase" (kept as a fallback path only). See mvp/sim_mcp/seed_backend.py.
-    "browser_backend": "seed_vm",
+    # Simulated users' browsers run on our own seed VMs, reached over IAP SSH tunnels (mvp/sim_mcp/seed_backend.py).
     # CDP endpoints of the seeds as seen from the MCP server (local ends of the IAP tunnels).
     "seed_cdp_endpoints": ["http://127.0.0.1:19220#3", "http://127.0.0.1:19221", "http://127.0.0.1:19222"],
     "seed_sessions_per_seed": 4,

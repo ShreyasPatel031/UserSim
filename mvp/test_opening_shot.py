@@ -30,7 +30,7 @@ def test_drop_inline_and_live_view() -> None:
         "live_sessions": [
             {
                 "agent_id": "t1",
-                "live_view_url": "https://www.browserbase.com/devtools-fullscreen/x",
+                "live_view_url": "https://live.example/devtools-fullscreen/x",
                 "trace": [
                     {
                         "step": 0,

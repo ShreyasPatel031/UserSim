@@ -104,8 +104,10 @@ def write_json_cas(path: str, update, retries: int = 12) -> Any:
     """Read-modify-write with generation match (used for the try-a-URL usage counters)."""
     from google.api_core.exceptions import PreconditionFailed, NotFound
 
-    blob = _bucket().blob(f"{ROOT}/{path}")
     for _ in range(retries):
+        # A fresh handle each try: reload() pins a blob to the generation it saw, so reusing it makes the next
+        # reload() ask for a replaced generation and get a 404, which would read as "no object" and start empty.
+        blob = _bucket().blob(f"{ROOT}/{path}")
         try:
             blob.reload()
         except NotFound:             # no object yet: create it

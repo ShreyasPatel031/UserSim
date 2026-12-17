@@ -1074,7 +1074,7 @@ def sitekey_from_frames(urls: list[str]) -> dict[str, Any] | None:
 async def _captcha_frame_urls(page: Any, wait_s: float = 4.0) -> list[str]:
     """Frame URLs plus iframe ``src`` attributes, retried briefly.
 
-    On Browserbase the reCAPTCHA anchor is often an out-of-process frame that
+    In a remote (CDP) browser the reCAPTCHA anchor is often an out-of-process frame that
     is missing from ``page.frames`` (logged as ``frames=[]``) or the widget is
     still rendering; the iframe's ``src`` attribute in the DOM carries ``k=``.
     """
@@ -1213,8 +1213,6 @@ async def _clear_captcha_inner(page: Any, snap: dict[str, Any], spend: dict[str,
     # signup so a blocking captcha on an allowlisted host can be paid for.
     _bind_spend(spend, out)
     os.environ.setdefault("MVP_CAPTCHA_API_KEY", _capsolver_key())
-    os.environ["MVP_CAPTCHA_BB_WAIT_S"] = "0"
-    os.environ["MVP_CAPTCHA_HCAPTCHA_BB_WAIT_S"] = "0"
     try:
         res = await asyncio.wait_for(cap.solve_captcha_on_page(page), timeout=_left(150))
     except Exception as exc:  # noqa: BLE001
@@ -1577,7 +1575,7 @@ async def signup_in_session(
                 if not res.get("ok"):
                     method = str(res.get("method") or "")
                     # Without CapSolver, a second attempt will not help — release the
-                    # Browserbase session instead of burning another 60–120s.
+                    # browser instead of burning another 60–120s.
                     fails = sum(1 for c in captcha_log if not c.get("ok"))
                     if method in {"no_capsolver_key", "site_cap_reached", "no_time_left"} or fails >= 2:
                         return _finish(False, f"captcha_unsolved ({method})")

@@ -4,7 +4,7 @@ engine_version is the git commit the server runs plus its content id (the git tr
 hash), e.g. "b212561bb4ea+tree.81190a54bf9b". Patches applied with `git am` get new
 commit SHAs but the same tree, so the tree id matches the origin commit with the same
 code (compare with `git rev-parse <origin-sha>^{tree}`). USERSIM_ENGINE_VERSION wins,
-for deploys without a .git; USERSIM_ORIGIN_SHA, when set, is appended as "+origin.<sha>". config_hash covers every MVP_* / model / Browserbase
+for deploys without a .git; USERSIM_ORIGIN_SHA, when set, is appended as "+origin.<sha>". config_hash covers every MVP_* / model
 setting, so two servers on the same commit but different env still differ.
 """
 
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 _BUILD_TXT = Path(__file__).resolve().parent / "static" / "build.txt"
 
-_CONFIG_PREFIXES = ("MVP_", "BROWSERBASE_MAX", "GEMINI_MODEL", "USE_BROWSERBASE", "VERTEX_LOCATION")
+_CONFIG_PREFIXES = ("MVP_", "GEMINI_MODEL", "VERTEX_LOCATION")
 
 
 def _build_txt_sha() -> str:

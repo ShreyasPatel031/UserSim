@@ -147,7 +147,6 @@ def live_view(study: Any, since: int = 0) -> dict[str, Any]:
             "test_mode": study.test_mode,
             "kill_requested": study.kill_requested,
             "access_backend": study.access_backend,
-            "browserbase_session_url": study.browserbase_session_url,
             "activity_log": log,
         }
     )

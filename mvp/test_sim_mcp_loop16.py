@@ -1,7 +1,7 @@
 """Loop 16: reCAPTCHA v3 token refresh, v3 action capture, paid solve after a visible captcha rejection (FeedBear).
 
 FeedBear (reCAPTCHA v3) mints its token in onSubmit() when Register is clicked and posts it; in plain Chrome that
-works. From the Browserbase browser the site answers ?captcha_failed=true, and it refused a standard paid v3 token too
+works. From our cloud browser the site answers ?captcha_failed=true, and it refused a standard paid v3 token too
 (the token was posted, checked with an intercepted POST): the site wants a higher score. The guards below stop paying
 twice on one page and stop paying for v3 again after a paid token was refused.
 """

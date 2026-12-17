@@ -17,7 +17,7 @@ The facts here were checked on Oct 18 2026, around 11:20 AM PT, against the live
   - Human-run planning: `usersim_plan_human_run`, `usersim_combine_human_run`
   - Signup and verification: `usersim_signup_identity`, `usersim_wait_for_verification_code`, `usersim_wait_for_verification_link`, `usersim_open_verification_link`, `usersim_signup_phone`, `usersim_wait_for_sms_code`, `usersim_solve_captcha`
 - **Agent mode:** `mvp/agent_mode.py`. It predicts a user's experience from scraped reviews and needs `APIFY_TOKEN`, which is **missing right now** (see §3).
-- **Human mode:** `mvp/human_mode.py`. A real cloud browser (Browserbase) driven by the caller's own model, through the tools above.
+- **Human mode:** `mvp/human_mode.py`. A real cloud browser on our GCP seed VMs, driven by the caller's own model, through the tools above.
 - **Health:** `GET /health` returns the deployed `engine_version`. `GET /static/build.txt` returns the deployed SHA and time.
 - **VM:** `usersim-grokbot-web`, zone `<redacted>-a`, project `<redacted>`, e2-standard-4. Its service account is the default compute SA, `347838016394-compute@developer.gserviceaccount.com`.
 
@@ -70,16 +70,13 @@ cat /var/lib/usersim/deployed_sha
 
 **In Secret Manager** (created Oct 18 around 8:22 AM PT; the live server reports `source: secret_manager`):
 - `GMAIL_APP_PASSWORD`
-- `BROWSERBASE_API_KEY`
 - `CAPSOLVER_API_KEY`
 - `MVP_SMS_PHONE`
 - `MVP_NTFY_SMS_TOPIC`
 
-There's also an older, unused secret, `usersim-grokbot-browserbase-key`, from Sep 26.
-
 **Still env-only in `/etc/usersim/env` on the VM:**
 - `MVP_MCP_TOKEN_FILE` points at the operator bearer-token file. That token skips the anonymous caps, which are off now anyway.
-- The rest of that file is non-secret config: `GMAIL_USER`, `BROWSERBASE_PROJECT_ID`, `MVP_*`, and so on.
+- The rest of that file is non-secret config: `GMAIL_USER`, `MVP_*`, and so on.
 
 **Missing everywhere** (the server reports them as `missing`):
 - `APIFY_TOKEN`: **agent mode can't scrape reviews until it's added.** The Apify account was reported as having a **$105/month cap with about $20–25 left** on Oct 18 (*unverified*; check the Apify billing page).
@@ -97,7 +94,7 @@ printf '%s' "$APIFY_TOKEN" | gcloud secrets versions add usersim-APIFY_TOKEN --d
 - **On the shared box,** secret files are listed by name in `/workspace/secrets/README.md`. Never print them.
   - GCP service-account key: `/workspace/secrets/usersim-cloud-agent-sa.json`, used by `gcp-auth.sh`
   - GitHub token: `/workspace/.github-token.env`
-  - Box secret store: `/home/box/agent-data/box-secrets.json` (Browserbase, CapSolver, Gmail app password, `VERCEL_TOKEN`)
+  - Box secret store: `/home/box/agent-data/box-secrets.json` (CapSolver, Gmail app password, `VERCEL_TOKEN`)
   - Operator MCP token: `/workspace/secrets/usersim_mcp_token.env`
 
 ## 4. Website (Vercel)

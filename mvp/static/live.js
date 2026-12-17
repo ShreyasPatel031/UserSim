@@ -61,12 +61,11 @@ async function fetchRuntime() {
 
 function renderRuntime(data) {
   if (!runtimeEl) return;
-  const bb = data.browserbase_running ?? 0;
   const studies = data.local_studies_running ?? 0;
   const vms = data.vms || [];
   const fleet = vms.filter((v) => v.kind === "fleet").length;
   const seeds = vms.filter((v) => v.kind === "seed").length;
-  runtimeEl.textContent = `${bb} Browserbase · ${studies} local studies · ${fleet} fleet VMs · ${seeds} seed VMs`;
+  runtimeEl.textContent = `${studies} local studies · ${fleet} fleet VMs · ${seeds} seed VMs`;
 }
 
 async function refreshRuntime() {

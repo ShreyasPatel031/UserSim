@@ -19,7 +19,7 @@ DEFAULT_GCS = os.environ.get(
 _LIST_CACHE: dict[str, tuple[float, list]] = {}
 _HYDRATE_CACHE: dict[str, tuple[float, object]] = {}
 
-# Studies left "running" in GCS after Browserbase/process death look zombie in /live.
+# Studies left "running" in GCS after browser/process death look zombie in /live.
 STALE_RUNNING_MIN = float(os.environ.get("MVP_STALE_RUNNING_MIN", "10"))
 
 

@@ -1,9 +1,9 @@
-"""E2E: one simulated user driven over MCP, on a real product, in our Browserbase.
+"""E2E: one simulated user driven over MCP, on a real product, in a browser on our seed VMs.
 
 A scripted MCP client (fixed actions, no LLM) plays the coding agent:
-start a session, open watch_url in Chromium and require the live Browserbase
-iframe on the same stage a website Run shows, act, finish, then require
-proof.pass in the report. Run against a local server or the deployed site:
+start a session, open watch_url in Chromium and require a recorded step frame
+on the same stage a website Run shows (seeds have no hosted live view), act,
+finish, then require proof.pass in the report. Run against a local server or the deployed site:
 
   PYTHONPATH=src:. python -m mvp.e2e_mcp --base http://127.0.0.1:8787
   PYTHONPATH=src:. python -m mvp.e2e_mcp --base https://usersim.vercel.app
@@ -51,7 +51,7 @@ def _has_image(result: Any) -> bool:
 
 
 async def _watch_live(watch_url: str, timeout_s: float = 45.0) -> dict[str, Any]:
-    """The study page mounts the Browserbase live iframe while the user is working."""
+    """The study page paints the user's recorded step frames on the stage while the user is working."""
     from playwright.async_api import async_playwright
 
     async with async_playwright() as pw:
@@ -63,14 +63,15 @@ async def _watch_live(watch_url: str, timeout_s: float = 45.0) -> dict[str, Any]
         src = ""
         while time.time() < deadline:
             src = await page.evaluate(
-                "() => (document.querySelector('iframe.stage-live-frame') || {}).src || ''"
+                "() => { const i = document.querySelector('.stage-shot img.trace-screenshot');"
+                " return i && i.complete && i.naturalWidth > 0 ? i.src : ''; }"
             )
             if src:
                 break
             await asyncio.sleep(1)
         shot = await page.screenshot()
         await browser.close()
-    return {"live_iframe_src": src[:120], "stage_png_bytes": len(shot)}
+    return {"stage_frame_src": src[:120], "stage_png_bytes": len(shot)}
 
 
 async def run(base: str, watch: bool) -> dict[str, Any]:
@@ -138,8 +139,8 @@ async def _drive(mcp: Any, sid: str, study_id: str, meta: dict[str, Any], watch:
     if watch_task is not None:
         live = await watch_task
         out["watch"] = live
-        if not live["live_iframe_src"]:
-            fails.append("watch_url never mounted the live Browserbase iframe")
+        if not live["stage_frame_src"]:
+            fails.append("watch_url never painted a recorded step frame on the stage")
 
     fin = _meta(await mcp.call_tool("usersim_finish", {"session_id": sid, "outcome": "completed", "notes": "Found the travel category quickly."}))
     out["finish"] = fin

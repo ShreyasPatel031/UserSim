@@ -954,3 +954,49 @@ def test_write_json_cas_rereads_when_generation_replaced(monkeypatch):
 
     out = gcs.write_json_cas("site/try_runs/x.json", upd)
     assert out["uses"] == {"people": 1, "reactions": 1, "asks": 1}
+
+
+def test_write_json_cas_fresh_handle_each_try(monkeypatch):
+    """reload() on a handle pinned to a replaced generation 404s: the retry must not read that as a new record."""
+    pytest.importorskip("google.api_core")
+    from google.api_core.exceptions import NotFound, PreconditionFailed
+
+    from mvp.ph_site import gcs
+
+    store = {"gen": 5, "data": {"a": 1, "uses": {"people": 1}}, "raced": False}
+
+    class Blob:
+        generation = None
+
+        def reload(self):
+            if self.generation is not None and self.generation != store["gen"]:
+                raise NotFound("pinned generation replaced")
+            self.generation = store["gen"]
+
+        def download_as_bytes(self, if_generation_match=None):
+            if if_generation_match != store["gen"]:
+                raise PreconditionFailed("moved")
+            return json.dumps(store["data"]).encode()
+
+        def upload_from_string(self, s, content_type=None, if_generation_match=None):
+            if not store["raced"]:                 # another step writes just before our first upload
+                store["raced"] = True
+                store.update(gen=6, data={"a": 1, "uses": {"people": 1, "reactions": 1}})
+            if if_generation_match != store["gen"]:
+                raise PreconditionFailed("moved")
+            store.update(gen=store["gen"] + 1, data=json.loads(s))
+
+    class Bucket:
+        def blob(self, _):
+            return Blob()
+
+    monkeypatch.setattr(gcs, "_bucket", lambda: Bucket())
+    monkeypatch.setattr(gcs.time, "sleep", lambda _s: None)
+
+    def upd(cur):
+        assert cur and "a" in cur, "started from an empty record"
+        cur["uses"]["asks"] = 1
+        return cur
+
+    out = gcs.write_json_cas("site/try_runs/x.json", upd)
+    assert out["uses"] == {"people": 1, "reactions": 1, "asks": 1}

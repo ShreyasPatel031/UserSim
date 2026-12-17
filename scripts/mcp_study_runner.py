@@ -30,6 +30,7 @@ Flags:
   --max-retries (50)       Total model+tool retries across the run, then stop
   --no-pilot               Skip the 3-cell pilot and fan out immediately
   --competitors A,B        Rival URLs for usersim_start_study (empty: the server picks 2)
+  --plan FILE              JSON {"personas": [...6], "tasks": [...6]} passed to usersim_start_study (empty: server plans)
   --resume STUDY_ID        Run every cell that never got a server session (crash, cap, overloaded server).
                            Cells that ran (<cell>.json with a session_id) are kept; never-started ones are saved as
                            <cell>.notrun.json and run again.
@@ -428,6 +429,7 @@ async def run_study(
     resume: str = "",
     no_pilot: bool = False,
     competitors: list[str] | None = None,
+    plan: dict | None = None,
 ) -> dict:
     if resume:
         out = root / resume
@@ -435,7 +437,8 @@ async def run_study(
         todo = [c for c in study["cells"] if not cell_done(out, c["cell_id"])]
         print(f"[{product_url}] resuming study {resume}: {len(todo)} of {len(study['cells'])} cells left", flush=True)
     else:
-        st = await tool("usersim_start_study", {"product_url": product_url, "personas": [], "tasks": [],
+        st = await tool("usersim_start_study", {"product_url": product_url, "personas": list((plan or {}).get("personas") or []),
+                                                 "tasks": list((plan or {}).get("tasks") or []),
                                                  "competitors": list(competitors or [])}, gate)
         txt = _text(st)
         try:
@@ -594,6 +597,7 @@ async def main() -> None:
     ap.add_argument("--no-pilot", action="store_true", help="skip 3-cell pilot and cost projection")
     ap.add_argument("--out", default="results/mcp_studies")
     ap.add_argument("--resume", metavar="STUDY_ID", help="continue a study whose runner died")
+    ap.add_argument("--plan", metavar="JSON_FILE", help='{"personas": [6 x {name, bio}], "tasks": [6 x {prompt}]}; empty = server plans')
     ap.add_argument(
         "--smoke",
         nargs=2,
@@ -608,6 +612,7 @@ async def main() -> None:
     llm = GeminiDriver(vertex_client(os.environ.get("GOOGLE_CLOUD_PROJECT", "project-amer-scs-sandbox"),
                                      os.environ.get("RUNNER_LOCATION", "global")))
     competitors = [u.strip() for u in a.competitors.split(",") if u.strip()]
+    plan = json.loads(Path(a.plan).read_text()) if a.plan else None
     if len(a.products) > 1 and not a.resume:
         print(f"NOTE: {len(a.products)} product URLs = {len(a.products)} separate studies "
               f"({108 * len(a.products)} cells). For one study with rivals use --competitors.", flush=True)
@@ -640,6 +645,7 @@ async def main() -> None:
                     a.resume or "",
                     a.no_pilot,
                     competitors,
+                    plan,
                 )
                 for p in a.products
             )

@@ -58,7 +58,6 @@ function renderGrid() {
         <h3>${esc(site.label)} ${v ? `<span class="pill ${esc(v)}">${esc(v)}</span>` : ""}</h3>
         <p class="section-sub" style="margin:0">
           ${r ? `${r.steps_n} steps${r.difficulty ? " · " + esc(r.difficulty) : ""}${r.completed ? "" : " · incomplete"}` : "—"}
-          ${r && r.session ? ` · <a href="${esc(r.session)}" target="_blank" rel="noopener">replay ↗</a>` : ""}
         </p>
       </div>
       ${stepViewer(k, r)}
@@ -129,7 +128,7 @@ function boot() {
     <span><strong>${t.shots}</strong> screenshots</span>`;
   document.getElementById("foot").innerHTML =
     `Study <code>${esc(D.study_id)}</code> · ${esc(D.updated_at || "")} · ${t.agents}/${t.planned} agents.
-     Browserbase agents, gemini-2.5-flash-lite. <a href="/report?study=${esc(D.study_id)}">Raw report →</a>`;
+     Cloud browser agents, gemini-2.5-flash-lite. <a href="/report?study=${esc(D.study_id)}">Raw report →</a>`;
 
   const ps = document.getElementById("persona-select");
   ps.innerHTML = D.personas.map((p) => `<option value="${esc(p.id)}">${esc(p.name || p.id)}</option>`).join("");

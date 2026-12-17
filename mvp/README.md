@@ -8,7 +8,7 @@ Local web UI for synthetic user research: URL + segment → generated tasks → 
 
 **https://usersim.vercel.app**
 
-(Vercel snapshot mode — 2 agents, ~20–45s per study. Live Browserbase agents are local-only for now.)
+(A full study from the website runs on UserSim's GCP seed VMs through the MCP study runner; see docs/mcp/OPERATIONS.md, "Browsers: seed VMs".)
 
 ## Run locally (recommended)
 
@@ -22,16 +22,15 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
 Uses Gemini 2.5 Flash via Vertex (`config.MODEL`).
 
-## Full local mode (live Browserbase)
+## Full local mode
 
 ```bash
 pip install -r mvp/requirements.txt
 PYTHONPATH=src uvicorn mvp.server:app --reload --port 8787
 ```
 
-Open [http://127.0.0.1:8787](http://127.0.0.1:8787). Needs `BROWSERBASE_API_KEY` (Developer project concurrency is 25; sessions run fully in parallel).
-
-Blocked sites (403, WAF, empty JS shells) are retried via Browserbase. If still blocked, the study stops — no inferred fallback.
+Open [http://127.0.0.1:8787](http://127.0.0.1:8787). Browsers run on the seed VMs, reached over IAP SSH tunnels
+(`seed_cdp_endpoints` / `seed_camoufox_endpoints` in `mvp/sim_mcp/limits.json`).
 
 ## Signed-in / signed-up agents
 

@@ -1,4 +1,4 @@
-"""One simulated user on one product, in one browser on our seed VMs (or Browserbase, see browser_backend).
+"""One simulated user on one product, in one browser on our own GCP seed VMs.
 
 The MCP client decides each action; this module opens the browser, runs the
 action on the real page, and records every step into a normal StudyState so
@@ -160,7 +160,7 @@ def registrable_domain(host: str) -> str:
 
 
 def normalize_public_url(raw: str) -> str:
-    """https URL on a public host. localhost / private IPs are unreachable from Browserbase."""
+    """https URL on a public host. localhost / private IPs are never opened (the seeds sit in our VPC)."""
     url = (raw or "").strip()
     if not url:
         raise SessionError("product_url is required")
@@ -256,7 +256,7 @@ class SimSession:
     client: str = ""
     # Fingerprint of the bearer token that started the session; only that caller may drive it.
     owner: str = ""
-    bb: Any = None
+    slot: Any = None  # seed_backend.SeedSlot of the seed browser this user runs on
     browser: Any = None
     context: Any = None
     page: Any = None
@@ -728,14 +728,6 @@ def cells_of(study: Any) -> list[dict[str, Any]]:
     return out
 
 
-def browser_backend() -> str:
-    """limits.json browser_backend: "seed_vm" (default) or "browserbase" (fallback only)."""
-    from mvp.sim_mcp import limits
-
-    val = str(limits.get("browser_backend") or "seed_vm").strip().lower()
-    return "browserbase" if val == "browserbase" else "seed_vm"
-
-
 def _create_seed(study_id: str, prefer: str = "", engine: str = "") -> Any:
     from mvp.sim_mcp import seed_backend
 
@@ -774,26 +766,6 @@ def _google_state_for(sim: SimSession) -> dict[str, Any] | None:
     if not google_signin.allowed_for(getattr(sim, "owner", "")):
         return None
     return google_signin.load()
-
-
-def _create_bb(study_id: str) -> Any:
-    from capability.browserbase_client import create_session, study_session_owner
-
-    # Same Browserbase flags as the website's signup sessions (browser_agent._product_session_call_kwargs):
-    # residential proxies + Browserbase's built-in captcha solving. create_session walks down the ladder.
-    from mvp.sim_mcp import limits
-
-    on = bool(limits.get("bb_proxies"))
-    return create_session(
-        proxies=on,
-        keep_alive=False,
-        solve_captchas=on,
-        advanced_stealth=False,
-        owner=study_session_owner(),
-        study_id=study_id,
-        priority=0,
-        wait_s=60,
-    )
 
 
 def _check_capacity(client: str, owner: str = "") -> None:
@@ -882,7 +854,7 @@ async def start_session(
         study.live_sessions[AGENT_ID]["mcp_owner"] = owner
         sim = SimSession(id=uuid.uuid4().hex, study=study, product_url=url, task=task, persona=persona, client=client,
                          owner=owner)
-    if browser_backend() == "seed_vm" and seed_forbidden_host(urlsplit(url).hostname or ""):
+    if seed_forbidden_host(urlsplit(url).hostname or ""):
         if sim.matrix:
             sim.row.update(status="queued")
         raise SessionError(f"{urlsplit(url).hostname} cannot be opened from UserSim's browsers")
@@ -905,10 +877,10 @@ async def start_session(
             raise SessionError(f"all UserSim browsers are busy ({exc}). "
                                + ("The cell is still queued: " if sim.matrix else "")
                                + "call usersim_start_session again in ~30 s") from exc
-        if getattr(sim.bb, "backend", "") == "seed_vm":
+        if getattr(sim.slot, "backend", "") == "seed_vm":
             from mvp.sim_mcp.seed_backend import mark_unhealthy
 
-            mark_unhealthy(sim.bb.endpoint)  # re-probe this seed before the next user is sent there
+            mark_unhealthy(sim.slot.endpoint)  # re-probe this seed before the next user is sent there
         if sim.matrix:
             row = sim.row
             fails = int(row.get("start_failures") or 0) + 1
@@ -929,7 +901,7 @@ async def start_session(
 
 async def _connect(pw: Any, slot: Any, url: str = "") -> Any:
     """Connect to the slot's browser: Camoufox seeds are Playwright servers (firefox.connect over ws://; the client
-    and server Playwright versions must match), Chromium seeds and Browserbase speak CDP."""
+    and server Playwright versions must match), Chromium seeds speak CDP."""
     url = url or slot.connect_url
     if getattr(slot, "engine", "chromium") == "camoufox":
         return await pw.firefox.connect(url, timeout=30000)
@@ -951,11 +923,11 @@ async def _discard_browser(sim: SimSession) -> None:
                 await asyncio.wait_for(obj.close(), timeout=5)
         except Exception:  # noqa: BLE001
             pass
-    if getattr(sim.bb, "backend", "") == "seed_vm":
+    if getattr(sim.slot, "backend", "") == "seed_vm":
         from mvp.sim_mcp import seed_backend
 
-        seed_backend.release(sim.bb)
-    sim.bb = sim.browser = sim.context = sim.page = sim.new_page = None
+        seed_backend.release(sim.slot)
+    sim.slot = sim.browser = sim.context = sim.page = sim.new_page = None
     sim.watched_pages = set()
 
 
@@ -1006,11 +978,10 @@ async def _open_browser(sim: SimSession) -> None:
     from mvp.a11y_agent import apply_gate_fields
 
     t0 = time.time()
-    seed = browser_backend() == "seed_vm"
-    saved, prefer = (await asyncio.to_thread(_saved_account_for, sim)) if seed else (None, "")
+    saved, prefer = await asyncio.to_thread(_saved_account_for, sim)
     from mvp.sim_mcp import google_signin as _gs
 
-    google_allowed = seed and _gs.allowed_for(getattr(sim, "owner", ""))
+    google_allowed = _gs.allowed_for(getattr(sim, "owner", ""))
     google = (await asyncio.to_thread(_google_state_for, sim)) if google_allowed and _gs.state_uri() else None
     engine = ""
     if google_allowed:
@@ -1022,43 +993,35 @@ async def _open_browser(sim: SimSession) -> None:
             engine = ""
         if google and not prefer:
             prefer = site_states.seed_endpoint(str(google.get("seed") or ""), seed_backend.endpoints(engine))
-    if seed:
-        sim.bb = await asyncio.to_thread(_create_seed, sim.study.id, prefer, engine)
-    else:
-        sim.bb = await asyncio.to_thread(_create_bb, sim.study.id)
+    sim.slot = await asyncio.to_thread(_create_seed, sim.study.id, prefer, engine)
     ready = time.time()
     pw = await _playwright()
     try:
-        sim.browser = await _connect(pw, sim.bb)
+        sim.browser = await _connect(pw, sim.slot)
     except Exception as exc:  # noqa: BLE001
         if not _driver_dead(exc):
             raise
         print(f"[mcp {sim.id[:8]}] playwright driver is dead ({exc!r}); restarting it", flush=True)
         await _reset_playwright(keep_fresh=True)
         pw = await _playwright()
-        sim.browser = await _connect(pw, sim.bb)
-    if seed:
-        state = (saved or {}).get("storage_state")
-        if google_allowed:
-            sim.row["google_signin"] = {"seed": (google or {}).get("seed"), "saved_at": (google or {}).get("saved_at"),
-                                        "state": bool(google), "on_its_seed": bool(prefer) and sim.bb.endpoint == prefer}
-        if google:
-            state = _gs.merge(state, google["storage_state"])
-        await _new_seed_context(sim, storage_state=state)
-        sim.row["browser_backend"] = "seed_vm"
-        sim.row["seed"] = sim.bb.seed_label
-        sim.row["browser_engine"] = sim.bb.engine
-        if state:
-            sim.saved_state = state  # a dropped connection restores the signed-in state too
-        if saved:
-            sim.row["saved_account"] = {"domain": saved.get("domain"), "seed": saved.get("seed"),
-                                        "saved_at": saved.get("saved_at"), "source": saved.get("source"),
-                                        "on_saving_seed": bool(prefer) and sim.bb.endpoint == prefer}
-    else:
-        sim.context = sim.browser.contexts[0] if sim.browser.contexts else await sim.browser.new_context()
-        sim.page = sim.context.pages[0] if sim.context.pages else await sim.context.new_page()
-        await _wire_context(sim)
-    await _publish_live_view(sim)
+        sim.browser = await _connect(pw, sim.slot)
+    state = (saved or {}).get("storage_state")
+    if google_allowed:
+        sim.row["google_signin"] = {"seed": (google or {}).get("seed"), "saved_at": (google or {}).get("saved_at"),
+                                    "state": bool(google), "on_its_seed": bool(prefer) and sim.slot.endpoint == prefer}
+    if google:
+        state = _gs.merge(state, google["storage_state"])
+    await _new_seed_context(sim, storage_state=state)
+    sim.row["browser_backend"] = "seed_vm"
+    sim.row["seed"] = sim.slot.seed_label
+    sim.row["browser_engine"] = sim.slot.engine
+    if state:
+        sim.saved_state = state  # a dropped connection restores the signed-in state too
+    if saved:
+        sim.row["saved_account"] = {"domain": saved.get("domain"), "seed": saved.get("seed"),
+                                    "saved_at": saved.get("saved_at"), "source": saved.get("source"),
+                                    "address": saved.get("address"), "study_id": saved.get("study_id"),
+                                    "on_saving_seed": bool(prefer) and sim.slot.endpoint == prefer}
     start_url = sim.product_url
     if sim.row.get("saved_account"):
         from mvp.sim_mcp import site_states
@@ -1103,38 +1066,58 @@ async def _wire_context(sim: SimSession) -> None:
     sim.page.set_default_timeout(10000)
 
 
+CHECK_POLLS = 4  # x 1.5 s: an app shell can take a few seconds to show its account menu or its sign-in form
+
+
 async def _check_saved_session(sim: SimSession) -> None:
     """The cell started from a saved signed-in state on the app URL. If the site still shows a login / signup page the
     state is dead: flag it in the bucket, drop its cookies and start this cell like any other (marketing homepage,
-    sign up). Check studies Nov 17: Sep-Oct states were loaded but never tested."""
+    sign up). Check studies Nov 17: Sep-Oct states were loaded but never tested.
+    An email-only sign-in form (magic link: no password box, the app's own root URL) is a login page too (study
+    5dbe7b5f). In a study the result goes to the signup gate: a state that does not sign in makes this cell the site's
+    one sign-in, and the other cells wait for its state."""
     from mvp.sim_mcp import site_states
 
-    await asyncio.sleep(1.5)  # app shells redirect to /login a moment after domcontentloaded
-    try:
-        pw_box = await sim.page.locator("input[type=password]:visible").count() > 0
-    except Exception:  # noqa: BLE001
-        pw_box = False
-    url = sim.page.url or ""
-    info = sim.row["saved_account"]
-    if not site_states.looks_signed_out(url, pw_box):
+    url, pw_box, signals = "", False, {}
+    for i in range(CHECK_POLLS):
+        await asyncio.sleep(1.5)  # app shells redirect to /login a moment after domcontentloaded
         try:
-            info["signals"] = await sim.page.evaluate(site_states.SIGNED_IN_JS)
+            pw_box = await sim.page.locator("input[type=password]:visible").count() > 0
         except Exception:  # noqa: BLE001
-            info["signals"] = {}
+            pw_box = False
+        url = sim.page.url or ""
+        if site_states.looks_signed_out(url, pw_box):
+            break
+        try:
+            signals = await sim.page.evaluate(site_states.SIGNED_IN_JS) or {}
+        except Exception:  # noqa: BLE001
+            signals = {}
+        if site_states.signed_in_signals(signals) or site_states.signed_out_signals(signals):
+            break
+    info = sim.row["saved_account"]
+    if not site_states.looks_signed_out(url, pw_box) and not site_states.signed_out_signals(signals):
+        info["signals"] = signals
         # no signed-out evidence: keep the state; signed_in records whether the page also showed an account control
-        info["signed_in"] = site_states.signed_in_signals(info["signals"])
+        info["signed_in"] = site_states.signed_in_signals(signals)
         host = (urlsplit(url).hostname or "").lower()
         domain = site_states.domain_of(sim.product_url)
         if info["signed_in"] or host not in (domain, "www." + domain):
+            if sim.matrix:
+                from mvp.sim_mcp import signup_gate
+
+                signup_gate.state_checked(sim.study, sim.row, signed_in=bool(info["signed_in"]))
             return
         # Landed on the bare marketing site with no sign of an account: the state does not sign in (38eb4d03 fillout).
         info["landed"] = url[:200]
+    if signals:
+        info["signals"] = signals
     info.update(signed_in=False, dead=True, landed=url[:200])
     await asyncio.to_thread(site_states.mark_dead, site_states.domain_of(sim.product_url), f"opened {url[:150]}")
     if sim.matrix:
         from mvp.sim_mcp import signup_gate
 
-        signup_gate.state_died(sim.study, sim.product_url)  # the site needs its signup run again
+        # the site needs its sign-in again: this cell does it, the others wait for its state
+        signup_gate.state_checked(sim.study, sim.row, signed_in=False, dead=True)
     sim.saved_state = None
     try:
         await sim.context.clear_cookies()
@@ -1147,6 +1130,40 @@ async def _check_saved_session(sim: SimSession) -> None:
         if not (sim.page.url or "").startswith("http"):
             raise
     await _settle(sim.page)
+
+
+async def adopt_site_state(sim: SimSession) -> bool:
+    """A running study cell that is not signed in moves onto the site's saved state once another cell of the study
+    saved it (signup_gate.ready_state): a fresh context from that state, opened on the app URL and checked like a
+    start. Instead of asking the site for another emailed link to the study's one address (study 5dbe7b5f: every
+    request voided the previous link). True when the cell is now signed in. Call under sim.lock."""
+    from mvp.sim_mcp import site_states
+
+    if sim.browser is None or not site_states.enabled():
+        return False
+    domain = site_states.domain_of(sim.product_url)
+    entry = await asyncio.to_thread(site_states.load, domain)
+    if not entry:
+        return False
+    old = sim.context
+    await _new_seed_context(sim, storage_state=entry["storage_state"])
+    try:
+        await asyncio.wait_for(old.close(), timeout=5)
+    except Exception:  # noqa: BLE001
+        pass
+    sim.saved_state = entry["storage_state"]
+    start_url = site_states.app_url_for(entry, domain) or sim.product_url
+    sim.row["saved_account"] = {"domain": entry.get("domain"), "seed": entry.get("seed"), "saved_at": entry.get("saved_at"),
+                                "source": entry.get("source"), "address": entry.get("address"),
+                                "study_id": entry.get("study_id"), "start_url": start_url, "adopted_mid_run": True}
+    try:
+        await sim.page.goto(start_url, wait_until="domcontentloaded", timeout=25000)
+    except Exception:  # noqa: BLE001
+        if not (sim.page.url or "").startswith("http"):
+            raise
+    await _settle(sim.page)
+    await _check_saved_session(sim)
+    return saved_session_active(sim)
 
 
 def saved_session_active(sim: Any) -> bool:
@@ -1173,7 +1190,7 @@ MAX_RECONNECTS = 3
 
 
 def _browser_dropped(sim: SimSession) -> bool:
-    if getattr(sim.bb, "backend", "") != "seed_vm" or sim.browser is None:
+    if getattr(sim.slot, "backend", "") != "seed_vm" or sim.browser is None:
         return False
     try:
         if not sim.browser.is_connected():
@@ -1185,7 +1202,7 @@ def _browser_dropped(sim: SimSession) -> bool:
 
 async def save_seed_state(sim: SimSession) -> None:
     """Remember cookies/localStorage and the URL after a good step, so a dropped seed connection can resume here."""
-    if getattr(sim.bb, "backend", "") != "seed_vm" or sim.context is None or _browser_dropped(sim):
+    if getattr(sim.slot, "backend", "") != "seed_vm" or sim.context is None or _browser_dropped(sim):
         return
     try:
         sim.saved_state = await asyncio.wait_for(sim.context.storage_state(), timeout=5)
@@ -1213,16 +1230,16 @@ async def revive(sim: SimSession) -> bool:
         pass
     url = sim.last_url or sim.product_url
     try:
-        ws = await asyncio.to_thread(seed_backend.probe_ws, sim.bb.endpoint)
+        ws = await asyncio.to_thread(seed_backend.probe_ws, sim.slot.endpoint)
         pw = await _playwright()
         try:
-            sim.browser = await _connect(pw, sim.bb, ws)
+            sim.browser = await _connect(pw, sim.slot, ws)
         except Exception as exc:  # noqa: BLE001
             if not _driver_dead(exc):
                 raise
             await _reset_playwright(keep_fresh=True)  # the shared driver died (drops every session at once): new one
             pw = await _playwright()
-            sim.browser = await _connect(pw, sim.bb, ws)
+            sim.browser = await _connect(pw, sim.slot, ws)
         await _new_seed_context(sim, storage_state=sim.saved_state)
         try:
             await sim.page.goto(url, wait_until="domcontentloaded", timeout=25000)
@@ -1247,8 +1264,8 @@ RECONNECTED_NOTE = ("The browser connection dropped and was restored: same accou
 
 def seed_forbidden_host(host: str) -> bool:
     """Hosts a seed browser must not reach: the never-load list (producthunt.com), and anything inside our own
-    network (the seed sits in our VPC: metadata server, private / link-local IPs, *.internal), which Browserbase
-    never could reach."""
+    network (the seed sits in our VPC: metadata server, private / link-local IPs, *.internal), which a
+    hosted browser never could reach."""
     from mvp.sim_mcp.seed_backend import blocked_host
 
     host = (host or "").lower().rstrip(".").strip("[]")
@@ -1271,25 +1288,6 @@ async def _block_forbidden_hosts(context: Any) -> None:
             await route.fallback()
 
     await context.route("**/*", handle)
-
-
-async def _publish_live_view(sim: SimSession) -> None:
-    if getattr(sim.bb, "backend", "") == "seed_vm":
-        return  # no hosted live view on seeds; the live page shows the recorded screenshots
-    from capability.browserbase_client import session_live_view_url
-
-    sid = str(getattr(sim.bb, "id", "") or "")
-    row = sim.row
-    row["browserbase_session_id"] = sid
-    sim.study.browserbase_session_url = getattr(sim.bb, "session_url", None)
-    try:
-        live = await asyncio.wait_for(asyncio.to_thread(session_live_view_url, sid), timeout=15)
-    except Exception as exc:  # noqa: BLE001
-        print(f"[mcp {sim.id[:8]}] live view lookup failed: {exc!r}", flush=True)
-        live = None
-    if live:
-        row["live_view_url"] = live
-        row["live_active"] = True
 
 
 async def _settle(page: Any) -> None:
@@ -2891,7 +2889,7 @@ async def close(sim: SimSession, *, reason: str, status: str = "") -> None:
         sim.study.phase = reason[:200]
         if status == "error":
             sim.study.error = reason[:500]
-    seed = getattr(sim.bb, "backend", "") == "seed_vm"
+    seed = getattr(sim.slot, "backend", "") == "seed_vm"
     if seed and sim.context is not None:
         try:  # close only this user's context; the seed's Chromium stays up for the next one
             await asyncio.wait_for(sim.context.close(), timeout=15)
@@ -2905,12 +2903,7 @@ async def close(sim: SimSession, *, reason: str, status: str = "") -> None:
     if seed:
         from mvp.sim_mcp import seed_backend
 
-        seed_backend.release(sim.bb)
-    sid = "" if seed else str(getattr(sim.bb, "id", "") or "")
-    if sid:
-        from capability.browserbase_client import close_session
-
-        await asyncio.to_thread(close_session, sid)
+        seed_backend.release(sim.slot)
     from mvp.study import persist_study
 
     if status and not sim.matrix:
@@ -2928,7 +2921,7 @@ async def close(sim: SimSession, *, reason: str, status: str = "") -> None:
 
 
 async def _reaper(sim: SimSession) -> None:
-    """Idle or over-budget sessions are closed so our Browserbase seats come back."""
+    """Idle or over-budget sessions are closed so their seed browser slots come back."""
     while not sim.closed:
         await asyncio.sleep(10)
         if sim.closed:

@@ -1,7 +1,7 @@
 """One persona, one task, one local Chromium session.
 
 Prints the observation, the decision, the executed action, and the URL and
-DOM after every step. No Browserbase session is opened.
+DOM after every step.
 """
 
 from __future__ import annotations

@@ -53,7 +53,7 @@ def test_open_browser_google_only_does_not_touch_site_account():
     import inspect
 
     src = inspect.getsource(sessions._open_browser)
-    assert "if saved:\n            sim.row[\"saved_account\"]" in src
+    assert "if saved:\n        sim.row[\"saved_account\"]" in src
 
 
 def test_vault_entry_picked_and_allowed_without_state(monkeypatch):

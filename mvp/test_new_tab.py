@@ -82,7 +82,7 @@ class FollowNewTabTest(unittest.TestCase):
 class LateNewTabTest(unittest.TestCase):
     """kolanut.ai: "Get Started" is <a target=_blank href=engagement.kolanut.ai/signup>.
 
-    On Browserbase the new tab shows up (and gets its URL) only after its first
+    In a remote (CDP) browser the new tab shows up (and gets its URL) only after its first
     response commits, after the loop had already looked; the step was logged
     as "click Get Started changed nothing on kolanut.ai".
     """

@@ -4,7 +4,7 @@ The compare plan (3 rivals, 5 personas, 6 tasks) is one ~5-7s model call and
 sat entirely on the time-to-first-value path (kolanut TTFV 11.3s on an idle
 queue, target 10s). A tiny starter call (~1-2s) names the product, one buyer
 who fits it and its core job. That buyer starts on the product (agent
-t1__p1__product, on the browser preopened while the URL was submitted) while
+t1__p1__product) while
 the full plan finishes; the full plan is then spliced so the starter buyer is
 p1 and the starter job is t1, and the study adopts the running agent instead
 of launching it again.
@@ -188,73 +188,6 @@ class EarlySteps:
             except Exception as exc:  # noqa: BLE001
                 print(f"[early] replay step failed: {exc!r}", flush=True)
         self.forward = forward
-
-
-def start_early_agent(study: Any, url: str, starter: dict[str, Any]) -> None:
-    """Launch t1__p1__product now; the study picks the task up from study.early_runs."""
-    from mvp.a11y_agent import A11yBoot, run_a11y_agent
-
-    p = starter["persona"]
-    persona = {
-        "id": "p1",
-        "name": p.get("name") or "Buyer",
-        "bio": p.get("bio") or "",
-        "occupation": p.get("role") or "",
-        "age_range": "",
-        "location": "Remote",
-        "goals": ["Decide which product fits", "Notice what is confusing"],
-        "favors": "product",
-        "favors_why": p.get("favors_why") or "",
-    }
-    task = {
-        "id": EARLY_AGENT_ID,
-        "title": starter["task"][:80],
-        "prompt": starter["task"],
-        "persona_id": "p1",
-        "difficulty_hint": "medium",
-        "site_key": "product",
-        "site_url": url,
-        "site_label": "Product",
-    }
-    # Visible right away; the full plan replaces these lists and keeps this row.
-    study.personas = [persona]
-    study.tasks = [task]
-    study.live_sessions[EARLY_AGENT_ID] = {
-        "agent_id": EARLY_AGENT_ID,
-        "persona_id": "p1",
-        "persona_name": persona["name"],
-        "persona_bio": persona["bio"],
-        "task_id": EARLY_AGENT_ID,
-        "task_title": task["title"],
-        "task_prompt": task["prompt"],
-        "site_key": "product",
-        "site_url": url,
-        "site_label": "Product",
-        "status": "running",
-        "trace": [],
-        "num_steps": 0,
-        "live_thoughts": [],
-        "early_start": True,
-    }
-    steps = EarlySteps(study, EARLY_AGENT_ID)
-    boot = A11yBoot(study, None)
-    run = asyncio.create_task(
-        run_a11y_agent(
-            boot=boot,
-            study_id=study.id,
-            agent_id=EARLY_AGENT_ID,
-            url=url,
-            task_prompt=task["prompt"],
-            persona=persona,
-            on_step=steps,
-            site_key="product",
-            deadline=None,
-        )
-    )
-    study.early_runs = {EARLY_AGENT_ID: run}
-    study.early_steps = {EARLY_AGENT_ID: steps}
-    study.early_task = dict(task)
-    print(f"[early] {EARLY_AGENT_ID} started before the plan: {task['prompt']!r}", flush=True)
 
 
 def claim(study: Any, agent_id: str) -> tuple[asyncio.Task | None, EarlySteps | None]:

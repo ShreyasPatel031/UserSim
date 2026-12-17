@@ -44,23 +44,6 @@ def strip_live_view(session: dict[str, Any]) -> dict[str, Any]:
     return session
 
 
-def attach_live_view(session: dict[str, Any], bb_session: Any) -> str | None:
-    """Resolve Browserbase debugger URL onto the live session (for agent-start UI)."""
-    sid = getattr(bb_session, "id", None) if bb_session is not None else None
-    if not sid:
-        return None
-    try:
-        from capability.browserbase_client import session_live_view_url
-
-        url = session_live_view_url(str(sid))
-    except Exception:
-        url = None
-    if url:
-        session["live_view_url"] = url
-        session["browserbase_session_id"] = str(sid)
-    return url
-
-
 async def upload_screenshot(study_id: str, agent_id: str, local: Path) -> bool:
     if not local.is_file() or local.stat().st_size < 100:
         return False
@@ -116,28 +99,3 @@ def upload_final_verified(study_id: str, agent_id: str, local: Path | None = Non
     return png_bytes_ok(fetched) and fetched == data
 
 
-async def attach_opening_pixels(
-    *,
-    study_id: str,
-    agent_id: str,
-    local: Path,
-    step: dict[str, Any],
-) -> dict[str, Any]:
-    """Inline data URL first (timing-critical), GCS upload in the background.
-
-    Creation→first-real-shot must stay ≤5s. Awaiting 24 sequential GCS uploads
-    of large marketing PNGs was blowing that budget on otherwise-ready warms.
-    """
-    if step.get("step") == 0:
-        data = png_data_url(local)
-        if data:
-            step["screenshot_data_url"] = data
-    # Fire-and-forget archival — local + inline pixels already satisfy e2e/UI.
-    try:
-        asyncio.create_task(
-            upload_screenshot(study_id, agent_id, local),
-            name=f"gcs-open-{study_id[:8]}-{agent_id}",
-        )
-    except Exception:
-        await upload_screenshot(study_id, agent_id, local)
-    return step

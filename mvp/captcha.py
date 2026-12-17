@@ -3,15 +3,13 @@
 Layers (cheapest first):
 
 1. Settle / click — wait for invisible scoring, click Cloudflare checkbox.
-2. Browserbase native — listen for ``browserbase-solving-started/finished``
-   console events (solveCaptchas is on by default for BB sessions).
-3. Open-source local solvers — optional ``captcha-solver-ai`` (reCAPTCHA image
+2. Open-source local solvers — optional ``captcha-solver-ai`` (reCAPTCHA image
    grids), reCAPTCHA audio + free STT (speech_recognition / vosk), and
    ``ddddocr`` (simple distorted-text captchas).
-4. Solver API — CapSolver, 2Captcha, or Anti-Captcha for sitekey-based
+3. Solver API — CapSolver, 2Captcha, or Anti-Captcha for sitekey-based
    reCAPTCHA (including Enterprise), hCaptcha, Turnstile, and Arkose.
    Returns a token the agent injects into the page.
-5. Human push — ntfy + desktop notification; wait for ``secrets/captcha_done.txt``.
+4. Human push — ntfy + desktop notification; wait for ``secrets/captcha_done.txt``.
 
 Env:
   MVP_CAPTCHA_SOLVER=1          # enable browser-use captcha_solver flag
@@ -19,7 +17,6 @@ Env:
   MVP_CAPTCHA_API_KEY=...
   MVP_CAPTCHA_OSS=1             # try local OSS solvers (default on)
   MVP_CAPTCHA_AUDIO=1           # try reCAPTCHA audio + free STT (default on)
-  MVP_CAPTCHA_BB_WAIT_S=45      # max wait for Browserbase native solver
   MVP_CAPTCHA_HUMAN_TIMEOUT_S=300
 """
 
@@ -42,11 +39,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SECRETS = ROOT / "secrets"
 DONE_FILE = SECRETS / "captcha_done.txt"
 
-# Console lines Browserbase emits while its built-in solver runs.
-_BB_SOLVING_STARTED = "browserbase-solving-started"
-_BB_SOLVING_FINISHED = "browserbase-solving-finished"
-
-
 def captcha_solver_enabled() -> bool:
     return os.environ.get("MVP_CAPTCHA_SOLVER", "").lower() in {"1", "true", "yes"}
 
@@ -67,20 +59,6 @@ def _api_key() -> str:
         return (captcha.get("api_key") or "").strip()
     except Exception:
         return ""
-
-
-def browserbase_captcha_kwargs() -> dict[str, Any]:
-    """Extra kwargs for Browserbase session create when captcha solving is on.
-
-    Do NOT enable ``advanced_stealth`` by default — Browserbase returns 403
-    ("Verified mode is only available on the Enterprise plan") on Hobby/Startup.
-    """
-    if not captcha_solver_enabled():
-        return {}
-    return {
-        "solve_captchas": True,
-        "advanced_stealth": False,
-    }
 
 
 # Known product sitekeys when the DOM hides them (invisible widgets).
@@ -1065,94 +1043,6 @@ async def _captcha_widget_present(page: Any) -> bool:
         return False
 
 
-async def wait_for_browserbase_solver(page: Any, timeout_s: float | None = None) -> bool:
-    """Wait for Browserbase's native solver console events, then settle.
-
-    See https://www.browserbase.com/blog/what-is-a-captcha-solver — sessions emit
-    ``browserbase-solving-started`` / ``browserbase-solving-finished``. Racing
-    ahead while solving is in flight is a common false failure.
-
-    Invisible hCaptcha/Turnstile often have **no visible challenge UI**. Do not
-    treat "challenge not visible" as success while a widget/sitekey is present
-    and no response token has been written yet — that was aborting the BB wait
-    on Supabase in ~1s.
-    """
-    if timeout_s is None:
-        timeout_s = float(os.environ.get("MVP_CAPTCHA_BB_WAIT_S", "45"))
-    state = {"started": False, "finished": False}
-
-    def _on_console(msg: Any) -> None:
-        try:
-            text = msg.text if callable(getattr(msg, "text", None)) else getattr(msg, "text", "")
-            if callable(text):
-                text = text()
-            text = str(text or "")
-        except Exception:
-            return
-        if _BB_SOLVING_STARTED in text:
-            state["started"] = True
-        if _BB_SOLVING_FINISHED in text:
-            state["finished"] = True
-
-    widget = await _captcha_widget_present(page)
-    try:
-        page.on("console", _on_console)
-    except Exception:
-        # No console hook — fall through to settle polling only.
-        if widget:
-            # Still wait for a token when the widget is invisible.
-            deadline = time.time() + timeout_s
-            while time.time() < deadline:
-                if await _recaptcha_solved(page):
-                    return True
-                await asyncio.sleep(1.0)
-            return await _recaptcha_solved(page)
-        return await wait_for_challenge_to_clear(page, timeout_s=min(timeout_s, 20.0))
-
-    deadline = time.time() + timeout_s
-    try:
-        # Nudge BB / the widget by focusing the challenge area.
-        try:
-            await page.evaluate(
-                """() => {
-                  const f = document.querySelector(
-                    'iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], .g-recaptcha, .h-captcha, .cf-turnstile'
-                  );
-                  if (f) try { f.scrollIntoView({block:'center'}); } catch (e) {}
-                }"""
-            )
-        except Exception:
-            pass
-
-        while time.time() < deadline:
-            if await _recaptcha_solved(page):
-                return True
-            if state["finished"]:
-                await asyncio.sleep(1.5)
-                if await _recaptcha_solved(page):
-                    return True
-                # Finished with no token is only OK when no widget remains.
-                if not await _captcha_widget_present(page) and not await _challenge_visible(page):
-                    return True
-            # Early exit only when there was never a widget and nothing visible.
-            if (
-                not widget
-                and not state["started"]
-                and not await _challenge_visible(page)
-                and not await _captcha_widget_present(page)
-            ):
-                return True
-            await asyncio.sleep(1.0)
-        return await _recaptcha_solved(page) or (
-            not await _captcha_widget_present(page) and not await _challenge_visible(page)
-        )
-    finally:
-        try:
-            page.remove_listener("console", _on_console)
-        except Exception:
-            pass
-
-
 async def _try_oss_image_solver(page: Any) -> dict[str, Any] | None:
     """Optional local reCAPTCHA image-grid solver (captcha-solver-ai)."""
     if not _oss_enabled():
@@ -1511,7 +1401,7 @@ async def _arm_hcaptcha_execute(page: Any) -> bool:
     """Trigger invisible hCaptcha via ``hcaptcha.execute()`` when present.
 
     Supabase (and similar) keep Sign up disabled until a token lands. Clicking a
-    disabled CTA does nothing — execute() arms Browserbase / the challenge UI.
+    disabled CTA does nothing — execute() arms the challenge UI.
     """
     try:
         armed = await page.evaluate(
@@ -1617,14 +1507,14 @@ async def _trigger_signup_submit(page: Any) -> bool:
 
 
 async def solve_captcha_on_page(page: Any) -> dict[str, Any]:
-    """Full stack: settle → BB wait → click → OSS → solver API → human.
+    """Full stack: settle → click → OSS → solver API → human.
 
     Returns ``{ok, method, detail}``.
     """
     if await _recaptcha_solved(page):
         return {"ok": True, "method": "already_solved", "detail": "token_present"}
 
-    # Click the checkbox first so Browserbase / Google scoring can engage.
+    # Click the checkbox first so Google scoring can engage.
     clicked = await _click_recaptcha_checkbox(page)
     if clicked and await _recaptcha_solved(page):
         return {"ok": True, "method": "checkbox", "detail": "anchor_checked"}
@@ -1636,55 +1526,7 @@ async def solve_captcha_on_page(page: Any) -> dict[str, Any]:
         await _trigger_signup_submit(page)
         hc_clicked = await _click_hcaptcha_checkbox(page)
     # Force-arm invisible widgets — disabled Sign up never reaches hcaptcha.
-    hc_armed = await _arm_hcaptcha_execute(page)
-
-    # Longer BB wait when an hCaptcha iframe is present.
-    info_early = await detect_sitekey(page)
-    is_hcaptcha = bool(
-        (info_early or {}).get("type") == "hcaptcha"
-        or hc_clicked
-        or hc_armed
-        or await page.evaluate(
-            """() => !!document.querySelector('iframe[src*="hcaptcha"], .h-captcha')"""
-        )
-    )
-    bb_timeout = float(os.environ.get("MVP_CAPTCHA_BB_WAIT_S", "45"))
-    if is_hcaptcha:
-        bb_timeout = max(bb_timeout, float(os.environ.get("MVP_CAPTCHA_HCAPTCHA_BB_WAIT_S", "90")))
-
-    # Browserbase native solver (console events) — free when session has solveCaptchas.
-    if await wait_for_browserbase_solver(page, timeout_s=bb_timeout):
-        if await _recaptcha_solved(page):
-            # Token present is necessary but not sufficient — Loom often keeps
-            # showing a reCAPTCHA error until a fresh solve lands. Only accept
-            # early if the signup CTA is no longer disabled.
-            still_blocked = await page_looks_captcha_blocked(page)
-            if not still_blocked.get("submit_disabled") and not still_blocked.get("blocked"):
-                return {"ok": True, "method": "browserbase", "detail": "token_after_bb"}
-            # Fall through to OSS / API for a stronger solve.
-        # Challenge UI gone with no token is only OK for non-recaptcha interstitials.
-        elif not await _challenge_visible(page):
-            info = info_early or await detect_sitekey(page)
-            url = (getattr(page, "url", "") or "").lower()
-            left_for_oauth = any(
-                x in url
-                for x in ("github.com", "accounts.google", "login.microsoft", "apple.com")
-            )
-            captcha_type = (info or {}).get("type") or ""
-            widget_still = await _captcha_widget_present(page)
-            if (
-                not left_for_oauth
-                and captcha_type not in {"recaptcha", "recaptcha_v2", "hcaptcha"}
-                and not widget_still
-                and not await _recaptcha_solved(page)
-            ):
-                blocked = await page_looks_captcha_blocked(page)
-                if not blocked.get("widget_present") and not blocked.get("blocked"):
-                    return {
-                        "ok": True,
-                        "method": "browserbase",
-                        "detail": "challenge_cleared",
-                    }
+    await _arm_hcaptcha_execute(page)
 
     # Cheapest remaining: give an interstitial a few seconds to vanish.
     if await wait_for_challenge_to_clear(page, timeout_s=8.0):
@@ -1753,9 +1595,9 @@ async def solve_captcha_on_page(page: Any) -> dict[str, Any]:
                 return {"ok": True, "method": "solver_api", "detail": f"{info.get('type')}_injected"}
             return {"ok": False, "method": "solver_api", "detail": "inject_failed", "token": token}
 
-    # Human fallback — re-check first; Browserbase often finishes a few seconds late.
+    # Human fallback — re-check first; a widget can finish scoring a few seconds late.
     if await _recaptcha_solved(page):
-        return {"ok": True, "method": "browserbase", "detail": "token_late"}
+        return {"ok": True, "method": "self_cleared", "detail": "token_late"}
     # Fail fast with an actionable reason when we have a sitekey but no solver API key.
     if info and info.get("sitekey") and not _api_key():
         return {
@@ -1763,8 +1605,8 @@ async def solve_captcha_on_page(page: Any) -> dict[str, Any]:
             "method": "need_solver_api",
             "detail": (
                 f"hcaptcha/recaptcha sitekey={info.get('sitekey')} type={info.get('type')} "
-                "— Browserbase+OSS could not produce a token; set MVP_CAPTCHA_API_KEY "
-                "(CapSolver/2Captcha) or Browserbase Verified"
+                "— the free solvers could not produce a token; set MVP_CAPTCHA_API_KEY "
+                "(CapSolver/2Captcha)"
             ),
         }
     # Unattended seed runs must not burn the human timeout after we already know
@@ -1791,7 +1633,7 @@ async def solve_captcha_on_page(page: Any) -> dict[str, Any]:
     await asyncio.to_thread(request_human_solve, page_url)
     ok = await asyncio.to_thread(wait_for_human_solve)
     if not ok and await _recaptcha_solved(page):
-        return {"ok": True, "method": "browserbase", "detail": "token_during_human_wait"}
+        return {"ok": True, "method": "self_cleared", "detail": "token_during_human_wait"}
     detail = "solved" if ok else "timeout"
     if oss_img and not oss_img.get("ok"):
         detail = f"{detail};oss_image={oss_img.get('detail')}"

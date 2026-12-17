@@ -1,4 +1,4 @@
-"""Loop 6 fixes (live reruns + Grok Bot client findings on litlyx / databuddy). Offline: no Browserbase, no LLM."""
+"""Loop 6 fixes (live reruns + Grok Bot client findings on litlyx / databuddy). Offline: no browser, no LLM."""
 from __future__ import annotations
 
 import asyncio

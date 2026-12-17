@@ -1,6 +1,6 @@
 #!/bin/bash
 # Deploy the current git HEAD to the prod VM (usersim-grokbot-web) through its watched GCS tarball.
-# Refuses while any study or Browserbase session is running unless FORCE=1.
+# Refuses while any study is running unless FORCE=1.
 # Needs gcloud authenticated as a service account that can write the deploy bucket and SSH over IAP.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -9,7 +9,7 @@ BASE=${USERSIM_BASE:-https://atelier-sim.com}
 sha=$(git rev-parse --short HEAD)
 [ -z "$(git status --porcelain -- mvp src api)" ] || { echo "uncommitted changes in mvp/src/api"; exit 1; }
 
-busy=$(curl -s -m 30 "$BASE/api/runtime/status" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('local_studies_running',0)+d.get('browserbase_running',0))")
+busy=$(curl -s -m 30 "$BASE/api/runtime/status" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('local_studies_running',0))")
 if [ "$busy" != "0" ] && [ "${FORCE:-0}" != "1" ]; then echo "busy ($busy running); set FORCE=1 to deploy anyway"; exit 2; fi
 
 stage=$(mktemp -d); chmod 755 "$stage"

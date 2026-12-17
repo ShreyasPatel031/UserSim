@@ -512,7 +512,7 @@ if [[ ! -d .venv ]]; then
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv python3-pip
   python3 -m venv .venv
   .venv/bin/pip install -q -U pip wheel
-  .venv/bin/pip install -q 'browser-use==0.13.8' playwright google-genai google-auth httpx pydantic PyYAML requests tenacity browserbase openai
+  .venv/bin/pip install -q 'browser-use==0.13.8' playwright google-genai google-auth httpx pydantic PyYAML requests tenacity openai
   .venv/bin/playwright install chromium
   sudo .venv/bin/playwright install-deps chromium 2>/dev/null || true
 fi

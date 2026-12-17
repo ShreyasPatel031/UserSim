@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+import secrets
+import time
+from typing import Any
 import os
 import re
 import sys
 from pathlib import Path
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import json
@@ -28,7 +31,7 @@ IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
 
 app = FastAPI(title="UserSim MVP", version="0.1.0")
 
-# MCP endpoint (/mcp): a coding agent drives one simulated user on our Browserbase.
+# MCP endpoint (/mcp): a coding agent drives one simulated user on our seed VM browsers.
 if os.environ.get("MVP_MCP", "1").lower() not in {"0", "false", "no"}:
     from mvp.sim_mcp.server import mount as _mount_mcp
 
@@ -38,23 +41,6 @@ if os.environ.get("MVP_MCP", "1").lower() not in {"0", "false", "no"}:
 from mvp.qa_portal import make_router as _qa_router  # noqa: E402
 
 app.include_router(_qa_router())
-
-
-@app.on_event("startup")
-async def _prime_browser_sessions() -> None:
-    """Have a Browserbase session ready before the Run click."""
-    if os.environ.get("MVP_A11Y_LOOP", "1").lower() in {"0", "false", "no"}:
-        return
-    from mvp.a11y_agent import prime_sessions
-
-    # Idle primes sit inside the 25-session cap. A 24-agent study reuses any
-    # primed session as one of the 24, so the default is zero extra sessions.
-    raw = (os.environ.get("MVP_PRIME_SESSIONS") or "0").strip()
-    try:
-        prime_n = max(0, int(raw))
-    except ValueError:
-        prime_n = 0
-    prime_sessions(prime_n)
 
 
 @app.on_event("startup")
@@ -140,7 +126,8 @@ class StudyRequest(BaseModel):
     segment: str | None = Field(default=None, max_length=2000)
     customers: str | None = Field(default=None, max_length=2000)
     competitors: list[str] = Field(default_factory=list)
-    tasks: list[str] = Field(default_factory=list)
+    tasks: list[str | dict[str, Any]] = Field(default_factory=list)
+    personas: list[dict[str, Any]] = Field(default_factory=list)  # 6 x {name, bio}; empty = planned from the page
     test_mode: bool = False  # rejected — see docs/E2E_TEST.md
     skip_competitors: bool = False  # rejected — see docs/E2E_TEST.md
     max_agents: int | None = Field(default=None, ge=1, le=75)
@@ -576,366 +563,103 @@ async def list_studies(limit: int = 40):
     return {"studies": rows[: max(1, min(limit, 100))]}
 
 
-@app.post("/api/studies")
-async def start_study(body: StudyRequest, background: BackgroundTasks, request: Request):
+_SEED_RUNNERS: dict[str, Any] = {}  # study id -> runner process (kept so it is not garbage-collected)
+
+
+async def _start_seed_study(body: StudyRequest) -> dict[str, Any]:
+    """Run a website full study on our seed VMs: the same 108-cell MCP study clients run (docs/E2E_TEST.md).
+
+    Starts scripts/mcp_study_runner.py against this server's /mcp (usersim_start_study plans the competitors,
+    personas and tasks with the website's planner; every cell runs on a seed browser) and returns the study id as
+    soon as the runner prints it. The report is the usual /report?study=<id>.
+    """
+    import sys
+    import tempfile
+
     from mvp.e2e_study import E2EStudyRejected, reject_disallowed_flags, validate_supplied_counts
 
     try:
         reject_disallowed_flags(test_mode=body.test_mode, skip_competitors=body.skip_competitors)
-        validate_supplied_counts(body.competitors, None, body.tasks)
+        validate_supplied_counts(body.competitors, body.personas, body.tasks)
+        if bool(body.personas) != bool(body.tasks):
+            raise E2EStudyRejected("Give both 6 personas and 6 tasks, or neither (then they are planned from the page).")
+        for p in body.personas:
+            if not str((p or {}).get("bio") or "").strip():
+                raise E2EStudyRejected("Every persona needs a bio.")
     except E2EStudyRejected as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    from mvp.study import STUDIES, create_study, run_study, study_to_dict
-
     url = await _landing_url(_normalize_url(body.url))
-    segment = (body.segment or body.customers or "").strip()
-    if not segment:
-        segment = (
-            "Auto-research target customers from the product URL "
-            "and invent a mixed panel of directed simulated users."
-        )
-    study = create_study(url, segment)
-    # Count busy Browserbase sessions while the plan is written, so the
-    # queue check before agents start costs nothing on a free project.
-    from mvp.browser_slots import prefetch_count
-
-    prefetch_count()
-    # Stash optional inputs for the upcoming agent-loop planner.
-    study.email = body.email
-    study.customers = body.customers
-    study.test_mode = False
-    # Browser agents use Gemini on Vertex (GCP). Live Chromium is Browserbase
-    # when available; serverless falls back to grounded Vertex snapshots.
-    study.backend = body.backend or "default"
-    # Keep user-pinned competitors even in quick preview.
-    study.competitors = [c.strip() for c in body.competitors if c and c.strip()]
-    # Default: invent ~2 rivals when the box is blank (product + rivals in Products).
-    # Only skip when the client explicitly opts out.
-    study.skip_competitors = False
-    study.max_agents = int(body.max_agents or 0)
-    study.tasks_override = [t.strip() for t in body.tasks if t and t.strip()]
-    # Create and navigate the product agents' browsers while the plan is written.
+    root = Path(os.environ.get("MVP_RUNNER_ROOT") or (Path(tempfile.gettempdir()) / "usersim_runner"))
+    root.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "PYTHONPATH": f"{ROOT / 'src'}:{ROOT}"}
+    if os.environ.get("MVP_RUNNER_MCP_URL"):
+        env["USERSIM_MCP_URL"] = os.environ["MVP_RUNNER_MCP_URL"]
+    token = ""
     try:
-        from mvp.preopen import start_preopen
+        from mvp.sim_mcp.server import current_tokens
 
-        start_preopen(study, url)
-    except Exception as exc:  # noqa: BLE001
-        print(f"preopen start failed: {exc!r}", flush=True)
-    pending_plan = None
-    if not study.tasks_override and os.environ.get("MVP_FAST_PLAN", "1") != "0":
-        # A bare URL: one quick model call picks the tasks, rivals, and segment
-        # so agents open pages within seconds instead of after ~20s of research.
-        from mvp.fast_plan import compare_mode, plan_from_url
-
-        _push_ref: dict = {"fn": None}
-
-        def _show_competitors(urls: list, names: dict) -> None:
-            """Put the rivals on the page as soon as the planner picks them.
-
-            The tasks/personas call runs for seconds after this, so without it
-            the products panel sits on "Searching competitors…" the whole time.
-            """
-            if not urls or study.competitors or study.skip_competitors:
-                return
-            study.competitors = list(urls)
-            try:
-                study.competitor_names = dict(names or {})
-            except Exception:
-                pass
-            # The stream is already open by the time the planner answers, so the
-            # rivals reach the page now instead of with the finished plan.
-            fn = _push_ref.get("fn")
-            if fn is not None:
-                try:
-                    fn(study, "brief")
-                except Exception:
-                    pass
-
-        def _show_personas(rows: list) -> None:
-            """Put the buyers on the page as soon as the planner writes them.
-
-            The jobs call is still running at this point, so the brief reveals
-            users and tasks as separate steps instead of one combined frame.
-            """
-            # The early-start agent seeds one buyer and one job so it can act
-            # immediately. The planner's full set must still replace it here,
-            # ahead of the jobs call, or users and tasks both jump from 1 to N
-            # in the same frame.
-            if not rows or len(study.personas or []) >= len(rows):
-                return
-            people = []
-            for i, row in enumerate(rows, start=1):
-                if not isinstance(row, dict):
-                    continue
-                people.append(
-                    {
-                        "id": f"p{i}",
-                        "name": str(row.get("name") or f"Persona {i}"),
-                        "bio": str(row.get("bio") or ""),
-                        "occupation": str(row.get("role") or ""),
-                        "age_range": "",
-                        "location": "Remote",
-                        "goals": ["Decide which product fits", "Notice what is confusing"],
-                    }
-                )
-            if not people:
-                return
-            study.plan_personas = [dict(r) for r in rows if isinstance(r, dict)]
-            study.personas = people
-            fn = _push_ref.get("fn")
-            if fn is not None:
-                try:
-                    fn(study, "brief")
-                except Exception:
-                    pass
-
-        plan_task = asyncio.create_task(
-            plan_from_url(url, on_competitors=_show_competitors, on_personas=_show_personas)
-        )
-
-        async def _finish_plan() -> None:
-            """Apply the plan. Runs after the stream opens so its frames reach the page."""
-            starter = None
-            if compare_mode():
-                from mvp import early_start
-
-                if early_start.enabled():
-                    # The first buyer starts on the product while the full plan is written.
-                    starter = await early_start.starter_plan(url)
-                    if starter and not plan_task.done():
-                        try:
-                            early_start.start_early_agent(study, url, starter)
-                        except Exception as exc:  # noqa: BLE001
-                            print(f"[early] start failed: {exc!r}", flush=True)
-                            starter = None
-                    else:
-                        starter = None
-            plan = await plan_task
-            if plan and starter and plan.get("mode") == "compare":
-                plan = early_start.splice_plan(plan, starter)
-            if plan and plan.get("mode") == "compare":
-                from mvp.fast_plan import competitor_cells
-
-                # The splice reorders buyers and jobs: recompute any rival slice ({} = full matrix) on the final order.
-                plan["competitor_cells"] = competitor_cells(
-                    list(plan.get("personas") or []), list(plan.get("task_specs") or []), list(plan.get("competitors") or [])
-                )
-            elif starter and not (plan and plan.get("mode") == "compare"):
-                # No comparison plan: stop the early agent rather than run it outside the study.
-                for t in (getattr(study, "early_runs", None) or {}).values():
-                    t.cancel()
-                study.early_runs = {}
-            if plan:
-                study.tasks_override = list(plan["tasks"])
-                if not study.competitors and not study.skip_competitors:
-                    study.competitors = list(plan["competitors"])
-                if plan.get("mode") == "compare":
-                    study.study_mode = "compare"
-                    study.product_name = str(plan.get("product") or "")
-                    study.competitor_names = dict(plan.get("competitor_names") or {})
-                    study.task_specs = list(plan.get("task_specs") or [])
-                    study.plan_personas = list(plan.get("personas") or [])
-                    cells = dict(plan.get("competitor_cells") or {})
-                    study.competitor_cells = [cells.get(c) or {} for c in (plan.get("competitors") or [])]
-                if not (body.segment or body.customers) and plan.get("segment"):
-                    study.segment = plan["segment"]
-
-        pending_plan = _finish_plan
-
-    want_stream = "text/event-stream" in (request.headers.get("accept") or "") or (
-        "application/x-ndjson" in (request.headers.get("accept") or "")
-    ) or (request.headers.get("x-usersim-stream") == "1")
-    # Vercel serverless freezes the isolate when the HTTP handler returns, so a
-    # fire-and-forget asyncio.create_task dies after ~seconds and leaves studies
-    # stuck at "Writing tasks" with orphan Browserbase warms. Keep the study on
-    # an open NDJSON stream whenever the client asks (the UI always does).
-    # Local long-lived uvicorn can still use background+poll when the client
-    # does not request a stream. Explicit MVP_ATTACH_STREAM=0/1 overrides.
-    attach_env = (os.environ.get("MVP_ATTACH_STREAM") or "").strip().lower()
-    if attach_env in {"0", "false", "no"}:
-        attach_stream = False
-    elif attach_env in {"1", "true", "yes"}:
-        attach_stream = True
-    else:
-        attach_stream = bool(IS_VERCEL and want_stream)
-
-    # Serverless: stream NDJSON so the brief (competitors / users / tasks) arrives
-    # before browser agents finish — cuts perceived time-to-first-content.
-    if attach_stream and (IS_VERCEL or want_stream):
-        # One study budget. A full 24-agent Linear study finished in 128s.
-        # The cap is 8 minutes.
-        timeout_s = float(os.environ.get("MVP_STUDY_TIMEOUT_S", "480"))
-        queue: asyncio.Queue[dict | None] = asyncio.Queue()
-
-        def _push(study_obj, event: str = "progress") -> None:
-            payload = study_to_dict(study_obj)
-            payload["stream_event"] = event
-            queue.put_nowait(payload)
-
-        # Planning now happens with the stream open, so the rivals the planner
-        # picks are pushed the moment they exist instead of arriving with the
-        # finished plan in one frame.
+        token = next((t for t, role in current_tokens() if role in {"user", "admin"}), "")
+    except Exception:  # noqa: BLE001 - no tokens configured: anonymous caps apply
+        token = ""
+    if token:
+        env["MCP_CLIENT_TOKEN"] = token
+    args = [sys.executable, os.environ.get("MVP_RUNNER_SCRIPT") or str(ROOT / "scripts" / "mcp_study_runner.py"), url, "--out", str(root),
+            "--parallel", os.environ.get("MVP_RUNNER_PARALLEL") or ("12" if token else "5")]
+    comps = [c.strip() for c in body.competitors if c and c.strip()]
+    if comps:
+        args += ["--competitors", ",".join(comps)]
+    if body.personas:
+        plan_path = root / f"plan_{int(time.time())}_{secrets.token_hex(3)}.json"
+        tasks = [t if isinstance(t, dict) else {"prompt": str(t)} for t in body.tasks]
+        plan_path.write_text(json.dumps({"personas": body.personas, "tasks": tasks}))
+        args += ["--plan", str(plan_path)]
+    log_path = root / f"runner_{int(time.time())}_{secrets.token_hex(3)}.log"
+    logf = open(log_path, "w", buffering=1)  # noqa: SIM115 - closed by the drain task
+    proc = await asyncio.create_subprocess_exec(
+        *args, cwd=str(ROOT), env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+        start_new_session=True)
+    study_id, tail = "", []
+    deadline = time.monotonic() + float(os.environ.get("MVP_RUNNER_START_S") or 300)
+    while not study_id and time.monotonic() < deadline:
         try:
-            _push_ref["fn"] = _push
-        except NameError:
-            pass
+            raw = await asyncio.wait_for(proc.stdout.readline(), timeout=max(1.0, deadline - time.monotonic()))
+        except asyncio.TimeoutError:
+            break
+        if not raw:
+            break
+        line = raw.decode("utf-8", "replace")
+        logf.write(line)
+        tail = (tail + [line.strip()])[-6:]
+        m = re.search(r"\] study ([0-9a-f-]{8,}) ", line)
+        if m:
+            study_id = m.group(1)
 
-        async def _abandon_timeout(study_obj, timeout_s: float) -> dict:
-            """Persist abandoned state, kill zombie Browserbase, clear live UI."""
-            from mvp.study import persist_study
-
-            study_obj.kill_requested = True
-            study_obj.status = "abandoned"
-            study_obj.error = (
-                f"Study timed out after {int(timeout_s)}s on Vercel — "
-                "agents stopped and browsers released."
-            )
-            study_obj.phase = "Timed out"
-            study_obj.updated_at = datetime.now(timezone.utc).isoformat()
-            for sess in (study_obj.live_sessions or {}).values():
-                if not isinstance(sess, dict):
-                    continue
-                if sess.get("status") in {
-                    "running",
-                    "starting",
-                    "pending",
-                    "summarizing",
-                }:
-                    sess["status"] = "killed"
-                sess["live_active"] = False
-                thoughts = list(sess.get("live_thoughts") or [])
-                thoughts.append(
-                    {
-                        "at": study_obj.updated_at,
-                        "text": "Timed out — live browser closed.",
-                        "kind": "status",
-                    }
-                )
-                sess["live_thoughts"] = thoughts[-24:]
-                sess["last_action"] = "Timed out — browser closed"
-            try:
-                persist_study(study_obj)
-            except Exception as persist_exc:  # noqa: BLE001
-                print(f"timeout persist failed: {persist_exc!r}", flush=True)
-            try:
-                from mvp.kill_switch import kill_now_async
-
-                await kill_now_async(
-                    agents=True, vms=False, seeds=False, study_id=study_obj.id
-                )
-            except Exception as kill_exc:  # noqa: BLE001
-                print(f"timeout kill failed: {kill_exc!r}", flush=True)
-            # Re-persist after kill so GCS shows abandoned, not running.
-            try:
-                persist_study(study_obj)
-            except Exception:
-                pass
-            payload = study_to_dict(study_obj)
-            payload["stream_event"] = "error"
-            return payload
-
-        async def _plan_then_run(study_id: str, push) -> Any:
-            if pending_plan is not None:
-                try:
-                    await pending_plan()
-                except Exception as exc:  # noqa: BLE001
-                    print(f"plan failed: {exc!r}", flush=True)
-                try:
-                    push(study, "brief")
-                except Exception:
-                    pass
-            return await run_study(study_id, on_update=push)
-
-        async def _runner() -> None:
-            try:
-                await asyncio.wait_for(
-                    _plan_then_run(study.id, _push),
-                    timeout=timeout_s,
-                )
-                final = study_to_dict(STUDIES[study.id])
-                # GCP fleet may return early while Spot workers keep running.
-                # Do NOT mark stream "complete" — client must poll until done.
-                if final.get("status") in {"running", "starting", "pending"}:
-                    final["stream_event"] = "detached"
-                else:
-                    final["stream_event"] = "complete"
-                await queue.put(final)
-            except asyncio.TimeoutError:
-                study_obj = STUDIES[study.id]
-                payload = await _abandon_timeout(study_obj, timeout_s)
-                await queue.put(payload)
-            except asyncio.CancelledError:
-                # Should be rare — runner is detached from the HTTP stream.
-                raise
-            except Exception as exc:  # noqa: BLE001
-                study_obj = STUDIES[study.id]
-                study_obj.status = "error"
-                study_obj.error = (str(exc) or repr(exc))[:500]
-                study_obj.phase = "Failed"
-                try:
-                    from mvp.study import persist_study
-
-                    persist_study(study_obj)
-                except Exception:
-                    pass
-                payload = study_to_dict(study_obj)
-                payload["stream_event"] = "error"
-                await queue.put(payload)
-            finally:
-                await queue.put(None)
-                STUDY_TASKS.pop(study.id, None)
-
-        from mvp.study import STUDY_TASKS
-
-        # Detach the runner from the HTTP request BEFORE streaming. Playwright /
-        # browser fetch aborts were cancelling the request-scoped generator and
-        # taking the study with it ("Killed by operator" at ~30s).
-        task = asyncio.create_task(_runner(), name=f"study-{study.id}")
-        STUDY_TASKS[study.id] = task
-
-        async def _gen():
-            try:
-                while True:
-                    item = await queue.get()
-                    if item is None:
-                        break
-                    try:
-                        yield json.dumps(item, default=str) + "\n"
-                    except Exception:
-                        # Never kill the study because one frame failed to encode.
-                        continue
-            except asyncio.CancelledError:
-                # Client disconnected — study keeps running in STUDY_TASKS.
-                return
-            finally:
-                # Do not cancel `task`. Agents must outlive the NDJSON stream.
-                pass
-
-        return StreamingResponse(
-            _gen(),
-            media_type="application/x-ndjson",
-            headers={
-                "Cache-Control": "no-cache",
-                "X-Accel-Buffering": "no",
-            },
-        )
-
-    from mvp.study import STUDY_TASKS
-
-    async def _bg() -> None:
+    async def _drain() -> None:
         try:
-            if pending_plan is not None:
-                try:
-                    await pending_plan()
-                except Exception as exc:  # noqa: BLE001
-                    print(f"plan failed: {exc!r}", flush=True)
-            await run_study(study.id)
+            while True:
+                raw = await proc.stdout.readline()
+                if not raw:
+                    break
+                logf.write(raw.decode("utf-8", "replace"))
+            await proc.wait()
         finally:
-            STUDY_TASKS.pop(study.id, None)
+            logf.close()
+            _SEED_RUNNERS.pop(study_id, None)
 
-    STUDY_TASKS[study.id] = asyncio.create_task(_bg())
-    return {"study_id": study.id, "status": study.status}
+    if not study_id:
+        if proc.returncode is None:
+            proc.kill()
+        await _drain()
+        print(f"seed study runner failed for {url}: {' | '.join(tail)}", flush=True)
+        raise HTTPException(status_code=502, detail="Couldn't start the study: " + (" ".join(tail)[-300:] or "no answer"))
+    _SEED_RUNNERS[study_id] = (proc, asyncio.create_task(_drain()))
+    print(f"seed study {study_id} for {url}: runner pid {proc.pid}, log {log_path}", flush=True)
+    return {"study_id": study_id, "status": "running", "engine": "seed_vm"}
+
+
+@app.post("/api/studies")
+async def start_study(body: StudyRequest):
+    return await _start_seed_study(body)
 
 
 class KillRequest(BaseModel):
@@ -952,17 +676,9 @@ async def runtime_status():
     return await asyncio.to_thread(_status)
 
 
-@app.get("/api/runtime/queue")
-async def runtime_queue():
-    """Studies holding or waiting for this server's Browserbase turn."""
-    from mvp.browser_slots import queue_snapshot
-
-    return queue_snapshot()
-
-
 @app.post("/api/runtime/kill")
 async def runtime_kill(body: KillRequest | None = None):
-    """Kill Browserbase agents and/or UserSim VMs immediately."""
+    """Stop local studies and/or delete UserSim VMs immediately."""
     from mvp.kill_switch import kill_now_async
 
     req = body or KillRequest()
@@ -1147,7 +863,7 @@ async def get_study(study_id: str):
             # and the harness aborted 23/24 studies that had already clicked.
             return data
         # In-memory live studies: return immediately. Hydrating GCS on every UI
-        # poll while 6 Browserbase agents are writing was starving the event
+        # poll while 6 browser agents are writing was starving the event
         # loop (study GET timeouts / list 503s under parallel load).
         live = data.get("live_sessions") or {}
         if data.get("status") in {"running", "pending"} and live and _live_step_count(live) > 0:

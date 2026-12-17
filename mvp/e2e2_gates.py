@@ -20,7 +20,7 @@ final screenshot plus the final URL and DOM and writes a verdict with a reason.
 Agent summaries, quotes, and task_succeeded notes are not a pass signal.
 A study passes only when those verdicts clear the product bar and the report
 checks pass. Competitor runs are reported separately.
-Browserbase and concurrency losses count against the run. They are not dropped.
+Browser and concurrency losses count against the run. They are not dropped.
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ DEFAULT_TTFA_ABORT_S = DEFAULT_TTFA_MAX_S
 _CLICK_TYPE_SCROLL = frozenset(
     {"click", "type", "input", "input_text", "send_keys", "scroll"}
 )
-# Abort when Browserbase session drops are strictly over this share of agents.
+# Abort when browser session drops are strictly over this share of agents.
 INFRA_DROP_MAX = 0.25
 
 # Bland-style /report shell (same layout as /blandai).
@@ -103,8 +103,8 @@ _HOMEPAGE_EXCUSE_RE = re.compile(
     re.I,
 )
 
-_BB_LOSS_RE = re.compile(
-    r"browserbase|concurrency cap|too many requests|\b429\b|"
+_BROWSER_LOSS_RE = re.compile(
+    r"concurrency cap|too many requests|\b429\b|"
     r"rate limit|create timeout|browser slot|waiting for a browser",
     re.I,
 )
@@ -115,10 +115,10 @@ _TIMEOUT_RE = re.compile(
 )
 
 _CDP_RE = re.compile(r"root cdp client not initialized", re.I)
-_BB_DROP_RE = re.compile(
+_BROWSER_DROP_RE = re.compile(
     r"root cdp client not initialized|"
     r"session (?:dropped|closed|expired|disconnected)|"
-    r"browser(?:base)? session (?:dropped|closed|lost)|"
+    r"browser session (?:dropped|closed|lost)|"
     r"target closed|"
     r"websocket[^.]{0,40}clos|"
     r"browser disconnected|"
@@ -226,7 +226,7 @@ def beyond_first_screen(run: dict[str, Any], start_url: str) -> bool:
     return True
 
 
-def is_browserbase_or_concurrency_loss(run: dict[str, Any]) -> bool:
+def is_browser_or_concurrency_loss(run: dict[str, Any]) -> bool:
     """Infrastructure loss. Do not match ordinary mode=browser or session URLs."""
     issue = run.get("run_issue") if isinstance(run.get("run_issue"), dict) else {}
     blob = " ".join(
@@ -238,7 +238,7 @@ def is_browserbase_or_concurrency_loss(run: dict[str, Any]) -> bool:
             str(run.get("error") or ""),
         ]
     )
-    return bool(_BB_LOSS_RE.search(blob))
+    return bool(_BROWSER_LOSS_RE.search(blob))
 
 
 def _harness_blob(run: dict[str, Any]) -> str:
@@ -259,15 +259,15 @@ def _harness_blob(run: dict[str, Any]) -> str:
 
 
 def is_model_timeout(run: dict[str, Any]) -> bool:
-    """The model or agent wall stopped the run. Not a Browserbase loss."""
-    if is_browserbase_or_concurrency_loss(run):
+    """The model or agent wall stopped the run. Not a browser loss."""
+    if is_browser_or_concurrency_loss(run):
         return False
     return bool(_TIMEOUT_RE.search(_harness_blob(run)))
 
 
 def is_infrastructure_failure(run: dict[str, Any]) -> bool:
-    """Our harness failed the run: Browserbase, navigation, captcha, browser error."""
-    if is_browserbase_or_concurrency_loss(run):
+    """Our harness failed the run: browser session, navigation, captcha, browser error."""
+    if is_browser_or_concurrency_loss(run):
         return True
     if is_model_timeout(run):
         return False
@@ -1041,8 +1041,8 @@ def is_cdp_failure(run: dict[str, Any]) -> bool:
     return bool(_CDP_RE.search(_agent_text(run)))
 
 
-def is_browserbase_session_drop(run: dict[str, Any]) -> bool:
-    return bool(_BB_DROP_RE.search(_agent_text(run)))
+def is_browser_session_drop(run: dict[str, Any]) -> bool:
+    return bool(_BROWSER_DROP_RE.search(_agent_text(run)))
 
 
 def assess_first_action(
@@ -1104,7 +1104,7 @@ def assess_infrastructure_abort(runs: list[dict[str, Any]]) -> dict[str, Any]:
     agents = [run for run in runs if isinstance(run, dict)]
     total = len(agents)
     cdp = [run for run in agents if is_cdp_failure(run)]
-    drops = [run for run in agents if is_browserbase_session_drop(run)]
+    drops = [run for run in agents if is_browser_session_drop(run)]
     abort = False
     reason = ""
     flagged = cdp
@@ -1118,7 +1118,7 @@ def assess_infrastructure_abort(runs: list[dict[str, Any]]) -> dict[str, Any]:
         abort = True
         flagged = drops
         reason = (
-            f"FAIL our infrastructure: Browserbase session drops "
+            f"FAIL our infrastructure: browser session drops "
             f"{len(drops)}/{total} (over {INFRA_DROP_MAX:.0%})"
         )
     if abort:
@@ -2119,15 +2119,15 @@ def evaluate_strict_gates(
     rate_value = f"{success_n}/{product_n}" if product_n else "0/0"
     rate_pct = round(100 * success_n / product_n) if product_n else 0
 
-    bb_losses = [r for r in runs if is_browserbase_or_concurrency_loss(r)]
-    bb_ids = {str(r.get("agent_id") or "") for r in bb_losses if r.get("agent_id")}
+    browser_losses = [r for r in runs if is_browser_or_concurrency_loss(r)]
+    loss_ids = {str(r.get("agent_id") or "") for r in browser_losses if r.get("agent_id")}
     issue_ids = {str(row.get("agent_id") or "") for row in issues if row.get("agent_id")}
-    # A Browserbase/concurrency loss that the report omitted is a silent exclusion.
-    silent_bb = sorted(aid for aid in bb_ids if aid not in issue_ids)
-    bb_marked_success = sorted(aid for aid in bb_ids if aid in success_ids)
+    # A browser/concurrency loss that the report omitted is a silent exclusion.
+    silent_losses = sorted(aid for aid in loss_ids if aid not in issue_ids)
+    losses_marked_success = sorted(aid for aid in loss_ids if aid in success_ids)
     product_ids = {str(r.get("agent_id") or "") for r in product}
     opening_excluded = [aid for aid in opening_ids if aid and aid not in product_ids]
-    infra_ok = not silent_bb and not bb_marked_success
+    infra_ok = not silent_losses and not losses_marked_success
 
     by_task = [row for row in (insights.get("by_task") or []) if isinstance(row, dict)]
     study_tasks = _task_titles(study)
@@ -2183,8 +2183,8 @@ def evaluate_strict_gates(
     url_ok = bool(report_url) and (not study_id or study_id in str(report_url))
     report_ok = bool(html) and not missing_markers and url_ok
 
-    # Listed run issues, plus any Browserbase loss the report failed to list.
-    issue_count = len(issues) + len(silent_bb)
+    # Listed run issues, plus any browser loss the report failed to list.
+    issue_count = len(issues) + len(silent_losses)
     run_n = len(runs)
     issue_ok = run_n > 0 and (issue_count * 4) <= run_n
     issue_pct = round(100 * issue_count / run_n) if run_n else 100
@@ -2194,7 +2194,7 @@ def evaluate_strict_gates(
         str(c.get("claim") or "")[:80]
         for c in weaknesses
         if is_homepage_excuse(str(c.get("claim") or "")) is False
-        and _BB_LOSS_RE.search(str(c.get("claim") or ""))
+        and _BROWSER_LOSS_RE.search(str(c.get("claim") or ""))
     ]
     if harness_in_weakness:
         separate_ok = False
@@ -2218,7 +2218,7 @@ def evaluate_strict_gates(
                     f"first_screen_or_opening={len(first_screen_ids)} "
                     f"opening_frame={len(opening_ids)} "
                     f"stuck={sum(1 for r in product if stuck_no_progress(r))} "
-                    f"bb_losses_in_product={sum(1 for r in product if is_browserbase_or_concurrency_loss(r))}"
+                    f"browser_losses_in_product={sum(1 for r in product if is_browser_or_concurrency_loss(r))}"
                 ),
             ),
             _gate(
@@ -2283,11 +2283,11 @@ def evaluate_strict_gates(
             ),
             _gate(
                 "infra_honesty",
-                "Browserbase and concurrency losses count against the run",
-                f"losses={len(bb_losses)} silent={len(silent_bb)} counted_as_success={len(bb_marked_success)}",
+                "Browser and concurrency losses count against the run",
+                f"losses={len(browser_losses)} silent={len(silent_losses)} counted_as_success={len(losses_marked_success)}",
                 "0 silently excluded, 0 counted as task success",
                 infra_ok,
-                ", ".join(silent_bb[:8]),
+                ", ".join(silent_losses[:8]),
             ),
             _gate(
                 "first_screen_not_excluded",
@@ -2337,8 +2337,8 @@ def evaluate_strict_gates(
         },
         "competitor_task_success": competitors,
         "run_issues": issues,
-        "browserbase_concurrency_losses": [
-            str(r.get("agent_id") or "") for r in bb_losses
+        "browser_concurrency_losses": [
+            str(r.get("agent_id") or "") for r in browser_losses
         ],
         "verdicts": {aid: coerce_verdict(vision_goal.get(aid)) for aid in runs_by_id},
         "failures": failures,

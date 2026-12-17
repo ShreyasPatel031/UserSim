@@ -1,4 +1,4 @@
-"""Loop 5 fixes (Grok Bot client findings on formbold / fabform / litlyx). Offline: no Browserbase, no LLM."""
+"""Loop 5 fixes (Grok Bot client findings on formbold / fabform / litlyx). Offline: no browser, no LLM."""
 from __future__ import annotations
 
 import asyncio

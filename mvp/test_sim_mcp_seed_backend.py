@@ -30,22 +30,17 @@ def _reset():
 
 
 class LimitsTests(unittest.TestCase):
-    def test_backend_defaults_to_seed_vm(self):
+    def test_seed_settings_parse(self):
         vals = limits.parse(open(limits.BUNDLED).read())
-        self.assertEqual(vals["browser_backend"], "seed_vm")
+        self.assertNotIn("browser_backend", vals)  # seed VMs are the only backend; the setting is gone
+        self.assertNotIn("bb_proxies", vals)
         self.assertTrue(vals["seed_cdp_endpoints"])
         self.assertGreaterEqual(vals["seed_sessions_per_seed"], 1)
 
     def test_string_values_parse(self):
-        vals = limits.parse(json.dumps({"limits": {"browser_backend": {"value": "Browserbase"}}}))
-        self.assertEqual(vals["browser_backend"], "browserbase")
-        self.assertNotIn("browser_backend", limits.parse(json.dumps({"limits": {"browser_backend": {"value": 3}}})))
-
-    def test_env_override_string(self):
-        with mock.patch.dict("os.environ", {"MVP_MCP_BROWSER_BACKEND": "browserbase"}):
-            self.assertEqual(S.browser_backend(), "browserbase")
-        with mock.patch.dict("os.environ", {"MVP_MCP_BROWSER_BACKEND": "anything-else"}):
-            self.assertEqual(S.browser_backend(), "seed_vm")
+        vals = limits.parse(json.dumps({"limits": {"browser_engine": {"value": "Chromium"}}}))
+        self.assertEqual(vals["browser_engine"], "chromium")
+        self.assertNotIn("browser_engine", limits.parse(json.dumps({"limits": {"browser_engine": {"value": 3}}})))
 
 
 class WsUrlTests(unittest.TestCase):
@@ -118,16 +113,14 @@ class ForbiddenHostTests(unittest.TestCase):
 
 class StartSessionTests(unittest.IsolatedAsyncioTestCase):
     async def test_producthunt_refused_on_seed(self):
-        with mock.patch.dict("os.environ", {"MVP_MCP_BROWSER_BACKEND": "seed_vm"}), \
-                mock.patch.object(S, "resolves_non_public", return_value=False), \
+        with mock.patch.object(S, "resolves_non_public", return_value=False), \
                 mock.patch.object(S, "_open_browser") as opened:
             with self.assertRaises(S.SessionError):
                 await S.start_session(product_url="https://www.producthunt.com", task="t", persona="p")
             opened.assert_not_called()
 
     async def test_busy_seeds_is_a_retry_not_a_failure(self):
-        with mock.patch.dict("os.environ", {"MVP_MCP_BROWSER_BACKEND": "seed_vm"}), \
-                mock.patch.object(S, "resolves_non_public", return_value=False), \
+        with mock.patch.object(S, "resolves_non_public", return_value=False), \
                 mock.patch.object(S, "_create_seed", side_effect=seed_backend.SeedsBusy("all 1 seed(s) busy")):
             with self.assertRaises(S.SessionError) as ctx:
                 await S.start_session(product_url="https://example.com", task="t", persona="p")
@@ -137,7 +130,7 @@ class StartSessionTests(unittest.IsolatedAsyncioTestCase):
 class ReviveTests(unittest.IsolatedAsyncioTestCase):
     def _sim(self, connected: bool):
         sim = S.SimSession(id="x" * 32, study=mock.MagicMock(), product_url="https://example.com", task="t", persona="p")
-        sim.bb = seed_backend.SeedSlot(endpoint="http://127.0.0.1:19220", ws_url="ws://127.0.0.1:19220/d")
+        sim.slot = seed_backend.SeedSlot(endpoint="http://127.0.0.1:19220", ws_url="ws://127.0.0.1:19220/d")
         sim.browser = mock.MagicMock()
         sim.browser.is_connected.return_value = connected
         sim.page = mock.MagicMock()
@@ -161,9 +154,9 @@ class ReviveTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("dropped", str(ctx.exception))
         self.assertEqual(sim.reconnects, 1)
 
-    def test_browserbase_never_revives(self):
+    def test_no_seed_slot_never_revives(self):
         sim = self._sim(False)
-        sim.bb = mock.MagicMock(backend="")
+        sim.slot = mock.MagicMock(backend="")
         self.assertFalse(S._browser_dropped(sim))
 
 
@@ -180,7 +173,7 @@ class LimitsRouteTests(unittest.TestCase):
 
 class SeedProofTests(unittest.TestCase):
     """Study ab3c9656 (Nov 17, first seed study): proof failed on all 108 cells because live_view_offered wanted a
-    Browserbase live view URL, which seeds never have."""
+    hosted live view URL, which seeds never have."""
 
     def _row(self, backend="seed_vm", live=""):
         trace = [{"step": i, "action": a, "url": u, "screenshot_url": f"/x/step_{i}.png"}
@@ -204,9 +197,9 @@ class SeedProofTests(unittest.TestCase):
     def test_seed_run_without_frames_is_not(self):
         self.assertFalse(self._proof(self._row(), shots_ok=False)["live_view_offered"]["pass"])
 
-    def test_browserbase_still_needs_its_live_view(self):
+    def test_stored_row_without_seed_needs_a_live_view(self):
         self.assertFalse(self._proof(self._row(backend=""))["live_view_offered"]["pass"])
-        self.assertTrue(self._proof(self._row(backend="", live="https://www.browserbase.com/x"))["live_view_offered"]["pass"])
+        self.assertTrue(self._proof(self._row(backend="", live="https://live.example/x"))["live_view_offered"]["pass"])
 
 
 

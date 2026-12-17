@@ -34,7 +34,7 @@ Source of truth: `mvp/sim_mcp/server.py`, `mvp/sim_mcp/sessions.py`, `mvp/sim_mc
 
 ## What it does
 
-UserSim lets an AI agent act as a **simulated user** of a real, public web product, inside a real cloud browser (Browserbase) that UserSim runs and records. The calling model *is* the simulated user: it looks at screenshots and sends one action at a time (`usersim_act`). UserSim records every step, screenshot and first-person `thought`. When the session ends, UserSim runs its own independent judge and proof checks and writes a report. The report is the same one the UserSim website produces. A **study** is always the full e2e matrix ([docs/E2E_TEST.md](../E2E_TEST.md)): your product plus **2** competitors, **6** personas, **6** tasks, **108** scored cells, and the comparison report. Signup tools give the simulated user a real email inbox, so it can complete email-verified signups.
+UserSim lets an AI agent act as a **simulated user** of a real, public web product, inside a real cloud browser that UserSim runs on its own GCP seed VMs and records. The calling model *is* the simulated user: it looks at screenshots and sends one action at a time (`usersim_act`). UserSim records every step, screenshot and first-person `thought`. When the session ends, UserSim runs its own independent judge and proof checks and writes a report. The report is the same one the UserSim website produces. A **study** is always the full e2e matrix ([docs/E2E_TEST.md](../E2E_TEST.md)): your product plus **2** competitors, **6** personas, **6** tasks, **108** scored cells, and the comparison report. Signup tools give the simulated user a real email inbox, so it can complete email-verified signups.
 
 ## Connecting (no token needed)
 
@@ -297,7 +297,7 @@ Rules:
 - Mail is read server-side from that Gmail inbox, filtered to this session's alias, site, and mail received since the identity was issued. Mail can take minutes, so call the wait tool again or use the site's "resend" before you give up.
 - If verifying lands on a login page, sign in with the **same** email and password. If the app still says "verify your email", reload or sign in again.
 - After you submit, wait for the spinner to finish instead of clicking again, because double submits cause errors.
-- **CAPTCHAs:** first solve them like a person would (checkbox click, `drag`, `press_and_hold`). Then call `usersim_solve_captcha`. It waits out Cloudflare interstitials, clicks Turnstile, tries the free reCAPTCHA audio route, and waits for Browserbase's built-in solver. On reCAPTCHA v3 pages, a fresh token is minted for free before each click/key. A **paid** solver (CapSolver) only runs when the server sets `MVP_MCP_PAID_CAPTCHA=1`. Its presolve only applies to approved hosts, with at most 2 tries per session, and hCaptcha is never paid for. `usersim_solve_captcha` refuses after **3 calls on the same page**.
+- **CAPTCHAs:** first solve them like a person would (checkbox click, `drag`, `press_and_hold`). Then call `usersim_solve_captcha`. It waits out Cloudflare interstitials, clicks Turnstile, tries the free reCAPTCHA audio route, and waits for the challenge to clear. On reCAPTCHA v3 pages, a fresh token is minted for free before each click/key. A **paid** solver (CapSolver) only runs when the server sets `MVP_MCP_PAID_CAPTCHA=1`. Its presolve only applies to approved hosts, with at most 2 tries per session, and hCaptcha is never paid for. `usersim_solve_captcha` refuses after **3 calls on the same page**.
 
 ### Prompt: `usersim_simulate_user`
 Arguments: `session_id`, `persona`, `task`. This returns the instructions for the subagent that plays the user: stay in persona, one action per call, give an honest `thought`, don't guess URLs, follow the signup and captcha rules above, stop when done, stuck, or when a real person would give up, and finish with `usersim_finish`. Step and time limits are filled in from the server config.
@@ -382,7 +382,7 @@ If the file on main is broken (bad JSON, wrong types), the server keeps the last
 | `anon_allow_paid_captcha` | `false` | Paid solver without a token (requires `paid_captcha` true). ~$0.002–0.01/solve |
 | `anon_allow_shared_aliases` | `false` | `no_plus` / plain addresses without a token — **risk:** shared inbox, another caller could read your mail |
 
-The $ figures are a **budget estimate**, not metered cost: the server doesn't measure real Browserbase or model spend per call. Change `est_usd_*` when real numbers exist. Anonymous spend is kept per client IP (hashed) and saved to `/var/lib/usersim/mcp_anon_spend.json` (`MVP_MCP_SPEND_FILE`), so a restart doesn't reset it. `usersim_finish` is always allowed, even over budget, so open sessions still get their report.
+The $ figures are a **budget estimate**, not metered cost: the server doesn't measure real browser (seed VM) or model spend per call. Change `est_usd_*` when real numbers exist. Anonymous spend is kept per client IP (hashed) and saved to `/var/lib/usersim/mcp_anon_spend.json` (`MVP_MCP_SPEND_FILE`), so a restart doesn't reset it. `usersim_finish` is always allowed, even over budget, so open sessions still get their report.
 
 Session timing and size (`max_steps`, `budget_s`, `idle_s`, `max_cells`, `paid_captcha`, …) are in the same file — see [CONFIG.md](CONFIG.md). Still fixed in code only: 4 competitors per study, 3 judge votes (`MVP_JUDGE_VOTES`).
 
@@ -401,11 +401,11 @@ For a full 108-cell study, run the repo runner against the public MCP URL (see `
 | `--max-retries` | 50 | Total model + MCP tool retries, then stop |
 | `--no-pilot` | off | Skip the 3-cell pilot (one cell per site) |
 
-By default the runner runs a **pilot** (one cell per site), prints the projected cost for all cells, and **aborts** if the projection exceeds `--max-usd`. With caching and screenshot downsampling, expect about **$0.002–0.005 per model turn** and roughly **$10–15** for a full 108-cell study (Haiku list pricing; not server Browserbase/judge cost).
+By default the runner runs a **pilot** (one cell per site), prints the projected cost for all cells, and **aborts** if the projection exceeds `--max-usd`. With caching and screenshot downsampling, expect about **$0.002–0.005 per model turn** and roughly **$10–15** for a full 108-cell study (Haiku list pricing; not the server's seed VM or judge cost).
 
 ## Costs
 - Calling the MCP costs the client nothing beyond its own model tokens. Screenshots are the main token cost.
-- The server pays for Browserbase browser time (residential proxies plus built-in captcha solving, `MVP_MCP_BB_PROXIES`) and for judge/report model calls. The paid captcha solver is off by default. When it's on, every token is metered (`cost_usd` in the result) and capped server-side in `mvp/captcha_spend.py`. Paid solving needs `MVP_MCP_PAID_CAPTCHA=1` and a host allowlist; the code has no built-in list. `mvp/captcha_spend.py::paid_hosts()` reads the comma-separated `MVP_CAPTCHA_PAID_HOSTS` env var, plus the study's own sites unless `MVP_CAPTCHA_PAY_STUDY_SITES=0`. The VM test copy runs with `MVP_CAPTCHA_PAY_STUDY_SITES=0` and `MVP_CAPTCHA_PAID_HOSTS=typefully.com,app.upvoty.com,auth.featurebase.app,amplitude.com,app.amplitude.com` (amplitude.com and app.amplitude.com added Oct 12), with a `MVP_CAPTCHA_TOTAL_CAP_USD` cap and a `MVP_CAPTCHA_MIN_BALANCE_USD` floor.
+- The server pays for the seed VMs the browsers run on (about $0.27/h per seed while it runs) and for judge/report model calls. The paid captcha solver is off by default. When it's on, every token is metered (`cost_usd` in the result) and capped server-side in `mvp/captcha_spend.py`. Paid solving needs `MVP_MCP_PAID_CAPTCHA=1` and a host allowlist; the code has no built-in list. `mvp/captcha_spend.py::paid_hosts()` reads the comma-separated `MVP_CAPTCHA_PAID_HOSTS` env var, plus the study's own sites unless `MVP_CAPTCHA_PAY_STUDY_SITES=0`. The VM test copy runs with `MVP_CAPTCHA_PAY_STUDY_SITES=0` and `MVP_CAPTCHA_PAID_HOSTS=typefully.com,app.upvoty.com,auth.featurebase.app,amplitude.com,app.amplitude.com` (amplitude.com and app.amplitude.com added Oct 12), with a `MVP_CAPTCHA_TOTAL_CAP_USD` cap and a `MVP_CAPTCHA_MIN_BALANCE_USD` floor.
 - Every study costs real money and needs the owner's approval.
 
 ## Common errors
@@ -432,7 +432,7 @@ By default the runner runs a **pilot** (one cell per site), prints the projected
 | `navigate is limited to the product's own site…` | Click through instead |
 | `call usersim_signup_identity and submit the signup form first` | The wait tools need an identity first |
 | `only links returned by usersim_wait_for_verification_link can be opened` | Open the exact URL from the wait result |
-| `could not open the browser: …` | Browserbase or the first screenshot failed. Retry once |
+| `could not open the browser: …` | The seed browser or the first screenshot failed. Retry once |
 | `at most 4 competitors`, `… over the 60-run limit` | Shrink the study |
 
 ## Troubleshooting

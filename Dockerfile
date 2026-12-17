@@ -1,4 +1,4 @@
-# UserSim backend + report pages for Cloud Run. Browsers run on Browserbase,
+# UserSim backend + report pages for Cloud Run. Browsers run on the GCP seed VMs,
 # so no local Chromium is installed here.
 FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app/src:/app PIP_NO_CACHE_DIR=1

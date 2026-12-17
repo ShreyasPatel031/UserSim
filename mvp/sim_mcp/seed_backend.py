@@ -1,4 +1,4 @@
-"""Seed-VM browser backend for the MCP engine (replaces Browserbase).
+"""Seed-VM browser backend for the MCP engine: every simulated user's browser runs on our own GCP seeds.
 
 Each signup seed (usersim-signup-seed-N, scripts/vm/create_signup_seed.sh) keeps one headed Chromium under Xvfb
 with CDP bound to the seed's own 127.0.0.1:9222 (scripts/vm/usersim-seed-cdp.service). Nothing on the seed listens

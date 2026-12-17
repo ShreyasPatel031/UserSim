@@ -4,7 +4,7 @@
       [--headless] [--task "Create an issue"] [--out results/signup_in_session]
 
 Uses local Playwright (channel=chrome, headed on $DISPLAY unless --headless).
-Never opens Browserbase. Writes <out>/<host>-<ts>.json and a final.png.
+Writes <out>/<host>-<ts>.json and a final.png.
 """
 
 from __future__ import annotations
