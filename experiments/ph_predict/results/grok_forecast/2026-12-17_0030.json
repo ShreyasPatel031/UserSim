@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-17",
+  "written_at": "2026-12-17T08:19:08Z",
+  "window_start": "2026-12-15T08:00:00Z",
+  "window_end": "2026-12-17T08:17:16Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-17/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-17/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-15T08:00:00Z",
+        "end": "2026-12-17T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-17T08:00:00Z",
+        "end": "2026-12-17T08:17:16Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 21
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini Decision 2",
+      "slug": "gemini-decision-2-3",
+      "reason": "lower-bound 24 pre-launch posts from 23 accounts and 3 launch-day posts, 28 likes+reposts, largest poster ~9529748 followers; tagline appeal 1.1488407835461678/4 (\"Faster multimodal decisions, tied #1 on AA Decision Index\")."
+    },
+    {
+      "rank": 2,
+      "name": "Ateve",
+      "slug": "ateve",
+      "reason": "lower-bound 25 pre-launch posts from 21 accounts and 1 launch-day posts, 364 likes+reposts, largest poster ~182721 followers, maker pre-announced; tagline appeal 1.7895631081137005/4 (\"Search built for AI Agents for a fraction of the cost of Exa\")."
+    },
+    {
+      "rank": 3,
+      "name": "Hermes Mobile",
+      "slug": "hermes-mobile",
+      "reason": "lower-bound 23 pre-launch posts from 20 accounts and 2 launch-day posts, 40 likes+reposts, largest poster ~34111 followers; tagline appeal 1.7171982114099538/4 (\"The official Hermes Agent app for iOS and Android\")."
+    },
+    {
+      "rank": 4,
+      "name": "Plumbline",
+      "slug": "plumbline",
+      "reason": "lower-bound 6 pre-launch posts from 4 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~9529753 followers; tagline appeal 0.9579205029098948/4 (\"See what an MCP server really does before you connect it\")."
+    },
+    {
+      "rank": 5,
+      "name": "Tonen",
+      "slug": "tonen",
+      "reason": "lower-bound 3 pre-launch posts from 2 accounts and 1 launch-day posts, 2 likes+reposts, largest poster ~9529749 followers; tagline appeal 0.8010866443468455/4 (\"Comments directly on your websites and prototypes\")."
+    },
+    {
+      "rank": 6,
+      "name": "Aina Ring",
+      "slug": "aina-ring-2",
+      "reason": "lower-bound 4 pre-launch posts from 2 accounts and 0 launch-day posts, 233 likes+reposts, largest poster ~4676 followers; tagline appeal 1.229294364179589/4 (\"AI ring that knows what you need. Control apps, agents, Mac.\")."
+    },
+    {
+      "rank": 7,
+      "name": "Vocci",
+      "slug": "vocci-2",
+      "reason": "lower-bound 11 pre-launch posts from 3 accounts and 0 launch-day posts, 8 likes+reposts, largest poster ~742 followers; tagline appeal 1.0164907913328551/4 (\"Turn conversations into tasks for Claude or Codex\")."
+    },
+    {
+      "rank": 8,
+      "name": "Mailspring 2.0",
+      "slug": "mailspring-2-0",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 13 likes+reposts, largest poster ~26594 followers; tagline appeal 1.208972120602257/4 (\"An email client you can reshape with a sentence\")."
+    },
+    {
+      "rank": 9,
+      "name": "Bug Scouts",
+      "slug": "bug-scouts",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~3305 followers, maker pre-announced; tagline appeal 1.8359311264521307/4 (\"Agents map every user journey and hunt for hidden bugs\")."
+    },
+    {
+      "rank": 10,
+      "name": "Vibe Buddy",
+      "slug": "vibe-buddy-2",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 1 launch-day posts, 0 likes+reposts, largest poster ~19163 followers; tagline appeal 1.152405810933289/4 (\"The desk robot that keeps an eye on your AI\")."
+    }
+  ]
+}

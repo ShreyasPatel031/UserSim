@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T16:25:28.425502+00:00",
+ "built_at": "2026-12-17T10:25:29.647847+00:00",
  "definition": "topK = share of the forecast's top K that finished in the day's final daily top K (all ranked launches of the day), x100; days are PT dates",
  "sources": {
   "live": "00:05 forecast written within 30 min of 00:05 PT; P / R points within 90 min of their data cut",
@@ -161,31 +161,31 @@
    "point": "0005",
    "method": "published",
    "source": "live",
-   "days": 40,
+   "days": 42,
    "first_day": "2026-10-29",
-   "last_day": "2026-12-14",
-   "mean_top3": 51.7,
-   "mean_top5": 60.5,
-   "mean_top10": 69.2,
-   "p1_top3_rate": 57.5,
-   "p2_top3_rate": 60.0,
-   "p3_top3_rate": 37.5,
-   "exact1_rate": 27.5,
-   "p1_top3_count": "23 of 40",
-   "p2_top3_count": "24 of 40",
-   "p3_top3_count": "15 of 40",
-   "exact1_count": "11 of 40",
+   "last_day": "2026-12-16",
+   "mean_top3": 50.8,
+   "mean_top5": 59.5,
+   "mean_top10": 69.3,
+   "p1_top3_rate": 54.8,
+   "p2_top3_rate": 59.5,
+   "p3_top3_rate": 38.1,
+   "exact1_rate": 26.2,
+   "p1_top3_count": "23 of 42",
+   "p2_top3_count": "25 of 42",
+   "p3_top3_count": "16 of 42",
+   "exact1_count": "11 of 42",
    "ci_top3": [
-    45.0,
-    58.3
+    43.6,
+    57.2
    ],
    "ci_top5": [
-    55.0,
-    66.0
+    53.3,
+    65.2
    ],
    "ci_top10": [
-    66.0,
-    72.8
+    66.2,
+    72.4
    ]
   },
   {
@@ -5967,31 +5967,31 @@
    "point": "R0q",
    "method": "raw_votes",
    "source": "live",
-   "days": 13,
+   "days": 14,
    "first_day": "2026-11-13",
-   "last_day": "2026-12-14",
-   "mean_top3": 82.1,
-   "mean_top5": 86.2,
-   "mean_top10": 83.1,
+   "last_day": "2026-12-15",
+   "mean_top3": 83.3,
+   "mean_top5": 85.7,
+   "mean_top10": 82.9,
    "p1_top3_rate": 100.0,
-   "p2_top3_rate": 92.3,
-   "p3_top3_rate": 53.8,
-   "exact1_rate": 46.2,
-   "p1_top3_count": "13 of 13",
-   "p2_top3_count": "12 of 13",
-   "p3_top3_count": "7 of 13",
-   "exact1_count": "6 of 13",
+   "p2_top3_rate": 92.9,
+   "p3_top3_rate": 57.1,
+   "exact1_rate": 50.0,
+   "p1_top3_count": "14 of 14",
+   "p2_top3_count": "13 of 14",
+   "p3_top3_count": "8 of 14",
+   "exact1_count": "7 of 14",
    "ci_top3": [
-    69.2,
-    92.3
+    71.4,
+    92.9
    ],
    "ci_top5": [
-    76.9,
-    93.8
+    77.1,
+    94.3
    ],
    "ci_top10": [
-    78.5,
-    87.7
+    78.6,
+    87.1
    ]
   },
   {
@@ -15484,6 +15484,57 @@
    "exact1": 0.0,
    "input_flag": null,
    "model": null
+  },
+  {
+   "day": "2026-12-15",
+   "point": "0005",
+   "method": "published",
+   "source": "live",
+   "n": 33.0,
+   "written_at": "2026-12-15T08:33:57+00:00",
+   "top3": 0.0,
+   "top5": 20.0,
+   "top10": 70.0,
+   "p1_top3": 0.0,
+   "p2_top3": 0.0,
+   "p3_top3": 0.0,
+   "exact1": 0.0,
+   "input_flag": null,
+   "model": "arm3"
+  },
+  {
+   "day": "2026-12-15",
+   "point": "R0q",
+   "method": "raw_votes",
+   "source": "live",
+   "n": 35.0,
+   "written_at": "2026-12-15T12:17:51.242424+00:00",
+   "top3": 100.0,
+   "top5": 80.0,
+   "top10": 80.0,
+   "p1_top3": 1.0,
+   "p2_top3": 1.0,
+   "p3_top3": 1.0,
+   "exact1": 1.0,
+   "input_flag": null,
+   "model": null
+  },
+  {
+   "day": "2026-12-16",
+   "point": "0005",
+   "method": "published",
+   "source": "live",
+   "n": 28.0,
+   "written_at": "2026-12-16T08:20:15+00:00",
+   "top3": 66.7,
+   "top5": 60.0,
+   "top10": 70.0,
+   "p1_top3": 0.0,
+   "p2_top3": 1.0,
+   "p3_top3": 1.0,
+   "exact1": 0.0,
+   "input_flag": null,
+   "model": "arm3"
   }
  ],
  "actual_top10": {
@@ -16098,6 +16149,30 @@
    "1350376",
    "1355061",
    "1350818"
+  ],
+  "2026-12-15": [
+   "1349468",
+   "1361644",
+   "1329176",
+   "1355878",
+   "1355517",
+   "1331210",
+   "1350568",
+   "1362075",
+   "1359242",
+   "1361796"
+  ],
+  "2026-12-16": [
+   "1322958",
+   "1362430",
+   "1364381",
+   "1343388",
+   "1351100",
+   "1351244",
+   "1351854",
+   "1363371",
+   "1363736",
+   "1361399"
   ]
  },
  "day_flags": {
@@ -16130,21 +16205,21 @@
   "clean_after_switch": "published forecast"
  },
  "clean_vs_deployed": {
-  "days": 39,
+  "days": 41,
   "reread_at": [
    25,
    50
   ],
   "mean": {
-   "clean_top3": 53.0,
-   "clean_p1_top3": 64.1,
-   "clean_exact1": 30.8,
-   "deployed_top3": 49.6,
-   "deployed_p1_top3": 59.0,
-   "deployed_exact1": 28.2
+   "clean_top3": 52.0,
+   "clean_p1_top3": 61.0,
+   "clean_exact1": 29.3,
+   "deployed_top3": 48.8,
+   "deployed_p1_top3": 56.1,
+   "deployed_exact1": 26.8
   },
   "clean_sources": {
-   "published (clean model deployed)": 30,
+   "published (clean model deployed)": 32,
    "replay_0005_inputs": 8,
    "shadow": 1
   },
@@ -16538,6 +16613,26 @@
     "deployed_top3": 66.7,
     "deployed_p1_top3": 100.0,
     "deployed_exact1": 100.0
+   },
+   {
+    "day": "2026-12-15",
+    "clean_source": "published (clean model deployed)",
+    "clean_top3": 0.0,
+    "clean_p1_top3": 0.0,
+    "clean_exact1": 0.0,
+    "deployed_top3": 0.0,
+    "deployed_p1_top3": 0.0,
+    "deployed_exact1": 0.0
+   },
+   {
+    "day": "2026-12-16",
+    "clean_source": "published (clean model deployed)",
+    "clean_top3": 66.7,
+    "clean_p1_top3": 0.0,
+    "clean_exact1": 0.0,
+    "deployed_top3": 66.7,
+    "deployed_p1_top3": 0.0,
+    "deployed_exact1": 0.0
    }
   ]
  },

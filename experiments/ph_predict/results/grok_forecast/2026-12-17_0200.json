@@ -1,0 +1,98 @@
+{
+  "day": "2026-12-17",
+  "point": "0200",
+  "written_at": "2026-12-17T10:06:26Z",
+  "window_start": "2026-12-15T08:00:00Z",
+  "window_end": "2026-12-17T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-17/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "hunter.twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-17/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-17/x_buzz_0200.jsonl",
+    "x_search_window_delta": {
+      "start": "2026-12-17T08:17:16Z",
+      "end": "2026-12-17T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:17:16Z (00:17 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "Ranked from X activity and allowed lineup text only. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + likes+reposts + largest posting account + maker pre-announcement + tagline appeal. Delta posts judged on-topic vs name collisions. Queries that hit the 25-result cap are lower bounds.",
+    "launches": 21
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini Decision 2",
+      "slug": "gemini-decision-2-3",
+      "reason": "Stays first: lower-bound 24 pre-launch posts from 23 accounts and 3 early launch-day posts, plus at least 25 on-topic delta posts from 24 accounts (21 likes+reposts). Largest earlier poster had about 9.5M followers."
+    },
+    {
+      "rank": 2,
+      "name": "Hermes Mobile",
+      "slug": "hermes-mobile",
+      "reason": "Moves ahead of Ateve: lower-bound 23 pre-launch posts from 20 accounts and 2 early launch-day posts, plus at least 27 on-topic delta posts from 21 accounts about the Hermes Mobile app (91 likes+reposts, largest delta poster about 611K followers)."
+    },
+    {
+      "rank": 3,
+      "name": "Ateve",
+      "slug": "ateve",
+      "reason": "Still heavy buzz, but slips to third: lower-bound 25 pre-launch posts from 21 accounts, 364 likes+reposts, largest poster about 183K followers, maker pre-announced, plus 19 on-topic delta posts from 17 accounts about the Ateve launch."
+    },
+    {
+      "rank": 4,
+      "name": "Plumbline",
+      "slug": "plumbline",
+      "reason": "Lower-bound 6 pre-launch posts from 4 accounts, and a pre-launch poster with about 9.5M followers. No on-topic delta posts. Tagline: \"See what an MCP server really does before you connect it\"."
+    },
+    {
+      "rank": 5,
+      "name": "Tonen",
+      "slug": "tonen",
+      "reason": "Lower-bound 3 pre-launch posts from 2 accounts and 1 early launch-day post, with a pre-launch poster of about 9.5M followers. Delta matches were unrelated Dutch and German uses of \"tonen\"."
+    },
+    {
+      "rank": 6,
+      "name": "Aina Ring",
+      "slug": "aina-ring-2",
+      "reason": "Lower-bound 4 pre-launch posts from 2 accounts and 233 likes+reposts. No on-topic delta posts; the bare-name search was swamped by unrelated uses of \"aina\", and the exact phrase \"Aina Ring\" returned none in the delta window."
+    },
+    {
+      "rank": 7,
+      "name": "Vocci",
+      "slug": "vocci-2",
+      "reason": "Lower-bound 11 pre-launch posts from 3 accounts and 8 likes+reposts, plus 1 on-topic delta post saying Vocci is live on Product Hunt."
+    },
+    {
+      "rank": 8,
+      "name": "Mailspring 2.0",
+      "slug": "mailspring-2-0",
+      "reason": "Lower-bound 1 pre-launch post, 13 likes+reposts, largest poster about 27K followers. No on-topic delta posts."
+    },
+    {
+      "rank": 9,
+      "name": "Bug Scouts",
+      "slug": "bug-scouts",
+      "reason": "Maker pre-announced the Product Hunt launch, with lower-bound 1 pre-launch post. No on-topic delta posts; retrieved maker and hunter posts in the delta window did not mention Bug Scouts."
+    },
+    {
+      "rank": 10,
+      "name": "Vibe Buddy",
+      "slug": "vibe-buddy-2",
+      "reason": "Lower-bound 1 pre-launch post and 1 early launch-day post, largest poster about 19K followers. No on-topic delta posts. Edges out Clueso AI, which added one launch post with 12 likes+reposts but had no earlier X buzz."
+    }
+  ]
+}
