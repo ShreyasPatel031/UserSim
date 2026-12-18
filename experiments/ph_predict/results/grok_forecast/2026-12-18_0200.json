@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-18",
+  "point": "0200",
+  "written_at": "2026-12-18T10:13:48Z",
+  "window_start": "2026-12-16T08:00:00Z",
+  "window_end": "2026-12-18T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-18/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-18/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-18/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-18_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-18T08:19:36Z",
+      "end": "2026-12-18T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:19:36Z (00:19 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X search per launch for the delta window (product name or quoted phrase, plus maker handle where listed; retweets excluded; 25-result cap = lower bound), with narrowed follow-up searches for capped bare-name queries (Revolte 2.0, Aura, KADS, MAO). Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal.",
+    "launches": 51
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini Titanium",
+      "slug": "gemini-titanium",
+      "reason": "Stays first: lower-bound 22 pre-launch posts from 22 accounts and 7 early launch-day posts, plus at least 25 on-topic delta posts from 21 accounts about Gemini Titanium (26 likes+reposts), with a delta poster of about 9.5M followers."
+    },
+    {
+      "rank": 2,
+      "name": "Raycast Agents",
+      "slug": "raycast-agents",
+      "reason": "Stays second: lower-bound 25 pre-launch posts from 24 accounts, 26 likes+reposts, largest poster about 9.5M followers, plus 10 on-topic delta posts from 10 accounts discussing the Raycast Agents launch."
+    },
+    {
+      "rank": 3,
+      "name": "Sprocket",
+      "slug": "sprocket-7053a447-4895-4be5-ad19-c9fd129bb117",
+      "reason": "Holds third: lower-bound 8 pre-launch posts from 7 accounts, 21 likes+reposts, largest poster about 9.5M followers, maker pre-announced, plus 1 on-topic delta reply asking about Sprocket's hardware agent tools."
+    },
+    {
+      "rank": 4,
+      "name": "NanoCorp",
+      "slug": "nanocorp-2",
+      "reason": "Holds fourth: lower-bound 6 pre-launch posts from 5 accounts and 1 early launch-day post, 67 likes+reposts, maker pre-announced. No delta posts found."
+    },
+    {
+      "rank": 5,
+      "name": "Cubicles",
+      "slug": "cubicles",
+      "reason": "Holds fifth: lower-bound 8 pre-launch posts from 8 accounts, 13 likes+reposts, largest poster about 1.6M followers. No on-topic delta posts; the 8 delta matches were unrelated uses of 'cubicles'."
+    },
+    {
+      "rank": 6,
+      "name": "Heedeo",
+      "slug": "heedeo",
+      "reason": "Holds sixth: lower-bound 9 pre-launch posts from 3 accounts and 1 early launch-day post, 46 likes+reposts, maker pre-announced. No delta posts found."
+    },
+    {
+      "rank": 7,
+      "name": "Fredrin",
+      "slug": "fredrin",
+      "reason": "Holds seventh: lower-bound 7 pre-launch posts from 5 accounts and 1 early launch-day post, 14 likes+reposts, maker pre-announced. No on-topic delta posts; the one delta match was unrelated."
+    },
+    {
+      "rank": 8,
+      "name": "StackBlaze",
+      "slug": "stackblaze",
+      "reason": "Moves up from tenth: lower-bound 5 pre-launch posts from 4 accounts, plus 2 on-topic delta posts from 2 accounts saying StackBlaze is live on Product Hunt."
+    },
+    {
+      "rank": 9,
+      "name": "Bombastra",
+      "slug": "bombastra",
+      "reason": "Enters the top 10: lower-bound 2 pre-launch posts and 1 early launch-day post, maker pre-announced, plus 3 on-topic delta posts from 2 accounts about Bombastra and the Product Hunt challenge."
+    },
+    {
+      "rank": 10,
+      "name": "B8Grid",
+      "slug": "b8grid",
+      "reason": "Slips from ninth: lower-bound 3 pre-launch posts and 1 early launch-day post, 7 likes+reposts, maker pre-announced, plus 1 on-topic delta post congratulating the B8Grid launch."
+    }
+  ]
+}

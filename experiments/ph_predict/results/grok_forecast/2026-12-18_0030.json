@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-18",
+  "written_at": "2026-12-18T08:23:42Z",
+  "window_start": "2026-12-16T08:00:00Z",
+  "window_end": "2026-12-18T08:19:36Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-18/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-18/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-16T08:00:00Z",
+        "end": "2026-12-18T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-18T08:00:00Z",
+        "end": "2026-12-18T08:19:36Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 51
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini Titanium",
+      "slug": "gemini-titanium",
+      "reason": "lower-bound 22 pre-launch posts from 22 accounts and 7 launch-day posts, 34 likes+reposts, largest poster ~9337 followers; tagline appeal 0.4538801482375082/4 (\"Google's frontier cyber defense model, with vetted access\")."
+    },
+    {
+      "rank": 2,
+      "name": "Raycast Agents",
+      "slug": "raycast-agents",
+      "reason": "lower-bound 25 pre-launch posts from 24 accounts and 0 launch-day posts, 26 likes+reposts, largest poster ~9533152 followers; tagline appeal 1.8467624679535315/4 (\"A Mac app to code and get work done with AI agents\")."
+    },
+    {
+      "rank": 3,
+      "name": "Sprocket",
+      "slug": "sprocket-7053a447-4895-4be5-ad19-c9fd129bb117",
+      "reason": "lower-bound 8 pre-launch posts from 7 accounts and 0 launch-day posts, 21 likes+reposts, largest poster ~9533152 followers, maker pre-announced; tagline appeal 1.223506160235292/4 (\"AI agent for building hardware products\")."
+    },
+    {
+      "rank": 4,
+      "name": "NanoCorp",
+      "slug": "nanocorp-2",
+      "reason": "lower-bound 6 pre-launch posts from 5 accounts and 1 launch-day posts, 67 likes+reposts, largest poster ~11202 followers, maker pre-announced; tagline appeal 1.6655986387777302/4 (\"AI agents that build, launch and run your online business\")."
+    },
+    {
+      "rank": 5,
+      "name": "Cubicles",
+      "slug": "cubicles",
+      "reason": "lower-bound 8 pre-launch posts from 8 accounts and 0 launch-day posts, 13 likes+reposts, largest poster ~1589090 followers; tagline appeal 1.029331418117415/4 (\"A world for builders to showcase, explore, and connect\")."
+    },
+    {
+      "rank": 6,
+      "name": "Heedeo",
+      "slug": "heedeo",
+      "reason": "lower-bound 9 pre-launch posts from 3 accounts and 1 launch-day posts, 46 likes+reposts, largest poster ~3305 followers, maker pre-announced; tagline appeal 1.986306641409381/4 (\"Stop free trial abuse without asking users for a card\")."
+    },
+    {
+      "rank": 7,
+      "name": "Fredrin",
+      "slug": "fredrin",
+      "reason": "lower-bound 7 pre-launch posts from 5 accounts and 1 launch-day posts, 14 likes+reposts, largest poster ~3305 followers, maker pre-announced; tagline appeal 1.2427206133666284/4 (\"The Multiplayer Software Factory\")."
+    },
+    {
+      "rank": 8,
+      "name": "Swytchcode Agent Policies",
+      "slug": "swytchcode-agent-policies",
+      "reason": "lower-bound 4 pre-launch posts from 1 accounts and 2 launch-day posts, 3 likes+reposts, largest poster ~59094 followers, maker pre-announced; tagline appeal 0.9541857094126/4 (\"Control how AI agents access and execute APIs\")."
+    },
+    {
+      "rank": 9,
+      "name": "B8Grid",
+      "slug": "b8grid",
+      "reason": "lower-bound 3 pre-launch posts from 1 accounts and 1 launch-day posts, 7 likes+reposts, largest poster ~2330 followers, maker pre-announced; tagline appeal 1.401298549413268/4 (\"Source control for parallel AI coding agents\")."
+    },
+    {
+      "rank": 10,
+      "name": "StackBlaze",
+      "slug": "stackblaze",
+      "reason": "lower-bound 5 pre-launch posts from 4 accounts and 0 launch-day posts, 2 likes+reposts, largest poster ~8874 followers; tagline appeal 1.664812297930575/4 (\"Deploy apps, databases, and AI without DevOps\")."
+    }
+  ]
+}
