@@ -964,3 +964,14 @@
 {"day": "2026-12-18", "id": "1341255", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
 {"day": "2026-12-18", "id": "1368750", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
 {"day": "2026-12-18", "id": "1368448", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1367900", "pre_posts": 22, "log1p_posts": 3.1355, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1348128", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-19", "id": "1348792", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-19", "id": "1353756", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1368066", "pre_posts": 18, "log1p_posts": 2.9444, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1354884", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-19", "id": "1361005", "pre_posts": 24, "log1p_posts": 3.2189, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1363885", "pre_posts": 2, "log1p_posts": 1.0986, "preannounce": true, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1365425", "pre_posts": 15, "log1p_posts": 2.7726, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1303849", "pre_posts": 2, "log1p_posts": 1.0986, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-19", "id": "1367277", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": true, "x_missing": false, "lower_bound": true}
