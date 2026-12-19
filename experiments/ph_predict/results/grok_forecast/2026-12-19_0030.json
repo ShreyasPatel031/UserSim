@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-19",
+  "written_at": "2026-12-19T08:17:59Z",
+  "window_start": "2026-12-17T08:00:00Z",
+  "window_end": "2026-12-19T08:16:50Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-19/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-19/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-17T08:00:00Z",
+        "end": "2026-12-19T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-19T08:00:00Z",
+        "end": "2026-12-19T08:16:50Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 11
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "slug": "deepseek-v4-1-flash-1214",
+      "reason": "lower-bound 24 pre-launch posts from 23 accounts and 13 launch-day posts, 30 likes+reposts, largest poster ~9536480 followers; tagline appeal 1.1228307757535734/4 (\"Open-weight 1M-context model with parallel tool execution\")."
+    },
+    {
+      "rank": 2,
+      "name": "Muse Realtime Voice",
+      "slug": "muse-realtime-voice",
+      "reason": "lower-bound 22 pre-launch posts from 20 accounts and 1 launch-day posts, 25 likes+reposts, largest poster ~9374 followers; tagline appeal 0.9211741711068644/4 (\"Meta's real-time voice model with 200+ preset voices\")."
+    },
+    {
+      "rank": 3,
+      "name": "Agentrail",
+      "slug": "agentrail-2",
+      "reason": "lower-bound 15 pre-launch posts from 8 accounts and 12 launch-day posts, 84 likes+reposts, largest poster ~5658 followers; tagline appeal 1.340254512152426/4 (\"Analytics, Evals & Gateway for AI Agent Users\")."
+    },
+    {
+      "rank": 4,
+      "name": "Perplexity for Engineering",
+      "slug": "perplexity-for-engineering-2",
+      "reason": "lower-bound 18 pre-launch posts from 18 accounts and 0 launch-day posts, 15 likes+reposts, largest poster ~16496 followers; tagline appeal 1.6719300262792829/4 (\"The coding agent that switches models mid-task\")."
+    },
+    {
+      "rank": 5,
+      "name": "polystatus.dev",
+      "slug": "polystatus-dev",
+      "reason": "lower-bound 2 pre-launch posts from 1 accounts and 0 launch-day posts, 8 likes+reposts, largest poster ~3307 followers, maker pre-announced; tagline appeal 1.3151828051505208/4 (\"A free status page for your site in seconds\")."
+    },
+    {
+      "rank": 6,
+      "name": "Botato",
+      "slug": "botato-3",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 0 launch-day posts, 18 likes+reposts, largest poster ~1345 followers; tagline appeal 0.48444380492877714/4 (\"Bring your AI agent (Instinct, Hermes etc) to the meeting\")."
+    },
+    {
+      "rank": 7,
+      "name": "ElevenLabs Voice Changer v2",
+      "slug": "elevenlabs-voice-changer-v2",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~119 followers, maker pre-announced; tagline appeal 1.1904140242719738/4 (\"Swap your voice but keep your emotion and timing\")."
+    },
+    {
+      "rank": 8,
+      "name": "Ginnel",
+      "slug": "ginnel",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~612 followers; tagline appeal 0.5246104869969681/4 (\"A taskbar, Start menu and PC keys for your Mac\")."
+    },
+    {
+      "rank": 9,
+      "name": "Once UI 3.x",
+      "slug": "once-ui-3-x",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.7212740355704264/4 (\"The design system your AI agent writes, checks and runs\")."
+    },
+    {
+      "rank": 10,
+      "name": "Helix GTM",
+      "slug": "helix-gtm",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.2811658522715232/4 (\"Each GTM task as an AI tool\")."
+    }
+  ]
+}

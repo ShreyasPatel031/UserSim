@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-19",
+  "point": "0200",
+  "written_at": "2026-12-19T10:05:15Z",
+  "window_start": "2026-12-17T08:00:00Z",
+  "window_end": "2026-12-19T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-19/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-19/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-19/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-19_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-19T08:16:50Z",
+      "end": "2026-12-19T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:16:50Z (00:16 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X search per launch for the delta window (product name or quoted phrase, plus maker/hunter handles where listed; retweets excluded; 25-result cap = lower bound), plus a launch-link slug search per launch, which added no new posts. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 11
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "slug": "deepseek-v4-1-flash-1214",
+      "reason": "Stays first: lower-bound 24 pre-launch posts from 23 accounts and 13 early launch-day posts, plus at least 18 on-topic delta posts from 15 accounts about DeepSeek V4.1 Flash 1214 (25-result cap, lower bound), with a delta poster of about 9.5M followers."
+    },
+    {
+      "rank": 2,
+      "name": "Muse Realtime Voice",
+      "slug": "muse-realtime-voice",
+      "reason": "Stays second: lower-bound 22 pre-launch posts from 20 accounts and 1 early launch-day post, plus 8 on-topic delta posts from 8 accounts discussing Meta's Muse Realtime Voice."
+    },
+    {
+      "rank": 3,
+      "name": "Perplexity for Engineering",
+      "slug": "perplexity-for-engineering-2",
+      "reason": "Moves up from fourth: lower-bound 18 pre-launch posts from 18 accounts, largest poster about 16K followers, plus 9 on-topic delta posts from 9 accounts about Perplexity for Engineering."
+    },
+    {
+      "rank": 4,
+      "name": "Agentrail",
+      "slug": "agentrail-2",
+      "reason": "Slips to fourth: lower-bound 15 pre-launch posts from 8 accounts and 12 early launch-day posts, 98 likes+reposts combined, plus 3 on-topic delta posts from 3 accounts including the maker's Product Hunt launch post."
+    },
+    {
+      "rank": 5,
+      "name": "ElevenLabs Voice Changer v2",
+      "slug": "elevenlabs-voice-changer-v2",
+      "reason": "Moves up from seventh: lower-bound 1 pre-launch post, maker pre-announced, plus 1 on-topic delta post from the hunter (about 44K followers) about Voice Changer v2."
+    },
+    {
+      "rank": 6,
+      "name": "polystatus.dev",
+      "slug": "polystatus-dev",
+      "reason": "Slips from fifth: lower-bound 2 pre-launch posts from 1 account, 8 likes+reposts, largest poster about 3.3K followers, maker pre-announced. No delta posts found."
+    },
+    {
+      "rank": 7,
+      "name": "Botato",
+      "slug": "botato-3",
+      "reason": "Slips from sixth: lower-bound 2 pre-launch posts from 2 accounts, 18 likes+reposts, plus 1 on-topic delta post from the maker saying Botato is live on Product Hunt."
+    },
+    {
+      "rank": 8,
+      "name": "Once UI 3.x",
+      "slug": "once-ui-3-x",
+      "reason": "Moves up from ninth: no on-topic X buzz before the delta window, then 2 on-topic delta posts from 2 accounts (3 likes+reposts, largest poster about 7.4K followers), including a post saying Once UI is live on Product Hunt."
+    },
+    {
+      "rank": 9,
+      "name": "NeedleVox",
+      "slug": "needlevox",
+      "reason": "Enters the top 10: no earlier on-topic X buzz, plus 1 on-topic delta post from an account with about 7.4K followers describing NeedleVox's offline Mac voice input."
+    },
+    {
+      "rank": 10,
+      "name": "Ginnel",
+      "slug": "ginnel",
+      "reason": "Slips from eighth: lower-bound 1 pre-launch post from 1 account, largest poster about 612 followers. No delta posts found."
+    }
+  ]
+}
