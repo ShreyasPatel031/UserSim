@@ -1,0 +1,99 @@
+{
+ "day": "2026-12-20",
+ "point": "0200",
+ "written_at": "2026-12-20T10:06:30Z",
+ "window_start": "2026-12-18T08:00:00Z",
+ "window_end": "2026-12-20T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-20/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "user.twitterUsername (hunter)"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-20/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-20/x_buzz_0200.jsonl",
+  "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-20_0030.json",
+  "x_search_window_delta": {
+   "start": "2026-12-20T08:18:36Z",
+   "end": "2026-12-20T10:00:00Z",
+   "note": "Additional activity after the 00:10 launch-day read, which ended at 08:18:36Z (00:18 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+  },
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ],
+  "method": "One X search per launch for the delta window (product name or quoted phrase, plus maker/hunter handles where listed; retweets excluded; 25-result cap = lower bound), plus launch-link slug and Product Hunt mention searches, which added no new on-topic posts beyond those already retrieved. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+  "launches": 16
+ },
+ "top10": [
+  {
+   "rank": 1,
+   "name": "Fish Audio Realtime1-Mini ",
+   "slug": "fish-audio-realtime1-mini",
+   "reason": "Moves up from third to first: lower-bound 8 pre-launch posts from 7 accounts, plus 11 on-topic delta posts from 11 accounts mentioning Fish Audio or Realtime1-Mini, with the largest earlier poster about 9.5M followers."
+  },
+  {
+   "rank": 2,
+   "name": "Upwind",
+   "slug": "upwind",
+   "reason": "Slips from first to second: lower-bound 12 pre-launch posts from 4 accounts and 2 early launch-day posts, 87 likes+reposts before the delta, plus 7 on-topic delta posts from 1 account about Upwind and the v0.7.0 release (9 likes+reposts)."
+  },
+  {
+   "rank": 3,
+   "name": "ZizkaDB",
+   "slug": "zizkadb-2",
+   "reason": "Moves up from fourth: lower-bound 9 pre-launch posts from 7 accounts, maker pre-announced, plus 2 on-topic delta posts from the maker saying ZizkaDB is live on Product Hunt."
+  },
+  {
+   "rank": 4,
+   "name": "Aureum",
+   "slug": "aureum-3",
+   "reason": "Slips from second to fourth: lower-bound 15 pre-launch posts from 3 accounts, 35 likes+reposts, largest poster about 9.5M followers. No on-topic delta posts; 2 retrieved name matches were unrelated."
+  },
+  {
+   "rank": 5,
+   "name": "Awake",
+   "slug": "awake-8f6c5025-bd18-4792-96ac-698b1b79e2d2",
+   "reason": "Moves up from sixth: lower-bound 2 early launch-day posts, plus 1 on-topic delta post from the maker saying Awake launched on Product Hunt today (3 likes+reposts)."
+  },
+  {
+   "rank": 6,
+   "name": "Rocky",
+   "slug": "rocky-2",
+   "reason": "Slips from fifth: lower-bound 2 pre-launch posts from 2 accounts, 3 likes+reposts, largest poster about 1.9K followers. No on-topic delta posts; the name query hit the 25-result cap on unrelated matches."
+  },
+  {
+   "rank": 7,
+   "name": "NotchOne",
+   "slug": "notchone-2",
+   "reason": "Stays seventh: lower-bound 1 early launch-day post, largest poster about 130 followers. No delta posts found."
+  },
+  {
+   "rank": 8,
+   "name": "Perch",
+   "slug": "perch-14",
+   "reason": "Stays eighth: lower-bound 1 pre-launch post, largest poster about 40 followers. No on-topic delta posts; retrieved Perch matches were a different product or ordinary uses of the word."
+  },
+  {
+   "rank": 9,
+   "name": "FolderKlick",
+   "slug": "folderklick",
+   "reason": "Stays ninth: lower-bound 1 pre-launch post, largest poster about 6 followers. No delta posts found."
+  },
+  {
+   "rank": 10,
+   "name": "Hue",
+   "slug": "hue-0d447712-a8d3-4cec-9a87-aba9aa8557cf",
+   "reason": "Stays tenth: lower-bound 1 early launch-day post, largest poster about 7 followers. No delta posts found."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-20",
+  "written_at": "2026-12-20T08:20:09Z",
+  "window_start": "2026-12-18T08:00:00Z",
+  "window_end": "2026-12-20T08:18:36Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-20/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-20/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-18T08:00:00Z",
+        "end": "2026-12-20T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-20T08:00:00Z",
+        "end": "2026-12-20T08:18:36Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 16
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Upwind",
+      "slug": "upwind",
+      "reason": "lower-bound 12 pre-launch posts from 4 accounts and 2 launch-day posts, 87 likes+reposts, largest poster ~37930 followers; tagline appeal 1.4425933414173306/4 (\"Open-source Next.js runtime for Cloudflare Workers\")."
+    },
+    {
+      "rank": 2,
+      "name": "Aureum",
+      "slug": "aureum-3",
+      "reason": "lower-bound 15 pre-launch posts from 3 accounts and 0 launch-day posts, 35 likes+reposts, largest poster ~9539952 followers; tagline appeal 0.371078032568351/4 (\"Talk to satellites. Track what’s really happening on Earth.\")."
+    },
+    {
+      "rank": 3,
+      "name": "Fish Audio Realtime1-Mini ",
+      "slug": "fish-audio-realtime1-mini",
+      "reason": "lower-bound 8 pre-launch posts from 7 accounts and 0 launch-day posts, 4 likes+reposts, largest poster ~9539956 followers; tagline appeal 0.8531723073612488/4 (\"Open-weight full-duplex voice agent with 77 ms latency\")."
+    },
+    {
+      "rank": 4,
+      "name": "ZizkaDB",
+      "slug": "zizkadb-2",
+      "reason": "lower-bound 9 pre-launch posts from 7 accounts and 0 launch-day posts, 6 likes+reposts, largest poster ~3308 followers, maker pre-announced; tagline appeal 1.3226557525251517/4 (\"Open-source compliance database for AI agents\")."
+    },
+    {
+      "rank": 5,
+      "name": "Rocky",
+      "slug": "rocky-2",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 0 launch-day posts, 3 likes+reposts, largest poster ~1854 followers; tagline appeal 0.4658719350093331/4 (\"AI Code Review With Your Own Models & Cloud\")."
+    },
+    {
+      "rank": 6,
+      "name": "Awake",
+      "slug": "awake-8f6c5025-bd18-4792-96ac-698b1b79e2d2",
+      "reason": "lower-bound 0 pre-launch posts from 0 accounts and 2 launch-day posts, 0 likes+reposts, largest poster ~849 followers; tagline appeal 0.896622014698268/4 (\"Keep your Mac awake when you need it\")."
+    },
+    {
+      "rank": 7,
+      "name": "NotchOne",
+      "slug": "notchone-2",
+      "reason": "lower-bound 0 pre-launch posts from 0 accounts and 1 launch-day posts, 0 likes+reposts, largest poster ~130 followers; tagline appeal 0.8958281661985887/4 (\"Your Mac's notch, for coding agents and everyday tools\")."
+    },
+    {
+      "rank": 8,
+      "name": "Perch",
+      "slug": "perch-14",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~40 followers; tagline appeal 0.507031861662857/4 (\"Your AI coding agents, in the Mac notch\")."
+    },
+    {
+      "rank": 9,
+      "name": "FolderKlick",
+      "slug": "folderklick",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~6 followers; tagline appeal 1.3628898104987544/4 (\"Click a Finder window and your save dialog jumps there\")."
+    },
+    {
+      "rank": 10,
+      "name": "Hue",
+      "slug": "hue-0d447712-a8d3-4cec-9a87-aba9aa8557cf",
+      "reason": "lower-bound 0 pre-launch posts from 0 accounts and 1 launch-day posts, 0 likes+reposts, largest poster ~7 followers; tagline appeal 0.2192522878360194/4 (\"Test your AI agent in simulated Gmail, Slack and more\")."
+    }
+  ]
+}
