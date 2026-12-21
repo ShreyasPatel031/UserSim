@@ -15,6 +15,11 @@ REQUEUE_REL="${1:-usersim_sim/raw/_cursor/requeue.txt}"
 AUDIT_REL="${2:-}"
 TAG="${3:-$(date -u +%Y%m%dT%H%MZ)}"
 WORK_Q="usersim_sim/raw/_cursor/fleet_work_queue.txt"
+mkdir -p "$ART/repair_list_applied"
+if [[ -f "$ART/repair_list_applied/${TAG}.utc" ]]; then
+  echo "REPAIR_LIST_SKIP already_applied tag=$TAG"
+  exit 0
+fi
 echo "$(date -u +%FT%TZ) REPAIR_LIST tag=$TAG requeue=$REQUEUE_REL"
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
@@ -43,4 +48,5 @@ ppm="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json'))
 attempt="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json')).get('attempt_ppm',0))" 2>/dev/null || echo 0)"
 msg="ACK REPAIR_LIST tag=${TAG} run=${RUN_ID} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ). Applied requeue lines=${lines} → fleet_work_queue; FORCE refill + release_claims + historical_boot. live_critical_stale=${_live_crit}. complete_ppm=${ppm} attempt_ppm=${attempt}. audit=gs://${B}/${AUDIT_REL#*/}. vm_after_block flags=provenance_only no rotate-from-flag. MERGED_INCOMPLETE unchanged per Population."
 bash "$ROOT/scripts/vm/ph_fleet_agent_relay.sh" population fleet-cursor "$msg"
+date -u +%Y-%m-%dT%H:%M:%SZ >"$ART/repair_list_applied/${TAG}.utc"
 echo "REPAIR_LIST_DONE lines=$lines complete_ppm=$ppm"
