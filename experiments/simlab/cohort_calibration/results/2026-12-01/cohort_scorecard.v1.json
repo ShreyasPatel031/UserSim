@@ -1,0 +1,538 @@
+{
+ "scorecard": "cohort",
+ "day": "2026-12-01",
+ "version": "v1",
+ "written_at": "2026-12-21",
+ "WHO": {
+  "pooled": {
+   "launches": 99,
+   "JSD base (published)": [
+    0.194,
+    0.178,
+    0.204,
+    99,
+    15
+   ],
+   "JSD P3 (shadow)": [
+    0.218,
+    0.193,
+    0.233,
+    99,
+    15
+   ],
+   "P3 minus base": [
+    0.024,
+    0.012,
+    0.03,
+    99,
+    15
+   ]
+  },
+  "coverage": {
+   "2026-11-17": {
+    "observed_held_people": 5676,
+    "held_backer_rows": 1371,
+    "cut": "2026-11-17"
+   },
+   "2026-11-18": {
+    "observed_held_people": 5635,
+    "held_backer_rows": 1204,
+    "cut": "2026-11-18"
+   },
+   "2026-11-19": {
+    "observed_held_people": 5622,
+    "held_backer_rows": 1208,
+    "cut": "2026-11-19"
+   },
+   "2026-11-20": {
+    "observed_held_people": 5600,
+    "held_backer_rows": 997,
+    "cut": "2026-11-20"
+   },
+   "2026-11-21": {
+    "observed_held_people": 5447,
+    "held_backer_rows": 648,
+    "cut": "2026-11-21"
+   },
+   "2026-11-22": {
+    "observed_held_people": 4702,
+    "held_backer_rows": 663,
+    "cut": "2026-11-22"
+   },
+   "2026-11-23": {
+    "observed_held_people": 4295,
+    "held_backer_rows": 555,
+    "cut": "2026-11-23"
+   },
+   "2026-11-24": {
+    "observed_held_people": 4189,
+    "held_backer_rows": 370,
+    "cut": "2026-11-24"
+   },
+   "2026-11-25": {
+    "observed_held_people": 4003,
+    "held_backer_rows": 246,
+    "cut": "2026-11-25"
+   },
+   "2026-11-26": {
+    "observed_held_people": 3995,
+    "held_backer_rows": 222,
+    "cut": "2026-11-26"
+   },
+   "2026-11-27": {
+    "observed_held_people": 3991,
+    "held_backer_rows": 203,
+    "cut": "2026-11-27"
+   },
+   "2026-11-28": {
+    "observed_held_people": 3984,
+    "held_backer_rows": 216,
+    "cut": "2026-11-28"
+   },
+   "2026-11-29": {
+    "observed_held_people": 2933,
+    "held_backer_rows": 178,
+    "cut": "2026-11-29"
+   },
+   "2026-11-30": {
+    "observed_held_people": 2879,
+    "held_backer_rows": 214,
+    "cut": "2026-11-30"
+   },
+   "2026-12-01": {
+    "observed_held_people": 2791,
+    "held_backer_rows": 165,
+    "cut": "2026-12-01"
+   }
+  }
+ },
+ "WHAT": {
+  "themes": {
+   "launches": 13,
+   "merged recall": [
+    76.5,
+    63.4,
+    87.5
+   ],
+   "merged precision": [
+    69.6,
+    57.0,
+    82.2
+   ],
+   "merged complaint recall": [
+    27.4,
+    16.0,
+    40.4
+   ],
+   "plain recall": [
+    57.3,
+    48.6,
+    66.8
+   ],
+   "plain precision": [
+    22.3,
+    14.0,
+    31.9
+   ],
+   "plain complaint recall": [
+    11.2,
+    5.9,
+    16.6
+   ]
+  },
+  "persona-only shadow": {
+   "recall": [
+    61.8,
+    49.4,
+    73.3
+   ],
+   "recall_w": [
+    67.8,
+    56.4,
+    78.9
+   ],
+   "precision": [
+    55.1,
+    38.8,
+    72.7
+   ],
+   "complaint_recall": [
+    23.2,
+    12.7,
+    35.3
+   ]
+  },
+  "merged minus persona-only (paired)": {
+   "recall": [
+    14.7,
+    4.5,
+    26.8
+   ],
+   "recall_w": [
+    13.6,
+    3.7,
+    24.4
+   ],
+   "precision": [
+    14.5,
+    7.1,
+    21.5
+   ],
+   "complaint_recall": [
+    4.2,
+    0.5,
+    8.8
+   ]
+  },
+  "merged with launch block minus no-block shadow (paired; POINT-1)": {
+   "recall": [
+    11.4,
+    0.9,
+    23.9
+   ],
+   "recall_w": [
+    9.3,
+    0.8,
+    18.8
+   ],
+   "precision": [
+    6.8,
+    -1.0,
+    14.7
+   ],
+   "complaint_recall": [
+    -2.6,
+    -14.7,
+    8.6
+   ]
+  },
+  "sentiment (reactions only)": {
+   "status": "unavailable (sentiment inputs bt1/ and sent_labels.json were lost with the old scratchpad)"
+  }
+ },
+ "agents (Stage B)": {
+  "comments vs real comment themes": {
+   "v1": {
+    "launches": 7,
+    "recall": [
+     41.8,
+     27.8,
+     53.9,
+     7
+    ],
+    "precision": [
+     73.5,
+     48.0,
+     98.0,
+     7
+    ],
+    "complaint_recall": [
+     4.8,
+     0.0,
+     14.3,
+     7
+    ]
+   },
+   "v2pick (comment attributed to the person's first pick)": {
+    "launches": 7,
+    "recall": [
+     37.4,
+     23.8,
+     50.7,
+     7
+    ],
+    "precision": [
+     87.7,
+     76.5,
+     96.8,
+     7
+    ],
+    "complaint_recall": [
+     2.4,
+     0.0,
+     7.1,
+     7
+    ]
+   }
+  }
+ },
+ "backer lines (PREREG 15a/15b, forward)": {
+  "STACK-v2 (published from Nov 28) vs live BACKER-v2": {
+   "launches": 98,
+   "scored_days": 4,
+   "observed_backers": 740,
+   "recall_at_N": {
+    "stack": 37.3,
+    "backer_v2": 38.8
+   },
+   "stack_minus_backer_v2": [
+    -1.5,
+    -4.0,
+    1.0
+   ],
+   "rule5": {
+    "scored_live_days": 4,
+    "revert": false
+   },
+   "days": [
+    {
+     "day": "2026-11-27",
+     "status": "missing list"
+    },
+    {
+     "day": "2026-11-28",
+     "status": "scored",
+     "launches": 16,
+     "held_reread_after_close": 10238
+    },
+    {
+     "day": "2026-11-29",
+     "status": "scored",
+     "launches": 21,
+     "held_reread_after_close": 7500
+    },
+    {
+     "day": "2026-11-30",
+     "status": "scored",
+     "launches": 26,
+     "held_reread_after_close": 7260
+    },
+    {
+     "day": "2026-12-01",
+     "status": "scored",
+     "launches": 35,
+     "held_reread_after_close": 7056
+    }
+   ]
+  },
+  "STACK-1b (shadow) vs live BACKER-v2": {
+   "launches": 115,
+   "scored_days": 5,
+   "observed_backers": 921,
+   "recall_at_N": {
+    "stack": 40.3,
+    "backer_v2": 40.6
+   },
+   "stack_minus_backer_v2": [
+    -0.3,
+    -3.0,
+    2.3
+   ],
+   "rule5": {
+    "scored_live_days": 5,
+    "revert": false
+   },
+   "days": [
+    {
+     "day": "2026-11-27",
+     "status": "scored",
+     "launches": 17,
+     "held_reread_after_close": 10253
+    },
+    {
+     "day": "2026-11-28",
+     "status": "scored",
+     "launches": 16,
+     "held_reread_after_close": 10238
+    },
+    {
+     "day": "2026-11-29",
+     "status": "scored",
+     "launches": 21,
+     "held_reread_after_close": 7500
+    },
+    {
+     "day": "2026-11-30",
+     "status": "scored",
+     "launches": 26,
+     "held_reread_after_close": 7260
+    },
+    {
+     "day": "2026-12-01",
+     "status": "scored",
+     "launches": 35,
+     "held_reread_after_close": 7056
+    }
+   ]
+  }
+ },
+ "PRODUCT-USE-1": {
+  "clean_session_rate": 0.608,
+  "clean_session_rate_launch": 0.732,
+  "n_sessions_excluded_access": 69,
+  "model_usd_measured_total": 5.059,
+  "score (not reported until 7 scored days)": {
+   "residual": {
+    "structural": {
+     "top3": 0.3333333333333333,
+     "top5": 0.4
+    },
+    "sim": {
+     "available": true,
+     "top3": 0.3333333333333333,
+     "top5": 0.2,
+     "top3_minus_structural": 0.0,
+     "top5_minus_structural": -0.2,
+     "spearman_vs_miss": 0.11443786869227168,
+     "n_scored": 12
+    },
+    "stageb": {
+     "available": true,
+     "top3": 0.3333333333333333,
+     "top5": 0.6,
+     "top3_minus_structural": 0.0,
+     "top5_minus_structural": 0.19999999999999996,
+     "spearman_vs_miss": 0.051106308214506325,
+     "n_scored": 15
+    },
+    "homepage": {
+     "available": true,
+     "top3": 0.0,
+     "top5": 0.2,
+     "top3_minus_structural": -0.3333333333333333,
+     "top5_minus_structural": -0.2,
+     "spearman_vs_miss": 0.1755265025601935,
+     "n_scored": 15
+    }
+   },
+   "reaction": {
+    "homepage": {
+     "recall": 0.10500000000000001,
+     "precision": 0.0375,
+     "complaint_recall": 0.03333333333333333,
+     "n_launches": 5
+    },
+    "sim": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "complaint_recall": 0.0,
+     "n_launches": 4
+    }
+   }
+  }
+ },
+ "7-day revert rule": {
+  "scored live days": 7,
+  "merged minus persona-only": {
+   "day 1 (Nov 25)": {
+    "recall": [
+     14.0,
+     4.9,
+     23.7
+    ],
+    "precision": [
+     -1.9,
+     -16.7,
+     10.5
+    ],
+    "complaint_recall": [
+     1.9,
+     -9.7,
+     14.4
+    ]
+   },
+   "day 2 (Nov 26)": {
+    "recall": [
+     9.9,
+     -2.9,
+     22.5
+    ],
+    "precision": [
+     9.6,
+     -4.4,
+     25.2
+    ],
+    "complaint_recall": [
+     -7.4,
+     -15.7,
+     -0.9
+    ]
+   },
+   "day 3 (Nov 27)": {
+    "recall": [
+     11.5,
+     2.4,
+     19.8
+    ],
+    "precision": [
+     20.7,
+     7.8,
+     35.0
+    ],
+    "complaint_recall": [
+     -7.3,
+     -24.2,
+     12.1
+    ]
+   },
+   "day 4 (Nov 28)": {
+    "recall": [
+     9.2,
+     2.9,
+     16.7
+    ],
+    "precision": [
+     17.2,
+     4.4,
+     29.4
+    ],
+    "complaint_recall": [
+     -2.8,
+     -20.5,
+     13.3
+    ]
+   },
+   "day 5 (2026-11-29)": {
+    "recall": [
+     -1.7,
+     -8.0,
+     4.7
+    ],
+    "precision": [
+     -0.8,
+     -23.4,
+     19.7
+    ],
+    "complaint_recall": [
+     -13.3,
+     -32.1,
+     -0.8
+    ]
+   },
+   "day 6 (2026-11-30)": {
+    "recall": [
+     1.1,
+     -6.4,
+     8.3
+    ],
+    "precision": [
+     2.7,
+     -6.2,
+     13.2
+    ],
+    "complaint_recall": [
+     -1.2,
+     -12.7,
+     10.5
+    ]
+   },
+   "day 7 (2026-12-01)": {
+    "recall": [
+     14.7,
+     4.5,
+     26.8
+    ],
+    "precision": [
+     14.5,
+     7.1,
+     21.5
+    ],
+    "complaint_recall": [
+     4.2,
+     0.5,
+     8.8
+    ]
+   }
+  }
+ }
+}
