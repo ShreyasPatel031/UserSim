@@ -6,7 +6,9 @@ chmod +x "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" || true
 export PACE_ENV_FILE="${PACE_ENV_FILE:-$ROOT/results/ph_fleet_full/20261108t082000z/pace.env}"
 # shellcheck source=/dev/null
+set -a
 source "$PACE_ENV_FILE"
+set +a
 ART="$ROOT/results/ph_fleet_full/${PACE_FLEET_RUN_ID,,}"
 # shellcheck source=/dev/null
 [[ -f "$ART/fleet_posture.env" ]] && source "$ART/fleet_posture.env"

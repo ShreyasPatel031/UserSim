@@ -86,8 +86,32 @@ fi
 chmod 600 "$proxy_out" 2>/dev/null || true
 export PACE_PROXY_FILE="$proxy_out"
 
+normalize_pace_exports() {
+  local f="$1"
+  [[ -f "$f" ]] || return 0
+  python3 - "$f" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+out = []
+for ln in p.read_text().splitlines():
+    s = ln.strip()
+    if not s or s.startswith("#"):
+        out.append(ln)
+        continue
+    if s.startswith("export "):
+        out.append(s)
+    elif "=" in s and not s.startswith("export"):
+        out.append("export " + s)
+    else:
+        out.append(ln)
+p.write_text("\n".join(out) + ("\n" if out else ""))
+PY
+}
+normalize_pace_exports "$PACE_ENV_FILE"
 if [[ ! -f "$ART/pace.env" ]]; then
   cp -f "$PACE_ENV_FILE" "$ART/pace.env"
 elif [[ "$PACE_ENV_FILE" != "$ART/pace.env" ]]; then
   cp -f "$PACE_ENV_FILE" "$ART/pace.env"
 fi
+normalize_pace_exports "$ART/pace.env"

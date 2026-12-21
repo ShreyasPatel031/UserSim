@@ -7,7 +7,9 @@ bash "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" || true
 export PACE_ENV_FILE="${PACE_ENV_FILE:-$ROOT/results/ph_fleet_full/20261108t082000z/pace.env}"
 export PACE_FLEET_RUN_ID="${PACE_FLEET_RUN_ID:-20261108t082000z}"
 # shellcheck source=/dev/null
+set -a
 source "$PACE_ENV_FILE"
+set +a
 if [[ -z "${PACE_ZONE:-}" ]]; then
   export PACE_ZONE="$(gcloud compute instances list --filter="name~'^feeder-fleet-${PACE_FLEET_RUN_ID}-' AND status=RUNNING" --format='value(zone)' 2>/dev/null | head -1)"
 fi
