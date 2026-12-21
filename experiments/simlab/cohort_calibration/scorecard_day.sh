@@ -19,7 +19,8 @@ import json, sys, datetime as dt
 D, L, SP = sys.argv[1], int(sys.argv[2]), sys.argv[3]; os_d = dt.date.fromisoformat(D)
 prevd = str(os_d - dt.timedelta(days=1)); r = lambda p: json.load(open(p))
 WHO = r(f"cohort_calibration/results/who_daily_nov17_{os_d.day:02d}.json"); F = r(f"reports/forward_sim/forward_says_{D}.v1.json")
-A = r(f"cohort_calibration/results/{D}/agents_what.json"); S = r(f"cohort_calibration/results/{D}/sentiment.json")
+A = r(f"cohort_calibration/results/{D}/agents_what.json"); import os; sp = f"cohort_calibration/results/{D}/sentiment.json"
+S = r(sp) if os.path.exists(sp) else {"status": "unavailable (sentiment inputs bt1/ and sent_labels.json were lost with the old scratchpad)"}
 O, PS = r(f"{SP}/sc_outputs.json"), r(f"{SP}/sc_score.json"); S2, S1 = r(f"{SP}/sc_forward_stack_v2.json"), r(f"{SP}/sc_forward_stack_1b.json")
 k = F.get; m = k("merged minus persona-only (paired)"); pb = k("merged (with launch block) minus merged no-block shadow (paired; POINT-1)")
 prev = r(f"cohort_calibration/results/{prevd}/cohort_scorecard.v1.json")["7-day revert rule"]["merged minus persona-only"]
@@ -38,9 +39,9 @@ sc = {"scorecard": "cohort", "day": D, "version": "v1", "written_at": dt.date.to
 json.dump(sc, open(f"cohort_calibration/results/{D}/cohort_scorecard.v1.json", "w"), indent=1)
 open("cohort_calibration/results/history.jsonl", "a").write(json.dumps({"version": "v1", "day": D, "file": f"{D}/cohort_scorecard.v1.json", "live_day": L, "themes_recall": k("recall [95% launch bootstrap]")[0],
    "merged_minus_persona_recall": m["recall"][0], "merged_minus_persona_complaint_recall": m["complaint_recall"][0], "block_minus_noblock_recall": pb["recall"][0],
-   "sentiment_rx_minus_base": S["reactions minus base [mean, launch-boot 95%]"], "pu1_clean": O.get("clean_session_rate"), "stack1b_minus_v2": S1.get("stack_minus_backer_v2"), "stack_v2_minus_v2": S2.get("stack_minus_backer_v2"), "who_p3_minus_base": WHO["P3 minus base (paired)"]}) + "\n")
+   "sentiment_rx_minus_base": S.get("reactions minus base [mean, launch-boot 95%]"), "pu1_clean": O.get("clean_session_rate"), "stack1b_minus_v2": S1.get("stack_minus_backer_v2"), "stack_v2_minus_v2": S2.get("stack_minus_backer_v2"), "who_p3_minus_base": WHO["P3 minus base (paired)"]}) + "\n")
 print("SUMMARY", json.dumps({"n": k("launches_scored (>= 5 non-team comments)"), "merged": [k("recall [95% launch bootstrap]"), k("precision"), k("complaint_recall")], "plain": [k("plain_recall"), k("plain_precision"), k("plain_complaint_recall")],
-   "m": m, "pb": pb, "sent": S["reactions minus base [mean, launch-boot 95%]"], "who": [WHO["launches_scored"], WHO["P3 minus base (paired)"]], "agents": A["summary"],
+   "m": m, "pb": pb, "sent": S.get("reactions minus base [mean, launch-boot 95%]"), "who": [WHO["launches_scored"], WHO["P3 minus base (paired)"]], "agents": A["summary"],
    "stack_v2": bl(S2), "stack_1b": {kk: S1.get(kk) for kk in ("launches", "scored_days", "recall_at_N", "stack_minus_backer_v2", "rule5")}, "pu": {kk: O.get(kk) for kk in ("clean_session_rate", "clean_session_rate_launch", "n_sessions_excluded_access", "model_usd_measured_total")}}))
 P
 gsutil -q cp cohort_calibration/results/$D/cohort_scorecard.v1.json $B/results/calibration/$D/ && gsutil -q cp cohort_calibration/results/history.jsonl $B/results/calibration/cohort_history.jsonl && echo UPLOADED
