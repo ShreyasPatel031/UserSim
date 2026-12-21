@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-21",
+  "written_at": "2026-12-21T08:13:53Z",
+  "window_start": "2026-12-19T08:00:00Z",
+  "window_end": "2026-12-21T08:11:51Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-21/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-21/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-19T08:00:00Z",
+        "end": "2026-12-21T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-21T08:00:00Z",
+        "end": "2026-12-21T08:11:51Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 23
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Gemini Helium",
+      "slug": "gemini-helium",
+      "reason": "lower-bound 22 pre-launch posts from 21 accounts and 24 launch-day posts, 13 likes+reposts, largest poster ~9543267 followers; tagline appeal 0.9295944214185244/4 (\"Faster AI for everyday tasks and parallel agents\")."
+    },
+    {
+      "rank": 2,
+      "name": "Suno Spin",
+      "slug": "suno-spin",
+      "reason": "lower-bound 22 pre-launch posts from 22 accounts and 0 launch-day posts, 85 likes+reposts, largest poster ~6036 followers; tagline appeal 1.7460060401736288/4 (\"Slide on any ingredient of your song to reshape it live\")."
+    },
+    {
+      "rank": 3,
+      "name": "Raycast Agents",
+      "slug": "raycast-agents-2",
+      "reason": "lower-bound 22 pre-launch posts from 22 accounts and 0 launch-day posts, 14 likes+reposts, largest poster ~135785 followers; tagline appeal 1.439931673548091/4 (\"Run Claude Code and Codex in one Mac app\")."
+    },
+    {
+      "rank": 4,
+      "name": "Elyx",
+      "slug": "elyx-2",
+      "reason": "lower-bound 25 pre-launch posts from 18 accounts and 0 launch-day posts, 87 likes+reposts, largest poster ~13863 followers; tagline appeal 1.2045771173092774/4 (\"Design in your repo, by hand or with any AI agent\")."
+    },
+    {
+      "rank": 5,
+      "name": "Readwise Books",
+      "slug": "readwise-books",
+      "reason": "lower-bound 9 pre-launch posts from 9 accounts and 0 launch-day posts, 7 likes+reposts, largest poster ~34753 followers; tagline appeal 1.200683321966412/4 (\"Buy, read, and track all your books in one beautiful place\")."
+    },
+    {
+      "rank": 6,
+      "name": "Boski",
+      "slug": "boski",
+      "reason": "lower-bound 7 pre-launch posts from 7 accounts and 0 launch-day posts, 6 likes+reposts, largest poster ~5833 followers; tagline appeal 0.9472622075470878/4 (\"Your personal shopper\")."
+    },
+    {
+      "rank": 7,
+      "name": "Tembo Bots",
+      "slug": "tembo-bots",
+      "reason": "lower-bound 3 pre-launch posts from 2 accounts and 0 launch-day posts, 40 likes+reposts, largest poster ~8867 followers; tagline appeal 1.4121685771094867/4 (\"Hire AI teammates that own whole jobs, like QA or on-call\")."
+    },
+    {
+      "rank": 8,
+      "name": "Foremerge",
+      "slug": "foremerge",
+      "reason": "lower-bound 5 pre-launch posts from 3 accounts and 1 launch-day posts, 4 likes+reposts, largest poster ~1135 followers; tagline appeal 0.8052229712879865/4 (\"Catch intent conflicts before code conflicts, local or cloud\")."
+    },
+    {
+      "rank": 9,
+      "name": "Supabase CLI v3",
+      "slug": "supabase-cli-v3",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 7 likes+reposts, largest poster ~11625 followers; tagline appeal 1.8422605995533987/4 (\"Debug with coding agents from the terminal\")."
+    },
+    {
+      "rank": 10,
+      "name": "OpenWaka",
+      "slug": "openwaka",
+      "reason": "lower-bound 2 pre-launch posts from 1 accounts and 0 launch-day posts, 13 likes+reposts, largest poster ~352 followers; tagline appeal 1.3292724809879104/4 (\"An open-source AI employee for your whole team\")."
+    }
+  ]
+}

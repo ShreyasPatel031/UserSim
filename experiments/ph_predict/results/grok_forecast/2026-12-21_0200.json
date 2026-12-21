@@ -1,0 +1,99 @@
+{
+ "day": "2026-12-21",
+ "point": "0200",
+ "written_at": "2026-12-21T10:08:10Z",
+ "window_start": "2026-12-19T08:00:00Z",
+ "window_end": "2026-12-21T10:00:00Z",
+ "inputs": {
+  "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-21/today_0005.json",
+  "lineup_fields_used": [
+   "name",
+   "tagline",
+   "slug",
+   "website",
+   "makers.twitterUsername",
+   "hunter twitterUsername"
+  ],
+  "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-21/x_buzz_0010.jsonl",
+  "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-21/x_buzz_0200.jsonl",
+  "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-21_0030.json",
+  "x_search_window_delta": {
+   "start": "2026-12-21T08:11:51Z",
+   "end": "2026-12-21T10:00:00Z",
+   "note": "Additional activity after the 00:10 launch-day read, which ended at 08:11:51Z (00:11 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+  },
+  "excluded": [
+   "dailyRank",
+   "weeklyRank",
+   "monthlyRank",
+   "votesCount",
+   "commentsCount",
+   "any other Product Hunt rank or vote field",
+   "Product Hunt web pages"
+  ],
+  "method": "One X search per launch for the delta window (product name or quoted phrase, launch-link slug, plus maker handles where listed; retweets excluded; 25-result cap = lower bound), plus Product Hunt mention searches that added hunter follow-ups for Descript and Supabase. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+  "launches": 23
+ },
+ "top10": [
+  {
+   "rank": 1,
+   "name": "Gemini Helium",
+   "slug": "gemini-helium",
+   "reason": "Stays first: lower-bound 22 pre-launch posts from 21 accounts and 24 early launch-day posts, plus at least 22 on-topic delta posts from 20 accounts about the Gemini Helium model (25-result cap, lower bound)."
+  },
+  {
+   "rank": 2,
+   "name": "Suno Spin",
+   "slug": "suno-spin",
+   "reason": "Stays second: lower-bound 22 pre-launch posts from 22 accounts and 85 likes+reposts, plus 4 on-topic delta posts from 4 accounts about Suno's Spin feature."
+  },
+  {
+   "rank": 3,
+   "name": "Raycast Agents",
+   "slug": "raycast-agents-2",
+   "reason": "Stays third: lower-bound 22 pre-launch posts from 22 accounts, largest earlier poster about 136K followers, plus 2 on-topic delta posts from 1 account about Raycast Agents and its Product Hunt launch."
+  },
+  {
+   "rank": 4,
+   "name": "Elyx",
+   "slug": "elyx-2",
+   "reason": "Stays fourth: lower-bound 25 pre-launch posts from 18 accounts and 87 likes+reposts. No original delta posts; one retrieved Elyx item was a repost and was excluded."
+  },
+  {
+   "rank": 5,
+   "name": "Boski",
+   "slug": "boski",
+   "reason": "Moves up from sixth: lower-bound 7 pre-launch posts from 7 accounts, plus 4 on-topic delta posts from 3 accounts saying Boski is live on Product Hunt (5 likes+reposts, largest delta poster about 10.7K followers)."
+  },
+  {
+   "rank": 6,
+   "name": "Readwise Books",
+   "slug": "readwise-books",
+   "reason": "Slips from fifth: lower-bound 9 pre-launch posts from 9 accounts, largest poster about 34.8K followers, plus 1 on-topic delta post saying Readwise Books is on Product Hunt today."
+  },
+  {
+   "rank": 7,
+   "name": "Foremerge",
+   "slug": "foremerge",
+   "reason": "Moves up from eighth: lower-bound 5 pre-launch posts from 3 accounts and 1 early launch-day post, plus 3 on-topic delta posts from 2 accounts about Foremerge and Foremerge Cloud (7 likes+reposts)."
+  },
+  {
+   "rank": 8,
+   "name": "Tembo Bots",
+   "slug": "tembo-bots",
+   "reason": "Slips from seventh: lower-bound 3 pre-launch posts from 2 accounts and 40 likes+reposts. No delta posts found."
+  },
+  {
+   "rank": 9,
+   "name": "Supabase CLI v3",
+   "slug": "supabase-cli-v3",
+   "reason": "Stays ninth: lower-bound 1 pre-launch post, plus 2 on-topic delta posts from the hunter about Supabase CLI v3 on Product Hunt, from an account with about 59K followers."
+  },
+  {
+   "rank": 10,
+   "name": "Descript Expand Frame & Erase",
+   "slug": "descript-expand-frame-erase",
+   "reason": "Enters at tenth: no pre-launch or early launch-day posts, but 2 on-topic delta posts from the hunter about Descript Expand Frame & Erase on Product Hunt, from an account with about 59K followers. OpenWaka drops out."
+  }
+ ]
+}
