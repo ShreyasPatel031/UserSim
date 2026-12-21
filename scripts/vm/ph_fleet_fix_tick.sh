@@ -121,8 +121,8 @@ also = ' '.join(re.findall(r'20\\d{6}T\\d{4}Z', t))
 also = ' '.join(x for x in also.split() if x != tag)
 print(tag, also)
 " 2>/dev/null || echo ' repair_list')"
+    [[ -z "$_tag" ]] && _tag="repair_list"
     _audit="usersim_sim/raw/_cursor/audit_${_tag}.tsv"
-    [[ -z "$_tag" || "$_tag" == repair_list ]] && _audit="usersim_sim/raw/_cursor/requeue.txt" && _tag="repair_list"
     bash "$ROOT/scripts/vm/ph_fleet_population_repair_list.sh" \
       usersim_sim/raw/_cursor/requeue.txt "${_audit}" "${_tag}" "${_also}" \
       >>"$ART/repair_list_apply.log" 2>&1 || true
@@ -173,3 +173,5 @@ chmod +x "$ROOT/scripts/vm/ph_fleet_cursor_mailbox_status.sh" 2>/dev/null || tru
 bash "$ROOT/scripts/vm/ph_fleet_cursor_mailbox_status.sh"
 chmod +x "$ROOT/scripts/vm/ph_fleet_upload_iproyal_mailbox.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_fleet_upload_iproyal_mailbox.sh" || true
+chmod +x "$ROOT/scripts/vm/ph_fleet_tick_relay.sh" 2>/dev/null || true
+bash "$ROOT/scripts/vm/ph_fleet_tick_relay.sh" >>"$ART/tick_relay.log" 2>&1 || true
