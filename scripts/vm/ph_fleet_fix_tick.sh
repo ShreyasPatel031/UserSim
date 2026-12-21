@@ -115,6 +115,22 @@ fi
 chmod +x "$ROOT/scripts/vm/ph_fleet_restart_pool_a_dead.sh" "$ROOT/scripts/vm/ph_fleet_stop_poolb_phsuper.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_fleet_restart_pool_a_dead.sh" >>"$ART/pool_a_restart.log" 2>&1 || true
 bash "$ROOT/scripts/vm/ph_fleet_stop_poolb_phsuper.sh" >>"$ART/pool_b_stop.log" 2>&1 || true
+chmod +x "$ROOT/scripts/vm/ph_fleet_ack_population_rca.sh" 2>/dev/null || true
+if [[ -f "$ART/population_rca_ack.utc" ]]; then
+  _ack_age="$(python3 -c "
+from datetime import datetime, timezone
+from pathlib import Path
+t = Path('$ART/population_rca_ack.utc').read_text().strip()
+d = datetime.fromisoformat(t.replace('Z', '+00:00'))
+print(int((datetime.now(timezone.utc) - d).total_seconds()))
+" 2>/dev/null || echo 99999)"
+else
+  _ack_age=99999
+fi
+if [[ "$_ack_age" -gt 3600 ]]; then
+  bash "$ROOT/scripts/vm/ph_fleet_ack_population_rca.sh" >>"$ART/population_relay.log" 2>&1 || true
+  date -u +%Y-%m-%dT%H:%M:%SZ >"$ART/population_rca_ack.utc"
+fi
 chmod +x "$ROOT/scripts/vm/ph_fleet_cursor_mailbox_status.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_fleet_cursor_mailbox_status.sh"
 chmod +x "$ROOT/scripts/vm/ph_fleet_upload_iproyal_mailbox.sh" 2>/dev/null || true

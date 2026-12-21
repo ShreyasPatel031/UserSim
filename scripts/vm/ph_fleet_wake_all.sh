@@ -11,6 +11,41 @@ ART="$ROOT/results/ph_fleet_full/${PACE_FLEET_RUN_ID,,}"
 export FLEET_ART="$ART" PACE_FLEET_RUN_ID="${PACE_FLEET_RUN_ID,,}"
 export PACE_ZONE="${PACE_ZONE:-$(gcloud compute instances list --filter="name~'^feeder-fleet-${PACE_FLEET_RUN_ID}-' AND status=RUNNING" --format='value(zone)' 2>/dev/null | head -1)}"
 
+ppm_c="$(python3 -c "
+import json
+from pathlib import Path
+p = Path('$ART/fleet_measure.json')
+print(json.load(open(p)).get('complete_ppm', 0) if p.is_file() else 0)
+" 2>/dev/null || echo 0)"
+if python3 -c "exit(0 if float('${ppm_c}') < 1.0 else 1)" 2>/dev/null; then
+  cool="$ART/last_orch_clean_restart.utc"
+  run_clean=0
+  if [[ "${FLEET_FORCE_ORCH_CLEAN:-0}" == 1 ]]; then
+    run_clean=1
+  elif [[ ! -f "$cool" ]]; then
+    run_clean=1
+  else
+    age="$(python3 -c "
+from datetime import datetime, timezone
+from pathlib import Path
+t = Path('$cool').read_text().strip()
+d = datetime.fromisoformat(t.replace('Z', '+00:00'))
+print(int((datetime.now(timezone.utc) - d).total_seconds()))
+" 2>/dev/null || echo 99999)"
+    [[ "$age" -gt 14400 ]] && run_clean=1
+  fi
+  if [[ "$run_clean" == 1 ]]; then
+    date -u +%Y-%m-%dT%H:%M:%SZ >"$cool"
+    chmod +x "$ROOT/scripts/vm/ph_fleet_repoint_latest_queue.sh" 2>/dev/null || true
+    if [[ -x "$ROOT/scripts/vm/ph_fleet_repoint_latest_queue.sh" ]]; then
+      bash "$ROOT/scripts/vm/ph_fleet_repoint_latest_queue.sh" >>"$ART/orch_clean_restart.log" 2>&1 \
+        || bash "$ROOT/scripts/vm/ph_fleet_orch_clean_restart.sh" >>"$ART/orch_clean_restart.log" 2>&1 || true
+    else
+      bash "$ROOT/scripts/vm/ph_fleet_orch_clean_restart.sh" >>"$ART/orch_clean_restart.log" 2>&1 || true
+    fi
+  fi
+fi
+
 for slot in 38; do
   grep -q "^${slot}[[:space:]]" "$ART/slots.tsv" 2>/dev/null || echo -e "${slot}\t10046" >>"$ART/slots.tsv"
 done

@@ -15,10 +15,17 @@ export PH_FLEET_STRATEGY_ENV="${PH_FLEET_STRATEGY_ENV:-$ROOT/scripts/vm/ph_strat
 # Seeded pdeep_list is only used when RR_ONLY is off.
 export PH_FLEET_COMPLETION_DRAIN="${PH_FLEET_COMPLETION_DRAIN:-1}"
 echo "=== orch_clean_restart run=$RUN_ID utc=$(date -u +%FT%TZ)"
-echo "=== seed pdeep_list queue=$QUEUE"
-bash "$ROOT/scripts/vm/ph_fleet_seed_completion_queue.sh" "$QUEUE" || {
-  echo "WARN seed failed — continuing with existing per-VM pdeep_list"
-}
+echo "=== repoint RR + seed pdeep_list queue=$QUEUE"
+if [[ -x "$ROOT/scripts/vm/ph_fleet_repoint_completion_queue.sh" ]]; then
+  bash "$ROOT/scripts/vm/ph_fleet_repoint_completion_queue.sh" "$QUEUE" || {
+    echo "WARN repoint failed — seed only"
+    bash "$ROOT/scripts/vm/ph_fleet_seed_completion_queue.sh" "$QUEUE" || true
+  }
+else
+  bash "$ROOT/scripts/vm/ph_fleet_seed_completion_queue.sh" "$QUEUE" || {
+    echo "WARN seed failed — continuing with existing per-VM pdeep_list"
+  }
+fi
 echo "=== roll patches (pdeep GO pinned; PH_SAVE_B via fleet_optimize.env _pacetest/shared)"
 bash "$ROOT/scripts/vm/ph_fleet_roll_patches.sh"
 echo "=== fixes audit (full-only probes)"
