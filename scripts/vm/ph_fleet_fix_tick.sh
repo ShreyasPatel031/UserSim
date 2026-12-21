@@ -112,8 +112,11 @@ PY
 )"
   if [[ -n "${_repair:-}" ]]; then
     chmod +x "$ROOT/scripts/vm/ph_fleet_population_repair_list.sh" 2>/dev/null || true
+    _tag="$(echo "$_repair" | python3 -c "import re,sys; m=re.search(r'REPAIR_LIST\\s+(\\S+)', sys.stdin.read()); print(m.group(1) if m else '')" 2>/dev/null || true)"
+  _audit="usersim_sim/raw/_cursor/audit_${_tag}.tsv"
+    [[ -z "$_tag" ]] && _audit="usersim_sim/raw/_cursor/audit_20261221T0820Z.tsv"
     bash "$ROOT/scripts/vm/ph_fleet_population_repair_list.sh" \
-      usersim_sim/raw/_cursor/requeue.txt usersim_sim/raw/_cursor/audit_20261221T0720Z.tsv \
+      usersim_sim/raw/_cursor/requeue.txt "${_audit}" "${_tag:-repair_list}" \
       >>"$ART/repair_list_apply.log" 2>&1 || true
   fi
 fi
