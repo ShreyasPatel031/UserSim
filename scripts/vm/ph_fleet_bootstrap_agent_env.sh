@@ -140,5 +140,8 @@ ensure_iproyal_agent_secrets() {
     (cd "$ROOT" && bash scripts/vm/ph_iproyal_sync_pool.sh) >>"$ART/bootstrap_iproyal.log" 2>&1 || true
   fi
   export PACE_IPROYAL_POOL="${PACE_IPROYAL_POOL:-$ROOT/secrets/iproyal.pool}"
+  if [[ ! -f "$ROOT/secrets/iproyal.pool" ]]; then
+    echo "bootstrap: no iproyal.pool — run scripts/vm/ph_fleet_publish_operator_iproyal.sh from operator host or set Secret Manager IPROYAL_API_TOKEN" >>"$ART/bootstrap_iproyal.log" 2>&1 || true
+  fi
 }
 ensure_iproyal_agent_secrets
