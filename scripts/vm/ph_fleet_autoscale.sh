@@ -147,6 +147,19 @@ create_one() {
   local name meta proxy_file
   name="$(vm_name "$slot")"
   proxy_file="$(proxy_for_slot "$slot")"
+  if [[ ! -f "$proxy_file" ]]; then
+    chmod +x "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" 2>/dev/null || true
+    bash "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" || true
+    proxy_file="$(proxy_for_slot "$slot")"
+  fi
+  [[ -f "$proxy_file" ]] || {
+    echo "create_one slot=$slot: missing proxy file $proxy_file" >&2
+    return 1
+  }
+  [[ -f "$ART/pace.env" ]] || {
+    echo "create_one slot=$slot: missing $ART/pace.env (run ph_fleet_bootstrap_agent_env.sh)" >&2
+    return 1
+  }
   meta="^;^proxy-port=${port};${COMMON_META};fleet-slot=${slot}"
   echo "==> create $name port=$port proxy=${proxy_file##*/}"
   local create_args=(

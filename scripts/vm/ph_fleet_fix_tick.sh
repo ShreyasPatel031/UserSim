@@ -2,6 +2,8 @@
 # One fleet-fix timer tick: measure, proxies, recover, mailbox status (orchestrator contract).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+chmod +x "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" 2>/dev/null || true
+bash "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" || true
 export PACE_ENV_FILE="${PACE_ENV_FILE:-$ROOT/results/ph_fleet_full/20261108t082000z/pace.env}"
 export PACE_FLEET_RUN_ID="${PACE_FLEET_RUN_ID:-20261108t082000z}"
 # shellcheck source=/dev/null

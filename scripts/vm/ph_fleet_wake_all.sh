@@ -2,6 +2,8 @@
 # One-shot: live slot + missing VMs + historical boot + upvote (no operator prompts).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+chmod +x "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" 2>/dev/null || true
+bash "$ROOT/scripts/vm/ph_fleet_bootstrap_agent_env.sh" || true
 export PACE_ENV_FILE="${PACE_ENV_FILE:-$ROOT/results/ph_fleet_full/20261108t082000z/pace.env}"
 # shellcheck source=/dev/null
 source "$PACE_ENV_FILE"
@@ -56,9 +58,13 @@ bash "$ROOT/scripts/vm/ph_fleet_ensure_live_slot.sh"
 bash "$ROOT/scripts/vm/ph_fleet_boot_historical_slots.sh"
 bash "$ROOT/scripts/vm/ph_fleet_ensure_upvote_slots.sh"
 bash "$ROOT/scripts/vm/ph_fleet_start_upvote_refresh.sh"
+export FLEET_UPVOTE_SLOTS="${FLEET_UPVOTE_SLOTS:-9 27 38}"
+export FLEET_LIVE_SLOTS="${FLEET_LIVE_SLOTS:-39}"
+export FLEET_POOL_B_PINNED_SLOTS="${FLEET_POOL_B_PINNED_SLOTS:-32 40 42 44 45}"
 _crit="$(bash "$ROOT/scripts/vm/ph_fleet_live_priority.sh" 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('critical_stale'))" || echo false)"
 if [[ "$_crit" != "true" ]]; then
   bash "$ROOT/scripts/vm/ph_fleet_autoscale.sh" once || true
 fi
+bash "$ROOT/scripts/vm/ph_fleet_ensure_upvote_slots.sh" >>"$ART/upvote_recover.log" 2>&1 || true
 python3 "$ROOT/scripts/vm/ph_fleet_measure.py" | tail -1
 echo FLEET_WAKE_ALL_DONE
