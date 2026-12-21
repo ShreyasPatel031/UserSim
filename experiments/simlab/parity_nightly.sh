@@ -8,6 +8,11 @@
 set -u; SP=$1; HERE="$(cd "$(dirname "$0")" && pwd)"; B=gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily
 D=${2:-$(TZ=America/Los_Angeles date -d yesterday +%F)}; DATA=$SP/parity_data; CODE=$SP/parity_code; mkdir -p $SP/parity
 [ -d $DATA ] || cp -rL $SP/a2rb/ph_predict_data $DATA
+# inputs that used to live only in the scratchpad are kept in the bucket (lost with the container on Dec 2; restored Dec 21)
+PS=gs://usersim-bakeoff-347838016394/usersim_sim/tmp/e5/private/parity_state
+[ -s $CODE/features.py ] || { mkdir -p $CODE && gsutil -m -q rsync -r $PS/parity_code $CODE; }
+[ -d $SP/rb/h25src ] && [ -n "$(ls -A $SP/rb/h25src)" ] || { mkdir -p $SP/rb/h25src && gsutil -m -q rsync $PS/h25src $SP/rb/h25src; }
+[ -d $DATA/days ] || { mkdir -p $DATA && gsutil -m -q rsync -r $PS/parity_data $DATA; }
 cp $HERE/parity_check.py $HERE/parity_rules.py $CODE/
 gsutil -q cp $B/$D/today_0005.json $DATA/today/$D.json || { echo "parity $D skipped: no today_0005.json"; exit 0; }
 [ -s $DATA/days/$D.json ] || gsutil -q cp gs://usersim-bakeoff-347838016394/usersim_sim/raw/store/days/$D.json $DATA/days/$D.json 2>/dev/null || { rm -f $DATA/days/$D.json; echo "parity $D skipped: no final list (raw/store/days/$D.json not there yet; PH ops input-guards, live-code 1)"; exit 0; }
