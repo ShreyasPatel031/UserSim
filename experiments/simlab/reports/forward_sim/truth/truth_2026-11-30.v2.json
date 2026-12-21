@@ -1,0 +1,1623 @@
+{
+ "day": "2026-11-30",
+ "version": 2,
+ "rule": "themes present in >= 2 of 3 independent extractions (Gemini merge)",
+ "launches": {
+  "1331188": {
+   "themes": [
+    {
+     "theme": "AI agents automatically fix integrations when APIs change",
+     "n": 6
+    },
+    {
+     "theme": "Approval process for AI-generated fixes",
+     "n": 4
+    },
+    {
+     "theme": "Customers can customize integrations to their specific needs",
+     "n": 4
+    },
+    {
+     "theme": "Building and managing integrations directly from an AI assistant is a time-saver",
+     "n": 4
+    },
+    {
+     "theme": "Types of integrations supported (API-based vs. data ingestion)",
+     "n": 1
+    },
+    {
+     "theme": "Customer-specific integration changes reside and susceptibility to breaking during upgrades",
+     "n": 1
+    },
+    {
+     "theme": "Product is a 'new age Zapier'",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Handling breaking API changes from vendors",
+    "Managing customer customizations and upgrades",
+    "Integration capabilities (API-based, transactional, data ingestion)",
+    "Approval process for agent-written fixes"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the ability for AI agents to automatically fix integrations when APIs change, saving time and preventing silent failures.",
+      "Users are asking about the approval process for AI-generated fixes, especially when customer-customized integrations are involved.",
+      "Users value the ability for each customer to customize integrations to their specific needs, rather than a one-size-fits-all approach.",
+      "Users find the concept of building and managing integrations directly from an AI assistant to be a significant time-saver and a modern approach.",
+      "Users are curious about the types of integrations supported, specifically if they are limited to API-based transactional data or if data ingestion is also possible.",
+      "Users want to know where customer-specific integration changes reside and if they are susceptible to breaking during upgrades.",
+      "The product is seen as a 'new age Zapier' where agents operate.",
+      "Generic congratulations and well wishes for the launch."
+     ],
+     [
+      "Users appreciate the ability for AI agents to automatically fix integrations when APIs change, saving time and preventing silent failures.",
+      "Users are asking about the approval process for AI-generated fixes, especially when customer-customized integrations are involved.",
+      "Users value the ability for customers to customize integrations to fit their specific needs, moving away from a one-size-fits-all approach.",
+      "Users find the concept of building and managing integrations directly from an AI assistant to be a significant advancement and time-saver.",
+      "Users are concerned about how customer-specific changes to integrations are stored and whether they might break during upgrades.",
+      "Users are asking about the types of integrations supported, specifically if they are limited to API-based transactional integrations or if data ingestion is also possible.",
+      "The product is compared to Zapier, being described as a 'new age Zapier that agents operates'.",
+      "Users are curious about which integrations customers typically want to customize first, suggesting this could inform product development."
+     ],
+     [
+      "Users appreciate the ability for AI agents to build, fix, and test integrations, especially when APIs change.",
+      "Users value the ability for customers to customize integrations to fit their specific needs.",
+      "Users are asking about the approval process for AI-generated fixes, especially for customized integrations.",
+      "Users find the concept of building integrations directly from an AI agent to be efficient and modern.",
+      "Users are curious about the types of integrations supported, specifically if they are limited to API-based transactions or include data ingestion.",
+      "Users want to know which integrations customers typically want to customize first.",
+      "Users are asking where customer-specific integration changes are stored and if they can break during upgrades.",
+      "The product is compared to Zapier, but with AI agent capabilities."
+     ]
+    ],
+    "complaints": [
+     [
+      "How do you handle vendors making breaking API changes?",
+      "When an API changes and the agent writes the fix, who gets to approve it?",
+      "When a customer changes one of these integrations, where do the changes live? Can they break on an upgrade?",
+      "Are these integrations API-based and transactional only, or can we use them for data ingestion?",
+      "How does the approval work when a customer has already customized that integration \u2014 does the fix go through the same approval?",
+      "When an API changes, does the customer customized version also get fixes, or just the base API?"
+     ],
+     [
+      "How do you handle vendors making breaking API changes, especially when a customer has already customized that integration?",
+      "When a customer changes one of these integrations, where do the changes live and can they break on an upgrade?",
+      "Are these integrations API-based and transactional only, or can we use them for data ingestion?",
+      "When an API changes and the agent writes the fix, who gets to approve it?"
+     ],
+     [
+      "How do you handle vendors making breaking API changes, especially when a customer has already customized that integration?",
+      "When a customer changes one of these integrations, where do the changes live and can they break on an upgrade?",
+      "Are these integrations API-based and transactional only, or can we use them for data ingestion?",
+      "When an API changes and the agent writes the fix, who gets to approve it?"
+     ]
+    ]
+   }
+  },
+  "1327933": {
+   "themes": [
+    {
+     "theme": "Live editing of page elements",
+     "n": 5
+    },
+    {
+     "theme": "Test duration for low-traffic sites",
+     "n": 2
+    },
+    {
+     "theme": "Figma integration (push changes back)",
+     "n": 1
+    },
+    {
+     "theme": "Matching ads generation",
+     "n": 1
+    },
+    {
+     "theme": "Page rendering (HTML vs. JS)",
+     "n": 1
+    },
+    {
+     "theme": "Direct Figma import",
+     "n": 1
+    },
+    {
+     "theme": "Initial variation selection for campaigns",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Test duration on low-traffic sites",
+    "Test winner based on lead quality vs. on-page goals",
+    "Figma import/export and roundtrip editing",
+    "Page rendering (HTML vs. JS)",
+    "Direct Figma integration",
+    "Campaign variation selection logic"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Being able to click a headline and edit it live instead of reprompting sounds like such a time saver for marketers.",
+      "How long does a test usually take to pick a winner on a site without much traffic?",
+      "If I import from Figma and edit it here, can the changes go back to Figma?",
+      "Having matching ads generated alongside the page could save a lot of message mismatch mid-funnel.",
+      "Can a test pick the winner based on what happens to those leads later (like deal stage), or only on-page goals?",
+      "When a page is rebuilt from a Claude Design export or a URL, is it served as plain html or rendered with js?",
+      "Can we add a Figma mcp directly into Episode instead of exporting?",
+      "How does Episode decide which landing page or ad variation to first when a campaign goes live?"
+     ],
+     [
+      "The ability to directly edit page elements like headlines without constant reprompting is highly valued.",
+      "Users are curious about the time required to determine a test winner, especially for sites with low traffic.",
+      "Users want to know if visual edits consume tokens.",
+      "Users are interested in having matching ads generated alongside the page to prevent message mismatch.",
+      "Users want to know if changes made in Episode can be pushed back to Figma.",
+      "Users are asking if the imported page is served as plain HTML or rendered with JavaScript.",
+      "Users are asking if Figma files can be directly imported into Episode.",
+      "Users want to understand how Episode decides which landing page or ad variation to show first when a campaign goes live."
+     ],
+     [
+      "The ability to directly edit page elements like headlines without constant reprompting is highly valued.",
+      "Users are curious about the time required to determine a test winner, especially for sites with low traffic.",
+      "Users want to know if visual edits consume tokens.",
+      "Users are interested in having matching ads generated alongside the page to prevent message mismatch.",
+      "Users want to know if changes made in Episode can be pushed back to Figma.",
+      "Users are asking if the imported page is served as plain HTML or rendered with JavaScript.",
+      "Users are asking if Figma files can be directly imported into Episode.",
+      "Users want to understand how Episode decides which landing page or ad variation to show first when a campaign goes live."
+     ]
+    ],
+    "complaints": [
+     [
+      "How long does a test usually take to pick a winner on a site without much traffic?",
+      "Can a test pick the winner based on what happens to those leads later (like deal stage), or only on-page goals?",
+      "If I import from Figma and edit it here, can the changes go back to Figma?",
+      "When a page is rebuilt from a Claude Design export or a URL, is it served as plain HTML or rendered with JS?",
+      "Can we add a Figma MCP directly into Episode instead of exporting?",
+      "How does Episode decide which landing page or ad variation to first when a campaign goes live?"
+     ],
+     [
+      "How long does a test usually take to pick a winner on a site without much traffic?",
+      "Can a test pick the winner based on what happens to those leads later (like deal stage), or only on-page goals?",
+      "If I import from Figma and edit it here, can the changes go back to Figma?",
+      "When a page is rebuilt from a Claude Design export or a URL, is it served as plain HTML or rendered with JS?",
+      "Can we add a Figma MCP directly into Episode instead of exporting?",
+      "How does Episode decide which landing page or ad variation to first when a campaign goes live?"
+     ],
+     [
+      "How long does a test usually take to pick a winner on a site without much traffic?",
+      "Can a test pick the winner based on what happens to those leads later (like deal stage), or only on-page goals?",
+      "If I import from Figma and edit it here, can the changes go back to Figma?",
+      "When a page is rebuilt from a Claude Design export or a URL, is it served as plain HTML or rendered with JS?",
+      "Can we add a Figma MCP directly into Episode instead of exporting?",
+      "How does Episode decide which landing page or ad variation to first when a campaign goes live?"
+     ]
+    ]
+   }
+  },
+  "1328073": {
+   "themes": [
+    {
+     "theme": "Verify re-runs prompts to see AI changes",
+     "n": 1
+    },
+    {
+     "theme": "Visibility score vs. competitor comparison",
+     "n": 1
+    },
+    {
+     "theme": "Tracking cited pages vs. product name",
+     "n": 1
+    },
+    {
+     "theme": "Impact of alt text on AI product picks",
+     "n": 1
+    },
+    {
+     "theme": "USP compared to existing SEO/AI tools",
+     "n": 1
+    },
+    {
+     "theme": "Metrics on user lift after optimization",
+     "n": 1
+    },
+    {
+     "theme": "Ability to check after a fix",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Tracking cited pages vs. product name",
+    "Impact of alt text on AI product selection",
+    "Identifying competitor products in AI responses",
+    "Value proposition and workflow integration",
+    "Re-running prompts to track AI answer changes",
+    "Metrics on user lift from optimization"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Does Verify re-run the same prompts, so I can see which AI assistants changed their answer?",
+      "a visibility score alone doesnt tell me what to fix, seeing the competitor next to the question does",
+      "do you track which page the assistant actually cites, or only whether the product name shows up?",
+      "Have you seen alt text actually change which products ChatGPT or AI Mode pick, or is it more of a hygiene item next to price and stock data?",
+      "I currently use Semrush and LLMrefs for SEO and AI search optimization. How can AEOsome add value to my existing workflow? What is your unique selling proposition (USP) compared to these tools?",
+      "I had the opportunity to check this product out and I can honestly say its' one of the industry leading products.",
+      "Do you have metrics on the sort of lift your users get when optimizing their site?",
+      "The check after a fix is what caught my eye."
+     ],
+     [
+      "Users want to know why their products didn't show up and what competitors' products did, rather than just a visibility score.",
+      "Users are curious if the tool tracks which specific page an AI assistant cites, or only if the product name appears.",
+      "Users want to know if image alt text actually influences AI assistant product picks, or if it's more of a hygiene factor.",
+      "Users are asking about the unique selling proposition (USP) of AEOsome compared to existing SEO and AI search optimization tools like Semrush and LLMrefs.",
+      "Users want to know if the 'Verify' feature re-runs the same prompts to see if AI assistants change their answers after fixes.",
+      "Users are asking for metrics on the lift or improvement users experience after optimizing their site with the tool.",
+      "Users appreciate the ability to check after a fix to see if changes made a difference.",
+      "Users found the free readiness check fast and liked that it didn't require an email."
+     ],
+     [
+      "Users want to know why their products didn't show up and what competitors' products did, rather than just a visibility score.",
+      "Users are curious if the tool tracks which specific page an AI assistant cites, or only if the product name appears.",
+      "Users want to know if image alt text actually influences AI assistant product picks, or if it's more of a hygiene factor.",
+      "Users are asking about the unique selling proposition (USP) of AEOsome compared to existing SEO and AI search optimization tools like Semrush and LLMrefs.",
+      "Users want to know if the 'Verify' feature re-runs the same prompts to see if AI assistants change their answers after fixes.",
+      "Users are asking for metrics on the lift or improvement users experience after optimizing their site with the tool.",
+      "Users appreciate the ability to check after a fix to see if changes made a difference.",
+      "Users found the free readiness check fast and liked that it didn't require an email."
+     ]
+    ],
+    "complaints": [
+     [
+      "Do you track which page the assistant actually cites, or only whether the product name shows up?",
+      "Have you seen alt text actually change which products ChatGPT or AI Mode pick, or is it more of a hygiene item next to price and stock data?",
+      "As a store owner first thing I would want is the actual questions where my product did not show up, and whose product showed instead.",
+      "How can AEOsome add value to my existing workflow? What is your unique selling proposition (USP) compared to these tools?",
+      "Does Verify re-run the same prompts, so I can see which AI assistants changed their answer?",
+      "Do you have metrics on the sort of lift your users get when optimizing their site?"
+     ],
+     [
+      "Do you track which page the assistant actually cites, or only whether the product name shows up?",
+      "Have you seen alt text actually change which products ChatGPT or AI Mode pick, or is it more of a hygiene item next to price and stock data?",
+      "As a store owner, the first thing I would want is the actual questions where my product did not show up, and whose product showed instead; a visibility score alone doesn't tell me what to fix, seeing the competitor next to the question does.",
+      "How can AEOsome add value to my existing workflow? What is your unique selling proposition (USP) compared to these tools?",
+      "Does Verify re-run the same prompts, so I can see which AI assistants changed their answer?",
+      "Do you have metrics on the sort of lift your users get when optimizing their site?"
+     ],
+     [
+      "Do you track which page the assistant actually cites, or only whether the product name shows up?",
+      "Have you seen alt text actually change which products ChatGPT or AI Mode pick, or is it more of a hygiene item next to price and stock data?",
+      "As a store owner first thing I would want is the actual questions where my product did not show up, and whose product showed instead.",
+      "How can AEOsome add value to my existing workflow? What is your unique selling proposition (USP) compared to these tools?",
+      "Does Verify re-run the same prompts, so I can see which AI assistants changed their answer?",
+      "Do you have metrics on the sort of lift your users get when optimizing their site?"
+     ]
+    ]
+   }
+  },
+  "1334316": {
+   "themes": [
+    {
+     "theme": "How does Arlo handle unknown answers or conversation handovers?",
+     "n": 3
+    },
+    {
+     "theme": "Whiteboard sketching feature helps visualize use cases.",
+     "n": 2
+    },
+    {
+     "theme": "How does Arlo avoid over-promising or excessive discounts?",
+     "n": 2
+    },
+    {
+     "theme": "How much setup is required for Arlo to demo an unfamiliar app?",
+     "n": 1
+    },
+    {
+     "theme": "What are the best integrations in the pro plan?",
+     "n": 1
+    },
+    {
+     "theme": "Can Arlo hand over conversations to a WhatsApp number?",
+     "n": 1
+    },
+    {
+     "theme": "The idea of an app demonstrating itself is appealing for founders.",
+     "n": 1
+    },
+    {
+     "theme": "What do users ask Arlo the most?",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "How to prevent Arlo from offering unauthorized discounts or promising unreleased features?",
+    "How much setup is required for Arlo to demo an unfamiliar app?",
+    "What happens when Arlo cannot answer a customer's question, and how is the handover handled?",
+    "Can Arlo hand over conversations to a WhatsApp number instead of a helpdesk inbox?",
+    "How does Arlo stay grounded in the product's actual capabilities?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "How does Arlo handle situations where it doesn't know the answer or needs to hand over a conversation?",
+      "The whiteboard sketching feature is a smart touch that helps buyers visualize their use case.",
+      "How does Arlo avoid over-promising features or offering excessive discounts?",
+      "How much setup is required for Arlo to demo an app it hasn't seen before?",
+      "What are the best integrations available in the pro plan?",
+      "Can Arlo hand over a conversation to a WhatsApp number instead of a helpdesk inbox?",
+      "The idea of an app that can show itself to people is appealing, as founders lack time for every demo.",
+      "What do users ask Arlo the most?"
+     ],
+     [
+      "How does Arlo handle situations where it doesn't know the answer or needs to hand over a conversation?",
+      "The whiteboard sketching feature is a smart touch that helps buyers visualize their use case.",
+      "How does Arlo avoid over-promising features or offering excessive discounts?",
+      "How much setup is required for Arlo to demo an app it hasn't seen before?",
+      "What are the best integrations available in the pro plan?",
+      "Can Arlo hand over a conversation to a WhatsApp number instead of a helpdesk inbox?",
+      "The idea of an app that can show itself to people is appealing, as founders lack time for every demo.",
+      "What do users ask Arlo the most?"
+     ],
+     [
+      "How does Arlo avoid promising features the product doesn't have or offering excessive discounts?",
+      "How does Arlo handle customer support inquiries it cannot answer, and where does the handover occur?",
+      "The ability for Arlo to sketch workflows on a whiteboard is a smart and engaging feature.",
+      "How much setup is required for Arlo to demo an unfamiliar application?",
+      "What are the best integrations available in the pro plan?",
+      "Can Arlo hand over conversations to a WhatsApp number?",
+      "The concept of an app demonstrating itself is valuable for founders with limited time.",
+      "What are the most common questions users ask Arlo?"
+     ]
+    ],
+    "complaints": [
+     [
+      "How do you keep Arlo from offering more discount than the founder would actually approve?",
+      "How does Arlo avoid promising features the product doesn't do yet?",
+      "What happens if Arlo doesn't know the answer to a customer's bug or billing question, and where does the handover land?",
+      "How much setup does Arlo need before it can demo an app it has never seen?",
+      "Can Arlo hand a conversation over to a WhatsApp number instead of a helpdesk inbox?",
+      "How does Arlo stay grounded in what the product actually does?"
+     ],
+     [
+      "How do you keep it from offering more discount than the founder would actually approve?",
+      "How much setup does it need before Arlo can demo an app it has never seen?",
+      "If someone who's already a customer comes in with a bug or a billing question and arlo doesn't know the answer, what happens?",
+      "Can Arlo hand a conversation over to a WhatsApp number instead of a helpdesk inbox?",
+      "When a buyer asks for something the product doesn't do yet, how does Arlo avoid promising it anyway?",
+      "Curious how it stays grounded in what the product actually does"
+     ],
+     [
+      "How does Arlo avoid promising features the product doesn't have or offering excessive discounts?",
+      "How much setup does Arlo need to demo an app it has never seen?",
+      "What happens when Arlo doesn't know the answer to a customer's question, and where does the handover occur?",
+      "Can Arlo hand a conversation over to a WhatsApp number instead of a helpdesk inbox?",
+      "What are the best integrations available in the pro plan?"
+     ]
+    ]
+   }
+  },
+  "1331236": {
+   "themes": [
+    {
+     "theme": "Agent strategy update frequency with market changes",
+     "n": 1
+    },
+    {
+     "theme": "Customization of risk profiles and trade parameters",
+     "n": 3
+    },
+    {
+     "theme": "Suitability of agents for long-term vs. short-term trading",
+     "n": 1
+    },
+    {
+     "theme": "Motivation for product release if makers can profit",
+     "n": 1
+    },
+    {
+     "theme": "Ease of use, onboarding, and guidance for beginners",
+     "n": 2
+    },
+    {
+     "theme": "Running multiple AI agents simultaneously",
+     "n": 1
+    },
+    {
+     "theme": "Concerns about loss caps, live vs. backtest data, and max drawdown",
+     "n": 2
+    },
+    {
+     "theme": "Broker compatibility, paper trading, and minimum funds",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Customizable stop loss/take profit",
+    "Beginner-friendliness",
+    "Agent strategy updates",
+    "Hard loss cap",
+    "Suitability for long-term vs. short-term investing",
+    "Why release if profitable?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users want to know how often agents update their strategies when market conditions change.",
+      "Users are asking about the ability to customize risk profiles, position sizing, stop loss, and take profit levels.",
+      "Users are asking if the ready-made agents are suitable for both long-term investing and short-term trading.",
+      "A user questions the motivation behind releasing the product if the makers can make money with it themselves.",
+      "Beginner traders are asking about the ease of use, onboarding process, and guidance provided by the platform.",
+      "Users want to know if they can run multiple AI agents with different strategies simultaneously.",
+      "Users are concerned about loss caps, the nature of card numbers (live vs. backtest), and the display of worst year or max drawdown.",
+      "Users are asking about broker compatibility, paper trading options, and minimum fund requirements."
+     ],
+     [
+      "Users want to know how often agents update their strategies when market conditions change.",
+      "Users are asking about the ability to customize risk profiles, position sizing, stop loss, and take profit levels.",
+      "Users are asking if the ready-made agents are suitable for both long-term investing and short-term trading.",
+      "A user questions the motivation behind releasing the product if the makers can make money with it themselves.",
+      "Beginner traders are asking about the ease of use, onboarding process, and guidance provided by the platform.",
+      "Users want to know if they can run multiple AI agents with different strategies simultaneously.",
+      "Users are concerned about loss caps, the nature of card numbers (live vs. backtest), and the display of worst year or max drawdown.",
+      "Users are asking about broker compatibility, paper trading options, and minimum fund requirements."
+     ],
+     [
+      "Users want to know how often agents update their strategies when market conditions change.",
+      "Users are asking about the ability to customize risk profiles, position sizing, stop loss, and take profit levels.",
+      "Users are asking if the ready-made agents are suitable for both long-term investing and short-term trading.",
+      "A user questions the motivation behind releasing the product if the makers can make money with it themselves.",
+      "Beginner traders are asking about the ease of use, onboarding process, and guidance provided by the platform.",
+      "Users want to know if they can run multiple AI agents with different strategies simultaneously.",
+      "Users are concerned about loss caps, the nature of card numbers (live vs. backtest), and the display of worst year or max drawdown.",
+      "Users are asking about broker compatibility, paper trading options, and minimum fund requirements."
+     ]
+    ],
+    "complaints": [
+     [
+      "is it possible to customize stop loss and take profit levels for each agent?",
+      "Can beginners use Fere without having any previous experience with automated trading?",
+      "how often do the agents update their strategies when market conditions change?",
+      "Is there a hard loss cap where the agent pauses on its own if the wallet is down X%?",
+      "Are the ready made agents suitable for long term investing as well as short term trading?",
+      "Why release this if you can make money with it yourself?"
+     ],
+     [
+      "Is there a hard loss cap where the agent pauses on its own if the wallet is down X%?",
+      "Are the ready made agents suitable for long term investing as well as short term trading?",
+      "Can beginners use Fere without having any previous experience with automated trading?",
+      "Can this be used with any broker?",
+      "What the minimum funds required?",
+      "How often do the agents update their strategies when market conditions change?"
+     ],
+     [
+      "is it possible to customize stop loss and take profit levels for each agent?",
+      "Can beginners use Fere without having any previous experience with automated trading?",
+      "how often do the agents update their strategies when market conditions change?",
+      "Is there a hard loss cap where the agent pauses on its own if the wallet is down X%?",
+      "Are the ready made agents suitable for long term investing as well as short term trading?",
+      "Why release this if you can make money with it yourself?"
+     ]
+    ]
+   }
+  },
+  "1333378": {
+   "themes": [
+    {
+     "theme": "Users appreciate the idea of sending fewer but more relevant messages and agents deciding not to send anything.",
+     "n": 3
+    },
+    {
+     "theme": "Users are asking about the channels currently supported by the product.",
+     "n": 1
+    },
+    {
+     "theme": "Users want to know if teams can review messages before an agent sends them.",
+     "n": 1
+    },
+    {
+     "theme": "Users are asking if an agent can learn from one account's activity and write to someone else, or if the product assumes the user and the reader are the same person.",
+     "n": 1
+    },
+    {
+     "theme": "A user wants to see a holdout group that never receives any agent messages to validate uplift numbers.",
+     "n": 1
+    },
+    {
+     "theme": "A user is curious how the per-user agent handles win-back at a small scale, specifically if there's enough signal for it to learn timing with a few thousand users.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Team message review",
+    "Supported channels",
+    "Agent learning across accounts",
+    "AI learning signal for timing"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the idea of sending fewer but more relevant messages and agents deciding not to send anything.",
+      "Users are asking about the channels currently supported by the product.",
+      "Users want to know if teams can review messages before an agent sends them.",
+      "Users are asking if an agent can learn from one account's activity and write to someone else, or if the product assumes the user and the reader are the same person.",
+      "A user wants to see a holdout group that never receives any agent messages to validate uplift numbers.",
+      "A user is curious how the per-user agent handles win-back at a small scale, specifically if there's enough signal for it to learn timing with a few thousand users."
+     ],
+     [
+      "Users appreciate the idea of sending fewer but more relevant messages and agents deciding not to send anything.",
+      "Users are asking about the channels currently supported by the product.",
+      "Users want to know if teams can review messages before an agent sends them.",
+      "Users are asking if an agent can learn from one account's activity and write to someone else, or if the product assumes the user and the reader are the same person.",
+      "Users are curious how the per-user agent handles win-back at a small scale, specifically if there's enough signal for it to learn timing with a few thousand users.",
+      "A user would like to see a holdout group that never receives any agent messages to validate uplift numbers.",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "Users appreciate the idea of sending fewer but more relevant messages and agents deciding not to send anything.",
+      "Users are asking about the ability for teams to review messages before an agent sends them.",
+      "Users are asking about the currently supported communication channels.",
+      "A user wants to see a holdout group that never receives agent messages to validate uplift numbers.",
+      "A user is asking if an agent can learn from one account's activity and write to a different person, or if the user and reader are assumed to be the same.",
+      "A user is curious how the per-user agent handles win-back at a small scale, specifically if there's enough signal for it to learn timing with a few thousand users."
+     ]
+    ],
+    "complaints": [
+     [
+      "Can teams review messages before an agent sends them?",
+      "What channels are you currently supporting?",
+      "Can one agent learn from one account's activity and write to someone else, or does Trophy assume the user and the reader are the same person?",
+      "With a few thousand users, is there enough signal for it to learn timing, or does it lean on the objectives and bra?"
+     ],
+     [
+      "Can teams review messages before an agent sends them?",
+      "Can one agent learn from one account's activity and write to someone else, or does Trophy assume the user and the reader are the same person?",
+      "What channels are you currently supporting?",
+      "With a few thousand users, is there enough signal for it to learn timing, or does it lean on the objectives and bra?"
+     ],
+     [
+      "Can teams review messages before an agent sends them?",
+      "Can one agent learn from one account's activity and write to someone else, or does Trophy assume the user and the reader are the same person?",
+      "What channels are you currently supporting?",
+      "With a few thousand users, is there enough signal for it to learn timing, or does it lean on the objectives and bra?"
+     ]
+    ]
+   }
+  },
+  "1328171": {
+   "themes": [
+    {
+     "theme": "Pin-dropping interaction is intuitive",
+     "n": 3
+    },
+    {
+     "theme": "Shared-file approach for collaborative CAD is an improvement",
+     "n": 2
+    },
+    {
+     "theme": "Curiosity about most popular designs",
+     "n": 1
+    },
+    {
+     "theme": "Questions about printer compatibility and slicing",
+     "n": 1
+    },
+    {
+     "theme": "Concern about precision of measurements with agent changes",
+     "n": 1
+    },
+    {
+     "theme": "Appreciation for being free and macOS compatible",
+     "n": 1
+    },
+    {
+     "theme": "Questions about makers' primary use cases",
+     "n": 1
+    },
+    {
+     "theme": "Generic congratulations and excitement",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Precision of measurements",
+    "Printer compatibility and slicing"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The pin-dropping interaction for making changes is intuitive and easier than text prompts.",
+      "The shared-file approach for collaborative CAD editing with an agent is a significant improvement.",
+      "Users are curious about the most popular designs created with the tool.",
+      "Users are asking about the specific use cases the makers themselves use most.",
+      "Users want to know about printer compatibility and the slicing process.",
+      "There is concern about how precise measurements are maintained when the agent makes changes.",
+      "The product being free and running on macOS is appreciated.",
+      "Generic congratulations and excitement for the launch."
+     ],
+     [
+      "The pin-dropping interaction for making changes is intuitive and easier than text prompts.",
+      "The shared-file approach for collaborative CAD editing with an agent is a significant improvement.",
+      "Users are curious about the types of 3D printers the software supports, specifically Bambu Lab.",
+      "Users want to know if the software handles slicing or just sends STL files to printers.",
+      "There's interest in the most popular designs created with the tool so far.",
+      "Users are asking about the primary use cases or categories the makers themselves use the product for.",
+      "There is a concern about the precision of measurements when the agent makes changes in CAD.",
+      "The product being free and running on macOS is appreciated."
+     ],
+     [
+      "The 'pin' interaction for making changes is a good and easier interaction than describing parts in a prompt.",
+      "The shared-file idea, allowing direct editing in the same CAD file, is a much better workflow than export/import round-trips.",
+      "Generic congratulations on the launch.",
+      "What has been the most popular thing people design with the product so far?",
+      "Which printers can the product send to, specifically asking about Bambu, and whether it slices first or just sends the STL.",
+      "Curiosity about how precise measurements hold up when the agent makes changes, as CAD relies heavily on precision.",
+      "The product is free and runs on macOS.",
+      "Which of the mentioned design areas (homes, fashion, videos) do the makers use the most themselves?"
+     ]
+    ],
+    "complaints": [
+     [
+      "I'm curious how precise measurements hold up when the agent makes changes, since CAD kind of lives or dies on that.",
+      "Which printers can it send to, bambu too? Curious if it slices first or just sends the stl.",
+      "Sharing one file with the agent means you can fix a measurement by hand instead of re-prompting.",
+      "Homes, fashion and videos all in one, that's a lot! Which one do you use the most yourself?"
+     ],
+     [
+      "I'm curious how precise measurements hold up when the agent makes changes, since CAD kind of lives or dies on that.",
+      "Which printers can it send to, bambu too? Curious if it slices first or just sends the stl.",
+      "Sharing one file with the agent means you can fix a measurement by hand instead of re-prompting.",
+      "Homes, fashion and videos all in one, that's a lot! Which one do you use the most yourself?"
+     ],
+     [
+      "I'm curious how precise measurements hold up when the agent makes changes, since CAD kind of lives or dies on that.",
+      "Which printers can it send to, bambu too?",
+      "I am curious if it slices first or just sends the stl."
+     ]
+    ]
+   }
+  },
+  "1336088": {
+   "themes": [
+    {
+     "theme": "No account, no install for simplicity and accessibility",
+     "n": 5
+    },
+    {
+     "theme": "Handling weak mobile connections or restricted networks (e.g., corporate WiFi, TURN relay, E2E encryption)",
+     "n": 3
+    },
+    {
+     "theme": "Business model and cost coverage for a free service",
+     "n": 1
+    },
+    {
+     "theme": "Lack of information on how the product works; desire for screenshots",
+     "n": 1
+    },
+    {
+     "theme": "Comparison to existing alternatives like Whereby.com and Zoom",
+     "n": 2
+    },
+    {
+     "theme": "Short, readable ID for easy call initiation",
+     "n": 1
+    },
+    {
+     "theme": "Interest in on-device, privacy-focused AI summaries",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Performance on weak connections",
+    "P2P/TURN relay behavior on restricted networks",
+    "Business model/cost coverage",
+    "Lack of explanation on how it works",
+    "Privacy of AI summaries (on-device vs. server)"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the 'no account, no install' feature for its simplicity and accessibility, especially for less technical users or quick client calls.",
+      "Users are curious about how the service handles weak mobile connections or locked-down corporate Wi-Fi (e.g., fallback to TURN relay, E2E encryption status).",
+      "Users want to know how the service plans to cover costs if it remains free.",
+      "Users note a lack of information on how the product works, suggesting a screenshot would be helpful.",
+      "Users compare the product to Whereby.com and Zoom, noting similar features or past functionalities.",
+      "Users like the short, readable ID for starting calls easily.",
+      "Users are interested in on-device AI summaries that maintain privacy."
+     ],
+     [
+      "No account and no install is a key benefit for quick and accessible calls.",
+      "Users are curious about how the service handles weak mobile connections or restricted network environments (e.g., corporate WiFi, NATs).",
+      "Users want to understand the technical backend, specifically regarding TURN relays and end-to-end encryption.",
+      "Users want more information on how the product works, including screenshots of the main screen.",
+      "Users are asking about the business model and how costs will be covered if the service remains free.",
+      "Users are comparing the service to existing alternatives like Zoom and Whereby.",
+      "The short, readable ID is a nice detail that simplifies starting a call.",
+      "Users are interested in AI summaries, with a strong emphasis on privacy and on-device generation."
+     ],
+     [
+      "Users appreciate the 'no account, no install' feature for its simplicity and accessibility, especially for less technical users or quick client calls.",
+      "Users are curious about how the service handles weak mobile connections or locked-down corporate Wi-Fi (e.g., fallback to TURN relay, E2E encryption status).",
+      "Users want to know how the service plans to cover costs if it remains free.",
+      "Users note a lack of information on how the product works, suggesting a screenshot would be helpful.",
+      "Users compare the product to Whereby.com and Zoom, noting similar features or past functionalities.",
+      "Users like the short, readable ID for starting calls easily.",
+      "Users are interested in on-device AI summaries that maintain privacy."
+     ]
+    ],
+    "complaints": [
+     [
+      "What happens on locked down office wifi where p2p fails, do you fall back to a TURN relay and is it still e2e then?",
+      "How does it hold up when one side is on a weak mobile connection?",
+      "How do you plan to cover the costs as more people start using it?",
+      "There is very little on the page about how it works.",
+      "If the summary is generated on-device and never stored anywhere, that's a real differentiator; if it ever has to go through a server, I'd want to know that upfront.",
+      "Is nullfar the first app like this?"
+     ],
+     [
+      "How does it hold up when one side is on a weak mobile connection?",
+      "What happens on locked down office wifi where p2p fails, do you fall back to a TURN relay, and is it still e2e then?",
+      "How do you plan to cover the costs as more people start using it?",
+      "There is very little on the page about how it works, and even one screenshot of the main screen would make it much easier to understand.",
+      "For AI summaries, the thing that matters to me is keeping them as private as the call itself \u2014 if the summary is generated on-device and never stored anywhere, that's a real differentiator, and if it ever has to go through a server, I'd want to know that upfront.",
+      "Is nullfar the first app like this?"
+     ],
+     [
+      "How does it hold up when one side is on a weak mobile connection?",
+      "What happens on locked down office wifi where p2p fails, do u fall back to a TURN relay?",
+      "How do you plan to cover the costs as more people start using it?",
+      "There is very little on the page about how it works.",
+      "Do you fall back to a TURN relay for strict corporate NATs or stay pure STUN?",
+      "If the summary is generated on-device and never stored anywhere, that's a real differentiator."
+     ]
+    ]
+   }
+  },
+  "1333881": {
+   "themes": [
+    {
+     "theme": "Cost implications of pausing an agent's sandbox/machine",
+     "n": 3
+    },
+    {
+     "theme": "State of an agent's in-flight processes and memory when resuming from a paused state",
+     "n": 2
+    },
+    {
+     "theme": "Security and isolation of customer VMs",
+     "n": 2
+    },
+    {
+     "theme": "Handling of secrets and tokens when forking from a snapshot",
+     "n": 1
+    },
+    {
+     "theme": "Ability to inspect the machine while it is paused",
+     "n": 1
+    },
+    {
+     "theme": "Congratulating the makers on the launch",
+     "n": 3
+    },
+    {
+     "theme": "Comparing the product to existing AI models or Docker containers",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Cost implications of pausing an agent",
+    "State of in-flight processes/memory on resume",
+    "Shared hosts and dedicated host options",
+    "Network isolation",
+    "Secrets/tokens/in-flight state when forking/resuming"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users are concerned about the cost implications of pausing an agent's sandbox.",
+      "Users are asking about the state of an agent's in-flight processes and memory when resuming from a paused state.",
+      "Users are asking about the security and isolation of customer VMs, especially regarding shared hosts and potential vulnerabilities.",
+      "Users appreciate the pause/resume with snapshot forking feature.",
+      "Users are asking about the handling of secrets and tokens when forking from a snapshot.",
+      "Users are asking if they can inspect the machine while it is paused.",
+      "Users are asking about the network isolation mechanisms.",
+      "Users are comparing the product to running agents in Docker containers or to existing AI models like Claude, ChatGPT, or Grok."
+     ],
+     [
+      "Users are asking about the pricing model for paused agents and machines.",
+      "Users are asking about the state of the agent and machine when resuming from a pause.",
+      "Users are congratulating the makers on the launch.",
+      "Users are asking about the security and isolation of the VMs.",
+      "Users are asking about the handling of secrets and tokens when forking from a snapshot.",
+      "Users are asking about the ability to inspect the machine while it is paused.",
+      "Users are asking about the target audience and use cases for the product.",
+      "Users are comparing the product to existing AI models like Claude, ChatGPT, or Grok."
+     ],
+     [
+      "Users are asking about the cost implications of pausing an agent's machine.",
+      "Users are asking about the state of the machine and agent processes when resuming from a paused state.",
+      "Users are congratulating the makers on the launch.",
+      "Users are asking about the handling of secrets and tokens when forking from a snapshot.",
+      "Users are asking about the ability to inspect the machine while it is paused.",
+      "Users have concerns about isolation and security, specifically regarding Firecracker microVMs and shared physical hosts.",
+      "Users are asking about network isolation mechanisms.",
+      "Users are asking about the target audience and use cases for a separate cloud machine per agent compared to running agents in Docker containers."
+     ]
+    ],
+    "complaints": [
+     [
+      "When a machine sits paused for a week, does its storage bill stay flat?",
+      "When a machine pauses mid-task, does resume bring back just the filesystem, or the agent's in-flight state too \u2014 like a half-finished run and whatever was in the terminal?",
+      "Do those VMs from different customers share a physical host, and is there a dedicated host option?",
+      "When an agent resumes from a paused machine, do its running processes pick up in memory or only the disk state?",
+      "When you fork mid task do the secrets and tokens come along too ? or can you fork it clean",
+      "How are you handling network isolation on programmable networking, full egress allowlists or DNS filtering?"
+     ],
+     [
+      "When a machine sits paused for a week, does its storage bill stay flat?",
+      "When an agent resumes from a paused machine, do its running processes pick up in memory or only the disk state?",
+      "Do those VMs from different customers share a physical host, and is there a dedicated host option?",
+      "When a machine pauses mid-task, does resume bring back just the filesystem, or the agent's in-flight state too?",
+      "When you fork mid task do the secrets and tokens come along too or can you fork it clean?",
+      "How are you handling network isolation on programmable networking, full egress allowlists or DNS filtering?"
+     ],
+     [
+      "Users are concerned about the cost implications of pausing an agent for extended periods.",
+      "Users are asking about the state of an agent's in-flight processes and memory when resuming from a paused state.",
+      "Users are asking about the security and isolation of their agents, especially regarding shared hosts and network configurations.",
+      "Users are asking about the scope of data (secrets, tokens, in-flight state) that is preserved or restored when forking or resuming.",
+      "Users are questioning the value proposition of a separate cloud machine per agent compared to alternative methods like Docker containers or existing LLM platforms.",
+      "Users want to know if they can inspect the machine's state while it is paused."
+     ]
+    ]
+   }
+  },
+  "1322425": {
+   "themes": [
+    {
+     "theme": "Short sessions fit well between meetings",
+     "n": 1
+    },
+    {
+     "theme": "Movement-required alarm fixes snooze habit",
+     "n": 2
+    },
+    {
+     "theme": "Alarm functionality with standing desks",
+     "n": 1
+    },
+    {
+     "theme": "Alarm integration with calendar/meetings",
+     "n": 1
+    },
+    {
+     "theme": "Apple Watch data integration",
+     "n": 1
+    },
+    {
+     "theme": "Additional preferences/filters (e.g., pre/postnatal, equipment)",
+     "n": 1
+    },
+    {
+     "theme": "Low contrast text in dark mode",
+     "n": 1
+    },
+    {
+     "theme": "Ability to set movement missions for specific hours",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Integration with calendar events to avoid alarms during meetings",
+    "Compatibility with standing desks",
+    "Scheduling movement missions for specific hours",
+    "Camera requirements for counting reps (full body view vs. partial)",
+    "Filtering workouts by available equipment or modifications",
+    "Low contrast of 'Export History and Settings' heading in dark mode"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The short session with a clear finish is a thoughtful choice, making it easy to fit between meetings.",
+      "The alarm that won't stop until you move is a clever fix for the snooze habit.",
+      "Does the alarm work at a standing desk or does it expect you to step away?",
+      "Does the app know when I'm in a meeting and can it skip or push the alarm based on calendar events?",
+      "Does it use data from Apple Watch?",
+      "Users want additional preferences or filters like pre/postnatal, available equipment, and modifications.",
+      "The 'Export History and Settings' heading text has low contrast in dark mode.",
+      "Can movement missions be set for certain hours only to avoid interruptions during specific activities like teaching?"
+     ],
+     [
+      "The short session with a clear finish is a thoughtful choice and fits well between meetings.",
+      "The alarm that requires movement to stop is a clever fix for the snooze habit.",
+      "Does the alarm work at a standing desk or require stepping away?",
+      "Can the alarm be skipped or pushed if there's a calendar event/meeting?",
+      "Does it use data from Apple Watch?",
+      "Add preferences/filters for pre/postnatal, available equipment, and modifications.",
+      "The Export History and Settings heading text has low contrast in dark mode.",
+      "Can movement missions be set for certain hours only to avoid interruptions during specific activities like teaching?"
+     ],
+     [
+      "The short session with a clear finish is a thoughtful choice and fits well between meetings.",
+      "The alarm that requires movement to stop is a clever fix for the snooze habit.",
+      "Does the alarm work at a standing desk or require stepping away?",
+      "Can the alarm be skipped or pushed if there's a calendar event/meeting?",
+      "Does it use data from Apple Watch?",
+      "Add preferences/filters for pre/postnatal, available equipment, and modifications.",
+      "The Export History and Settings heading text has low contrast in dark mode.",
+      "Can movement missions be set for certain hours only to avoid interruptions during specific activities like teaching?"
+     ]
+    ],
+    "complaints": [
+     [
+      "Does it integrate with calendar events to avoid alarms during meetings?",
+      "Does it work with standing desks or require stepping away?",
+      "Can movement missions be scheduled for specific hours only?",
+      "Does the camera require a full body view to count reps?",
+      "Can users filter workouts by available equipment or modifications?",
+      "Is the Export History and Settings heading text low contrast in dark mode?"
+     ],
+     [
+      "Does it work at a standing desk too, or does it expect you to step away?",
+      "Does it know when I'm in a meeting though? Like skip or push the alarm if there's a calendar event, otherwise I'm definitely doing squats on camera mid call.",
+      "Can you set movement missions for certain hours only, so it doesn't go off in the middle of a class?",
+      "Does the camera still count reps if the phone is propped at a weird angle, or does it need a full body view?",
+      "Additional preferences or filters: pre/postnatal, available equipment (e.g. light weights, resistance band), modifications (e.g. knee push-ups).",
+      "Export History and Settings heading text is low contrast."
+     ],
+     [
+      "Does it work at a standing desk too, or does it expect you to step away?",
+      "Does it know when I'm in a meeting though? Like skip or push the alarm if there's a calendar event, otherwise I'm definitely doing squats on camera mid call.",
+      "Can you set movement missions for certain hours only, so it doesn't go off in the middle of a class?",
+      "Does the camera still count reps if the phone is propped at a weird angle, or does it need a full body view?",
+      "Additional preferences or filters: pre/postnatal, available equipment (e.g. light weights, resistance band), modifications (e.g. knee push-ups).",
+      "Export History and Settings heading text is low contrast."
+     ]
+    ]
+   }
+  },
+  "1308610": {
+   "themes": [
+    {
+     "theme": "The go/no-go check is a valuable feature that simplifies the release process compared to lengthy audits.",
+     "n": 3
+    },
+    {
+     "theme": "The check explains findings, providing concrete discussion points for release decisions.",
+     "n": 1
+    },
+    {
+     "theme": "Does the check suggest fixes or just flag risks?",
+     "n": 1
+    },
+    {
+     "theme": "There's a need for checks related to empty and error states, especially for new users with no data.",
+     "n": 1
+    },
+    {
+     "theme": "How can a non-technical user differentiate a false alarm from a real NO-GO?",
+     "n": 1
+    },
+    {
+     "theme": "The tool runs locally without uploading data and can turn fixes into a message for agents.",
+     "n": 1
+    },
+    {
+     "theme": "How noisy are the 17 pattern checks on a real solo-dev repository, and are most NO-GOs similar?",
+     "n": 1
+    },
+    {
+     "theme": "Generic congratulations on the launch.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Does it suggest fixes or just flag risks?",
+    "How to distinguish false alarms from real issues?",
+    "How noisy are the checks on a real repo?",
+    "Handling of empty and error states for new users"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The go/no-go check is a valuable feature that simplifies the release process compared to lengthy audits.",
+      "The check explains findings, providing concrete discussion points for release decisions.",
+      "Does the check suggest fixes or just flag risks?",
+      "There's a need for checks related to empty and error states, especially for new users with no data.",
+      "How can a non-technical user differentiate a false alarm from a real NO-GO?",
+      "The tool runs locally without uploading data and can turn fixes into a message for agents.",
+      "How noisy are the 17 pattern checks on a real solo-dev repository, and are most NO-GOs similar?",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "The go/no-go check is a valuable feature that simplifies the release process compared to lengthy audits.",
+      "The check explains findings, providing concrete discussion points for release decisions.",
+      "Does the check suggest fixes or just flag risks?",
+      "There's a need for checks related to empty and error states, especially for new users with no data.",
+      "How can a non-technical user differentiate a false alarm from a real NO-GO?",
+      "The tool runs locally without uploading data and can turn fixes into a message for agents.",
+      "How noisy are the 17 pattern checks on a real solo-dev repository, and are most NO-GOs similar?",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "The go/no-go check is a valuable feature that simplifies the release process compared to lengthy audits.",
+      "The check explains findings, providing concrete discussion points for release decisions.",
+      "Does the check suggest fixes or just flag risks?",
+      "There's a need for checks related to empty and error states, especially for new users with no data.",
+      "How can a non-technical user differentiate a false alarm from a real NO-GO?",
+      "The tool runs locally without uploading data and can turn fixes into a message for agents.",
+      "How noisy are the 17 pattern checks on a real solo-dev repository, and are most NO-GOs similar?",
+      "Generic congratulations on the launch."
+     ]
+    ],
+    "complaints": [
+     [
+      "When a check fails, does it suggest the fix or just flag the risk?",
+      "What broke was empty and error states, new user with no data gets a blank screen or raw error text -> thats my vote for check 18",
+      "How would someone like me tell a false alarm from a real NO-GO?",
+      "Curious how noisy the 17 pattern checks get on a real solo-dev repo \u2014 do you find most NO-GOs are the same"
+     ],
+     [
+      "When a check fails, does it suggest the fix or just flag the risk?",
+      "What broke was empty and error states, new user with no data gets a blank screen or raw error text -> thats my vote for check 18",
+      "How would someone like me tell a false alarm from a real NO-GO?",
+      "Curious how noisy the 17 pattern checks get on a real solo-dev repo \u2014 do you find most NO-GOs are the same"
+     ],
+     [
+      "When a check fails, does it suggest the fix or just flag the risk?",
+      "How would someone like me tell a false alarm from a real NO-GO?",
+      "Curious how noisy the 17 pattern checks get on a real solo-dev repo \u2014 do you find most NO-GOs are the same?",
+      "What broke was empty and error states, new user with no data gets a blank screen or raw error text."
+     ]
+    ]
+   }
+  },
+  "1335970": {
+   "themes": [
+    {
+     "theme": "On-page editing is a highly valued feature, especially for client interactions and maintaining layout integrity.",
+     "n": 3
+    },
+    {
+     "theme": "Users are curious about the practical implementation of the 'MCP side' and how it prevents layout breakage.",
+     "n": 1
+    },
+    {
+     "theme": "The lack of a clear tagline or description makes it difficult to understand the product's purpose and target audience.",
+     "n": 2
+    },
+    {
+     "theme": "Users want to know the primary target audience and what existing solutions the product replaces.",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "How does the MCP side work?",
+    "Lack of tagline/description",
+    "Unclear problem solved",
+    "Lack of detail on the page",
+    "Target audience/replacement",
+    "Who was it built for first?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "On-page editing is a highly valued feature, especially for client interactions and maintaining layout integrity.",
+      "Users are curious about the practical implementation of the 'MCP side' and how it prevents layout breakage.",
+      "The lack of a clear tagline or description makes it difficult to understand the product's purpose and target audience.",
+      "Users want to know the primary target audience and what existing solutions the product replaces."
+     ],
+     [
+      "On-page editing is a highly praised feature, especially for client use and maintaining layout integrity.",
+      "Users are curious about the target audience and what existing solutions this product replaces.",
+      "Lack of a clear tagline or description makes it difficult to understand the product's purpose.",
+      "There is a question about how the 'MCP side' works to prevent layout breakage when agents build pages."
+     ],
+     [
+      "On-page editing is a highly valued feature, especially for client interactions and maintaining layout integrity.",
+      "Users are curious about the practical implementation of the 'MCP side' and how it prevents layout breakage.",
+      "The lack of a clear tagline or description makes it difficult to understand the product's purpose and target audience.",
+      "Users want to know the primary target audience and what existing solutions the product replaces."
+     ]
+    ],
+    "complaints": [
+     [
+      "I'm curious how the MCP side works in practice: when an agent builds a page from your sections, what keeps it from inventing new layouts or breaking the ones an editor already approved?",
+      "Without a tagline or description it is hard to judge yet.",
+      "Saying which problem it solves in plain words would pull more people in.",
+      "There is not much detail on the page yet, so I am curious about the basics.",
+      "Who is it mainly built for, and what does it replace for them?",
+      "Who did you build it for first?"
+     ],
+     [
+      "I'm curious how the MCP side works in practice: when an agent builds a page from your sections, what keeps it from inventing new layouts or breaking the ones an editor already approved?",
+      "Without a tagline or description it is hard to judge yet.",
+      "Saying which problem it solves in plain words would pull more people in.",
+      "There is not much detail on the page yet, so I am curious about the basics.",
+      "Who is it mainly built for, and what does it replace for them?"
+     ],
+     [
+      "I'm curious how the MCP side works in practice: when an agent builds a page from your sections, what keeps it from inventing new layouts or breaking the ones an editor already approved?",
+      "Without a tagline or description it is hard to judge yet.",
+      "Saying which problem it solves in plain words would pull more people in.",
+      "There is not much detail on the page yet, so I am curious about the basics.",
+      "Who is it mainly built for, and what does it replace for them?",
+      "Who did you build it for first?"
+     ]
+    ]
+   }
+  },
+  "1326785": {
+   "themes": [
+    {
+     "theme": "Multi-language video generation with swapped voiceovers and on-screen text while maintaining timing",
+     "n": 1
+    },
+    {
+     "theme": "Ability to work from screen recordings of the real app",
+     "n": 2
+    },
+    {
+     "theme": "Rendering different aspect ratios (16:9 and 9:16) from a single storyboard",
+     "n": 1
+    },
+    {
+     "theme": "Scheduling Instagram posts without the desktop being open",
+     "n": 1
+    },
+    {
+     "theme": "Portuguese language support",
+     "n": 1
+    },
+    {
+     "theme": "Availability for Android",
+     "n": 1
+    },
+    {
+     "theme": "Keeping app screens accurate when agents use generated footage",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Can one storyboard render both 16:9 and 9:16, or is vertical a second project?",
+    "Can the agents swap the voiceover and on-screen text per language and keep the timing?",
+    "Can it work from screen recordings of the real app?",
+    "Is there a plan for Instagram scheduling so I can close the laptop?",
+    "When the agents use generated footage, how do you keep the app screens accurate?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users want to generate videos in multiple languages with swapped voiceovers and on-screen text while maintaining timing.",
+      "Users want to know if the tool can work from screen recordings of their real app.",
+      "Users want to render different aspect ratios (16:9 and 9:16) from a single storyboard.",
+      "Users are concerned about Instagram posts only going out if the desktop is open and want a solution to schedule posts without the laptop being open.",
+      "Users are asking for Portuguese language support.",
+      "Users find the product helpful for frame-by-frame editing.",
+      "Users are asking if the product is available for Android.",
+      "Users want to know how the tool keeps app screens accurate when agents use generated footage, preferring to feed real screen recordings for UI parts."
+     ],
+     [
+      "Can the agents swap the voiceover and on-screen text per language and keep the timing?",
+      "Can it work from screen recordings of the real app?",
+      "Can one storyboard render both 16:9 and 16:9, or is vertical a second project?",
+      "Is there a plan for Instagram posts to go out even if the desk is closed?",
+      "Any chance of Portuguese language support?",
+      "Is it also available for Android?",
+      "When the agents use generated footage, how do you keep the app screens accurate?",
+      "How do people usually make changes to the ad before they post it?"
+     ],
+     [
+      "Can the agents swap the voiceover and on-screen text per language and keep the timing?",
+      "Can it work from screen recordings of the real app?",
+      "Can one storyboard render both 16:9 and 9:16, or is vertical a second project?",
+      "Is there a plan for Instagram scheduling so I can close the laptop?",
+      "Any chance of Portuguese?",
+      "Is it also available for android?",
+      "When the agents use generated footage, how do you keep the app screens accurate?",
+      "How do people usually make changes to the ad before they post it?"
+     ]
+    ],
+    "complaints": [
+     [
+      "Can one storyboard render both 16:9 and 9:16, or is vertical a second project?",
+      "Can the agents swap the voiceover and on-screen text per language and keep the timing?",
+      "Can it work from screen recordings of the real app?",
+      "Is there a plan for Instagram scheduling so I can close the laptop?",
+      "When the agents use generated footage, how do you keep the app screens accurate?",
+      "Is it also available for Android?"
+     ],
+     [
+      "Can one storyboard render both 16:9 and 9:16, or is vertical a second project?",
+      "Can the agents swap the voiceover and on-screen text per language and keep the timing?",
+      "Can it work from screen recordings of the real app?",
+      "Is there a plan for Instagram scheduling so I can close the laptop?",
+      "When the agents use generated footage, how do you keep the app screens accurate?",
+      "Is it also available for Android?"
+     ],
+     [
+      "Can the agents swap the voiceover and on-screen text per language and keep the timing?",
+      "Can it work from screen recordings of the real app?",
+      "Since the video is code, can one storyboard render both 16:9 and 9:16, or is vertical a second project?",
+      "Is there a plan for that part, so I can close the laptop?",
+      "When the agents use generated footage, how do you keep the app screens accurate?",
+      "How do people usually make changes to the ad before they post it?"
+     ]
+    ]
+   }
+  },
+  "1336083": {
+   "themes": [
+    {
+     "theme": "Data privacy and sensitive information handling",
+     "n": 1
+    },
+    {
+     "theme": "Combining multiple snips for context",
+     "n": 1
+    },
+    {
+     "theme": "In-memory processing of snippets",
+     "n": 1
+    },
+    {
+     "theme": "Handling edge cases for effective automation",
+     "n": 1
+    },
+    {
+     "theme": "User control over automatic features",
+     "n": 1
+    },
+    {
+     "theme": "Support for multiple windows of the same application",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Multi-window functionality",
+    "Data privacy and exclusion of apps",
+    "Customization of automation"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Does it work when the same question is open in two windows, or does it only read the one that has focus?",
+      "What happens with sensitive windows? If I have a client contract or a payroll sheet open, is anything leaving my machine, and can I exclude apps?",
+      "The Debug mode plus the Context Tray is the part that clicks for me \u2014 when something visually breaks, one screenshot rarely tells the whole story, so combining a few snips and asking follow-ups in place feels like the actual workflow.",
+      "Processing snippets in-memory without training on them matters a lot to me.",
+      "Automating this well means handling the odd edge cases, not just the common path. Getting that right early saves a lot of pain later on.",
+      "How much can people adjust the automatic part before it kicks in?"
+     ],
+     [
+      "Users appreciate the in-memory processing of snippets and the ability to combine multiple snips for context.",
+      "Users are concerned about how the tool handles sensitive information and data privacy.",
+      "Users want to know if the tool works with multiple windows of the same application.",
+      "Users emphasize the importance of handling edge cases for effective automation.",
+      "Users want to know about the level of user control over the automatic features."
+     ],
+     [
+      "Freezing the screen instead of screenshotting and pasting is the right call, since the whole delay was the round trip through another window.",
+      "What happens with sensitive windows? If I have a client contract or a payroll sheet open, is anything leaving my machine, and can I exclude apps?",
+      "The Debug mode plus the Context Tray is the part that clicks for me \u2014 when something visually breaks, one screenshot rarely tells the whole story, so combining a few snips and asking follow-ups in place feels like the actual workflow.",
+      "Automating this well means handling the odd edge cases, not just the common path. Getting that right early saves a lot of pain later on.",
+      "Does it work when the same question is open in two windows, or does it only read the one that has focus?",
+      "How much can people adjust the automatic part before it kicks in?",
+      "Processing snippets in-memory without training on them matters a lot to me.",
+      "Congrats on the rebuild, Harshit."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does it work when the same question is open in two windows, or does it only read the one that has focus?",
+      "If I have a client contract or a payroll sheet open, is anything leaving my machine, and can I exclude apps?",
+      "How much can people adjust the automatic part before it kicks in?"
+     ],
+     [
+      "Does it work when the same question is open in two windows, or does it only read the one that has focus?",
+      "If I have a client contract or a payroll sheet open, is anything leaving my machine, and can I exclude apps?",
+      "How much can people adjust the automatic part before it kicks in?"
+     ],
+     [
+      "Does it work when the same question is open in two windows, or does it only read the one that has focus?",
+      "What happens with sensitive windows? If I have a client contract or a payroll sheet open, is anything leaving my machine, and can I exclude apps?",
+      "How much can people adjust the automatic part before it kicks in?"
+     ]
+    ]
+   }
+  },
+  "1336200": {
+   "themes": [
+    {
+     "theme": "The product addresses a common problem and seems to provide quick value.",
+     "n": 2
+    },
+    {
+     "theme": "The product is a small, focused Mac menu bar app with on-device wake word listening.",
+     "n": 2
+    },
+    {
+     "theme": "Users want more audio connections beyond the current system, such as Claude Duet, Hermes, or Openclaw.",
+     "n": 1
+    },
+    {
+     "theme": "Users hope for expansion to include local AI agents and other bots.",
+     "n": 1
+    },
+    {
+     "theme": "Users are curious about the development decisions behind the product.",
+     "n": 1
+    },
+    {
+     "theme": "Users want to know what kind of user benefits most from the product.",
+     "n": 1
+    },
+    {
+     "theme": "Users are interested in what other dot names the product will learn next.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "More audio connections",
+    "Fully local operation",
+    "Learning new names"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the on-device wake word processing for privacy and security.",
+      "Users are asking about the types of audio connections planned for the tool.",
+      "Users find the tool easy to understand and see its real value.",
+      "Users hope for expansion to other local AI agents and bots.",
+      "Users are curious about the design decisions behind the tool's implementation.",
+      "Users want to know what kind of user benefits most from the tool.",
+      "Users are asking about future dot names the tool will learn.",
+      "Users appreciate the small, single-purpose Mac menu bar app."
+     ],
+     [
+      "The product addresses a common problem and seems to provide quick value.",
+      "The product is a small, focused Mac menu bar app with on-device wake word listening.",
+      "Users want more audio connections beyond the current system, such as Claude Duet, Hermes, or Openclaw.",
+      "Users hope for expansion to include local AI agents and other bots.",
+      "Users are curious about the development decisions behind the product.",
+      "Users want to know what kind of user benefits most from the product.",
+      "Users are interested in what other dot names the product will learn next.",
+      "The wake word tuning that learns how a user says the name is a critical detail for wake word effectiveness."
+     ],
+     [
+      "The product addresses a common problem and seems to provide quick value.",
+      "The product is a small, focused Mac menu bar app with on-device wake word listening.",
+      "Users want more audio connections beyond the current system, such as Claude Duet, Hermes, or Openclaw.",
+      "Users hope for expansion to include local AI agents and other bots.",
+      "Users are curious about the development decisions behind the product.",
+      "Users want to know what kind of user benefits most from the product.",
+      "Users are interested in what other dot names the product will learn next.",
+      "The wake word tuning that learns how a user says the name is a critical detail for wake word effectiveness."
+     ]
+    ],
+    "complaints": [
+     [
+      "are there way's you're planning on adding more audio connections, like Claude duet, Hermes, or Openclaw?",
+      "fully local is the only way I would ever leave a mic app running hopefully this expands to grok bots and local AI agents too.",
+      "The tuning that learns how I say the name is the detail I'd care about most, since that's where wake words usually fall apart for me.",
+      "What other dot names do you want it to learn next?"
+     ],
+     [
+      "Are there ways you're planning on adding more audio connections, like Claude duet, Hermes, or Openclaw?",
+      "Fully local is the only way I would ever leave a mic app running, hopefully this expands to grok bots and local AI agents too.",
+      "What other dot names do you want it to learn next?"
+     ],
+     [
+      "Are there ways you're planning on adding more audio connections, like Claude duet, Hermes, or Openclaw?",
+      "Fully local is the only way I would ever leave a mic app running, hopefully this expands to grok bots and local AI agents too.",
+      "What other dot names do you want it to learn next?"
+     ]
+    ]
+   }
+  },
+  "1336294": {
+   "themes": [
+    {
+     "theme": "Clear explanation and simple use case",
+     "n": 4
+    },
+    {
+     "theme": "Curiosity about 'last call' adjustment/personalization",
+     "n": 3
+    },
+    {
+     "theme": "Appreciation for 'caffeine remaining at bedtime' and 'last call' features",
+     "n": 3
+    },
+    {
+     "theme": "Interest in integrations and iOS app",
+     "n": 2
+    },
+    {
+     "theme": "Inquiry about other caffeinated beverages",
+     "n": 1
+    },
+    {
+     "theme": "Appreciation for being free, no account, browser-based",
+     "n": 1
+    },
+    {
+     "theme": "Questions about feedback collection/development process",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Does it learn my own half life from how I sleep, or does it use a fixed figure?",
+    "Does the last call for coffee move when you log a drink late in the day, or is it fixed once you set a bedtime?",
+    "Are you planning integrations with the tools people already use?",
+    "How are you collecting feedback from early users?",
+    "Do people mostly end up moving their last coffee earlier once they see the curve?",
+    "Does it automatically calculate for Red Bull, Celsius etc?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users praise the clear explanation of the product's purpose and its simple, obvious use case.",
+      "Users appreciate the core feature of showing remaining caffeine at bedtime and the 'last call for coffee' metric.",
+      "Users are curious about how the 'last call for coffee' adjusts based on logging late drinks or personal caffeine half-life.",
+      "Users inquire about potential integrations with other tools or an iOS app.",
+      "Users ask if the app automatically calculates for other caffeinated beverages like Red Bull or Celsius.",
+      "Users find the charts and general information provided by the app to be really useful.",
+      "Users appreciate that the product is free, requires no account, and keeps everything in the browser.",
+      "Users ask about the process of collecting feedback from early users."
+     ],
+     [
+      "Users appreciate the app's clear explanation of its purpose and simple, intuitive design.",
+      "Users are curious about how the 'last call for coffee' feature adjusts based on late logging or personal half-life.",
+      "Users find the 'caffeine remaining at bedtime' and 'personal last call for coffee' features particularly useful and innovative.",
+      "Users are interested in integrations with existing tools and an iOS app.",
+      "Users want to know if the app calculates for other caffeinated beverages like Red Bull or Celsius.",
+      "Users appreciate the app being free, requiring no account, and being browser-based.",
+      "Users are curious about the development process and user behavior patterns."
+     ],
+     [
+      "Users praise the app's clear explanation of its purpose and simple, useful idea.",
+      "Users are curious about how the 'last call for coffee' feature works, especially regarding late logging and personalization.",
+      "Users ask about the app's ability to learn individual caffeine half-life or if it uses a fixed figure.",
+      "Users inquire about integrations with other tools and automatic calculation for various caffeinated drinks.",
+      "Users express interest in an iOS app.",
+      "Users ask about the method of collecting feedback from early users.",
+      "Users ask if the app was built for the maker's personal use first."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does it learn my own half life from how I sleep, or does it use a fixed figure?",
+      "does the last call for coffee move when you log a drink late in the day, or is it fixed once you set a bedtime?",
+      "Are you planning integrations with the tools people already use?",
+      "How are you collecting feedback from early users?",
+      "I'm curious - do people mostly end up moving their last coffee earlier once they see the curve?",
+      "Does it automatically calculate for Red Bull, Celsius etc?"
+     ],
+     [
+      "Does it learn my own half life from how I sleep, or does it use a fixed figure?",
+      "does the last call for coffee move when you log a drink late in the day, or is it fixed once you set a bedtime?",
+      "Are you planning integrations with the tools people already use?",
+      "How are you collecting feedback from early users?",
+      "I'm curious - do people mostly end up moving their last coffee earlier once they see the curve?",
+      "Does it automatically calculate for Red Bull, Celsius etc?"
+     ],
+     [
+      "Does it learn my own half life from how I sleep, or does it use a fixed figure?",
+      "does the last call for coffee move when you log a drink late in the day, or is it fixed once you set a bedtime?",
+      "Are you planning integrations with the tools people already use?",
+      "How are you collecting feedback from early users?",
+      "I'm curious - do people mostly end up moving their last coffee earlier once they see the curve?",
+      "Does it automatically calculate for Red Bull, Celsius etc?"
+     ]
+    ]
+   }
+  },
+  "1336320": {
+   "themes": [
+    {
+     "theme": "Clear premise and easy to grasp value",
+     "n": 3
+    },
+    {
+     "theme": "'Three digits = morning' rule is intuitive",
+     "n": 6
+    },
+    {
+     "theme": "Can it function as a regular calculator?",
+     "n": 2
+    },
+    {
+     "theme": "How to cancel an alarm?",
+     "n": 2
+    },
+    {
+     "theme": "Alarm integration with native Clock app and Focus mode",
+     "n": 2
+    },
+    {
+     "theme": "Suggestions for timers or multi-day alarms",
+     "n": 2
+    },
+    {
+     "theme": "Curiosity about target user base and development challenges",
+     "n": 2
+    },
+    {
+     "theme": "Was a 12-hour AM/PM toggle considered?",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Can it still be used as a regular calculator?",
+    "How to cancel an accidental alarm?",
+    "Consider a 12-hour AM/PM toggle?",
+    "Plans for timers?",
+    "Does the alarm show in the normal Clock app?",
+    "Adding alarms for multiple days"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users praise the clear premise, easy-to-grasp value, and fun origin story of the app.",
+      "The 'three digits = morning' rule feels natural and intuitive to many users.",
+      "Users ask if the app can still function as a regular calculator and how to cancel an alarm.",
+      "Users inquire about the alarm's integration with the native Clock app and Focus mode.",
+      "Users suggest adding features like timers or setting alarms for multiple days.",
+      "Users are curious about the target user base and development challenges.",
+      "Users ask if a 12-hour AM/PM toggle was considered.",
+      "Users appreciate the simplicity and the 'delightfully small rule' of setting alarms."
+     ],
+     [
+      "Users praise the app's clear premise, ease of use, and the 'three digits = morning' rule.",
+      "Users ask if the app can still function as a regular calculator and how to cancel an alarm.",
+      "Users suggest adding timers and the ability to set alarms for multiple days.",
+      "Users inquire about alarm integration with the native Clock app and Focus mode.",
+      "Users ask about the target user base and the development challenges.",
+      "Users ask if a 12-hour AM/PM toggle was considered.",
+      "Users appreciate the app being free with no account required.",
+      "Users offer generic congratulations on the launch."
+     ],
+     [
+      "The concept of 'three digits = morning' feels natural and intuitive to users.",
+      "Users appreciate the clear premise and easy-to-grasp value of the product.",
+      "Users are asking about the functionality of alarms, specifically how to cancel them or if they integrate with the native Clock app.",
+      "Users are requesting additional alarm functionalities like timers or setting alarms for multiple days.",
+      "Users are asking if the product can still be used as a regular calculator for all standard functions.",
+      "Users are curious about the target audience and the hardest part of development.",
+      "Users are asking about the alarm sound when 'Focus' mode is on.",
+      "Users appreciate the small rule of setting an alarm from a valid time while leaving equations alone, keeping the original joke intact."
+     ]
+    ],
+    "complaints": [
+     [
+      "Can I still use it as a regular calculator for everything a standard calculator can do?",
+      "How do I cancel an alarm if I set one by accident?",
+      "Did you ever consider a 12-hour AM/PM toggle, or was keeping it that simple the whole point?",
+      "Any plans for timers, like 15 for a quick countdown?",
+      "When an alarm gets set from the calculator, does it also show up in the normal Clock app list or only inside 6:30?",
+      "If focus is on, does the alarm still use the phone clock sound?"
+     ],
+     [
+      "Can I still use it as a regular calculator for everything a standard calculator can do?",
+      "How do I cancel an alarm if I set one by accident?",
+      "Did you ever consider a 12-hour AM/PM toggle, or was keeping it that simple the whole point?",
+      "Any plans for timers, like 15 for a quick countdown?",
+      "When an alarm gets set from the calculator, does it also show up in the normal Clock app list or only inside 6:30?",
+      "Would be fun if you could add alarms multiple days in a row by multiplying or smth kinda like 630 x 3 -> 3 days of alarms at 6:30"
+     ],
+     [
+      "Can I still use it as a regular calculator for everything a standard calculator can do?",
+      "How do I cancel an alarm if I set one by accident?",
+      "Did you ever consider a 12-hour AM/PM toggle, or was keeping it that simple the whole point?",
+      "Any plans for timers, like 15 for a quick countdown?",
+      "When an alarm gets set from the calculator, does it also show up in the normal Clock app list or only inside 6:30?",
+      "Would be fun if you could add alarms multiple days in a row by multiplying or smth kinda like 630 x 3 -> 3 days of alarms at 6:30"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1186 @@
+{
+ "day": "2026-12-01",
+ "version": 2,
+ "rule": "themes present in >= 2 of 3 independent extractions (Gemini merge)",
+ "launches": {
+  "1330052": {
+   "themes": [
+    {
+     "theme": "Visually tweak designs directly on codebase, avoiding back-and-forth",
+     "n": 6
+    },
+    {
+     "theme": "Concern about potential conflicts when developers change code simultaneously",
+     "n": 2
+    },
+    {
+     "theme": "How Hexby handles design tokens and integrates with design systems",
+     "n": 2
+    },
+    {
+     "theme": "Addresses frustration of multiple prompts/screenshots for small UI fixes with AI agents",
+     "n": 2
+    },
+    {
+     "theme": "Support for native UI in addition to web-focused development",
+     "n": 1
+    },
+    {
+     "theme": "General congratulations and positive sentiment",
+     "n": 3
+    },
+    {
+     "theme": "Integration of design changes into development workflow (pull requests/branching)",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Handling concurrent code changes",
+    "Integration with design tokens/spacing scales",
+    "Management of design tokens",
+    "Support for native UI",
+    "Branching/PR strategy for design changes"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Hexby helps fix the design visually on the real codebase and ship it as a pull request, addressing the gap between design and code.",
+      "Users are concerned about potential conflicts when developers change the same code while design changes are being made in Hexby.",
+      "Hexby eliminates the need for multiple prompts and screenshots to fix small UI changes like spacing or layout, which is a common pain point with AI coding agents.",
+      "Users want to know if Hexby picks up Tailwind tokens and snaps to spacing scales, or if it generates random pixel values.",
+      "Users are asking if Hexby is web-focused or if it also works with native UI.",
+      "Users want to know if Hexby keeps design tokens locked or if AI agents can still overwrite them.",
+      "A user suggests that if Figma is set up with tokens, variables, and components, there could be a skill to push from Figma to Code and Code to Figma to keep everything in sync.",
+      "Users appreciate that Hexby allows them to tweak designs without going back and forth between code and Figma."
+     ],
+     [
+      "Users appreciate the ability to visually tweak designs directly on the codebase, avoiding the back-and-forth between code and design tools.",
+      "Users are concerned about potential conflicts when developers change code simultaneously with design tweaks.",
+      "Users are asking about how Hexby handles design tokens and whether it integrates with existing design systems.",
+      "Users praise the product for addressing the common frustration of needing multiple prompts and screenshots to fix small UI issues with AI agents.",
+      "Users are asking about the pull request workflow when making design changes.",
+      "Users are asking if Hexby supports native UI in addition to web-focused development.",
+      "Users compare Hexby's functionality to existing AI coding agents and design tools like Lovable, v0, Claude Code, Codex, Cursor, Figma, and Replit.",
+      "Users express general congratulations and positive sentiment about the launch."
+     ],
+     [
+      "Users appreciate the ability to visually tweak designs directly on the codebase, solving the problem of back-and-forth with code and mockups.",
+      "Users express general congratulations and positive sentiment for the launch.",
+      "Users are concerned about potential conflicts when developers change code while designers are making visual adjustments.",
+      "Users want to know how design changes are integrated into the development workflow, specifically regarding pull requests and branching.",
+      "Users are curious about Hexby's integration with design tokens and whether it maintains design system consistency.",
+      "Users ask about Hexby's platform compatibility, specifically if it supports native UI in addition to web.",
+      "Users mention existing AI coding agents and design tools like Claude Code, Cursor, Codex, Lovable, Replit, v0, and Figma in the context of Hexby's solution."
+     ]
+    ],
+    "complaints": [
+     [
+      "What happens when a developer changes the same bit of code while I'm still moving stuff around in it?",
+      "Does it pick up our tailwind tokens so when I drag stuff it snaps to our spacing scale, or do I end up with random px values in the PR?",
+      "Does Hexby keep design tokens locked somewhere or can an agent still overwrite them?",
+      "Is it web-focused for now, or does it work with native UI too?",
+      "When a designer nudges spacing on the canvas, does it open its own PR or join the agent's branch?"
+     ],
+     [
+      "what happens when a dev changes the same bit of code while im still moving stuff around in it",
+      "When a designer nudges spacing on the canvas, does it open its own PR or join the agent's branch?",
+      "does it pick up our tailwind tokens so when i drag stuff it snaps to our spacing scale, or do i end up w random px values in the pr",
+      "does hexby keep design tokens locked somewhere or agent can still overwrite them",
+      "is it web-focused for now, or does it work with native UI too?"
+     ],
+     [
+      "what happens when a dev changes the same bit of code while im still moving stuff around in it",
+      "When a designer nudges spacing on the canvas, does it open its own PR or join the agent's branch?",
+      "does it pick up our tailwind tokens so when i drag stuff it snaps to our spacing scale, or do i end up w random px values in the pr",
+      "does hexby keep design tokens locked somewhere or agent can still overwrite them",
+      "is it web-focused for now, or does it work with native UI too?"
+     ]
+    ]
+   }
+  },
+  "1332215": {
+   "themes": [
+    {
+     "theme": "Generic congratulations and positive feedback on the launch and product.",
+     "n": 7
+    },
+    {
+     "theme": "Questions about how the 'Obvious Seal' and liability coverage work, including what changes earn it and who decides.",
+     "n": 2
+    },
+    {
+     "theme": "Questions about how the system learns from conflicting feedback or single pushbacks.",
+     "n": 2
+    },
+    {
+     "theme": "Questions about integrating with existing tools like Slack or custom models.",
+     "n": 1
+    },
+    {
+     "theme": "Concerns about who is responsible when agent-generated code breaks in client projects.",
+     "n": 2
+    },
+    {
+     "theme": "Questions about the product's ability to handle older or messy codebases.",
+     "n": 1
+    },
+    {
+     "theme": "Comparisons to Claude and questions about whether Obvious is better for coding.",
+     "n": 2
+    },
+    {
+     "theme": "Appreciation for the liability insurance aspect as an interesting and bold idea.",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Who decides what earns the seal?",
+    "How does the system handle conflicting feedback?",
+    "Can Obvious handle older projects with messy codebases?",
+    "Can I connect my own models to Obvious?",
+    "What problem does this solve?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Generic congratulations and positive feedback on the launch and product.",
+      "Questions about how the 'Obvious Seal' and liability coverage work, including what changes earn it and who decides.",
+      "Questions about how the system learns from conflicting feedback or single pushbacks.",
+      "Questions about integrating with existing tools like Slack or custom models.",
+      "Concerns about who is responsible when agent-generated code breaks in client projects.",
+      "Questions about the product's ability to handle older or messy codebases.",
+      "Comparisons to Claude and questions about whether Obvious is better for coding.",
+      "Appreciation for the proof bundle, recordings, test results, and risk matrix for PR sign-off."
+     ],
+     [
+      "Generic congratulations and positive affirmations for the launch.",
+      "Questions about the liability coverage, specifically what earns the 'Obvious Seal' and who decides.",
+      "Questions about how the system learns from conflicting feedback or single pushbacks.",
+      "Appreciation for the liability insurance aspect as an interesting and bold idea.",
+      "Questions about Slack integration and agent interaction with CI bots.",
+      "Inquiry about Obvious's ability to handle older projects with messy codebases.",
+      "Question about connecting custom models to the platform.",
+      "Comparison to Claude, questioning what problem Obvious solves in comparison or if it's a better alternative."
+     ],
+     [
+      "Generic congratulations and positive affirmations for the launch.",
+      "Concerns about liability and who pays when agent-generated code breaks, especially in client projects.",
+      "Questions about how Obvious handles conflicting feedback or learning from specific user pushback.",
+      "Questions regarding the types of changes that most often earn the 'Obvious Seal' and how it's decided.",
+      "Appreciation for the liability coverage feature as an interesting and bold idea.",
+      "Questions about Obvious's ability to handle older projects with messy codebases.",
+      "Questions about connecting custom models to Obvious.",
+      "Comparison to using Claude for similar tasks and questioning what problem Obvious solves differently."
+     ]
+    ],
+    "complaints": [
+     [
+      "Who decides what earns the seal and which kinds of changes earn the Seal most often so far?",
+      "How does the system handle conflicting feedback or pushback from teammates?",
+      "Can Obvious handle older projects with messy codebases?",
+      "Can I connect my own models to Obvious?",
+      "Is adding an agent to several Slack channels a one-time approval or channel by channel?",
+      "What problem does this solve, given that similar functionality can be achieved with other tools?"
+     ],
+     [
+      "Who decides what earns the seal and which kinds of changes earn the Seal most often so far?",
+      "How does the system handle conflicting feedback or pushback from teammates?",
+      "Can Obvious handle older projects with messy codebases?",
+      "Can I connect my own models to Obvious?",
+      "Is adding an agent to several Slack channels a one-time approval or channel by channel?",
+      "What problem does this solve, given that similar functionality can be achieved with other tools?"
+     ],
+     [
+      "Which kinds of changes earn the Seal most often so far ?",
+      "who decides what earns the seal",
+      "if two teammates give the agents opposite feedback, whose does the factory learn from?",
+      "Can Obvious also handle older projects with messy codebases?",
+      "would I be able to connect my own models to it ?",
+      "I'm not sure what problem this solves?"
+     ]
+    ]
+   }
+  },
+  "1324683": {
+   "themes": [
+    {
+     "theme": "Users appreciate the idea of using merged PRs for evaluation instead of public benchmarks.",
+     "n": 4
+    },
+    {
+     "theme": "Users are curious about how many PRs are needed for scores to stabilize.",
+     "n": 1
+    },
+    {
+     "theme": "Users want to know if the system catches cases where agents pass tests but produce unapproved code.",
+     "n": 1
+    },
+    {
+     "theme": "Users are asking if the system reads linked issues when building evaluations from PRs.",
+     "n": 1
+    },
+    {
+     "theme": "Users are convinced by the statistic of 43% merge-ready fixes, highlighting the value of objective evaluation over subjective feel.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Does the system also catch cases where an agent passes tests but still produces code reviewers wouldn't approve?",
+    "Roughly how many PRs does a repo need before the scores settle down?",
+    "Does it read the linked issue when it builds an eval from a PR?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the idea of using merged PRs for evaluation instead of public benchmarks.",
+      "Users are curious about how many PRs are needed for scores to stabilize.",
+      "Users want to know if the system catches cases where agents pass tests but produce unapproved code.",
+      "Users are asking if the system reads linked issues when building evaluations from PRs.",
+      "Users congratulate the team on the launch and acknowledge the potential time-saving for developers.",
+      "Users find the concept of eval loops and their application to varying models and prompts interesting.",
+      "Users are convinced by the statistic of 43% merge-ready fixes, highlighting the value of objective evaluation over subjective feel."
+     ],
+     [
+      "Users appreciate the idea of using merged PRs for evaluation instead of public benchmarks.",
+      "Users are curious about the number of PRs needed for scores to stabilize.",
+      "Users want to know if the system catches code that passes tests but is not merge-ready.",
+      "Users are asking if the system reads linked issues when building an eval from a PR.",
+      "Users appreciate the open-source nature of the product.",
+      "Users see the potential for saving developers time when trying different models and agent setups.",
+      "Users are impressed by the statistic that only a fraction of passing fixes are merge-ready."
+     ],
+     [
+      "Users appreciate the idea of using merged PRs for evaluation instead of public benchmarks.",
+      "Users are curious about how many PRs are needed for scores to stabilize.",
+      "Users want to know if the system can identify code that passes tests but is not merge-ready.",
+      "Users are asking if the system reads linked issues when creating evaluations from PRs.",
+      "Users congratulate the team on the launch and acknowledge the potential time-saving benefits and open-source nature.",
+      "Users find the concept of eval loops interesting for varying parameters and analyzing results.",
+      "The statistic about merge-ready fixes versus passing tests resonates strongly with users."
+     ]
+    ],
+    "complaints": [
+     [
+      "Does the system also catch cases where an agent passes tests but still produces code reviewers wouldn't approve?",
+      "roughly how many PRs does a repo need before the scores settle down?",
+      "does it read the linked issue when it builds an eval from a PR?"
+     ],
+     [
+      "Does the system also catch cases where an agent passes tests but still produces code reviewers wouldn't approve?",
+      "Roughly how many PRs does a repo need before the scores settle down?",
+      "Does it read the linked issue when it builds an eval from a PR?"
+     ],
+     [
+      "Roughly how many PRs does a repo need before the scores settle down?",
+      "Does the system also catch cases where an agent passes tests but still produces code reviewers wouldn't approve?",
+      "Does it read the linked issue when it builds an eval from a PR?"
+     ]
+    ]
+   }
+  },
+  "1330690": {
+   "themes": [
+    {
+     "theme": "Aesthetic and nostalgic feel",
+     "n": 2
+    },
+    {
+     "theme": "Ability to edit shop after purchase",
+     "n": 2
+    },
+    {
+     "theme": "Longevity of 'lot' and future plans",
+     "n": 2
+    },
+    {
+     "theme": "Customization options for building",
+     "n": 1
+    },
+    {
+     "theme": "Navigation of shops as street grows",
+     "n": 1
+    },
+    {
+     "theme": "Adding names to URLs instead of numbers",
+     "n": 1
+    },
+    {
+     "theme": "Analytics for shop clicks",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Shop discoverability/navigation as the street grows",
+    "Shop customization options",
+    "Editing/managing shop after creation",
+    "Shop analytics/click tracking"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users appreciate the aesthetic details like the street following the local clock and the snow at night, contributing to a charming and nostalgic feel.",
+      "Users are asking about the ability to edit their shop after purchase, especially if changing browsers.",
+      "Users are asking about the longevity of their 'lot' and the future plans for the project.",
+      "Users are asking about the level of customization available for their building, specifically regarding color palettes.",
+      "Users are asking about how people will find specific shops as the street grows longer.",
+      "Users suggest adding names to URLs instead of just numbers for better identification.",
+      "Users are interested in a way to see how many people click on their shop.",
+      "Users suggest adding filtering to the search functionality to help people discover things more easily."
+     ],
+     [
+      "Users praise the overall concept and aesthetic of the product, often expressing nostalgia.",
+      "Users ask about the ability to edit their shop after creation or payment.",
+      "Users suggest adding a name to the URL instead of just a number for shops.",
+      "Users inquire about the longevity of their purchased 'lot' or shop.",
+      "Users ask about future plans for navigating the street as it grows.",
+      "Users ask about the level of customization available for their building's appearance.",
+      "Users request a way to see analytics, such as how many people click on their shop.",
+      "Users express concern about the readability of the pixelated font at smaller sizes."
+     ],
+     [
+      "Users appreciate the aesthetic details like the street following the local clock and the snow at night, contributing to a charming and nostalgic feel.",
+      "Users are asking about the ability to edit their shop after purchase, especially if changing browsers.",
+      "Users are asking about the longevity of their 'lot' and the future plans for the project.",
+      "Users are asking about the level of customization available for their building, specifically regarding color palettes.",
+      "Users are asking about how people will find specific shops as the street grows longer.",
+      "Users suggest adding names to URLs instead of just numbers for better identification.",
+      "Users are interested in a way to see how many people click on their shop.",
+      "Users suggest adding filtering to the search functionality to help people discover things more easily."
+     ]
+    ],
+    "complaints": [
+     [
+      "How will people find shop #300 once the street gets long?",
+      "How much can you customise the building?",
+      "How do I edit the shop later if I change browser?",
+      "Are there plans to make navigating the street (or streets) once many more people join?",
+      "Is there a way to see how many people click on my shop?",
+      "Will neighbours matter at some point?"
+     ],
+     [
+      "How will people find shop #300 once the street gets long?",
+      "Can you change your shop later or is it set once you pay?",
+      "How much can you customise the building, like picking a colour palette?",
+      "How do I edit the shop later if I change browser?",
+      "Are there plans to make navigating the street (or streets) once many more people join?",
+      "Is there a way to see how many people click on my shop?"
+     ],
+     [
+      "How will people find shop #300 once the street gets long?",
+      "Can you change your shop later or is it set once you pay?",
+      "How much can you customise the building, like picking a colour palette?",
+      "How do I edit the shop later if I change browser?",
+      "Are there plans to make navigating the street (or streets) once many more people join?",
+      "Is there a way to see how many people click on my shop?"
+     ]
+    ]
+   }
+  },
+  "1328377": {
+   "themes": [
+    {
+     "theme": "One-click revocation and detailed logging of agent actions",
+     "n": 7
+    },
+    {
+     "theme": "Granularity of permissions (per tool/platform, read-only, human approval for writes)",
+     "n": 3
+    },
+    {
+     "theme": "Process and timeline for adding support for new applications",
+     "n": 2
+    },
+    {
+     "theme": "Custom integrations",
+     "n": 2
+    },
+    {
+     "theme": "Human-readable summary log after each agent run",
+     "n": 1
+    },
+    {
+     "theme": "Lifetime subscription plan",
+     "n": 1
+    },
+    {
+     "theme": "How the extensive number of tools and platforms were tested",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Granular permission control",
+    "Read-only agent with human approval for writes",
+    "Immediate effect of revoked access during workflow",
+    "Time to add new app integrations",
+    "Agent-to-agent communication without routine checks",
+    "Human-readable run logs"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The ability to revoke an agent's access in one click and the logging of blocked calls are highly appreciated features.",
+      "The per-action permissions and detailed logging are seen as crucial for security and debugging agent workflows.",
+      "Users are asking about the granularity of permissions, specifically if they can be set per tool or per platform connection, and if read-only access with human approval for writes is possible.",
+      "Users are requesting the ability to add custom integrations and have multiple versions of an agent with different access levels.",
+      "Users are asking about the process and timeline for adding support for new applications.",
+      "Users are curious about how the extensive number of tools and platforms were tested.",
+      "A request was made for a short, human-readable log after each agent run, detailing actions taken.",
+      "Users are asking about the possibility of a lifetime subscription plan."
+     ],
+     [
+      "Users appreciate the ability to revoke agent access with a single click and the detailed logging of agent actions, especially blocked calls, for security and debugging.",
+      "Users are asking about the granularity of permissions, specifically if they can be set per tool/action or only per platform, and if changes take effect immediately.",
+      "Users are requesting the ability to set agents to read-only, approve every write action, and add custom integrations.",
+      "Users are asking about the process and timeline for adding support for new applications not currently covered.",
+      "Users are curious about how the product tested its extensive list of supported tools and platforms.",
+      "Users would like a human-readable summary log after each agent run, detailing actions taken and changes made.",
+      "Users are asking if the product offers a lifetime subscription plan.",
+      "Users are asking what main tool this product is intended to replace."
+     ],
+     [
+      "The ability to revoke an agent's access in one click and the logging of blocked calls are highly valued features.",
+      "Users are concerned about agents having too much access and the potential for unintended actions, especially with sensitive applications like Gmail, Stripe, and CRM.",
+      "Users are asking about the granularity of permissions, specifically if they can be set per tool or per platform connection, and if changes take effect immediately.",
+      "Users want to be able to set agents to read-only, approve every write, and have a human-readable log of agent actions.",
+      "Users are asking about the process and timeline for adding support for new applications.",
+      "Users are asking about the main tool this product replaces and how the 160,000+ tools across 1,100 platforms were tested.",
+      "Users are interested in connecting agents together with messaging that doesn't require routines to check an inbox and adding their own custom integrations.",
+      "Users are asking if a lifetime subscription plan will be offered."
+     ]
+    ],
+    "complaints": [
+     [
+      "Can permissions be set per tool, or only per platform connection?",
+      "Can I set an agent to read only and have a person ok every write?",
+      "If an admin revokes access while an agent workflow is already running, does the change take effect immediately?",
+      "How long does it usually take you to add an app you don't support yet when people ask for it?",
+      "Can it connect agents together with messaging that doesn't require routines to check an inbox?",
+      "Is there a short log after each run in normal words, what it opened and what it changed, not json?"
+     ],
+     [
+      "Can permissions be set per tool, or only per platform connection?",
+      "Can I set an agent to read only and have a person ok every write?",
+      "If an admin revokes access while an agent workflow is already running, does the change take effect immediately?",
+      "How long does it usually take you to add an app you don't support yet when people ask for it?",
+      "Can it connect agents together with messaging that doesn't require routines to check an inbox?",
+      "Is there a short log after each run in normal words, what it opened and what it changed, not json?"
+     ],
+     [
+      "Can permissions be set per tool, or only per platform connection?",
+      "Can I set an agent to read only and have a person ok every write?",
+      "If an admin revokes access while an agent workflow is already running, does the change take effect immediately?",
+      "How long does it usually take you to add an app you don't support yet when people ask for it?",
+      "Can it connect agents together with messaging that doesn't require routines to check an inbox?",
+      "Is there a short log after each run in normal words, what it opened and what it changed, not json?"
+     ]
+    ]
+   }
+  },
+  "1327991": {
+   "themes": [
+    {
+     "theme": "Local-first approach and persistent memory are highly valued",
+     "n": 2
+    },
+    {
+     "theme": "Keeping dead ends in the transcript is a thoughtful and time-saving feature",
+     "n": 1
+    },
+    {
+     "theme": "A proper Linux build is needed",
+     "n": 1
+    },
+    {
+     "theme": "How large do saved sessions become over time?",
+     "n": 1
+    },
+    {
+     "theme": "How are conflicts handled when multiple agents write to the same memory?",
+     "n": 1
+    },
+    {
+     "theme": "Users want to be able to skip recording specific repositories",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Saved session size",
+    "Linux build timeline",
+    "Exclude specific repositories",
+    "Conflict handling with multiple agents"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The local-first approach and persistent memory are highly valued for preventing context loss and re-explanation.",
+      "Keeping dead ends in the transcript is a thoughtful and time-saving feature.",
+      "A proper Linux build is needed for team adoption.",
+      "How large do saved sessions become over time?",
+      "How are conflicts handled when multiple agents write to the same memory?",
+      "Users want to be able to skip recording specific repositories.",
+      "The ability to hand a session from Claude Code to Codex mid-task is a desired feature for memory management.",
+      "Generic positive feedback on the launch."
+     ],
+     [
+      "Users appreciate the local-first approach and persistent memory, preventing loss of context and re-explaining decisions.",
+      "Users are asking about the size of saved sessions over time.",
+      "Users are requesting a proper Linux build.",
+      "Users want the ability to skip recording specific repositories.",
+      "Users are curious about how conflicts are handled when multiple agents write to the same memory simultaneously.",
+      "Users find keeping dead ends in the transcript a thoughtful and time-saving choice.",
+      "Users generally express positive sentiment about the launch."
+     ],
+     [
+      "The local-first approach and keeping full transcripts are highly valued for maintaining agent memory and context.",
+      "Users are asking about the size of saved sessions over time.",
+      "There is a request for a proper Linux build.",
+      "Users want to know if they can exclude specific repositories from recording.",
+      "Users are curious about how conflicts are handled when multiple agents write to the same memory.",
+      "The choice to keep dead ends in transcripts is seen as thoughtful and helpful for subsequent agents.",
+      "The beta and free offering is considered fair."
+     ]
+    ],
+    "complaints": [
+     [
+      "How big do the saved sessions get after a few weeks of using it every day?",
+      "Any rough timeline for a proper Linux build?",
+      "Can I tell it to skip recording one repo?",
+      "How are conflicts handled when two agents write to the same memory at once?"
+     ],
+     [
+      "How big do the saved sessions get after a few weeks of using it every day?",
+      "Any rough timeline for a proper Linux build?",
+      "Can I tell it to skip recording one repo?",
+      "How are conflicts handled when two agents write to the same memory at once?"
+     ],
+     [
+      "How big do the saved sessions get after a few weeks of using it every day?",
+      "Any rough timeline for a proper Linux build?",
+      "Can I tell it to skip recording one repo?",
+      "How are conflicts handled when two agents write to the same memory at once?"
+     ]
+    ]
+   }
+  },
+  "1329961": {
+   "themes": [
+    {
+     "theme": "The product addresses a significant pain point by making tutorial video creation and updates more efficient.",
+     "n": 2
+    },
+    {
+     "theme": "Users are confused about the pricing model, specifically the lifetime access and video limits.",
+     "n": 1
+    },
+    {
+     "theme": "Users want to know what information is captured from the user's session.",
+     "n": 1
+    },
+    {
+     "theme": "Users are interested in the ability to re-record only specific steps when the UI changes.",
+     "n": 1
+    },
+    {
+     "theme": "Users are asking about the possibility of adding a simulator for iOS and other systems.",
+     "n": 1
+    },
+    {
+     "theme": "Users are curious about how the agent handles unexpected clicks during recording.",
+     "n": 1
+    },
+    {
+     "theme": "The agent sometimes dictates example text instead of instructions and gets confused in complex text fields.",
+     "n": 1
+    },
+    {
+     "theme": "Generic congratulations on the launch.",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Handling unexpected clicks during recording",
+    "Agent dictating example text instead of instructions",
+    "Agent getting lost in complex text fields",
+    "Pricing clarity after initial videos",
+    "Plans for a simulator (iOS/other systems)"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The product addresses a significant pain point by making tutorial video creation and updates more efficient.",
+      "Users are confused about the pricing model, specifically the lifetime access and video limits.",
+      "Users want to know what information is captured from the user's session.",
+      "Users are interested in the ability to re-record only specific steps when the UI changes.",
+      "Users are asking about the possibility of adding a simulator for iOS and other systems.",
+      "Users are curious about how the agent handles unexpected clicks during recording.",
+      "The agent sometimes dictates example text instead of instructions and gets confused in complex text fields.",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "The product addresses the pain point of tutorial videos becoming stale with UI changes and the time it takes to record them.",
+      "Users are confused about the pricing model, specifically the lifetime price and video limits.",
+      "Users want to know what information is captured from the user's session.",
+      "Users are interested in the ability to re-record only specific steps when the UI changes.",
+      "Users are asking about plans to add a simulator for iOS and other systems.",
+      "Users are curious about how the agent handles unexpected clicks mid-recording.",
+      "The agent sometimes dictates example text instead of instructions and gets lost in complex text fields.",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "The product addresses the pain point of tutorial videos becoming stale with UI changes.",
+      "Clarification is needed on the pricing model, specifically regarding 'lifetime' and included videos.",
+      "Users are curious about what information is captured from the user's session.",
+      "Users want to know if it's possible to re-record only specific steps when the UI changes.",
+      "There is interest in adding a simulator for iOS and other systems.",
+      "Users are asking how the system handles unexpected clicks during a recording.",
+      "The system sometimes dictates example text instead of instructions and gets lost in complex text fields.",
+      "Generic congratulations on the launch."
+     ]
+    ],
+    "complaints": [
+     [
+      "How does it handle a flow where the agent clicks something unexpected mid-recording?",
+      "It dictated to write the example text in the text field instead of focusing on the instruction for the text field.",
+      "It got lost in the more complex text fields where there was example text and AI generated clickable text to add and started telling the user to click the typed text.",
+      "On the price, i was a bit confused - it says 49 lifetime but then it says includes 3 videos?",
+      "What information do you capture from the session the user is working on?",
+      "Any plans to add a simulator so that it can simulate on IOS and other systems?"
+     ],
+     [
+      "How does pricing work after the initial 3 videos included in the lifetime deal?",
+      "Can you re-record just one step when the UI changes?",
+      "How does it handle a flow where the agent clicks something unexpected mid-recording?",
+      "Are there plans to add a simulator for iOS and other systems?",
+      "The agent dictated example text instead of instructions for the text field.",
+      "The agent got lost in complex text fields with example and AI-generated clickable text."
+     ],
+     [
+      "How does pricing work after the initial 3 videos included in the lifetime deal?",
+      "Can you re-record just one step when the UI changes?",
+      "How does it handle a flow where the agent clicks something unexpected mid-recording?",
+      "Are there plans to add a simulator for iOS and other systems?",
+      "The agent dictated example text instead of the instruction for the text field.",
+      "The agent got lost in complex text fields with example and AI-generated clickable text."
+     ]
+    ]
+   }
+  },
+  "1322956": {
+   "themes": [
+    {
+     "theme": "Concern about agent traffic polluting GA4 data and hindering AEO assessment",
+     "n": 2
+    },
+    {
+     "theme": "How the system identifies and differentiates agents from regular scrapers",
+     "n": 2
+    },
+    {
+     "theme": "Separating agent visits from human traffic is a helpful first step",
+     "n": 2
+    },
+    {
+     "theme": "Specifics of how markdown is served to agents (caching, content variation, detection)",
+     "n": 2
+    },
+    {
+     "theme": "Visibility of specific agent actions and correlation with human conversion",
+     "n": 2
+    },
+    {
+     "theme": "Surprise that existing analytics tools do not handle agent traffic well",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "How to distinguish agents from scrapers?",
+    "Can you track agent page views before human signup?",
+    "Markdown cache update speed",
+    "Criteria for serving markdown (user-agent, Accept headers, or both)?",
+    "Does it work on static sites?",
+    "Is the cached markdown content consistent for all agents?"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users are concerned about agent traffic polluting GA4 data and making it difficult to assess AEO work.",
+      "Users are asking how the system identifies agents and differentiates them from regular scrapers.",
+      "Separating agent visits from human traffic is seen as a helpful and useful first step.",
+      "Users are asking about the specifics of how markdown is served to agents, including caching, content variation, and implementation details for static sites.",
+      "Users want to know if they can see which specific pages agents read and how that data can be correlated with human conversion.",
+      "Users are curious about the proportion of agent traffic observed after installation and the breakdown of unidentified agents.",
+      "Users are surprised that existing analytics tools like Posthog do not handle agent traffic well.",
+      "Users acknowledge the growing importance of understanding agent traffic for marketing and sales in the B2B sector."
+     ],
+     [
+      "Users are concerned about agent traffic polluting GA4 data and making it difficult to assess AEO work.",
+      "Users are asking how the system identifies agents and differentiates them from regular scrapers.",
+      "Separating agent visits from human traffic is seen as a helpful and useful first step.",
+      "Users are asking about the specifics of how markdown is served to agents, including caching, content variation, and detection methods.",
+      "Users are asking about the visibility of specific agent actions, such as reading llms.txt or specific pages before a human conversion.",
+      "Users are interested in seeing which pages agents read most, especially in relation to human conversion pages.",
+      "There are concerns about agents misreading links in markdown and a large 'Other' category in agent identification.",
+      "Users are surprised that existing analytics tools like Posthog cannot effectively differentiate agent traffic."
+     ],
+     [
+      "Agent traffic sitting inside GA4 with humans makes it difficult to assess AEO work and understand agent behavior.",
+      "How quickly does the cached markdown catch up after a page edit?",
+      "Can we see which specific pages an agent read before a human signed up, or only the visit itself?",
+      "How many identified agents actually fetch llms.txt compared to just reading the HTML page?",
+      "Agents seem to be misreading links in markdown, as indicated by bracketed URLs in the demo.",
+      "What does the 'Other' category, which is 61% in the demo, represent (e.g., scanners or unnamed agents)?",
+      "How do you differentiate a real agent from a regular scraper pretending to be one?",
+      "What share of traffic turns out to be agents once the product is installed?"
+     ]
+    ],
+    "complaints": [
+     [
+      "How do you tell an agent apart from a regular scraper pretending to be one?",
+      "Can you see which pages an agent read before a human signed up, or only the visit itself?",
+      "How fast does the cached markdown catch up when a page gets edited?",
+      "How do you decide when to serve markdown: user-agent matching, Accept headers, or both?",
+      "Does it work on purely static sites without a server layer?",
+      "Do you serve the same cached markdown to every agent, or does the content change depending on which agent is asking?"
+     ],
+     [
+      "how fast does the cached markdown catch up??? and can you see which pages an agent read before a human signed up, or only the visit itself???",
+      "how do u tell an agent apart from a regular scraper pretending to be one",
+      "How do you decide when to serve markdown: user-agent matching, Accept headers, or both? And does it work on purely static sites without a server layer?",
+      "Do you serve the same cached markdown to every agent, or does the content change depending on which agent is asking?",
+      "a bunch of top pages look like /resend-pricing.md): with the bracket stuck on, feels like agents are misreading links in the md you serve?",
+      "\"Other\" is 61%, bigger than people. is that mostly scanners hitting /.env and /.ssh or agents you can't name yet?"
+     ],
+     [
+      "How do you tell an agent apart from a regular scraper pretending to be one?",
+      "Can you see which pages an agent read before a human signed up, or only the visit itself?",
+      "How fast does the cached markdown catch up when a page gets edited?",
+      "How do you decide when to serve markdown: user-agent matching, Accept headers, or both?",
+      "Does it work on purely static sites without a server layer?",
+      "Do you serve the same cached markdown to every agent, or does the content change depending on which agent is asking?"
+     ]
+    ]
+   }
+  },
+  "1328538": {
+   "themes": [
+    {
+     "theme": "Email in request headers despite rules",
+     "n": 1
+    },
+    {
+     "theme": "Actionable reports with broken rule side-by-side",
+     "n": 1
+    },
+    {
+     "theme": "Catching agents copying real customer data",
+     "n": 1
+    },
+    {
+     "theme": "Scan stays fully on Mac or leaves for pro checks",
+     "n": 1
+    },
+    {
+     "theme": "Longer log retention compared to Claude Code",
+     "n": 1
+    },
+    {
+     "theme": "Allowing an action once without turning off the rule",
+     "n": 1
+    },
+    {
+     "theme": "Pro blocking before force push or key goes out",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Allow single-use email without disabling rule",
+    "Report points to exact session of rule break",
+    "Catch copying of real customer data to test files/prompts",
+    "Scan stays fully on device or data leaves for checks"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The product sends user email in request headers to random sites, despite a rule against it.",
+      "The report showing the action and the broken rule side-by-side makes it easy to act on.",
+      "Users want the product to catch agents copying real customer data into test files or prompts.",
+      "Users want to know if the scan stays fully on the Mac or if anything leaves it for pro checks.",
+      "The ability to keep a year of logs on the Mac with exact commands and broken rules makes reports actionable for solo developers.",
+      "Users compare the product's logging capabilities to Claude Code's logs, which are only kept for 30 days.",
+      "The Pro blocking feature before a force push or key goes out is appreciated.",
+      "Users want to know if they can allow an email to be sent once without turning off the whole rule."
+     ],
+     [
+      "Email ending up in request headers to random sites, despite a rule against it, is a scary first finding.",
+      "Can I allow an agent to use email once without turning off the whole rule, and does the report point to the exact session where it happened?",
+      "Having the action and the rule it broke side by side makes the report easy to act on and provides a specific moment to review.",
+      "I would want it to catch when the agent copies real customer data into a test file or prompt, like emails or orders from a db dump.",
+      "Does the scan stay fully on the Mac, or does anything leave it for the pro checks?",
+      "Keeping a year of logs on my Mac, with the exact command next to the rule it broke, is what would make a report actually actionable for a solo dev.",
+      "The Pro blocking before a force push or a key goes out is a valuable feature.",
+      "Claude Code's own logs are gone after 30 days, making the product's longer log retention valuable."
+     ],
+     [
+      "The agent's email ending up in request headers to random sites is a scary first finding, especially with a rule against it.",
+      "Users want to be able to allow an action once without turning off the whole rule.",
+      "Users want the report to point to the exact session where a rule was broken.",
+      "Having the action and the rule it broke side by side makes the report easy to act on.",
+      "Users want the tool to catch when the agent copies real customer data into a test file or prompt.",
+      "Users want to know if the scan stays fully on the Mac or if anything leaves it for pro checks.",
+      "Keeping a year of logs on the Mac, with the exact command next to the rule it broke, makes a report actionable.",
+      "Users compare the log retention to Claude Code's 30-day log retention."
+     ]
+    ],
+    "complaints": [
+     [
+      "Can I allow an email to be used once without turning off the entire rule?",
+      "Does the report point to the exact session where a rule was broken?",
+      "I would want it to catch when the agent copies real customer data into a test file or prompt.",
+      "Does the scan stay fully on the Mac, or does anything leave it for the pro checks?"
+     ],
+     [
+      "Can I allow an email to be used once without turning off the entire rule?",
+      "Does the report point to the exact session where a rule was broken?",
+      "I would want it to catch when the agent copies real customer data into a test file or prompt, like emails or orders from a db dump.",
+      "Does the scan stay fully on the mac, or does anything leave it for the pro checks?"
+     ],
+     [
+      "Can I allow an email to be used once without turning the whole rule off?",
+      "Does the scan stay fully on the Mac, or does anything leave it for the pro checks?",
+      "I would want it to catch when the agent copies real customer data into a test file or prompt, like emails or orders from a db dump.",
+      "Does the report point to the exact session where a rule was broken?"
+     ]
+    ]
+   }
+  },
+  "1323246": {
+   "themes": [
+    {
+     "theme": "Keeping .env out of project folder fixes accidental commit problem",
+     "n": 2
+    },
+    {
+     "theme": "How terminal loading works when cd into a project",
+     "n": 1
+    },
+    {
+     "theme": "Ability to approve agent requests for a while",
+     "n": 1
+    },
+    {
+     "theme": "Slack link preview eating one view",
+     "n": 1
+    },
+    {
+     "theme": "Approval step for agent requests is a good balance",
+     "n": 1
+    },
+    {
+     "theme": "Plans for a mobile companion",
+     "n": 1
+    },
+    {
+     "theme": "Location of the log file",
+     "n": 1
+    },
+    {
+     "theme": "Generic congratulations on the launch",
+     "n": 2
+    }
+   ],
+   "complaints": [
+    "Terminal loading scope and clearing",
+    "Approving repeated key requests",
+    "Slack link preview view count",
+    "Mobile companion plans",
+    "Log file location"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Keeping the .env out of the project folder quietly fixes the classic accidental commit problem.",
+      "How does the terminal loading work when I cd into a project \u2014 is it scoped to that shell, and does it clear when I leave the directory?",
+      "If an agent asks for the same key ten times in a session, can you approve it for a while?",
+      "Does a slack link preview still eat the one view now that share links open in the app?",
+      "I love that each agent request names the field and gets logged \u2014 that approval step feels like the right balance.",
+      "Are you planning a mobile companion next?",
+      "Where does the log live, inside the same keepass file?",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "Keeping the .env out of the project folder (or in a vault) quietly fixes the classic accidental commit problem.",
+      "How does the terminal loading work when I cd into a project \u2014 is it scoped to that shell, and does it clear when I leave the directory?",
+      "If an agent asks for the same key ten times in a session, can you approve it for a while?",
+      "Does a Slack link preview still eat the one view now that share links open in the app?",
+      "I love that each agent request names the field and gets logged \u2014 that approval step feels like the right balance.",
+      "Are you planning a mobile companion next?",
+      "Where does the log live, inside the same KeePass file?",
+      "Generic congratulations on the launch."
+     ],
+     [
+      "Keeping the .env out of the project folder quietly fixes the classic accidental commit problem.",
+      "If an agent asks for the same key ten times in a session, can you approve it for a while?",
+      "Does a slack link preview still eat the one view now that share links open in the app?",
+      "How does the terminal loading work when I cd into a project \u2014 is it scoped to that shell, and does it clear when I leave the directory?",
+      "I love that each agent request names the field and gets logged \u2014 that approval step feels like the right balance.",
+      "Are you planning a mobile companion next?",
+      "Where does the log live, inside the same keepass file?",
+      "Generic congratulations on the launch."
+     ]
+    ],
+    "complaints": [
+     [
+      "How does the terminal loading work when I cd into a project \u2014 is it scoped to that shell, and does it clear when I leave the directory?",
+      "If an agent asks for the same key ten times in a session, can you approve it for a while?",
+      "Does a slack link preview still eat the one view now that share links open in the app?",
+      "Are you planning a mobile companion next?",
+      "Where does the log live, inside the same keepass file?"
+     ],
+     [
+      "How does the terminal loading work when I cd into a project \u2014 is it scoped to that shell, and does it clear when I leave the directory?",
+      "If an agent asks for the same key ten times in a session, can you approve it for a while?",
+      "Does a slack link preview still eat the one view now that share links open in the app?",
+      "Are you planning a mobile companion next?",
+      "Where does the log live, inside the same keepass file?"
+     ],
+     [
+      "How does the terminal loading work when I cd into a project \u2014 is it scoped to that shell, and does it clear when I leave the directory?",
+      "If an agent asks for the same key ten times in a session, can you approve it for a while?",
+      "Does a slack link preview still eat the one view now that share links open in the app?",
+      "Are you planning a mobile companion next?",
+      "Where does the log live, inside the same keepass file?"
+     ]
+    ]
+   }
+  },
+  "1333883": {
+   "themes": [
+    {
+     "theme": "Spending limits for trips, especially flights",
+     "n": 1
+    },
+    {
+     "theme": "Ideal Customer Profile (ICP) for Jinko",
+     "n": 1
+    },
+    {
+     "theme": "Post-booking management, rebooking due to airline changes",
+     "n": 1
+    },
+    {
+     "theme": "Positive experience with product and Grok bot for international trips",
+     "n": 1
+    },
+    {
+     "theme": "Praise for the team and product",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Budget control for spending on trips",
+    "Handling booking changes and rebooking",
+    "Target customer (ICP) for Jinko"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Is there an option to set a non-overridable spending limit for trips, especially concerning flight duration?",
+      "What is the Ideal Customer Profile (ICP) for Jinko, given it asks for an organization upon sign-up?",
+      "How does the system handle post-booking management, specifically rebooking due to airline schedule changes?",
+      "Users had a stellar experience using the product and its Grok bot for international trips.",
+      "The team and product are fantastic."
+     ],
+     [
+      "Users are asking about managing bookings after they are made, specifically regarding rescheduling and rebooking by agents.",
+      "Users are asking about setting spending limits for trips that cannot be overridden, especially for flights.",
+      "Users are curious about the Ideal Customer Profile (ICP) for Jinko, noting the sign-up asks for an organization.",
+      "Users are praising the team and product, citing a stellar experience with Grok bot for international trips."
+     ],
+     [
+      "Users are asking about managing bookings after they are made, specifically regarding rebooking due to airline changes.",
+      "Users are asking about setting spending limits for trips that cannot be overridden.",
+      "Users are curious about the Ideal Customer Profile (ICP) for Jinko, especially since it asks for an organization upon signup.",
+      "Users are praising the team and product, citing a stellar experience with the Grok bot for international trips."
+     ]
+    ],
+    "complaints": [
+     [
+      "Is there any option to set an amount of money that cannot be overridden for spending on trips?",
+      "Managing a booking after it is made is the part every travel demo skips, since search is easy and a cancellation at midnight is where the work really starts.",
+      "When an airline reschedules, can the agent rebook on its own, or does it always come back to me first?",
+      "Curious about the ICP for Jinko - since upon sign up it ask for an organization"
+     ],
+     [
+      "Is there any option to set an amount of money that cannot be overridden for spending on trips?",
+      "Managing a booking after it is made is the part every travel demo skips, since search is easy and a cancellation at midnight is where the work really starts.",
+      "When an airline reschedules, can the agent rebook on its own, or does it always come back to me first?",
+      "Curious about the ICP for Jinko - since upon sign up it ask for an organization"
+     ],
+     [
+      "Is there any option to set an amount of money that cannot be overridden for spending on trips?",
+      "I do not want to spend 48 hours on flights because the flight tickets were cheaper.",
+      "Curious about the ICP for Jinko - since upon sign up it ask for an organization.",
+      "When an airline reschedules, can the agent rebook on its own, or does it always come back to me first?"
+     ]
+    ]
+   }
+  },
+  "1337717": {
+   "themes": [
+    {
+     "theme": "Product is super useful and addresses pain of re-explaining projects to multiple AIs",
+     "n": 3
+    },
+    {
+     "theme": "Users want shared memory across tools with reasoning and citations",
+     "n": 2
+    },
+    {
+     "theme": "Gemini support",
+     "n": 1
+    },
+    {
+     "theme": "Control over which chats are saved (all or nothing per site)",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Gemini support",
+    "Granular control over chat saving"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "Users find the product super useful and addresses a daily pain point of re-explaining projects across different AI tools.",
+      "Users want a shared memory that follows them across tools, with reasoning and citations back to the original chat.",
+      "Users are asking about support for Gemini.",
+      "Users are asking if they can choose which chats get saved per site, or if it's auto-save all or nothing for each of ChatGPT and Claude.",
+      "Users are asking what inspired the creation of the product.",
+      "Users appreciate the ability for agents to know what each other is doing.",
+      "Users find re-explaining the same project to multiple AI tools the most annoying part of using them."
+     ],
+     [
+      "Users find the product super useful and addresses a daily pain point of re-explaining projects across different AI tools.",
+      "Users want a shared memory that follows them across tools, with reasoning and citations back to the original chat for trustworthiness.",
+      "Users are asking if the product supports Gemini.",
+      "Users are asking if they can choose which chats get saved per site, or if it's an all-or-nothing auto-save for ChatGPT and Claude.",
+      "Users compare the product's utility to using ChatGPT, Claude, and Claude Code for different tasks."
+     ],
+     [
+      "Re-explaining the same project to different AI models (ChatGPT, Claude, Claude Code) is a major pain point.",
+      "The ability to have a shared memory across different AI tools is highly valued and addresses a significant pain point.",
+      "Citations back to the exact conversation or original chat are crucial for trustworthiness and are a selling point.",
+      "The product is super useful.",
+      "What inspired the creation of this product?",
+      "Does the product support Gemini?",
+      "Users often ideate with Claude on the browser due to its UI, but code in Codex and Claude Code.",
+      "Can users choose which chats get saved per site, or is auto-save all or nothing for each of ChatGPT and Claude?"
+     ]
+    ],
+    "complaints": [
+     [
+      "Does this support Gemini too?",
+      "Can you choose which chats get saved per site, or is auto-save all or nothing for each of chatgpt and claude?"
+     ],
+     [
+      "The product needs to support Gemini.",
+      "Users want to know if they can choose which chats get saved per site, or if auto-save is all or nothing for each of ChatGPT and Claude."
+     ],
+     [
+      "re explaining the same project to chatgpt, claude and claude code is the most annoying part of using all three citations back to the exact conversation are what make the memory trustworthy instead of another black box",
+      "Does this support Gemini too?",
+      "can you choose which chats get saved per site, or is auto-save all or nothing for each of chatgpt and claude?"
+     ]
+    ]
+   }
+  },
+  "1337964": {
+   "themes": [
+    {
+     "theme": "One balance across 100+ providers simplifies billing and API key management",
+     "n": 4
+    },
+    {
+     "theme": "Product is useful for developers and GTM strategies (e.g., building lists)",
+     "n": 3
+    },
+    {
+     "theme": "Curiosity about data freshness and recency/source of records",
+     "n": 2
+    },
+    {
+     "theme": "General congratulations and positive feedback on the launch",
+     "n": 4
+    },
+    {
+     "theme": "Interest in best use cases, especially for small teams",
+     "n": 1
+    },
+    {
+     "theme": "Curiosity about data provenance when records come from multiple providers",
+     "n": 1
+    }
+   ],
+   "complaints": [
+    "Data freshness",
+    "Record recency before payment",
+    "Data provenance/source when multiple providers",
+    "Best use case for Orthogonal"
+   ],
+   "extractions": {
+    "themes": [
+     [
+      "The 'one balance across 100+ providers' feature is highly valued for simplifying billing and API key management.",
+      "Users appreciate the product's utility for developers and its ease of integration into existing routines.",
+      "The product is seen as a significant 'unlock' for building lists and GTM strategies.",
+      "Users are curious about how data freshness is handled and if they can see how recent a record is.",
+      "General congratulations and positive feedback on the launch.",
+      "Users want to know about the best use cases for the product, especially for small teams.",
+      "Users are interested in how the product handles data provenance when records come from multiple providers.",
+      "The product is useful for deep research, especially when combined with other tools like Claude."
+     ],
+     [
+      "The 'one balance across 100+ providers' feature is highly valued for simplifying billing and API key management.",
+      "The product is seen as a useful tool for developers and for GTM (Go-To-Market) strategies, particularly for building lists and accessing creator data.",
+      "Users are curious about how data freshness is handled, especially when records come from multiple providers.",
+      "Users want to know if they can determine the recency or source of a record before paying for it.",
+      "Generic congratulations and positive remarks on the launch.",
+      "The product is seen as a natural and needed extension.",
+      "Users are interested in learning about the best use cases for the product within the makers' own team.",
+      "The product is praised for its breadth of data catalog and responsive team."
+     ],
+     [
+      "The one balance across 100+ providers is a significant benefit, simplifying billing and API key management.",
+      "Users appreciate the ease of use and reduced friction for both data providers and customers.",
+      "Users are curious about how data freshness is handled and if they can see how recent a record is.",
+      "The product is seen as a natural and needed extension, particularly useful for developers and GTM strategies.",
+      "General congratulations and positive feedback on the launch.",
+      "Users want to know about the best use cases for Orthogonal, especially for small teams.",
+      "Users are curious about how provenance is handled when the same record comes from multiple providers.",
+      "The breadth of the data catalog and responsiveness of the team are appreciated."
+     ]
+    ],
+    "complaints": [
+     [
+      "How do you handle data freshness?",
+      "Can an agent tell how recent a record is before it pays for it?",
+      "Curious how you handle freshness and provenance when the same record comes from multiple providers: do you surface which source it came from, or is that abstracted away?",
+      "Curious, what has been the best use case for Orthogonal on your guys' team?"
+     ],
+     [
+      "How do you handle data freshness?",
+      "Can an agent tell how recent a record is before it pays for it?",
+      "How do you handle freshness and provenance when the same record comes from multiple providers: do you surface which source it came from, or is that abstracted away?",
+      "What has been the best use case for Orthogonal on your guys' team?"
+     ],
+     [
+      "How do you handle data freshness?",
+      "Can an agent tell how recent a record is before it pays for it?",
+      "How do you handle freshness and provenance when the same record comes from multiple providers: do you surface which source it came from, or is that abstracted away?",
+      "What has been the best use case for Orthogonal on your guys' team?"
+     ]
+    ]
+   }
+  }
+ }
+}

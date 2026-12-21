@@ -1,0 +1,6 @@
+{
+ "day": "2026-12-08",
+ "version": 1,
+ "rule": "themes present in >= 2 of 3 independent extractions (Gemini merge)",
+ "launches": {}
+}
