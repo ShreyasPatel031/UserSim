@@ -32,12 +32,12 @@ sl = int(sys.argv[2])
 if not p.is_file():
     print(0)
     raise SystemExit
-rows = {int(s.get("slot") or 0): s for s in json.loads(p.read_text()).get("slots") or []}
-print(1 if (rows.get(sl) or {}).get("state") == "dead" else 0)
+st = (rows.get(sl) or {}).get("state") if (rows := {int(s.get("slot") or 0): s for s in json.loads(p.read_text()).get("slots") or []}) else ""
+print(1 if st in ("dead", "cf_wall") else 0)
 PY
 )"
     if [[ "$dead" == 1 ]] && [[ -x "$ROOT/scripts/vm/ph_fleet_inplace_restart_slots.sh" ]]; then
-      echo "nudge slot=$slot RUNNING but measure=dead"
+      echo "nudge slot=$slot RUNNING but measure=dead|cf_wall"
       PACE_FLEET_RUN_ID="$RUN_ID" bash "$ROOT/scripts/vm/ph_fleet_inplace_restart_slots.sh" "$slot" || true
     else
       echo "ok slot=$slot RUNNING"
