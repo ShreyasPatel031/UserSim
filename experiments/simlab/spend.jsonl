@@ -62,3 +62,4 @@
 {"t": "what_panel1", "provider": "gcp", "usd": 0.38}
 {"t": "what_panel2", "provider": "gcp", "usd": 3.372}
 {"t": "what_panel3", "provider": "gcp", "usd": 2.271}
+{"t": "persona_say_2026-12-20", "provider": "gcp", "usd": 0.1189, "note": "16 Gemini 2.5 Flash calls, tokens in 72137 out 38920"}
