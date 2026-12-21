@@ -92,6 +92,29 @@ PY
   fi
 fi
 python3 "$ROOT/scripts/vm/ph_fleet_refill_lists.py" || true
+if [[ -f "$ART/agent_inbox/fleet-cursor.jsonl" ]]; then
+  _repair="$(python3 - "$ART/agent_inbox/fleet-cursor.jsonl" <<'PY' 2>/dev/null || true
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+for ln in reversed(p.read_text().splitlines()[-40:]):
+    try:
+        j = json.loads(ln)
+    except Exception:
+        continue
+    data = (j.get("data") or j.get("message") or "")
+    if (j.get("from") or "").startswith("population") and "REPAIR_LIST" in data:
+        print(data[:500])
+        break
+PY
+)"
+  if [[ -n "${_repair:-}" ]]; then
+    chmod +x "$ROOT/scripts/vm/ph_fleet_population_repair_list.sh" 2>/dev/null || true
+    bash "$ROOT/scripts/vm/ph_fleet_population_repair_list.sh" \
+      usersim_sim/raw/_cursor/requeue.txt usersim_sim/raw/_cursor/audit_20261221T0720Z.tsv \
+      >>"$ART/repair_list_apply.log" 2>&1 || true
+  fi
+fi
 _attempt="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json')).get('attempt_ppm',0))" 2>/dev/null || echo 0)"
 if python3 -c "exit(0 if float('${_attempt}') < 1.0 else 1)" 2>/dev/null; then
   python3 "$ROOT/scripts/vm/ph_fleet_release_queue_claims.py" 2>/dev/null | tail -1 || true
