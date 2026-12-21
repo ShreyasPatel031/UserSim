@@ -115,3 +115,30 @@ elif [[ "$PACE_ENV_FILE" != "$ART/pace.env" ]]; then
   cp -f "$PACE_ENV_FILE" "$ART/pace.env"
 fi
 normalize_pace_exports "$ART/pace.env"
+
+ensure_iproyal_agent_secrets() {
+  mkdir -p "$ROOT/secrets"
+  local b="${MVP_GCS_BUCKET:-}"
+  [[ -n "$b" ]] || return 0
+  local op="gs://${b}/usersim_sim/mailbox/fleet_operator"
+  gcloud storage cp "${op}/iproyal.pool" "$ROOT/secrets/iproyal.pool" 2>/dev/null \
+    || gcloud storage cp "${op}/secrets/iproyal.pool" "$ROOT/secrets/iproyal.pool" 2>/dev/null \
+    || true
+  gcloud storage cp "${op}/iproyal.env" "$ROOT/secrets/iproyal.env" 2>/dev/null \
+    || gcloud storage cp "${op}/secrets/iproyal.env" "$ROOT/secrets/iproyal.env" 2>/dev/null \
+    || true
+  if [[ ! -f "$ROOT/secrets/iproyal.env" ]]; then
+    tok="$(gcloud secrets versions access latest --secret="${IPROYAL_TOKEN_SECRET:-IPROYAL_API_TOKEN}" \
+      ${GCP_PROJECT:+--project="$GCP_PROJECT"} 2>/dev/null || true)"
+    if [[ -n "$tok" ]]; then
+      umask 077
+      printf 'IPROYAL_API_TOKEN=%s\n' "$tok" >"$ROOT/secrets/iproyal.env"
+      umask 022
+    fi
+  fi
+  if [[ -f "$ROOT/secrets/iproyal.env" && -x "$ROOT/scripts/vm/ph_iproyal_sync_pool.sh" ]]; then
+    (cd "$ROOT" && bash scripts/vm/ph_iproyal_sync_pool.sh) >>"$ART/bootstrap_iproyal.log" 2>&1 || true
+  fi
+  export PACE_IPROYAL_POOL="${PACE_IPROYAL_POOL:-$ROOT/secrets/iproyal.pool}"
+}
+ensure_iproyal_agent_secrets

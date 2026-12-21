@@ -2,6 +2,16 @@
 # Refresh secrets/iproyal_fi_*.purl + iproyal.pool from IPRoyal API (ISP Dedicated).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+if [[ ! -f "${ROOT}/secrets/iproyal.env" && -n "${GCP_PROJECT:-}" ]]; then
+  tok="$(gcloud secrets versions access latest --secret="${IPROYAL_TOKEN_SECRET:-IPROYAL_API_TOKEN}" \
+    --project="${GCP_PROJECT}" 2>/dev/null || true)"
+  if [[ -n "$tok" ]]; then
+    mkdir -p "${ROOT}/secrets"
+    umask 077
+    printf 'IPROYAL_API_TOKEN=%s\n' "$tok" >"${ROOT}/secrets/iproyal.env"
+    umask 022
+  fi
+fi
 # shellcheck source=/dev/null
 source "${ROOT}/secrets/iproyal.env"
 TOKEN="${IPROYAL_API_TOKEN:?}"
