@@ -7,7 +7,7 @@ export PACE_FLEET_RUN_ID="${PACE_FLEET_RUN_ID:-20261108t082000z}"
 # shellcheck source=/dev/null
 source "$PACE_ENV_FILE"
 export GCP_PROJECT="${GCP_PROJECT:-$(gcloud config get-value project 2>/dev/null)}"
-export PACE_ZONE="${PACE_ZONE:-$(gcloud compute instances list --filter=\"name=feeder-fleet-${PACE_FLEET_RUN_ID,,}-30\" --format=\"value(zone.basename())\" 2>/dev/null)}"
+export PACE_ZONE="${PACE_ZONE:-$(gcloud compute instances list --filter="name~'^feeder-fleet-${PACE_FLEET_RUN_ID,,}-' AND status=RUNNING" --format='value(zone)' 2>/dev/null | head -1)}"
 RUN_ID="${PACE_FLEET_RUN_ID,,}"
 ART="$ROOT/results/ph_fleet_full/${RUN_ID}"
 QUEUE="${1:-usersim_sim/raw/_cursor/completion_queue_20261116T1049Z.txt}"
