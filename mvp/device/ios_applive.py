@@ -295,11 +295,13 @@ class ALDevice:
         self.pg.wait_for_timeout(hold_ms)
         self.pg.mouse.up()
 
-    def _drag(self, x1: float, y1: float, x2: float, y2: float, ms: int = 350) -> None:
+    def _drag(self, x1: float, y1: float, x2: float, y2: float, ms: int = 350, hold_ms: int = 0) -> None:
         a, b = self._page_xy(x1, y1), self._page_xy(x2, y2)
         self.pg.mouse.move(*a)
         self.pg.mouse.down()
-        steps = 12
+        if hold_ms:  # sliders and drag handles only grab after the finger rests a moment
+            self.pg.wait_for_timeout(hold_ms)
+        steps = max(12, ms // 30)
         for i in range(1, steps + 1):
             self.pg.mouse.move(a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps)
             self.pg.wait_for_timeout(ms // steps)
@@ -335,11 +337,17 @@ class ALDevice:
                 if i < len(parts) - 1:
                     self.pg.keyboard.press("Enter")
         elif k in ("swipe", "scroll"):
+            # same geometry as the Appium phones: centred on x,y (default mid-screen), distance as a share of the screen
             d = a.get("direction", "up")
-            cx, cy = w / 2, h / 2
-            x1, y1, x2, y2 = {"up": (cx, h * .75, cx, h * .25), "down": (cx, h * .25, cx, h * .75),
-                              "left": (w * .85, cy, w * .15, cy), "right": (w * .15, cy, w * .85, cy)}[d]
-            self._drag(x1, y1, x2, y2)
+            x, y = float(a.get("x", w / 2)), float(a.get("y", h / 2))
+            dist = float(a.get("distance", 0.5))
+            dx, dy = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}[d]
+            x1, y1 = x - dx * w * dist / 2, y - dy * h * dist / 2
+            x2, y2 = x + dx * w * dist / 2, y + dy * h * dist / 2
+            self._drag(x1, y1, x2, y2, int(float(a.get("duration", 0.35)) * 1000))
+        elif k == "drag":  # finger down at x1,y1, rest, move to x2,y2 (sliders, reorder handles)
+            self._drag(float(a["x1"]), float(a["y1"]), float(a["x2"]), float(a["y2"]),
+                       int(float(a.get("duration", 0.8)) * 1000), 250)
         elif k == "back":  # iOS: swipe in from the left edge
             self._drag(2, h / 2, w * .7, h / 2, 300)
         elif k in ("relaunch", "open_app"):
