@@ -75,7 +75,7 @@ def resolve_app(app: str, owner: str = "") -> str:
                                   "reuse the lt://APP id from an earlier upload")
             n.append(time.time())
     u, k = creds()
-    r = httpx.post(UPLOAD, auth=(u, k), data={"url": app, "name": "atelier-sim"}, timeout=300)
+    r = httpx.post(UPLOAD, auth=(u, k), data={"url": app, "name": "atelier-sim", "visibility": "team"}, timeout=300)
     j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
     if r.status_code >= 300 or not j.get("app_url"):
         raise DeviceError(f"LambdaTest could not take that app ({r.status_code}): "
@@ -88,7 +88,7 @@ def upload_file(data: bytes, filename: str) -> str:
     if not data.startswith(b"PK"):
         raise DeviceError("not an .apk / .aab / .ipa file (zip expected)")
     u, k = creds()
-    r = httpx.post(UPLOAD, auth=(u, k), data={"name": filename[:80] or "atelier-sim"},
+    r = httpx.post(UPLOAD, auth=(u, k), data={"name": filename[:80] or "atelier-sim", "visibility": "team"},
                    files={"appFile": (filename or "app.apk", data)}, timeout=600)
     j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
     if r.status_code >= 300 or not j.get("app_url"):
@@ -115,6 +115,7 @@ class DeviceSession:
     closed: bool = False
     outcome: str = ""
     notes: str = ""
+    al: Any = None  # App Live phone (mvp.device.ios_applive.ALDevice) when automation is not on the plan
 
     # W3C WebDriver over HTTPS
     def _call(self, method: str, path: str, body: dict[str, Any] | None = None, timeout: float = 60) -> Any:
@@ -138,7 +139,23 @@ class DeviceSession:
                 "deviceName": device or (".*" if self.platform == "android" else "iPhone.*")}
         if os_version:
             caps["platformVersion"] = os_version
-        v = self._call("POST", "/session", {"capabilities": {"alwaysMatch": {"lt:options": caps}}}, timeout=300)
+        try:
+            v = self._call("POST", "/session", {"capabilities": {"alwaysMatch": {"lt:options": caps}}}, timeout=300)
+        except DeviceError as e:
+            if "not allowed on your current plan" not in str(e):
+                raise
+            if self.platform != "ios":
+                raise DeviceError("Android real devices are not on the current LambdaTest plan (iPhones run through "
+                                  "App Live): use platform ios with an .ipa") from None
+            # our plan has App Live (the manual website) but not automation: drive App Live in a browser instead
+            from mvp.device.ios_applive import ALDevice
+            dev = device if device and "*" not in device else "iPhone 16"
+            try:
+                self.al = ALDevice(self.app, dev, os_version or "18", name=caps["name"])
+            except Exception as e2:  # noqa: BLE001
+                raise DeviceError(f"could not start the App Live iPhone: {str(e2)[:200]}") from None
+            self.wd, self.device, self.os_version = self.al.session_id or self.id, dev, os_version or "18"
+            return
         self.wd = v.get("sessionId") or ""
         c = v.get("capabilities") or {}
         self.device, self.os_version = str(c.get("deviceName") or ""), str(c.get("platformVersion") or "")
@@ -146,9 +163,13 @@ class DeviceSession:
             raise DeviceError("no device session id")
 
     def screenshot(self) -> bytes:
+        if self.al:
+            return self.al.observe()["screenshot_png"]
         return base64.b64decode(self._call("GET", "/screenshot"))
 
     def elements(self, limit: int = 80) -> list[dict[str, Any]]:
+        if self.al:
+            return []  # App Live streams video only: read the screenshot
         try:
             root = ET.fromstring(self._call("GET", "/source").encode())
         except Exception:  # noqa: BLE001
@@ -183,11 +204,20 @@ class DeviceSession:
                                                      "parameters": {"pointerType": "touch"}, "actions": moves}]})
         self._call("DELETE", "/actions")
 
+    def _al(self, a: dict[str, Any]) -> None:
+        r = self.al.act(a)
+        if r.startswith("error"):
+            raise DeviceError(r[7:])
+
     def tap(self, x: int, y: int) -> None:
+        if self.al:
+            return self._al({"action": "tap", "x": x, "y": y})
         self._pointer([{"type": "pointerMove", "duration": 0, "x": x, "y": y}, {"type": "pointerDown", "button": 0},
                        {"type": "pause", "duration": 80}, {"type": "pointerUp", "button": 0}])
 
     def swipe(self, direction: str) -> None:
+        if self.al:
+            return self._al({"action": "swipe", "direction": direction})
         w, h = self.shot_size if self.shot_size[0] else (1080, 2000)
         cx, top, bot = w // 2, int(h * 0.25), int(h * 0.75)
         a, b = {"up": ((cx, bot), (cx, top)), "down": ((cx, top), (cx, bot)),
@@ -197,6 +227,8 @@ class DeviceSession:
                        {"type": "pointerMove", "duration": 400, "x": b[0], "y": b[1]}, {"type": "pointerUp", "button": 0}])
 
     def type_text(self, text: str) -> None:
+        if self.al:
+            return self._al({"action": "type", "text": text})
         el = self._call("GET", "/element/active")
         eid = next(iter(el.values())) if isinstance(el, dict) and el else None
         if not eid:
@@ -204,6 +236,8 @@ class DeviceSession:
         self._call("POST", f"/element/{eid}/value", {"text": text})
 
     def key(self, name: str) -> None:
+        if self.al:
+            return self._al({"action": {"back": "back", "home": "home", "enter": "type"}.get(name, name), "text": "\n"})
         if self.platform == "android":
             code = {"back": 4, "home": 3, "enter": 66}.get(name)
             if code is None:
@@ -213,7 +247,9 @@ class DeviceSession:
             self._call("POST", "/execute/sync", {"script": "mobile: pressButton", "args": [{"name": "home"}]})
 
     def quit(self) -> None:
-        if self.wd and not self.closed:
+        if self.al and not self.closed:
+            self.al.quit()
+        elif self.wd and not self.closed:
             try:
                 self._call("DELETE", "", timeout=30)
             except Exception:  # noqa: BLE001
@@ -266,6 +302,7 @@ async def start(owner: str, app: str, task: str, persona: str, platform: str = "
     except Exception:
         DEVICES.pop(d.id, None)
         raise
+    d.started = d.last = time.time()  # the session clock starts when the phone is ready (App Live installs first)
     return d
 
 
