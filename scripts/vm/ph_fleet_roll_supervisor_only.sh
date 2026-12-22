@@ -32,6 +32,7 @@ sudo systemd-run --unit=phsuper --collect -p WorkingDirectory=/opt/ph/reuse $EA 
 echo ROLL_SUP_OK'
 while read -r slot _; do
   [[ -z "$slot" || "$slot" == \#* ]] && continue
+  if [[ -n "${ONLY_SLOTS:-}" && " ${ONLY_SLOTS} " != *" $slot "* ]]; then continue; fi
   [[ " ${UPVOTE_SLOTS} " == *" $slot "* ]] && continue
   [[ " ${LIVE_SLOTS} " == *" $slot "* ]] && continue
   name="feeder-fleet-${RUN_ID}-${slot}"
