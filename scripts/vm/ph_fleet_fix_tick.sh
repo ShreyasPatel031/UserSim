@@ -93,6 +93,13 @@ PY
     python3 "$ROOT/scripts/vm/ph_fleet_measure.py"
   fi
 fi
+chmod +x "$ROOT/scripts/vm/ph_fleet_ensure_latest_completion_queue.sh" 2>/dev/null || true
+if [[ -x "$ROOT/scripts/vm/ph_fleet_ensure_latest_completion_queue.sh" ]]; then
+  bash "$ROOT/scripts/vm/ph_fleet_ensure_latest_completion_queue.sh" >>"$ART/ensure_completion_queue.log" 2>&1 || true
+fi
+if [[ -f "$ART/completion_queue_active.json" ]]; then
+  export FLEET_COMPLETION_QUEUE="$(python3 -c "import json; print(json.load(open('$ART/completion_queue_active.json')).get('queue',''))" 2>/dev/null || true)"
+fi
 python3 "$ROOT/scripts/vm/ph_fleet_refill_lists.py" || true
 if [[ -f "$ART/agent_inbox/fleet-cursor.jsonl" ]]; then
   _repair="$(python3 - "$ART/agent_inbox/fleet-cursor.jsonl" <<'PY' 2>/dev/null || true
