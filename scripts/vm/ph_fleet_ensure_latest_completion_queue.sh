@@ -28,4 +28,8 @@ if [[ "$active_rel" == "$latest_rel" ]]; then
 fi
 echo "ENSURE_CQ_REPOINT active=${active_rel:-none} latest=$latest_rel"
 bash "$ROOT/scripts/vm/ph_fleet_repoint_latest_queue.sh"
+chmod +x "$ROOT/scripts/vm/ph_fleet_roll_supervisor_only.sh" 2>/dev/null || true
+if [[ -x "$ROOT/scripts/vm/ph_fleet_roll_supervisor_only.sh" ]]; then
+  ROLL_PAR=4 bash "$ROOT/scripts/vm/ph_fleet_roll_supervisor_only.sh" >>"$ART/ensure_completion_queue.log" 2>&1 || true
+fi
 export FLEET_COMPLETION_QUEUE="$latest_rel"
