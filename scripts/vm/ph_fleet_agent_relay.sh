@@ -12,7 +12,9 @@ MSG="${*:-}"
   echo "  to: population | grokbot | fleet-cursor | all (default peer: population)" >&2
   exit 1
 }
-gcloud pubsub topics publish "$TOPIC" \
+mid="$(gcloud pubsub topics publish "$TOPIC" \
   --project="$PROJECT" \
   --message="$MSG" \
-  --attribute="to=${TO},from=${FROM},ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  --attribute="to=${TO},from=${FROM},ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  --format='value(messageIds)')"
+echo "messageId=${mid}"
