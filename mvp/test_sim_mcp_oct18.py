@@ -241,3 +241,30 @@ def test_wait_tool_reads_wait_max_from_limits_without_name_error():
 def test_secret_manager_default_project_is_the_real_project_id():
     from mvp import secrets_store as SS
     assert SS.DEFAULT_PROJECT == "project-amer-scs-sandbox"
+
+
+def test_reused_account_survives_restart_for_a_third_cell(tmp_path, monkeypatch):
+    """Dec 22: A signs up, B reuses A, the server restarts, C reuses B -> must still get A's account."""
+    from types import SimpleNamespace
+    from unittest import mock
+
+    monkeypatch.setattr(S, "ACCOUNTS_DIR", tmp_path)
+
+    def sim(sid, inbox=None, identity=None):
+        return SimpleNamespace(id=sid, owner="anon:a", product_url="https://begin.example.com/quiz", inbox=inbox,
+                               identity=identity or {}, row={}, agent_id="t1__p1__product", mail_since=0.0, closed=False)
+
+    inbox = SimpleNamespace(address="usersim.signups+chain1@gmail.com")
+    a, b, c = sim("a1" * 16, inbox, {"email": inbox.address, "password": "pw"}), sim("b2" * 16), sim("c3" * 16)
+    for x in (a, b, c):
+        S.SESSIONS[x.id] = x
+    try:
+        with mock.patch.object(srv, "_owner", return_value="anon:a"):
+            json.loads(asyncio.run(srv.usersim_signup_identity(None, b.id, same_account_as=a.id)))
+            S.SESSIONS.pop(a.id)
+            S.SESSIONS.pop(b.id)  # restart: A and B are gone from memory
+            out = json.loads(asyncio.run(srv.usersim_signup_identity(None, c.id, same_account_as=b.id)))
+        assert out.get("reused_account") and out["email"] == inbox.address, out
+    finally:
+        for x in (a, b, c):
+            S.SESSIONS.pop(x.id, None)
