@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-22",
+  "written_at": "2026-12-22T08:14:50Z",
+  "window_start": "2026-12-20T08:00:00Z",
+  "window_end": "2026-12-22T08:13:03Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-22/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-22/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-20T08:00:00Z",
+        "end": "2026-12-22T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-22T08:00:00Z",
+        "end": "2026-12-22T08:13:03Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 20
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Kimi K3.2 Flash",
+      "slug": "kimi-k3-2-flash",
+      "reason": "lower-bound 24 pre-launch posts from 21 accounts and 24 launch-day posts, 23 likes+reposts, largest poster ~9547843 followers; tagline appeal 1.5626395200295369/4 (\"Kimi’s first Flash model for everyday work\")."
+    },
+    {
+      "rank": 2,
+      "name": "Claude Opus 5.6",
+      "slug": "claude-opus-5-6",
+      "reason": "lower-bound 23 pre-launch posts from 23 accounts and 23 launch-day posts, 58 likes+reposts, largest poster ~242248 followers; tagline appeal 1.7812109843439032/4 (\"Anthropic's new model for coding, design and 3D builds\")."
+    },
+    {
+      "rank": 3,
+      "name": "GPT-Ada",
+      "slug": "gpt-ada",
+      "reason": "lower-bound 22 pre-launch posts from 21 accounts and 24 launch-day posts, 14 likes+reposts, largest poster ~9547843 followers; tagline appeal 1.8873723422173567/4 (\"OpenAI's new frontier model for chips, code and robots\")."
+    },
+    {
+      "rank": 4,
+      "name": "Eleven Lipsync",
+      "slug": "eleven-lipsync",
+      "reason": "lower-bound 24 pre-launch posts from 16 accounts and 0 launch-day posts, 8 likes+reposts, largest poster ~9547843 followers; tagline appeal 1.0810216563394657/4 (\"Match each speaker’s lip movements to dubbed audio\")."
+    },
+    {
+      "rank": 5,
+      "name": "tastelab",
+      "slug": "tastelab-2",
+      "reason": "lower-bound 8 pre-launch posts from 8 accounts and 0 launch-day posts, 322 likes+reposts, largest poster ~6604 followers; tagline appeal 1.1543159997529593/4 (\"Pick UI sketches before your coding agent builds them\")."
+    },
+    {
+      "rank": 6,
+      "name": "MotionUIKit",
+      "slug": "motionuikit",
+      "reason": "lower-bound 12 pre-launch posts from 4 accounts and 0 launch-day posts, 15 likes+reposts, largest poster ~3311 followers, maker pre-announced; tagline appeal 1.6885182792998477/4 (\"The design engineer’s eye your AI agent never had\")."
+    },
+    {
+      "rank": 7,
+      "name": "Hinode",
+      "slug": "hinode-3",
+      "reason": "lower-bound 6 pre-launch posts from 6 accounts and 0 launch-day posts, 119 likes+reposts, largest poster ~2369 followers; tagline appeal 1.519680864867524/4 (\"Cloud GPUs that keep your setup and pause themselves\")."
+    },
+    {
+      "rank": 8,
+      "name": "Shell",
+      "slug": "shell-2",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 3 launch-day posts, 3 likes+reposts, largest poster ~20498 followers; tagline appeal 0.5151736993339321/4 (\"Bespoke software for every business\")."
+    },
+    {
+      "rank": 9,
+      "name": "Tinct AI",
+      "slug": "tinct-ai",
+      "reason": "lower-bound 4 pre-launch posts from 1 accounts and 0 launch-day posts, 8 likes+reposts, largest poster ~3311 followers, maker pre-announced; tagline appeal 1.6488071472861978/4 (\"Same ads, more conversions. Tinct builds the pages.\")."
+    },
+    {
+      "rank": 10,
+      "name": "Call.md",
+      "slug": "call-md",
+      "reason": "lower-bound 3 pre-launch posts from 1 accounts and 0 launch-day posts, 7 likes+reposts, largest poster ~625 followers, maker pre-announced; tagline appeal 1.5970595662947535/4 (\"Talk to your meeting while it's still happening\")."
+    }
+  ]
+}

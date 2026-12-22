@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-22",
+  "point": "0200",
+  "written_at": "2026-12-22T10:08:19Z",
+  "window_start": "2026-12-20T08:00:00Z",
+  "window_end": "2026-12-22T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-22/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "hunter twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-22/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-22/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-22_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-22T08:13:03Z",
+      "end": "2026-12-22T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:13:03Z (00:13 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X search per launch for the delta window (product name or quoted phrase, launch-link slug, plus maker/hunter handles where listed; retweets excluded; 25-result cap = lower bound), plus follow-up searches for Product Hunt mentions and listed maker/hunter accounts. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 20
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Kimi K3.2 Flash",
+      "slug": "kimi-k3-2-flash",
+      "reason": "Stays first: lower-bound 24 pre-launch posts from 21 accounts and 24 early launch-day posts, plus at least 22 on-topic delta posts from 22 accounts (13 likes+reposts). Largest poster across windows is about 9.5M followers."
+    },
+    {
+      "rank": 2,
+      "name": "Claude Opus 5.6",
+      "slug": "claude-opus-5-6",
+      "reason": "Stays second: lower-bound 23 pre-launch posts from 23 accounts and 23 early launch-day posts, plus at least 22 on-topic delta posts from 22 accounts. Engagement is modest in the delta (2 likes+reposts), but volume keeps it ahead of GPT-Ada."
+    },
+    {
+      "rank": 3,
+      "name": "GPT-Ada",
+      "slug": "gpt-ada",
+      "reason": "Stays third: lower-bound 22 pre-launch posts from 21 accounts and 24 early launch-day posts, plus at least 23 on-topic delta posts from 22 accounts (9 likes+reposts), with a delta poster of about 9.5M followers."
+    },
+    {
+      "rank": 4,
+      "name": "Eleven Lipsync",
+      "slug": "eleven-lipsync",
+      "reason": "Stays fourth: lower-bound 24 pre-launch posts from 16 accounts and about 9.5M followers on the largest poster. No launch-day or delta posts found."
+    },
+    {
+      "rank": 5,
+      "name": "MotionUIKit",
+      "slug": "motionuikit",
+      "reason": "Moves up from sixth: lower-bound 12 pre-launch posts from 4 accounts, maker pre-announced, plus 3 on-topic delta posts from 2 accounts about the Product Hunt launch (6 likes+reposts), including a reply from an account with about 256K followers."
+    },
+    {
+      "rank": 6,
+      "name": "tastelab",
+      "slug": "tastelab-2",
+      "reason": "Slips from fifth: lower-bound 8 pre-launch posts from 8 accounts and 322 likes+reposts, largest poster about 6.6K followers. No launch-day or delta posts found."
+    },
+    {
+      "rank": 7,
+      "name": "Shell",
+      "slug": "shell-2",
+      "reason": "Moves up from eighth: lower-bound 2 pre-launch posts and 3 early launch-day posts, plus at least 3 on-topic delta posts from 3 accounts about Shopify Shell (2 likes+reposts)."
+    },
+    {
+      "rank": 8,
+      "name": "Hinode",
+      "slug": "hinode-3",
+      "reason": "Slips from seventh: lower-bound 6 pre-launch posts from 6 accounts and 119 likes+reposts. No on-topic launch-day or delta posts; 4 retrieved delta posts were off-topic name matches."
+    },
+    {
+      "rank": 9,
+      "name": "Rumio Assets",
+      "slug": "rumio-assets",
+      "reason": "Enters at ninth: no pre-launch or early launch-day posts, but 14 on-topic delta posts from 4 accounts about Rumio Assets on Product Hunt (5 likes+reposts). Tinct AI drops out of the top 10."
+    },
+    {
+      "rank": 10,
+      "name": "STACK",
+      "slug": "stack-f2abcce5-8048-4ef9-80d6-a5ff273a6543",
+      "reason": "Enters at tenth: lower-bound 2 early launch-day posts, plus at least 3 on-topic delta posts from 2 accounts, including the maker saying STACK is live on Product Hunt, with a delta poster of about 14.9K followers. Call.md drops out."
+    }
+  ]
+}
