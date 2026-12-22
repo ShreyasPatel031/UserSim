@@ -46,3 +46,17 @@ def test_applive_swipe_maps_screen_to_page():
     d.pg = mock.Mock()
     d.pg.locator.return_value.bounding_box.return_value = {"x": 286, "y": 96, "width": 345, "height": 748}
     assert d._page_xy(190, 412) == (286 + 172.5, 96 + 374.0)
+
+
+def test_applive_drag_and_swipe_geometry():
+    from mvp.device import ios_applive as al
+    d = al.ALDevice.__new__(al.ALDevice)
+    d.size = {"width": 380, "height": 824}
+    calls = []
+    d._alive = lambda: None
+    d._drag = lambda *a: calls.append(a)
+    assert d._act({"action": "drag", "x1": 330, "y1": 345, "x2": 190, "y2": 345}) == "ok"
+    assert calls[-1] == (330.0, 345.0, 190.0, 345.0, 800, 250)
+    d._act({"action": "swipe", "direction": "up", "y": 400, "distance": 0.2})
+    x1, y1, x2, y2, ms = calls[-1]
+    assert (x1, x2) == (190, 190) and y1 > y2 and round(y1 - y2) == round(824 * 0.2) and ms == 350

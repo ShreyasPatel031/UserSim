@@ -641,6 +641,8 @@ def _step_text(a: dict[str, Any]) -> str:
         return "Type into the field"
     if k in ("swipe", "scroll"):
         return f"Swipe {a.get('direction', 'up')}"
+    if k == "drag":
+        return f"Drag from ({a.get('x1')}, {a.get('y1')}) to ({a.get('x2')}, {a.get('y2')})"
     if k == "relaunch":
         return f"Relaunch the app in {a.get('language', '')} / {a.get('region', '')}" if a.get("language") else "Relaunch the app"
     if k == "open_app":
@@ -1093,7 +1095,8 @@ def register_tools(mcp: Any) -> None:
         """One action on the phone, then a fresh screenshot. x,y are in the units of 'screen': on App Live phones (no
         element list) these are the screenshot's own pixels, so read positions straight off the image. action is one of:
         {"action":"tap","x":X,"y":Y} | {"action":"tap_label","label":"Text"} | {"action":"type","text":"..."} (types into
-        the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} |
+        the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} (optional x,y centre and
+        distance 0-1) | {"action":"drag","x1":X,"y1":Y,"x2":X,"y2":Y} (sliders: press the knob, move it) |
         {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
         {"action":"back"} | {"action":"wait","s":2} |
         {"action":"relaunch","language":"es","region":"es_ES"} (restart the app as if the phone were set to that language

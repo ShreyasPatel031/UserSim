@@ -168,6 +168,12 @@ class LTDevice(IOSDevice):
             self.d.execute("actions", {"actions": [{"type": "pointer", "id": "finger1",
                                                     "parameters": {"pointerType": "touch"}, "actions": seq}]})
             return "ok"
+        if a.get("action") == "drag":
+            # finger down at x1,y1, rest, move to x2,y2 (sliders, reorder handles)
+            self.d.execute_script("mobile: dragFromToForDuration",
+                                  {"fromX": a["x1"], "fromY": a["y1"], "toX": a["x2"], "toY": a["y2"],
+                                   "duration": a.get("duration", 0.8)})
+            return "ok"
         if a.get("action") in ("swipe", "scroll"):
             # a real finger drag with known start and end points (so the video can draw it). direction "up" scrolls
             # the content up: the finger moves from low to high on the screen.
