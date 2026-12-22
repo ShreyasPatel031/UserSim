@@ -167,7 +167,8 @@ def lt_builds(match: str) -> list[dict[str, Any]]:
     for a in r.json().get("data") or []:
         if match.lower() in (a.get("name", "") + a.get("bundleId", "")).lower():
             out.append({"app_url": "lt://" + a["app_id"], "name": a.get("name"), "version": a.get("version"),
-                        "build": a.get("build_number"), "uploaded": a.get("updated_at"), "bundle": a.get("bundleId")})
+                        "build": a.get("build_number"), "uploaded": a.get("updated_at"), "bundle": a.get("bundleId"),
+                        "shared": bool(a.get("shared"))})
     return sorted(out, key=lambda x: x.get("uploaded") or "", reverse=True)
 
 
@@ -214,7 +215,7 @@ def bitrise_import(token: str, app_slug: str, build_slug: str, name_prefix: str)
     info = ipa_info(path)
     with open(path, "rb") as f:
         up = requests.post(LT_UPLOAD, auth=_lt_auth(), files={"appFile": f},
-                           data={"name": f"{name_prefix}-{info['build']}.ipa"}, timeout=900)
+                           data={"name": f"{name_prefix}-{info['build']}.ipa", "visibility": "team"}, timeout=900)
     os.unlink(path)
     up.raise_for_status()
     return {**info, "app_url": up.json()["app_url"]}
@@ -265,14 +266,14 @@ def import_install_link(client: str, page_url: str) -> dict[str, Any]:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
         info = ipa_info(path)
-        have = next((b for b in lt_builds(_client_cfg(client).get("match", client)) if str(b["build"]) == str(info["build"])), None)
+        have = next((b for b in lt_builds(_client_cfg(client).get("match", client)) if str(b["build"]) == str(info["build"]) and b.get("shared")), None)
         if have:
             os.unlink(path)
             res = {**info, "app_url": have["app_url"], "status": "ready", "note": "already on the device cloud"}
         else:
             with open(path, "rb") as f:
                 up = requests.post(LT_UPLOAD, auth=_lt_auth(), files={"appFile": f},
-                                   data={"name": f"{client.capitalize()}-{info['build']}.ipa"}, timeout=900)
+                                   data={"name": f"{client.capitalize()}-{info['build']}.ipa", "visibility": "team"}, timeout=900)
             os.unlink(path)
             up.raise_for_status()
             res = {**info, "app_url": up.json()["app_url"], "status": "ready"}
@@ -283,6 +284,16 @@ def import_install_link(client: str, page_url: str) -> dict[str, Any]:
 
 
 _WARM: dict[str, dict[str, Any]] = {}  # client -> {"thread", "session", "app", "t"}: a phone started before it is asked for
+DEFAULT_DEVICE, DEFAULT_OS = "iPhone 16", "18"
+# "appium" (LambdaTest Real Device automation) or "applive" (the App Live website in a browser). Appium is tried first;
+# our plan answers 403 "Real Mobile Automation not allowed on your current plan", and then App Live is used for an hour.
+_BACKEND = {"name": "appium", "until": 0.0}
+
+
+def phone_backend() -> str:
+    if _BACKEND["name"] == "applive" and time.time() > _BACKEND["until"]:
+        _BACKEND["name"] = "appium"
+    return _BACKEND["name"]
 
 
 def prewarm(email: str, client: str) -> None:
@@ -292,6 +303,8 @@ def prewarm(email: str, client: str) -> None:
         return
     if any(x["client"] == client for x in _SESS.values()):
         return
+    if phone_backend() == "applive":  # the plan's one App Live phone is never held for a test nobody asked for
+        return
     try:
         bs = lt_builds(_client_cfg(client).get("match", client))
         app = max(bs, key=lambda b: int(b["build"]) if str(b.get("build", "")).isdigit() else -1)["app_url"]
@@ -300,7 +313,7 @@ def prewarm(email: str, client: str) -> None:
     w = {"app": app, "t": time.time(), "session": None}
 
     def run() -> None:
-        s = start_session(email, client, app, "iPhone 15", "17", f"{client} test", "", register=False)
+        s = start_session(email, client, app, DEFAULT_DEVICE, DEFAULT_OS, f"{client} test", "", register=False)
         if "error" not in s:
             w["session"] = s
             w["ready"] = time.time()
@@ -334,7 +347,7 @@ def release_warm(client: str) -> None:
 
 def claim_warm(client: str, email: str, app: str, device: str, os_version: str, name: str) -> dict[str, Any] | None:
     w = _WARM.get(client)
-    if not w or w["app"] != app or device != "iPhone 15" or os_version != "17":
+    if not w or w["app"] != app or device != DEFAULT_DEVICE or os_version != DEFAULT_OS:
         return None
     w["thread"].join(timeout=240)
     s = w.get("session")
@@ -421,6 +434,8 @@ def begin_start(email: str, client: str, app: str, device: str, os_version: str,
 
 def _lt_progress(st: dict[str, Any]) -> str:
     """What LambdaTest is doing with a phone that is starting, in words."""
+    if phone_backend() == "applive":
+        return "opening a real iPhone in LambdaTest App Live, installing the build and starting it (usually 1-3 min)"
     try:
         r = requests.get(LT_SESSIONS, params={"limit": 10}, auth=_lt_auth(), timeout=10)
         since = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(st["t0"] - 5))
@@ -529,9 +544,43 @@ def _log(s: dict[str, Any], rec: dict[str, Any]) -> None:
         f.write(json.dumps(rec) + "\n")
 
 
+def _open_phone(app: str, binfo: dict[str, Any], device: str, os_version: str, name: str, build: str, network: str,
+                t0: float) -> tuple[Any, str]:
+    """A started phone (Appium, else App Live), or (None, the reason in plain words). Only a busy phone is waited for
+    (up to 4 minutes): any other failure is reported at once."""
+    from mvp.device.ios_applive import ALDevice, PhoneBusy
+    from mvp.device.ios_lambdatest import LTDevice
+    err = ""
+    while time.time() - t0 < 240:
+        if phone_backend() == "appium":
+            try:
+                return LTDevice(app, device, os_version, name=name, build=build, network=network), ""
+            except Exception as e:  # noqa: BLE001
+                msg = str(e)
+                if "not allowed on your current plan" in msg:
+                    _BACKEND.update(name="applive", until=time.time() + 3600)
+                    continue
+                err = f"LambdaTest: {msg[:240]}"
+                if "unavailable" not in msg.lower() and "queue" not in msg.lower():
+                    return None, err
+                time.sleep(15)
+                continue
+        if binfo and not binfo.get("shared"):
+            return None, (f"build {binfo.get('build') or app} is private to whoever uploaded it, so the App Live phone cannot "
+                          "install it. Import it again with qa_import_build (its Bitrise install link): imports are now "
+                          "shared with the device cloud's test login. Takes ~2 min.")
+        try:
+            return ALDevice(app, device, os_version, name=name, build=build, network=network), ""
+        except PhoneBusy as e:
+            err = f"{e}: waited 4 minutes. Try again shortly."
+            time.sleep(20)
+        except Exception as e:  # noqa: BLE001
+            return None, f"could not start the App Live phone: {str(e)[:240]}"
+    return None, err or "no phone became free within 4 minutes. Try again shortly."
+
+
 def start_session(email: str, client: str, app: str, device: str, os_version: str, name: str, network: str,
                   register: bool = True) -> dict[str, Any]:
-    from mvp.device.ios_lambdatest import LTDevice
     os.environ.setdefault("LT_ENV", "/root/.usersim/lambdatest.env")
     rid = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(3)
     out = f"{RUNS_DIR}/{client}/{rid}"
@@ -542,20 +591,14 @@ def start_session(email: str, client: str, app: str, device: str, os_version: st
     if not build:  # app not matched in the build list (e.g. a fresh Bitrise import): take the build number from the test name
         mb = re.search(r"\((\d{3,6})\)|\b(\d{4,5})\b", name or "")
         build = (mb.group(1) or mb.group(2)) if mb else ""
-    dev, err = None, ""
-    while time.time() - t0 < 240:  # one device slot on the plan: wait for it
-        try:
-            dev = LTDevice(app, device, os_version, name=name or f"{client} portal test", build=f"{client}-{build or 'app'}-portal",
-                           network=network)
-            break
-        except Exception as e:  # noqa: BLE001
-            err = repr(e)[:200]
-            time.sleep(15)
+    dev, err = _open_phone(app, binfo, device, os_version, name or f"{client} portal test",
+                           f"{client}-{build or 'app'}-portal", network, t0)
     if dev is None:
-        return {"error": f"no LambdaTest device became free within 4 minutes ({err}). Try again shortly."}
+        return {"error": err}
     meta = {"id": rid, "name": name, "app": app, "build": build, "bundle": bundle, "device": f"{device} iOS {os_version}", "by": email,
+            "backend": getattr(dev, "backend", "appium"),
             "lt_session": dev.session_id, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
-            "connect_s": round(time.time() - t0, 1), "status": "running", "lt_wait_errors": err}
+            "connect_s": round(time.time() - t0, 1), "status": "running"}
     json.dump(meta, open(f"{out}/session.json", "w"), indent=1)
     s = {"id": rid, "dev": dev, "out": out, "t0": t0, "n": 0, "last": None, "meta": meta, "client": client, "email": email}
     if register:
@@ -571,8 +614,10 @@ def finish_session(s: dict[str, Any], summary: str) -> dict[str, Any]:
         s["dev"].quit()
     except Exception:  # noqa: BLE001
         pass
-    time.sleep(6)
-    info = session_info(sid).get("data") or {}
+    info = {}
+    if getattr(s["dev"], "backend", "appium") == "appium":  # App Live sessions have no automation record
+        time.sleep(6)
+        info = session_info(sid).get("data") or {}
     log = f"{s['out']}/log.jsonl"
     notes = [json.loads(line) for line in open(log) if '"kind": "note"' in line] if os.path.exists(log) else []
     counts: dict[str, int] = {}
@@ -1013,13 +1058,14 @@ def register_tools(mcp: Any) -> None:
         return json.dumps(await asyncio.to_thread(import_install_link, who[1]["client"], bitrise_link.strip()))
 
     @tool
-    async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 15", ios: str = "17",
+    async def qa_start(ctx: Context, app_url: str, test_name: str, device: str = "iPhone 16", ios: str = "18",
                        network: str = "", ticket: str = "") -> list[Any] | str:
         """Start a real iPhone on LambdaTest with this build installed (app_url 'lt://APP...' from qa_overview).
         Returns within ~25 s. If the phone is ready it returns the first screenshot and the visible elements (label,
         centre x,y in points); otherwise it returns status 'starting' and a qa_session id: call qa_look with that id until
-        the phone is ready (usually 1-2.5 min; a phone with the newest build on iPhone 15 / iOS 17 is pre-started by
-        qa_overview, so that one is usually ready at once). Calling qa_start again while a phone is starting or live
+        the phone is ready (usually 1-3 min). The phone is a real iPhone in LambdaTest App Live: it has NO element list
+        (elements is empty), so read the screenshot and tap with x,y in its pixels ('screen' gives its size). The plan has
+        one phone: if it is busy, qa_start waits up to 4 minutes, then says so. Calling qa_start again while a phone is starting or live
         returns the same session. network: optional LambdaTest profile, e.g. '4g-lte-poor'. ticket: the ticket link or
         title, shown with the run. Always end with qa_finish."""
         who = _caller(ctx)
@@ -1044,8 +1090,8 @@ def register_tools(mcp: Any) -> None:
 
     @tool
     async def qa_act(ctx: Context, qa_session: str, action: dict[str, Any], settle_s: float = 1.5) -> list[Any] | str:
-        """One action on the phone, then a fresh screenshot. x,y are in POINTS, the same units as the elements list and
-        'screen' (not screenshot pixels: the screenshot is scaled). action is one of:
+        """One action on the phone, then a fresh screenshot. x,y are in the units of 'screen': on App Live phones (no
+        element list) these are the screenshot's own pixels, so read positions straight off the image. action is one of:
         {"action":"tap","x":X,"y":Y} | {"action":"tap_label","label":"Text"} | {"action":"type","text":"..."} (types into
         the focused field: tap the field first) | {"action":"swipe","direction":"up|down|left|right"} |
         {"action":"long_press","x":X,"y":Y,"duration":1.5} | {"action":"multi_tap","x":X,"y":Y,"n":3,"hold":1.5} |
@@ -1223,7 +1269,8 @@ FONTS = ("<link rel=preconnect href=https://fonts.googleapis.com><link rel=preco
 
 
 def _page(title: str, body: str, signed_in: bool = False) -> str:
-    menu = ("<a href=/qa>Dashboard</a><a href=/qa/logout>Sign out</a>" if signed_in else "<a href=/>Atelier</a>")
+    menu = ("<a href=/app>Website studies</a>" + ("<a href=/qa>Dashboard</a><a href=/qa/logout>Sign out</a>" if signed_in
+                                                  else "<a href=/>Atelier</a>"))
     return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>{html.escape(title)}</title><link rel=icon href=/atelier/logo.png>{FONTS}<style>{CSS}</style></head><body><div class=wrap>"
             f"<nav aria-label=Main><a class=mark href=/qa><img src=/atelier/logo.png alt=''>Atelier QA</a><div class=menu>{menu}</div></nav>"

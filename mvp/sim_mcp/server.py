@@ -311,7 +311,8 @@ async def usersim_start_device_session(
                                  "artifact link), or an lt://APP... id from an earlier upload."),
     task: str = Field(description="What the simulated user tries to do, in a user's words."),
     persona: str = Field(description="Who the simulated user is (2 sentences)."),
-    platform: str = Field(default="android", description="android (iOS needs a signed .ipa; coming later)."),
+    platform: str = Field(default="android", description="android or ios. ios needs a signed .ipa and runs on a real "
+                                                         "iPhone in LambdaTest App Live (no element list: tap by screenshot pixels)."),
     device: str = Field(default="", description="Optional device name pattern, e.g. 'Pixel.*' or 'Galaxy S2.*'."),
 ) -> list[Any] | str:
     """Start a real phone (LambdaTest real device) with the app installed, for one simulated user.
