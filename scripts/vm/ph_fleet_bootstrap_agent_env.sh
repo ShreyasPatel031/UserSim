@@ -143,5 +143,7 @@ ensure_iproyal_agent_secrets() {
   if [[ ! -f "$ROOT/secrets/iproyal.pool" ]]; then
     echo "bootstrap: no iproyal.pool — run scripts/vm/ph_fleet_publish_operator_iproyal.sh from operator host or set Secret Manager IPROYAL_API_TOKEN" >>"$ART/bootstrap_iproyal.log" 2>&1 || true
   fi
+  gcloud storage cp "gs://${b}/usersim_sim/mailbox/from_cursor/iproyal_assignments.json" \
+    "$ART/iproyal_assignments.json" 2>/dev/null || true
 }
 ensure_iproyal_agent_secrets
