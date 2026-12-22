@@ -69,7 +69,7 @@ fi
 
 timeout 420 sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::Retries=3 install -y -qq \
   xvfb x11-utils python3.12-venv python3-dev wget gnupg curl \
-  libgtk-3-0 libx11-xcb1 libasound2t64 fonts-liberation libnss3 \
+  libgtk-3-0 libx11-xcb1 libasound2t64 fonts-liberation fonts-noto-color-emoji libnss3 \
   libatk-bridge2.0-0 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
   libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libxshmfence1 libcups2 libatomic1 \
   >/tmp/apt_install.log 2>&1 || {
