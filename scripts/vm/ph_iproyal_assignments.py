@@ -49,6 +49,47 @@ def purl_host(purl: Path) -> str:
     return u.hostname or ""
 
 
+def _subnet24(host: str) -> str:
+    if not host:
+        return ""
+    parts = host.split(".")
+    if len(parts) != 4:
+        return ""
+    return ".".join(parts[:3])
+
+
+def _avoid_same_subnet(reason: str) -> bool:
+    if os.environ.get("IPROYAL_AVOID_SAME_SUBNET", "").strip().lower() in ("1", "true", "yes"):
+        return True
+    r = (reason or "").lower()
+    return any(x in r for x in ("cf_wall", "wall", "block", "recreate", "subnet", "sustained"))
+
+
+def _subnet_blocked(st: dict, host: str) -> bool:
+    """Optional quarantine of whole /24 (IPROYAL_QUARANTINE_SUBNETS=31.169.85)."""
+    sn = _subnet24(host)
+    if not sn:
+        return False
+    raw = os.environ.get("IPROYAL_QUARANTINE_SUBNETS", "")
+    for prefix in raw.split(","):
+        prefix = prefix.strip()
+        if prefix and sn == prefix:
+            return True
+    until = (st.get("quarantine_subnets") or {}).get(sn)
+    if not until:
+        return False
+    from datetime import datetime, timezone
+
+    try:
+        t = datetime.fromisoformat(until.replace("Z", "+00:00"))
+        if datetime.now(timezone.utc) < t:
+            return True
+        del st["quarantine_subnets"][sn]
+    except Exception:
+        pass
+    return False
+
+
 def load_state() -> dict:
     ap = assign_path()
     if ap.is_file():
@@ -152,7 +193,9 @@ def live_slots() -> set[str]:
     return {ln.split("\t", 1)[0] for ln in p.read_text().splitlines() if ln[:1].isdigit()}
 
 
-def pick_next_purl(slot: str, current: str, lines: list[str]) -> str | None:
+def pick_next_purl(
+    slot: str, current: str, lines: list[str], reason: str = ""
+) -> str | None:
     fi = _fi_purls(_root(), lines)
     if not fi:
         return None
@@ -170,17 +213,21 @@ def pick_next_purl(slot: str, current: str, lines: list[str]) -> str | None:
         candidates = ordered[i + 1 :] + ordered[: i + 1]
     else:
         candidates = ordered
+    cur_h = purl_host(Path(current))
+    avoid_sn = _subnet24(cur_h) if _avoid_same_subnet(reason) else ""
     st = load_state()
     for p in candidates:
         if p == current:
             continue
         h = purl_host(Path(p))
-        if h and h not in used and not _host_quarantined(st, h):
+        if avoid_sn and _subnet24(h) == avoid_sn:
+            continue
+        if h and h not in used and not _host_quarantined(st, h) and not _subnet_blocked(st, h):
             return p
     return None
 
 
-def pick_next_purl_ring(current: str, lines: list[str]) -> str | None:
+def pick_next_purl_ring(current: str, lines: list[str], reason: str = "") -> str | None:
     """Next Finland purl in pool ring (used when every host is assigned — swap on rotate)."""
     fi = _fi_purls(_root(), lines)
     if not fi:
@@ -188,12 +235,16 @@ def pick_next_purl_ring(current: str, lines: list[str]) -> str | None:
     if current not in fi:
         return fi[0] if fi[0] != current else (fi[1] if len(fi) > 1 else None)
     i = fi.index(current)
+    cur_h = purl_host(Path(current))
+    avoid_sn = _subnet24(cur_h) if _avoid_same_subnet(reason) else ""
     st = load_state()
     for p in fi[i + 1 :] + fi[: i + 1]:
         if p == current:
             continue
         h = purl_host(Path(p))
-        if not _host_quarantined(st, h):
+        if avoid_sn and _subnet24(h) == avoid_sn:
+            continue
+        if not _host_quarantined(st, h) and not _subnet_blocked(st, h):
             return p
     return None
 
@@ -317,9 +368,9 @@ def rotate(slot: int | str, reason: str = "block") -> dict:
     cur = (st["slots"].get(slot) or {}).get("purl") or get_purl_abs(slot)
     cur_h = purl_host(Path(cur))
     _quarantine_host(st, cur_h, reason)
-    nxt = pick_next_purl(slot, cur, lines)
+    nxt = pick_next_purl(slot, cur, lines, reason)
     if not nxt or nxt == cur:
-        nxt = pick_next_purl_ring(cur, lines)
+        nxt = pick_next_purl_ring(cur, lines, reason)
     if not nxt or nxt == cur:
         return {"ok": False, "reason": "no_alternate_ip", "slot": slot, "host": purl_host(Path(cur))}
     gen = int((st["slots"].get(slot) or {}).get("gen") or 0) + 1
