@@ -250,6 +250,10 @@ cmd_scale_to() {
   local want=$1 have next port
   have=$(n_slots)
   echo "scale-to $want (have $have)"
+  if [[ "${FLEET_AUTOSCALE_NO_SHED:-0}" == "1" && "$want" -lt "$have" ]]; then
+    echo "scale-to down blocked (FLEET_AUTOSCALE_NO_SHED=1)"
+    return 0
+  fi
   while [[ $(n_slots) -lt $want ]]; do
     next=$(awk -F'\t' 'NF>=2 && $1+0==$1 {s=$1+0; if(s>m)m=s} END{print m+1}' "$ART/slots.tsv")
     port="$(next_port)"
