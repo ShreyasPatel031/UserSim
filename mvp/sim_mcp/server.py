@@ -1671,6 +1671,7 @@ def _reuse_account(sim: S.SimSession, prev_id: str, owner: str) -> str:
     sim.row["reused_account_from"] = from_id
     sim.row.pop("signup_email", None)
     S.save_host_account(sim)  # a dot-variant account that works is the site's one account for this inbox
+    S.save_account(sim)  # so a LATER cell can reuse this session's account too, even after a restart (A -> B -> C)
     ident = {k: v for k, v in sim.identity.items() if k != "code"}
     return json.dumps({**ident, "reused_account": True,
                        "next": "Log in with this email and password (not a new signup). If the site emails a login code "
