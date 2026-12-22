@@ -156,6 +156,7 @@ _live_crit="$(bash "$ROOT/scripts/vm/ph_fleet_live_priority.sh" critical_stale 2
 if python3 -c "exit(0 if float('${_complete_ppm}') < 1.0 else 1)" 2>/dev/null; then
   export FLEET_AUTOSCALE_NO_SHED=1
   export FLEET_AUTOSCALE_FROZEN=1
+  echo "$(date -u +%FT%TZ) fix_tick autoscale frozen complete_ppm=${_complete_ppm} FLEET_AUTOSCALE_FROZEN=1 FLEET_AUTOSCALE_NO_SHED=1" >>"$ART/autoscale_tick.log"
 fi
 if [[ "$_live_crit" != "true" ]] && [[ -x "$ROOT/scripts/vm/ph_fleet_autoscale.sh" ]]; then
   bash "$ROOT/scripts/vm/ph_fleet_autoscale.sh" once >>"$ART/autoscale_tick.log" 2>&1 || true
