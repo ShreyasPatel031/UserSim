@@ -64,6 +64,9 @@ export FLEET_UPVOTE_SLOTS="${FLEET_UPVOTE_SLOTS:-9 27 38}"
 export FLEET_LIVE_SLOTS="${FLEET_LIVE_SLOTS:-39}"
 export FLEET_POOL_B_PINNED_SLOTS="${FLEET_POOL_B_PINNED_SLOTS:-32 40 42 44 45}"
 _crit="$(bash "$ROOT/scripts/vm/ph_fleet_live_priority.sh" 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('critical_stale'))" || echo false)"
+if python3 -c "exit(0 if float('${ppm_c}') < 1.0 else 1)" 2>/dev/null; then
+  export FLEET_AUTOSCALE_NO_SHED=1
+fi
 if [[ "$_crit" != "true" ]]; then
   bash "$ROOT/scripts/vm/ph_fleet_autoscale.sh" once || true
 fi
