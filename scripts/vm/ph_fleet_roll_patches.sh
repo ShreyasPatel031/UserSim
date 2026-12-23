@@ -31,23 +31,29 @@ if [[ "${SKIP_UPLOAD:-0}" != 1 ]]; then
   "${GC[@]}" storage cp "$STRATEGY" "${OVERLAY_GCS}/fleet_optimize.env"
 fi
 
-REMOTE_CMD='set -e
-B=$(grep -E "^PACE_GCS_VM_ROOT=" /opt/ph/pace.env | cut -d= -f2-)
+REMOTE_CMD='set -euo pipefail
+shopt -s nullglob
+B=$(grep -E "^(export )?PACE_GCS_VM_ROOT=" /opt/ph/pace.env | head -1 | sed "s/^export //" | cut -d= -f2-)
 TMP=/tmp/ph-overlay-roll
 rm -rf "$TMP" && mkdir -p "$TMP"
 gcloud storage cp -q "$B/_code/overlays/*.py" "$B/_code/overlays/supervisor_strat.sh" "$B/_code/overlays/ensure_geoip.sh" "$B/_code/overlays/proxy_geo_sync.sh" "$B/_code/overlays/exit_ip_heartbeat.sh" "$B/_code/overlays/exit_ip_util.py" "$B/_code/overlays/fleet_optimize.env" "$TMP/" 2>/dev/null || true
-sudo cp -f "$TMP"/*.py /opt/ph/overlays/ 2>/dev/null || true
+for f in "$TMP"/*.py; do [[ -f "$f" ]] && sudo cp -f "$f" /opt/ph/overlays/; done
 [[ -s "$TMP/supervisor_strat.sh" ]] && sudo install -m 755 "$TMP/supervisor_strat.sh" /opt/ph/overlays/supervisor_strat.sh
 [[ -s "$TMP/ensure_geoip.sh" ]] && sudo install -m 755 "$TMP/ensure_geoip.sh" /opt/ph/overlays/ensure_geoip.sh
 [[ -s "$TMP/proxy_geo_sync.sh" ]] && sudo install -m 755 "$TMP/proxy_geo_sync.sh" /opt/ph/overlays/proxy_geo_sync.sh
-[[ -x /opt/ph/overlays/proxy_geo_sync.sh ]] && { B=$(grep -E "^PACE_GCS_VM_ROOT=" /opt/ph/pace.env | cut -d= -f2-); PACE_GCS_VM_ROOT="$B" bash /opt/ph/overlays/proxy_geo_sync.sh >>/opt/ph/reuse/supervisor.log 2>&1 || true; }
+if [[ -x /opt/ph/overlays/proxy_geo_sync.sh ]]; then
+  _b=$(grep -E "^(export )?PACE_GCS_VM_ROOT=" /opt/ph/pace.env | head -1 | sed "s/^export //" | cut -d= -f2-)
+  sudo bash -c "PACE_GCS_VM_ROOT=\"$_b\" bash /opt/ph/overlays/proxy_geo_sync.sh >>/opt/ph/reuse/supervisor.log 2>&1" || true
+fi
 if [[ -x /opt/venv/bin/python ]]; then
   chmod +x "$TMP/exit_ip_heartbeat.sh" 2>/dev/null; sudo install -m 755 "$TMP/exit_ip_heartbeat.sh" /opt/ph/overlays/exit_ip_heartbeat.sh 2>/dev/null || true
   sudo cp -f "$TMP/exit_ip_util.py" /opt/ph/overlays/ 2>/dev/null || true
   for _p in patch_ssr_apollo_lazy.py patch_upvotes_ph_end.py patch_fix_ph_batch_syntax.py patch_upvotes_refresh_attribution.py patch_repull_upvotes_to_held.py patch_repull_upvotes_held_keys.py patch_repull_upvotes_post_close_calibrate.py patch_exit_ip_audit.py; do
-    [[ -f /opt/ph/overlays/$_p ]] && sudo /opt/venv/bin/python /opt/ph/overlays/$_p /opt/ph/reuse >>/opt/ph/reuse/supervisor.log 2>&1 || true
+  if [[ -f /opt/ph/overlays/$_p ]]; then
+    sudo bash -c "/opt/venv/bin/python /opt/ph/overlays/$_p /opt/ph/reuse >>/opt/ph/reuse/supervisor.log 2>&1" || true
+  fi
   done
-  sudo /opt/venv/bin/python -m py_compile /opt/ph/reuse/ph_batch.py 2>>/opt/ph/reuse/supervisor.log || true
+  sudo bash -c "/opt/venv/bin/python -m py_compile /opt/ph/reuse/ph_batch.py 2>>/opt/ph/reuse/supervisor.log" || true
 fi
 sudo cp -f "$TMP/fleet_optimize.env" /opt/ph/strategy.env 2>/dev/null || true
 sudo rm -f /opt/ph/reuse/cf_cooldown_until /opt/ph/reuse/same_tok_retry_at /opt/ph/reuse/cf_backoff_n 2>/dev/null || true
@@ -61,7 +67,7 @@ sudo pkill -f "[p]deep.py|[p]h_batch.py" 2>/dev/null || true; sudo pkill -f "[c]
 EA=""; [[ -f /opt/ph/pace.env ]] && EA="$EA -p EnvironmentFile=/opt/ph/pace.env"; [[ -f /opt/ph/strategy.env ]] && EA="$EA -p EnvironmentFile=/opt/ph/strategy.env"
 sudo systemd-run --unit=phsuper --collect -p WorkingDirectory=/opt/ph/reuse $EA /bin/bash -c "bash /opt/ph/overlays/supervisor_strat.sh >> /opt/ph/reuse/supervisor.log 2>&1" >/dev/null 2>&1
 sleep 1
-systemctl is-active phsuper >/dev/null 2>&1 || pgrep -f '[s]upervisor_strat.sh' >/dev/null 2>&1 || true
+(systemctl is-active phsuper >/dev/null 2>&1 || pgrep -f "[s]upervisor_strat.sh" >/dev/null 2>&1) || true
 echo ROLL_OK'
 
 set +e
@@ -85,8 +91,8 @@ while IFS=$'\t' read -r slot _port; do
     "${GC[@]}" compute instances add-metadata "$name" --zone="$PACE_ZONE" \
       --metadata-from-file="ph-strategy-env=$slot_strat" >/dev/null 2>&1 || true
     echo "$slot_go" | "${GC[@]}" storage cp - "${VM_GCS}/GO.${name}" >/dev/null 2>&1 || true
-    r="$("${GC[@]}" compute ssh "$name" --zone="$PACE_ZONE" --tunnel-through-iap --quiet --ssh-flag=-oConnectTimeout=15 \
-      </dev/null --command="$REMOTE_CMD" 2>/dev/null | tail -1 || true)"
+    r="$(printf '%s' "$REMOTE_CMD" | "${GC[@]}" compute ssh "$name" --zone="$PACE_ZONE" --tunnel-through-iap --quiet \
+      --ssh-flag=-oConnectTimeout=90 --command='bash -s' 2>/dev/null | grep -E '^ROLL_OK$' | tail -1 || true)"
     echo "==> roll $name ${r:-SSH_FAIL}"
   ) &
   while (( $(jobs -rp | wc -l) >= ${ROLL_PAR:-8} )); do sleep 1; done
