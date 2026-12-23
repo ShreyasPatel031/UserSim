@@ -412,6 +412,8 @@ for g_ in groups:
     for s_ in g_["subgroups"]: s_["calibration"] = per_s.get(s_["id"], {"votes_for_holds": False, "note_missing": "no out-of-sample match"})
 def segment_label(cal):
     tv = cal["backer_group_mix_total_variation (lower better) [mean, 95% launch bootstrap]"]
+    if not cal["launches"] or tv["segments model"] is None:   # no launch with >= 20 held backers in the last 7 days (thin upvote pull): no group-mix check this run
+        tv = {kk: ["n/a"] if kk != "model minus population (paired)" else "n/a (no scored launches this week)" for kk in tv}
     return (f"Segments: {K} top-level groups of all held Product Hunt users by KIND of user (activity, making, followers, curation, links, comments, "
             f"taste), k chosen in 3-5 by held-out fit, with 3-5 subgroups only where they add held-out fit; every unit >= 20 people; names and 'says' are "
             f"Gemini summaries of measured statistics and members' own past comments (paraphrased). PLAIN CALIBRATION: at the group level these "
