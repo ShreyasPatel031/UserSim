@@ -7,6 +7,7 @@ RUN_ID="${PACE_FLEET_RUN_ID:-20261108t082000z}"
 RUN_ID="${RUN_ID,,}"
 ART="$ROOT/results/ph_fleet_full/${RUN_ID}"
 export PACE_FLEET_RUN_ID="$RUN_ID" FLEET_ART="$ART"
+[[ -f "$ART/fleet_posture.env" ]] && source "$ART/fleet_posture.env"
 [[ -z "${PACE_ZONE:-}" ]] && export PACE_ZONE="$(gcloud compute instances list --filter="name~'^feeder-fleet-${RUN_ID}-' AND status=RUNNING" --format='value(zone)' 2>/dev/null | head -1)"
 ZONE="${PACE_ZONE:?}"
 SA="${PACE_SERVICE_ACCOUNT:-usersim-cloud-agent@${GCP_PROJECT}.iam.gserviceaccount.com}"
@@ -15,6 +16,7 @@ VM_GCS="${PACE_GCS_VM_ROOT:?}"
 UPVOTE="${FLEET_UPVOTE_SLOTS:-9 27 38}"
 LIVE="${FLEET_LIVE_SLOTS:-39}"
 POOL_B="${FLEET_POOL_B_PINNED_SLOTS:-32 40 42 44 45}"
+SKIP_WAKE="${FLEET_SKIP_WAKEUP_SLOTS:-}"
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
 
 FORCE=1 python3 "$ROOT/scripts/vm/ph_fleet_refill_lists.py" >/dev/null
@@ -24,6 +26,7 @@ mapfile -t SLOTS < <(awk -F'\t' 'NF && $1!~/^#/ {print $1}' "$ART/slots.tsv" | w
   [[ " $UPVOTE " == *" $s "* ]] && continue
   [[ " $LIVE " == *" $s "* ]] && continue
   [[ " $POOL_B " == *" $s "* ]] && continue
+  [[ -n "$SKIP_WAKE" && " $SKIP_WAKE " == *" $s "* ]] && continue
   echo "$s"
 done)
 

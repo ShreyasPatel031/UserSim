@@ -7,6 +7,7 @@ source "${PACE_ENV_FILE:-$ROOT/results/ph_tab_experiment/20261107t170953z/pace.e
 RUN_ID="${PACE_FLEET_RUN_ID:-$(cat "$ROOT/results/ph_fleet_full/latest_run.txt" 2>/dev/null)}"
 RUN_ID="${RUN_ID,,}"
 ART="$ROOT/results/ph_fleet_full/${RUN_ID}"
+[[ -f "$ART/fleet_posture.env" ]] && source "$ART/fleet_posture.env"
 [[ -f "$ART/fleet_measure.json" ]] || exit 0
 if [[ "${FLEET_HISTORICAL_PULL_PAUSE:-0}" == 1 ]]; then
   echo "historical_pull_paused FLEET_HISTORICAL_PULL_PAUSE=1"
@@ -77,6 +78,7 @@ ordered = dead + sorted(cold) + sorted(stale, key=lambda x: -next(
     (ss.get("age") or 0 for ss in m.get("slots", []) if int(ss.get("slot") or 0) == x), 0
 )) + (cf if "${FLEET_CF_WAKE:-0}" == "1" else [])
 _skip = {int(x) for x in """$FLEET_UPVOTE_SLOTS""".split() if x.strip().isdigit()}
+_skip |= {int(x) for x in """${FLEET_SKIP_WAKEUP_SLOTS:-}""".split() if x.strip().isdigit()}
 _filt = [x for x in ordered if int(x) not in _skip]
 print("\\n".join(str(x) for x in _filt[: int("$MAX")]))
 PY
