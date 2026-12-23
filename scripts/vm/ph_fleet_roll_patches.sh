@@ -61,7 +61,7 @@ sudo pkill -f "[p]deep.py|[p]h_batch.py" 2>/dev/null || true; sudo pkill -f "[c]
 EA=""; [[ -f /opt/ph/pace.env ]] && EA="$EA -p EnvironmentFile=/opt/ph/pace.env"; [[ -f /opt/ph/strategy.env ]] && EA="$EA -p EnvironmentFile=/opt/ph/strategy.env"
 sudo systemd-run --unit=phsuper --collect -p WorkingDirectory=/opt/ph/reuse $EA /bin/bash -c "bash /opt/ph/overlays/supervisor_strat.sh >> /opt/ph/reuse/supervisor.log 2>&1" >/dev/null 2>&1
 sleep 1
-systemctl is-active phsuper >/dev/null 2>&1 || pgrep -f '[s]upervisor_strat.sh' >/dev/null 2>&1 || true
+systemctl is-active phsuper >/dev/null 2>&1 || pgrep -af supervisor_strat.sh >/dev/null 2>&1 || true
 echo ROLL_OK'
 
 set +e
