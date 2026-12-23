@@ -147,16 +147,16 @@ chmod +x "$ROOT/scripts/vm/ph_iproyal_block_rotate.sh" 2>/dev/null || true
 bash "$ROOT/scripts/vm/ph_iproyal_block_rotate.sh" >>"$ART/iproyal_block_rotate_tick.log" 2>&1 || true
 bash "$ROOT/scripts/vm/ph_fleet_utilization_recover.sh"
 _complete_ppm="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json')).get('complete_ppm',0))" 2>/dev/null || echo 0)"
-if python3 -c "exit(0 if float('${_complete_ppm}') < 1.0 else 1)" 2>/dev/null; then
+_wmax_c="${FLEET_WAKE_MAX_COMPLETE_PPM:-0.1}"
+_wmax_a="${FLEET_WAKE_MAX_ATTEMPT_PPM:-0.3}"
+if python3 -c "exit(0 if float('${_complete_ppm}') < float('${_wmax_c}') and float('${_attempt}') < float('${_wmax_a}') else 1)" 2>/dev/null; then
   chmod +x "$ROOT/scripts/vm/ph_fleet_wake_all.sh" 2>/dev/null || true
   bash "$ROOT/scripts/vm/ph_fleet_wake_all.sh" >>"$ART/fleet_wake_all.log" 2>&1 || true
   python3 "$ROOT/scripts/vm/ph_fleet_measure.py"
 fi
 _live_crit="$(bash "$ROOT/scripts/vm/ph_fleet_live_priority.sh" critical_stale 2>/dev/null || echo false)"
-if python3 -c "exit(0 if float('${_complete_ppm}') < 1.0 else 1)" 2>/dev/null; then
-  export FLEET_AUTOSCALE_NO_SHED=1
-  export FLEET_AUTOSCALE_FROZEN=1
-fi
+export FLEET_AUTOSCALE_NO_SHED=1
+export FLEET_AUTOSCALE_FROZEN=1
 if [[ "$_live_crit" != "true" ]] && [[ -x "$ROOT/scripts/vm/ph_fleet_autoscale.sh" ]]; then
   bash "$ROOT/scripts/vm/ph_fleet_autoscale.sh" once >>"$ART/autoscale_tick.log" 2>&1 || true
   python3 "$ROOT/scripts/vm/ph_fleet_measure.py"
