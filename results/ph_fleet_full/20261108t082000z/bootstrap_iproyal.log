@@ -1,0 +1,6 @@
+bootstrap: no iproyal.pool — run scripts/vm/ph_fleet_publish_operator_iproyal.sh from operator host or set Secret Manager IPROYAL_API_TOKEN
+{"ok": true, "kept_local_slots": [], "slot28_host": "84.55.18.50"}
+bootstrap: no iproyal.pool — run scripts/vm/ph_fleet_publish_operator_iproyal.sh from operator host or set Secret Manager IPROYAL_API_TOKEN
+{"ok": true, "kept_local_slots": [], "slot28_host": "84.55.18.50"}
+bootstrap: no iproyal.pool — run scripts/vm/ph_fleet_publish_operator_iproyal.sh from operator host or set Secret Manager IPROYAL_API_TOKEN
+{"ok": true, "kept_local_slots": [], "slot28_host": "84.55.18.50"}

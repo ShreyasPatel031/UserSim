@@ -1,0 +1,169 @@
+{
+  "slots": {
+    "9": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_4.purl",
+      "host": "31.169.85.42",
+      "gen": 156,
+      "last_reason": "sustained_block",
+      "last_rotate_utc": "2026-12-03T18:41:25Z"
+    },
+    "13": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_10.purl",
+      "host": "108.165.9.124",
+      "gen": 419,
+      "last_reason": "swap_from_5",
+      "last_rotate_utc": "2026-12-22T23:45:47Z"
+    },
+    "26": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_10.purl",
+      "host": "108.165.9.124",
+      "gen": 417,
+      "last_reason": "swap_from_29",
+      "last_rotate_utc": "2026-12-22T23:46:44Z"
+    },
+    "27": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_4.purl",
+      "host": "91.124.53.44",
+      "gen": 187,
+      "last_reason": "rebalance_unique",
+      "last_rotate_utc": "2026-12-22T09:08:48Z"
+    },
+    "28": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_1.purl",
+      "host": "84.55.18.50",
+      "gen": 457,
+      "last_reason": "slot28_repin_rebind",
+      "last_rotate_utc": "2026-12-23T03:00:37Z"
+    },
+    "29": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_19.purl",
+      "host": "95.173.52.69",
+      "gen": 360,
+      "last_reason": "sustained_block",
+      "last_rotate_utc": "2026-12-22T23:46:44Z"
+    },
+    "30": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_3.purl",
+      "host": "91.124.53.44",
+      "gen": 404,
+      "last_reason": "swap_from_28",
+      "last_rotate_utc": "2026-12-23T01:15:06Z"
+    },
+    "33": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_3.purl",
+      "host": "31.169.85.161",
+      "gen": 500,
+      "last_reason": "stall_wake_reassign",
+      "last_rotate_utc": "2026-12-22T09:15:00Z"
+    },
+    "42": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_19.purl",
+      "host": "95.173.52.69",
+      "gen": 65,
+      "last_reason": "rebalance_unique",
+      "last_rotate_utc": "2026-12-01T04:42:21Z"
+    },
+    "39": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_2.purl",
+      "host": "31.169.85.19",
+      "gen": 38,
+      "last_reason": "rebalance_unique",
+      "last_rotate_utc": "2026-12-03T18:36:18Z"
+    },
+    "32": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_1.purl",
+      "host": "31.169.69.93",
+      "gen": 1,
+      "last_reason": "rebalance_unique",
+      "last_rotate_utc": "2026-12-03T16:42:25Z"
+    },
+    "40": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_9.purl",
+      "host": "31.133.90.33",
+      "gen": 1,
+      "last_reason": "rebalance_unique",
+      "last_rotate_utc": "2026-12-03T16:42:25Z"
+    },
+    "38": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_7.purl",
+      "host": "176.103.225.204",
+      "gen": 1,
+      "last_reason": "rebalance_unique",
+      "last_rotate_utc": "2026-12-03T19:49:46Z"
+    },
+    "5": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_19.purl",
+      "host": "95.173.52.69",
+      "gen": 5,
+      "last_reason": "sustained_block",
+      "last_rotate_utc": "2026-12-22T23:45:47Z"
+    },
+    "31": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_1.purl",
+      "host": "84.55.18.50",
+      "gen": 2,
+      "last_reason": "swap_from_5",
+      "last_rotate_utc": "2026-12-22T15:38:11Z"
+    },
+    "34": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_1.purl",
+      "host": "84.55.18.50",
+      "gen": 504,
+      "last_reason": "swap_from_28",
+      "last_rotate_utc": "2026-12-22T23:46:16Z"
+    },
+    "35": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_8.purl",
+      "host": "95.173.52.69",
+      "gen": 503,
+      "last_reason": "swap_from_28",
+      "last_rotate_utc": "2026-12-22T15:44:19Z"
+    },
+    "36": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_3.purl",
+      "host": "31.169.85.161",
+      "gen": 501,
+      "last_reason": "stall_wake_reassign",
+      "last_rotate_utc": "2026-12-22T09:16:00Z"
+    },
+    "41": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_4.purl",
+      "host": "95.173.52.69",
+      "gen": 501,
+      "last_reason": "stall_wake_reassign",
+      "last_rotate_utc": "2026-12-22T09:16:00Z"
+    },
+    "43": {
+      "purl": "/agent/repos/usersim/secrets/iproyal_fi_5.purl",
+      "host": "31.169.69.93",
+      "gen": 501,
+      "last_reason": "stall_wake_reassign",
+      "last_rotate_utc": "2026-12-22T09:16:00Z"
+    }
+  },
+  "version": 1,
+  "quarantine_hosts": {
+    "91.124.53.44": "2026-12-22T16:38:19Z",
+    "31.169.85.161": "2026-12-22T11:49:37Z",
+    "31.169.69.93": "2026-12-30T03:00:37Z",
+    "31.169.85.19": "2026-12-03T18:28:45Z",
+    "95.173.52.69": "2026-12-22T16:38:15Z",
+    "114.69.244.69": "2026-12-03T09:51:55Z",
+    "31.169.85.42": "2026-12-03T17:49:23Z",
+    "31.133.90.33": "2026-12-03T17:27:04Z",
+    "176.103.227.186": "2026-12-03T20:53:41Z",
+    "31.133.90.76": "2026-12-22T09:56:41Z",
+    "108.165.9.124": "2026-12-23T00:46:44Z",
+    "176.103.226.240": "2026-12-03T20:52:58Z",
+    "108.165.9.155": "2026-12-03T19:43:15Z",
+    "176.103.225.204": "2026-12-03T17:49:52Z",
+    "108.165.9.50": "2026-12-03T19:41:25Z",
+    "31.133.89.228": "2026-12-22T08:05:52Z",
+    "93.89.212.138": "2026-12-22T08:05:38Z",
+    "31.169.82.197": "2026-12-03T20:53:38Z",
+    "31.169.82.229": "2026-12-03T20:53:21Z"
+  },
+  "quarantine_prefix16": {
+    "31.169": "2026-12-30T03:31:14Z"
+  }
+}
