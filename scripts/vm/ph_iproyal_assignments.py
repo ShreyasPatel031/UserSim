@@ -157,6 +157,99 @@ def _quarantine_host(st: dict, host: str, reason: str) -> None:
     until = (datetime.now(timezone.utc) + timedelta(seconds=sec)).strftime("%Y-%m-%dT%H:%M:%SZ")
     qh = st.setdefault("quarantine_hosts", {})
     qh[host] = until
+    parts = host.split(".")
+    if len(parts) == 4 and any(x in reason for x in ("cf", "wall")):
+        p16 = f"{parts[0]}.{parts[1]}"
+        sec16 = float(os.environ.get("IPROYAL_PREFIX16_QUARANTINE_SEC", "604800"))
+        until16 = (datetime.now(timezone.utc) + timedelta(seconds=sec16)).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        )
+        qp = st.setdefault("quarantine_prefix16", {})
+        prev = qp.get(p16)
+        if not prev or until16 > prev:
+            qp[p16] = until16
+
+
+def _host_prefix16(host: str) -> str:
+    parts = (host or "").split(".")
+    return f"{parts[0]}.{parts[1]}" if len(parts) == 4 else ""
+
+
+def merge_mailbox_assignments(dest: Path, mailbox: Path) -> dict:
+    """Bootstrap: apply GCS mailbox assignments without regressing pinned slots off blocked /16."""
+    local: dict = {}
+    if dest.is_file():
+        try:
+            local = json.loads(dest.read_text())
+        except Exception:
+            local = {}
+    if not mailbox.is_file():
+        return {"ok": False, "reason": "no_mailbox"}
+    try:
+        remote = json.loads(mailbox.read_text())
+    except Exception:
+        return {"ok": False, "reason": "bad_mailbox_json"}
+    pin_slots = [
+        x for x in os.environ.get("FLEET_BOOTSTRAP_PIN_SLOTS", "28").split() if x.strip()
+    ]
+    reject = {
+        p.strip()
+        for p in os.environ.get("IPROYAL_BOOTSTRAP_REJECT_PREFIX16", "31.169").split(",")
+        if p.strip()
+    }
+    out = json.loads(json.dumps(remote))
+    merged_slots = dict(out.get("slots") or {})
+    local_slots = local.get("slots") or {}
+    kept: list[str] = []
+    for slot in pin_slots:
+        loc = local_slots.get(slot)
+        rem = merged_slots.get(slot)
+        loc_h = (loc or {}).get("host", "")
+        rem_h = (rem or {}).get("host", "")
+        rem_bad = _host_prefix16(rem_h) in reject
+        loc_ok = bool(loc_h) and _host_prefix16(loc_h) not in reject
+        if rem_bad and loc_ok:
+            merged_slots[slot] = loc
+            kept.append(slot)
+        elif rem_bad and not loc_ok:
+            root = _root()
+            lines = pool_lines(root, pool_path())
+            for p in _fi_purls(root, lines):
+                h = purl_host(Path(p))
+                if not h or _host_prefix16(h) in reject:
+                    continue
+                if _subnet_blocked(out, h):
+                    continue
+                gen = int((rem or {}).get("gen") or 0) + 1
+                merged_slots[slot] = {
+                    "purl": p,
+                    "host": h,
+                    "gen": gen,
+                    "last_reason": "bootstrap_reject_prefix16",
+                }
+                kept.append(f"{slot}:repin")
+                break
+    out["slots"] = merged_slots
+    qp = dict(out.get("quarantine_prefix16") or {})
+    for k, v in (local.get("quarantine_prefix16") or {}).items():
+        if k not in qp or (v or "") > (qp.get(k) or ""):
+            qp[k] = v
+    if reject:
+        from datetime import datetime, timedelta, timezone
+
+        until = (datetime.now(timezone.utc) + timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for p in reject:
+            if p not in qp or until > (qp.get(p) or ""):
+                qp[p] = until
+    if qp:
+        out["quarantine_prefix16"] = qp
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(out, indent=2) + "\n")
+    return {
+        "ok": True,
+        "kept_local_slots": kept,
+        "slot28_host": (merged_slots.get("28") or {}).get("host"),
+    }
 
 
 def save_state(st: dict) -> None:
@@ -456,6 +549,10 @@ def cmd_rotate(slot: str, reason: str) -> None:
     print(json.dumps(rotate(slot, reason)))
 
 
+def cmd_merge_mailbox(dest: str, mailbox: str) -> None:
+    print(json.dumps(merge_mailbox_assignments(Path(dest), Path(mailbox))))
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("usage: ph_iproyal_assignments.py get|rotate|init [SLOT] [reason]", file=sys.stderr)
@@ -466,6 +563,12 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if op == "rebalance":
         print(json.dumps(rebalance()))
+        raise SystemExit(0)
+    if op == "merge-mailbox":
+        if len(sys.argv) < 4:
+            print("usage: ph_iproyal_assignments.py merge-mailbox DEST MAILBOX.json", file=sys.stderr)
+            sys.exit(1)
+        cmd_merge_mailbox(sys.argv[2], sys.argv[3])
         raise SystemExit(0)
     if len(sys.argv) < 3:
         print("usage: ph_iproyal_assignments.py get|rotate SLOT [reason]", file=sys.stderr)

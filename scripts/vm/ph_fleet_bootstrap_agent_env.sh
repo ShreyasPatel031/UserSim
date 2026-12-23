@@ -143,7 +143,15 @@ ensure_iproyal_agent_secrets() {
   if [[ ! -f "$ROOT/secrets/iproyal.pool" ]]; then
     echo "bootstrap: no iproyal.pool — run scripts/vm/ph_fleet_publish_operator_iproyal.sh from operator host or set Secret Manager IPROYAL_API_TOKEN" >>"$ART/bootstrap_iproyal.log" 2>&1 || true
   fi
-  gcloud storage cp "gs://${b}/usersim_sim/mailbox/from_cursor/iproyal_assignments.json" \
-    "$ART/iproyal_assignments.json" 2>/dev/null || true
+  local _assign="$ART/iproyal_assignments.json"
+  local _mbox
+  _mbox="$(mktemp)"
+  if gcloud storage cp "gs://${b}/usersim_sim/mailbox/from_cursor/iproyal_assignments.json" \
+    "$_mbox" 2>/dev/null; then
+    PACE_REPO_ROOT="$ROOT" PACE_FLEET_RUN_ID="$RUN_ID" python3 "$ROOT/scripts/vm/ph_iproyal_assignments.py" \
+      merge-mailbox "$_assign" "$_mbox" >>"$ART/bootstrap_iproyal.log" 2>&1 \
+      || cp -f "$_mbox" "$_assign" 2>/dev/null || true
+  fi
+  rm -f "$_mbox"
 }
 ensure_iproyal_agent_secrets
