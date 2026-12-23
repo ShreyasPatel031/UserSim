@@ -65,8 +65,39 @@ def _avoid_same_subnet(reason: str) -> bool:
     return any(x in r for x in ("cf_wall", "wall", "block", "recreate", "subnet", "sustained"))
 
 
+def _prefix16_blocked(st: dict, host: str) -> bool:
+    """State quarantine of a /16 (quarantine_prefix16: {\"31.169\": \"2026-12-30T00:00:00Z\"})."""
+    if not host:
+        return False
+    from datetime import datetime, timezone
+
+    for prefix, until in (st.get("quarantine_prefix16") or {}).items():
+        pre = (prefix or "").strip().rstrip(".")
+        if not pre:
+            continue
+        octets = pre.split(".")
+        if len(octets) == 2:
+            ok = host.startswith(pre + ".")
+        elif len(octets) == 3:
+            ok = _subnet24(host) == pre
+        else:
+            ok = host == pre
+        if not ok:
+            continue
+        try:
+            t = datetime.fromisoformat(until.replace("Z", "+00:00"))
+            if datetime.now(timezone.utc) < t:
+                return True
+            del st["quarantine_prefix16"][prefix]
+        except Exception:
+            return True
+    return False
+
+
 def _subnet_blocked(st: dict, host: str) -> bool:
     """Optional quarantine of whole /24 (IPROYAL_QUARANTINE_SUBNETS=31.169.85)."""
+    if _prefix16_blocked(st, host):
+        return True
     sn = _subnet24(host)
     if not sn:
         return False
