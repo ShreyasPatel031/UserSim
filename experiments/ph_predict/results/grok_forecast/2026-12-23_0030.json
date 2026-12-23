@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-23",
+  "written_at": "2026-12-23T08:20:49Z",
+  "window_start": "2026-12-21T08:00:00Z",
+  "window_end": "2026-12-23T08:18:36Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-23/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-23/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-21T08:00:00Z",
+        "end": "2026-12-23T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-23T08:00:00Z",
+        "end": "2026-12-23T08:18:36Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 26
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Claude 3D Builds",
+      "slug": "claude-3d-builds",
+      "reason": "lower-bound 23 pre-launch posts from 23 accounts and 15 launch-day posts, 47 likes+reposts, largest poster ~9552718 followers; tagline appeal 1.5752680393919192/4 (\"Describe an object and get a 3D model you can print\")."
+    },
+    {
+      "rank": 2,
+      "name": "Mistral 5",
+      "slug": "mistral-5",
+      "reason": "lower-bound 20 pre-launch posts from 20 accounts and 12 launch-day posts, 13 likes+reposts, largest poster ~9552720 followers; tagline appeal 1.325911675155338/4 (\"Open-weight frontier models for agentic and coding workloads\")."
+    },
+    {
+      "rank": 3,
+      "name": "Muse Glimmer 1.5",
+      "slug": "muse-glimmer-1-5-6",
+      "reason": "lower-bound 24 pre-launch posts from 24 accounts and 7 launch-day posts, 35 likes+reposts, largest poster ~64893 followers; tagline appeal 1.2411377426834045/4 (\"Open-weight 30B AI for local coding and agents\")."
+    },
+    {
+      "rank": 4,
+      "name": "Ideogram 4.6 Layerize",
+      "slug": "ideogram-4-6-layerize",
+      "reason": "lower-bound 22 pre-launch posts from 21 accounts and 1 launch-day posts, 136 likes+reposts, largest poster ~79777 followers; tagline appeal 1.177732195481052/4 (\"Turn any flat image into editable layers, text included\")."
+    },
+    {
+      "rank": 5,
+      "name": "Things MCP",
+      "slug": "things-mcp",
+      "reason": "lower-bound 22 pre-launch posts from 21 accounts and 0 launch-day posts, 10 likes+reposts, largest poster ~322088 followers; tagline appeal 1.6708954672787235/4 (\"Let your AI assistant organize your to-dos in Things\")."
+    },
+    {
+      "rank": 6,
+      "name": "Playyy",
+      "slug": "playyy",
+      "reason": "lower-bound 4 pre-launch posts from 4 accounts and 0 launch-day posts, 24 likes+reposts, largest poster ~23210 followers, maker pre-announced; tagline appeal 1.1083986555985412/4 (\"Create editable designs, decks & sites on one AI canvas\")."
+    },
+    {
+      "rank": 7,
+      "name": "Bob",
+      "slug": "bob-7",
+      "reason": "lower-bound 4 pre-launch posts from 4 accounts and 2 launch-day posts, 6 likes+reposts, largest poster ~4763 followers; tagline appeal 0.5347985952335937/4 (\"Open-source 3D engine your AI agent can drive\")."
+    },
+    {
+      "rank": 8,
+      "name": "Cherrypick",
+      "slug": "cherrypick-4",
+      "reason": "lower-bound 3 pre-launch posts from 3 accounts and 1 launch-day posts, 4 likes+reposts, largest poster ~108 followers; tagline appeal 1.5795018607471425/4 (\"Turn visual references into AI-ready design instructions\")."
+    },
+    {
+      "rank": 9,
+      "name": "Starship Tracker",
+      "slug": "starship-tracker",
+      "reason": "lower-bound 5 pre-launch posts from 4 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~1550 followers; tagline appeal 0.7627633556697493/4 (\"See where SpaceX's Starship is and replay every flight\")."
+    },
+    {
+      "rank": 10,
+      "name": "Devin for iPhone and iPad",
+      "slug": "devin-for-iphone-and-ipad",
+      "reason": "lower-bound 4 pre-launch posts from 4 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~1206 followers; tagline appeal 2.2363279036810115/4 (\"Start, steer and merge coding agent work from your phone\")."
+    }
+  ]
+}

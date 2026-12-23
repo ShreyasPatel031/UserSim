@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-23",
+  "point": "0200",
+  "written_at": "2026-12-23T10:12:13Z",
+  "window_start": "2026-12-21T08:00:00Z",
+  "window_end": "2026-12-23T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-23/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "hunter twitterUsername"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-23/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-23/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-23_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-23T08:18:36Z",
+      "end": "2026-12-23T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:18:36Z (00:18 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches for short product names and Product Hunt / descriptive terms where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 26
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Claude 3D Builds",
+      "slug": "claude-3d-builds",
+      "reason": "Stays first: lower-bound 23 pre-launch posts from 23 accounts and 15 early launch-day posts, plus at least 22 on-topic delta posts from 20 accounts (14 likes+reposts). Largest poster across windows is about 9.55M followers."
+    },
+    {
+      "rank": 2,
+      "name": "Mistral 5",
+      "slug": "mistral-5",
+      "reason": "Stays second: lower-bound 20 pre-launch posts and 12 early launch-day posts, plus at least 25 on-topic delta posts from 23 accounts with 58 likes+reposts, the strongest delta engagement. Largest poster is about 9.55M followers."
+    },
+    {
+      "rank": 3,
+      "name": "Muse Glimmer 1.5",
+      "slug": "muse-glimmer-1-5-6",
+      "reason": "Stays third: lower-bound 24 pre-launch posts and 7 early launch-day posts, plus at least 25 on-topic delta posts from 20 accounts (14 likes+reposts). Largest poster is about 65K followers."
+    },
+    {
+      "rank": 4,
+      "name": "Things MCP",
+      "slug": "things-mcp",
+      "reason": "Moves up from fifth: lower-bound 22 pre-launch posts from 21 accounts, plus 6 on-topic delta posts from 6 accounts about Things adding MCP (4 likes+reposts), with a delta poster of about 58K followers."
+    },
+    {
+      "rank": 5,
+      "name": "Ideogram 4.6 Layerize",
+      "slug": "ideogram-4-6-layerize",
+      "reason": "Slips to fifth: lower-bound 22 pre-launch posts from 21 accounts and 136 likes+reposts, the most engagement before launch, but only 2 on-topic delta posts from 2 accounts (3 likes+reposts)."
+    },
+    {
+      "rank": 6,
+      "name": "Bob",
+      "slug": "bob-7",
+      "reason": "Moves up from seventh: lower-bound 4 pre-launch posts and 2 early launch-day posts, plus 2 on-topic delta posts from 2 accounts about the open-source 3D engine, one from an account with about 8K followers."
+    },
+    {
+      "rank": 7,
+      "name": "Playyy",
+      "slug": "playyy",
+      "reason": "Slips from sixth: lower-bound 4 pre-launch posts from 4 accounts, 24 likes+reposts, largest poster about 23K followers, and the maker pre-announced the launch. No on-topic launch-day or delta posts; the 1 retrieved delta post was an off-topic name match."
+    },
+    {
+      "rank": 8,
+      "name": "Cherrypick",
+      "slug": "cherrypick-4",
+      "reason": "Stays eighth: lower-bound 3 pre-launch posts and 1 early launch-day post, plus 2 on-topic delta posts from 2 accounts, including a Product Hunt launch congratulations."
+    },
+    {
+      "rank": 9,
+      "name": "Lelu",
+      "slug": "lelu",
+      "reason": "Enters at ninth: lower-bound 3 pre-launch posts from 3 accounts, plus 4 on-topic delta posts from 2 accounts (2 likes+reposts) about its guardrails for coding agents, including a Product Hunt launch congratulations. Devin for iPhone and iPad drops out."
+    },
+    {
+      "rank": 10,
+      "name": "RunEvr Collaborative Boards",
+      "slug": "runevr-collaborative-boards",
+      "reason": "Enters at tenth: no pre-launch or early launch-day posts, but 2 on-topic delta posts from 2 accounts announcing the Collaborative Boards launch, with 27 likes+reposts and posters of about 105K and 59K followers. Starship Tracker drops out."
+    }
+  ]
+}
