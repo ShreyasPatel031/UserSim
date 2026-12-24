@@ -2,20 +2,20 @@
  "day": "2026-12-23",
  "status": "PASS",
  "counts": {
-  "posts": 2522,
-  "board": 2885,
-  "coverage": 98,
+  "posts": 2600,
+  "board": 2978,
+  "coverage": 101,
   "fallback_post_rows": 0,
-  "snapshots": 97,
+  "snapshots": 100,
   "launches": 26,
   "absent_unread": 0,
   "byid_rows": 0,
   "vote_drops": 21,
-  "board_api_rows": 2885,
+  "board_api_rows": 2978,
   "board_missing": 0,
   "roster": 26,
   "roster_source": "pipeline list (createdAt in PT day)",
-  "not_this_day_rows": 363,
+  "not_this_day_rows": 378,
   "not_this_day_launches": 5
  },
  "fail": [],
@@ -27,5 +27,5 @@
   "board: no homepage / leaderboard page views (only the API ranking) - missing, route 4 off",
   "api_comments/ missing"
  ],
- "checked_at": "2026-12-24T08:24:05Z"
+ "checked_at": "2026-12-24T09:14:58Z"
 }
