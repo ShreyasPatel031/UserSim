@@ -1060,3 +1060,17 @@
 {"day": "2026-12-23", "id": "1375024", "pre_posts": 20, "log1p_posts": 3.0445, "preannounce": false, "x_missing": false, "lower_bound": true}
 {"day": "2026-12-23", "id": "1373612", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
 {"day": "2026-12-23", "id": "1373845", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-24", "id": "1379328", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379516", "pre_posts": 4, "log1p_posts": 1.6094, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379382", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-24", "id": "1379336", "pre_posts": 7, "log1p_posts": 2.0794, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379387", "pre_posts": 2, "log1p_posts": 1.0986, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379889", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": true, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379497", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-24", "id": "1378929", "pre_posts": 4, "log1p_posts": 1.6094, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379819", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379380", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-24", "id": "1375260", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1379389", "pre_posts": 15, "log1p_posts": 2.7726, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-24", "id": "1378063", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-24", "id": "1378106", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
