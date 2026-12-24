@@ -142,6 +142,15 @@ def main():
             os.replace(man_f + ".tmp", man_f)
     with _TPE(4) as ex:
         list(ex.map(_dl, [need[i:i + 500] for i in range(0, len(need), 500)]))
+    # 20:2xZ Dec 24: a staged object can be replaced or removed between the listing and the download (one save was gone at
+    # 20:20Z and the run crashed on the missing local copy). Such a save is left out of this run, stays un-audited (it is not
+    # written to audited.tsv) and is taken by the next run once it is listed again; nothing is dropped.
+    _gone = {n for n in todo if not os.path.exists(f"{D}/people_live/vm/{n}.json")}
+    if _gone:
+        print(f"DOWNLOAD_MISSING={len(_gone)} (staged object gone before download; stays un-audited, retried next run)", flush=True)
+        todo = [n for n in todo if n not in _gone]
+        if not todo:
+            return
     # 04:1xZ Nov 13: incremental sync (11.9k files; gsutil -m cp re-copied all of them, ~15 min, on every run)
     sh("gcloud", "storage", "rsync", f"{STAGE}/_signedin_upvotes/", f"{D}/signedin_upvotes/")
     sys.argv = ["quality.py", D, "2026-11-05T00:00:00Z", "/dev/null", "/dev/null"]
