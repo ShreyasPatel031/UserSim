@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-24",
+  "written_at": "2026-12-24T08:14:25Z",
+  "window_start": "2026-12-22T08:00:00Z",
+  "window_end": "2026-12-24T08:13:06Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-24/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-24/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-22T08:00:00Z",
+        "end": "2026-12-24T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-24T08:00:00Z",
+        "end": "2026-12-24T08:13:06Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 14
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "n8n Werk",
+      "slug": "n8n-werk",
+      "reason": "lower-bound 15 pre-launch posts from 10 accounts and 0 launch-day posts, 20 likes+reposts, largest poster ~55128 followers; tagline appeal 1.7673578972570452/4 (\"Run coding agents and bots in one open-source workspace\")."
+    },
+    {
+      "rank": 2,
+      "name": "Roblox Build",
+      "slug": "roblox-build",
+      "reason": "lower-bound 7 pre-launch posts from 7 accounts and 1 launch-day posts, 12 likes+reposts, largest poster ~33940 followers; tagline appeal 1.3929087100334654/4 (\"Describe a game and Roblox builds it, right on your phone\")."
+    },
+    {
+      "rank": 3,
+      "name": "21st",
+      "slug": "21st",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 1 launch-day posts, 1 likes+reposts, largest poster ~11730 followers; tagline appeal 0.8844966851589903/4 (\"Teach your coding agent your design taste\")."
+    },
+    {
+      "rank": 4,
+      "name": "Railway Express",
+      "slug": "railway-express",
+      "reason": "lower-bound 2 pre-launch posts from 2 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~547 followers; tagline appeal 1.4932752692225824/4 (\"Give every coding agent its own copy of your cloud stack\")."
+    },
+    {
+      "rank": 5,
+      "name": "OpenSurgery",
+      "slug": "opensurgery",
+      "reason": "lower-bound 4 pre-launch posts from 2 accounts and 0 launch-day posts, 2 likes+reposts, largest poster ~35 followers; tagline appeal 1.0348953484102366/4 (\"Take over a simulated gallbladder operation in your browser\")."
+    },
+    {
+      "rank": 6,
+      "name": "Fastdive",
+      "slug": "fastdive",
+      "reason": "lower-bound 4 pre-launch posts from 1 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~14 followers; tagline appeal 1.516141726189198/4 (\"Talk to your Mac: it sees your screen and does the work\")."
+    },
+    {
+      "rank": 7,
+      "name": "Skylight",
+      "slug": "skylight-5",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~2 followers, maker pre-announced; tagline appeal 1.189915716653903/4 (\"An open source island for Windows, Mac and Linux\")."
+    },
+    {
+      "rank": 8,
+      "name": "PlainReq",
+      "slug": "plainreq",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~2 followers; tagline appeal 0.9426084244274866/4 (\"Local Git-native .http API client for VS Code & Cursor\")."
+    },
+    {
+      "rank": 9,
+      "name": "ChatGPT Dot for Meetings",
+      "slug": "chatgpt-dot-for-meetings",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.8928442980441236/4 (\"An AI meeting assistant that acts on your next steps\")."
+    },
+    {
+      "rank": 10,
+      "name": "Prismfold",
+      "slug": "prismfold",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.4205436341361604/4 (\"A kaleidoscope camera you play by folding your iPhone\")."
+    }
+  ]
+}

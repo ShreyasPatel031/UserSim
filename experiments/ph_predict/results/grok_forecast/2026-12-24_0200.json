@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-24",
+  "point": "0200",
+  "written_at": "2026-12-24T10:09:59Z",
+  "window_start": "2026-12-22T08:00:00Z",
+  "window_end": "2026-12-24T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-24/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-24/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-24/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-24_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-24T08:13:06Z",
+      "end": "2026-12-24T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:13:06Z (00:13 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches for descriptive terms, 'via Product Hunt' shares, and Product Hunt launch phrasing where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 14
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "n8n Werk",
+      "slug": "n8n-werk",
+      "reason": "Stays first: lower-bound 15 pre-launch posts from 10 accounts, 20 likes+reposts, largest poster about 55K followers, and no on-topic launch-day or delta posts. Still well ahead of the field on pre-launch buzz."
+    },
+    {
+      "rank": 2,
+      "name": "Roblox Build",
+      "slug": "roblox-build",
+      "reason": "Stays second: lower-bound 7 pre-launch posts from 7 accounts and 1 early launch-day post, plus 1 on-topic delta post (a roundup of AI game builders naming Roblox Build, 2 likes) from an account with about 4.5K followers."
+    },
+    {
+      "rank": 3,
+      "name": "21st",
+      "slug": "21st",
+      "reason": "Stays third: lower-bound 1 pre-launch post and 1 early launch-day post, plus 1 on-topic delta post about the new 21st.dev taste-layer release (1 like). Largest poster across windows is about 11.7K followers."
+    },
+    {
+      "rank": 4,
+      "name": "ChatGPT Dot for Meetings",
+      "slug": "chatgpt-dot-for-meetings",
+      "reason": "Moves up from ninth: no pre-launch or early launch-day posts, but 2 on-topic delta posts from 2 accounts, including the hunter's Product Hunt launch post and a post on ChatGPT Dot's meeting-recording feature (2 likes+reposts), with a poster of about 9.6K followers."
+    },
+    {
+      "rank": 5,
+      "name": "Railway Express",
+      "slug": "railway-express",
+      "reason": "Slips from fourth: lower-bound 2 pre-launch posts from 2 accounts, 1 like+repost, largest poster about 547 followers, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 6,
+      "name": "OpenSurgery",
+      "slug": "opensurgery",
+      "reason": "Slips from fifth: lower-bound 4 pre-launch posts from 2 accounts, 2 likes+reposts, largest poster about 35 followers, and no on-topic launch-day or delta posts (delta gallbladder matches were medical, not the product)."
+    },
+    {
+      "rank": 7,
+      "name": "Skylight",
+      "slug": "skylight-5",
+      "reason": "Stays seventh: lower-bound 1 pre-launch post, the maker pre-announced the launch, plus 1 on-topic delta post sharing the launch via Product Hunt from a 2-follower account with no engagement."
+    },
+    {
+      "rank": 8,
+      "name": "Fastdive",
+      "slug": "fastdive",
+      "reason": "Slips from sixth: lower-bound 4 pre-launch posts from 1 account, 1 like+repost, largest poster about 14 followers, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 9,
+      "name": "PlainReq",
+      "slug": "plainreq",
+      "reason": "Slips from eighth: lower-bound 1 pre-launch post from 1 account with 2 followers and no engagement, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 10,
+      "name": "Prismfold",
+      "slug": "prismfold",
+      "reason": "Stays tenth: no on-topic X buzz in any window; placed on tagline appeal (\"A kaleidoscope camera you play by folding your iPhone\")."
+    }
+  ]
+}
