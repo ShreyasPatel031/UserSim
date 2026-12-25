@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-24T21:30:22.434047+00:00",
- "e5_rows": "merged 1 rows (computed_at 2026-12-24T10:21:47.857544+00:00)",
+ "computed_at": "2026-12-25T21:29:31.371948+00:00",
+ "e5_rows": "merged 1 rows (computed_at 2026-12-25T10:16:42.104759+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
   {
@@ -314,28 +314,28 @@
    "point": "0005",
    "model": "arm2",
    "method": "published 00:05 rows (live + late writes)",
-   "top3": 53.2,
-   "top5": 60.0,
-   "top10": 70.3,
-   "n_days": 37,
+   "top3": 53.8,
+   "top5": 60.5,
+   "top10": 70.5,
+   "n_days": 39,
    "first_day": "2026-11-15",
-   "last_day": "2026-12-22",
+   "last_day": "2026-12-24",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/web/scoreboard_orders.json",
    "ci95": {
     "top3": [
-     53.2,
-     46.8,
-     59.5
+     53.8,
+     47.0,
+     59.8
     ],
     "top5": [
-     60.0,
-     54.1,
-     65.9
+     60.5,
+     54.9,
+     66.2
     ],
     "top10": [
-     70.3,
-     66.8,
+     70.5,
+     67.2,
      73.8
     ]
    },
@@ -345,29 +345,29 @@
    "point": "0005",
    "model": "arm2",
    "method": "published 00:05 rows (live writes only)",
-   "top3": 52.8,
-   "top5": 60.0,
-   "top10": 70.0,
-   "n_days": 36,
+   "top3": 53.5,
+   "top5": 60.5,
+   "top10": 70.3,
+   "n_days": 38,
    "first_day": "2026-11-15",
-   "last_day": "2026-12-22",
+   "last_day": "2026-12-24",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/web/scoreboard_orders.json",
    "ci95": {
     "top3": [
-     52.8,
-     45.4,
-     59.3
+     53.5,
+     46.5,
+     59.6
     ],
     "top5": [
-     60.0,
-     53.9,
-     65.6
+     60.5,
+     54.7,
+     66.3
     ],
     "top10": [
-     70.0,
-     66.4,
-     73.6
+     70.3,
+     66.8,
+     73.7
     ]
    },
    "producer": "PH"
@@ -505,29 +505,29 @@
    "point": "prereveal",
    "model": "hybrid_vm (03:45 read)",
    "method": "leave-one-day-out replay, 03:45 recorder read, unranked launches kept in the order",
-   "top3": 81.1,
-   "top5": 83.8,
-   "top10": 83.2,
-   "n_days": 37,
+   "top3": 81.6,
+   "top5": 83.7,
+   "top10": 83.4,
+   "n_days": 38,
    "first_day": "2026-11-16",
-   "last_day": "2026-12-23",
+   "last_day": "2026-12-24",
    "rule": "final daily rank <= k, >= 10 ranked, unranked picks = misses",
    "source": "results/hybrid_lodo_ku_0345_orders.json",
    "ci95": {
     "top3": [
-     81.1,
-     73.9,
-     87.4
+     81.6,
+     74.6,
+     87.7
     ],
     "top5": [
-     83.8,
+     83.7,
      79.5,
-     88.1
+     87.9
     ],
     "top10": [
-     83.2,
-     80.5,
-     85.9
+     83.4,
+     80.8,
+     86.1
     ]
    },
    "edge_vs_hidden": {
@@ -542,11 +542,11 @@
      0.0
     ],
     "top10": [
-     0.3,
-     -1.4,
-     1.9
+     0.0,
+     -1.8,
+     1.8
     ],
-    "n_days": 37
+    "n_days": 38
    },
    "producer": "PH"
   },
@@ -595,64 +595,64 @@
    "model": "backer prediction: raw most-active",
    "method": "forward-style strict replay/nightly freeze (reads before 00:00 PT; SVD on upvotes dated before the day; no follows)",
    "metric": "recall at N (N = observed held backers per launch), pooled",
-   "value": 21.5,
+   "value": 21.2,
    "interval": [
-    20.3,
-    22.4
+    19.9,
+    22.2
    ],
    "arms": {
     "CF-only": [
-     16.7,
-     12.2,
-     20.6
+     16.5,
+     12.1,
+     20.4
     ],
     "A7": [
-     16.6,
-     12.2,
-     20.9
+     16.5,
+     12.1,
+     20.6
     ],
     "CF+back": [
-     16.9,
-     12.2,
+     16.7,
+     12.4,
      20.9
     ],
     "CF+intensity": [
-     18.1,
+     17.9,
      13.4,
-     22.4
+     22.1
     ],
     "raw most-active": [
-     21.5,
-     20.3,
-     22.4
+     21.2,
+     19.9,
+     22.2
     ]
    },
    "paired_vs_raw": {
     "CF-only": [
-     -4.8,
-     -9.2,
-     -0.7
+     -4.7,
+     -8.8,
+     -0.5
     ],
     "A7": [
-     -4.9,
-     -9.2,
-     -0.3
+     -4.7,
+     -9.1,
+     -0.1
     ],
     "CF+back": [
-     -4.6,
-     -9.2,
+     -4.5,
+     -9.0,
      -0.4
     ],
     "CF+intensity": [
-     -3.4,
+     -3.3,
      -8.1,
      1.1
     ]
    },
-   "n_launches": 730,
-   "n_backers": 17681,
+   "n_launches": 810,
+   "n_backers": 17890,
    "first_day": "2026-11-08",
-   "last_day": "2026-12-20",
+   "last_day": "2026-12-23",
    "rule": "observed backers = people held before the freeze AND re-read after the day closed whose own upvote list contains the launch; every arm ranked within those re-read people",
    "published_line": "raw most-active (the N most active held people; orchestrator decision Nov 18)",
    "shadow_lines": [
@@ -661,7 +661,7 @@
     "CF+back",
     "CF+intensity"
    ],
-   "label": "Most-active list 21.5% (day-resampled 20.3 to 22.4, 29 days, 730 launches). Shadow: best CF arm (CF+intensity) 18.1%, paired vs most-active -3.4 [-8.1, 1.1] on this re-read-only view; on the forward complete-people line CF was below most-active on all 3 scorable days (Nov 14-16), so the published line is the most-active list",
+   "label": "Most-active list 21.2% (day-resampled 19.9 to 22.2, 32 days, 810 launches). Shadow: best CF arm (CF+intensity) 17.9%, paired vs most-active -3.3 [-8.1, 1.1] on this re-read-only view; on the forward complete-people line CF was below most-active on all 3 scorable days (Nov 14-16), so the published line is the most-active list",
    "source": "results/web/backer_prediction_arms.json",
    "top3": null,
    "top5": null,
@@ -669,7 +669,7 @@
    "n_days": null,
    "producer": "E5",
    "merged_from": "results/web/north_star_rows_e5.json",
-   "merged_computed_at": "2026-12-24T10:21:47.857544+00:00"
+   "merged_computed_at": "2026-12-25T10:16:42.104759+00:00"
   }
  ]
 }
