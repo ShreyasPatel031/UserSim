@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-25",
+  "written_at": "2026-12-25T08:18:40Z",
+  "window_start": "2026-12-23T08:00:00Z",
+  "window_end": "2026-12-25T08:17:20Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-25/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-25/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-23T08:00:00Z",
+        "end": "2026-12-25T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-25T08:00:00Z",
+        "end": "2026-12-25T08:17:20Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 14
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Neutrino-2",
+      "slug": "neutrino-2-3",
+      "reason": "lower-bound 25 pre-launch posts from 24 accounts and 4 launch-day posts, 20 likes+reposts, largest poster ~25755 followers; tagline appeal 1.5342567018092554/4 (\"Frontier 26B reasoning in 4.8GB\")."
+    },
+    {
+      "rank": 2,
+      "name": "Bun 1.5",
+      "slug": "bun-1-5",
+      "reason": "lower-bound 24 pre-launch posts from 22 accounts and 0 launch-day posts, 153 likes+reposts, largest poster ~22762 followers; tagline appeal 1.7619623361516663/4 (\"Compile TypeScript and JavaScript to native executables\")."
+    },
+    {
+      "rank": 3,
+      "name": "Pushary",
+      "slug": "pushary-dfc0d6f1-d2f5-4b5e-ad4f-d23e6140bbc3",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~225 followers, maker pre-announced; tagline appeal 1.2455074454963715/4 (\"Bring users back when your AI agent needs their OK\")."
+    },
+    {
+      "rank": 4,
+      "name": "Comilla",
+      "slug": "comilla",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 3 likes+reposts, largest poster ~914 followers; tagline appeal 1.256900123390283/4 (\"Type on your Mac by moving your lips, no microphone\")."
+    },
+    {
+      "rank": 5,
+      "name": "LangChain raven-1",
+      "slug": "langchain-raven-1",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~515 followers; tagline appeal 1.8455390530399032/4 (\"Evaluate agent trajectories with answers tied to evidence\")."
+    },
+    {
+      "rank": 6,
+      "name": "Diffkind",
+      "slug": "diffkind",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~3 followers; tagline appeal 1.1392412267085563/4 (\"Catch broken API calls and get draft PRs when APIs change\")."
+    },
+    {
+      "rank": 7,
+      "name": "Key Weave",
+      "slug": "key-weave",
+      "reason": "lower-bound 1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~5 followers; tagline appeal 0.5027786864392021/4 (\"Offline two-hand piano accompaniment plugin (VST3/AU)\")."
+    },
+    {
+      "rank": 8,
+      "name": "Airgen",
+      "slug": "airgen",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.7311524006356684/4 (\"Self-improving AI agent teams in your own cloud\")."
+    },
+    {
+      "rank": 9,
+      "name": "Apps in ElevenCreative",
+      "slug": "apps-in-elevencreative",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.457631641444208/4 (\"Turn the creative work you repeat into a one-click tool\")."
+    },
+    {
+      "rank": 10,
+      "name": "Pop Site",
+      "slug": "pop-site",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.3906293017988314/4 (\"The website builder you fill in like a form\")."
+    }
+  ]
+}

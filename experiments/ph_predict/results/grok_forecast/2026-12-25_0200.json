@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-25",
+  "point": "0200",
+  "written_at": "2026-12-25T10:13:48Z",
+  "window_start": "2026-12-23T08:00:00Z",
+  "window_end": "2026-12-25T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-25/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-25/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-25/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-25_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-25T08:17:20Z",
+      "end": "2026-12-25T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:17:20Z (00:17 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches for descriptive terms and Product Hunt launch phrasing where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 14
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Neutrino-2",
+      "slug": "neutrino-2-3",
+      "reason": "Stays first: lower-bound 25 pre-launch posts from 24 accounts and 4 early launch-day posts, plus 14 on-topic delta posts from 14 accounts (12 likes+reposts). Largest poster across windows is about 25.8K followers. Still far ahead of the field."
+    },
+    {
+      "rank": 2,
+      "name": "Bun 1.5",
+      "slug": "bun-1-5",
+      "reason": "Stays second: lower-bound 24 pre-launch posts from 22 accounts, 153 likes+reposts, largest poster about 22.8K followers, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 3,
+      "name": "Hunted Space 3",
+      "slug": "hunted-space-3",
+      "reason": "Enters at third: no pre-launch or early launch-day posts, but 3 on-topic delta posts in the maker's Product Hunt launch thread (16 likes+reposts) from an account with about 32.4K followers."
+    },
+    {
+      "rank": 4,
+      "name": "Pushary",
+      "slug": "pushary-dfc0d6f1-d2f5-4b5e-ad4f-d23e6140bbc3",
+      "reason": "Slips from third: lower-bound 1 pre-launch post, maker pre-announced, plus 2 on-topic delta posts from the maker (no engagement) from an account with about 225 followers."
+    },
+    {
+      "rank": 5,
+      "name": "LangChain raven-1",
+      "slug": "langchain-raven-1",
+      "reason": "Stays fifth: lower-bound 1 pre-launch post, plus 1 on-topic delta post about raven-1 tying agent scores to evidence, from an account with about 8.0K followers and no engagement."
+    },
+    {
+      "rank": 6,
+      "name": "Comilla",
+      "slug": "comilla",
+      "reason": "Slips from fourth: lower-bound 1 pre-launch post from 1 account, 3 likes+reposts, largest poster about 914 followers, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 7,
+      "name": "Diffkind",
+      "slug": "diffkind",
+      "reason": "Slips from sixth: lower-bound 1 pre-launch post from 1 account with about 3 followers and no engagement, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 8,
+      "name": "Key Weave",
+      "slug": "key-weave",
+      "reason": "Slips from seventh: lower-bound 1 pre-launch post from 1 account with about 5 followers and no engagement, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 9,
+      "name": "Airgen",
+      "slug": "airgen",
+      "reason": "Slips from eighth: no on-topic X buzz in any window; placed on tagline appeal (\"Self-improving AI agent teams in your own cloud\")."
+    },
+    {
+      "rank": 10,
+      "name": "Apps in ElevenCreative",
+      "slug": "apps-in-elevencreative",
+      "reason": "Slips from ninth: no on-topic X buzz in any window; placed on tagline appeal (\"Turn the creative work you repeat into a one-click tool\"). Pop Site drops out of the top 10."
+    }
+  ]
+}
