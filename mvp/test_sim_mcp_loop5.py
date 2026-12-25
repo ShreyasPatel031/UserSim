@@ -205,6 +205,20 @@ class FrameAndSecretTests(unittest.TestCase):
         self.assertNotIn(pw, str(obs["fields"]))
         self.assertEqual(obs["png"], b"\x89PNG")
 
+    def test_text_typed_into_a_password_field_is_masked_everywhere(self):
+        from mvp.sim_mcp.sessions import SimSession, describe_action, mask_secrets, scrub
+
+        pw = fake_password()  # an existing account's password, typed by hand: not the session's own identity
+        sim = SimSession(id="t", study=None, product_url="https://x.io", task="", persona="")
+        shown = mask_secrets(sim, {"type": "type", "text": pw, "submit": True, "x": 1, "y": 2, "_secret": True})
+        self.assertNotIn(pw, describe_action(shown))
+        self.assertNotIn("_secret", shown)
+        self.assertNotIn(pw, str(scrub(sim, {"notes": f"logged in with {pw}"})))
+        later = mask_secrets(sim, {"type": "type", "text": "x" + pw})  # same password typed again elsewhere
+        self.assertNotIn(pw, describe_action(later))
+        plain = mask_secrets(sim, {"type": "type", "text": "hello", "_secret": False})
+        self.assertEqual(plain["text"], "hello")
+
     def test_clear_cookies_is_a_valid_action(self):
         from mvp.sim_mcp.sessions import validate_action
 

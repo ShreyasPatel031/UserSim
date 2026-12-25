@@ -272,6 +272,7 @@ class SimSession:
     # Signup state: one fresh alias inbox per session (mvp.signup_tools).
     inbox: Any = None
     identity: dict = field(default_factory=dict)
+    secrets: set = field(default_factory=set)  # text typed into password fields, masked like the signup password
     mail_since: float = 0.0
     mail_seen: set = field(default_factory=set)
     mail_links: list = field(default_factory=list)
@@ -1738,6 +1739,10 @@ async def _execute(page: Any, action: dict[str, Any]) -> None:
         if "x" in action and "y" in action:
             await _ready_for_input(page)
             await _focus_and_clear(page, action)
+        try:
+            action["_secret"] = bool(await page.evaluate(_FOCUSED_PASSWORD_JS))
+        except Exception:  # noqa: BLE001
+            pass
         await _type_checked(page, action)
         if action.get("submit"):
             await page.keyboard.press("Enter")
@@ -2115,11 +2120,23 @@ async def _await_navigation(page: Any, url_before: str, nav_started: list | None
         pass
 
 
+_FOCUSED_PASSWORD_JS = """() => { const a = document.activeElement;
+  return !!a && a.tagName === 'INPUT' && (a.type || '').toLowerCase() === 'password'; }"""
+
+
+def _secret_values(sim: SimSession) -> list[str]:
+    vals = {str((sim.identity or {}).get("password") or "")} | {str(v) for v in (sim.secrets or ())}
+    return sorted((v for v in vals if v), key=len, reverse=True)
+
+
 def mask_secrets(sim: SimSession, action: dict[str, Any]) -> dict[str, Any]:
-    """Never write the signup password into traces, reports or observations."""
-    pw = str((sim.identity or {}).get("password") or "")
-    if pw and isinstance(action.get("text"), str) and pw in action["text"]:
-        action["text"] = action["text"].replace(pw, "•" * 8)
+    """Never write a password into traces, reports or observations: the session's own signup password, and any text
+    typed into a password field (Dec 25: a login with an existing account's password showed it in the public report)."""
+    if action.pop("_secret", False) and isinstance(action.get("text"), str) and action["text"]:
+        sim.secrets.add(action["text"])
+    for pw in _secret_values(sim):
+        if isinstance(action.get("text"), str) and pw in action["text"]:
+            action["text"] = action["text"].replace(pw, "•" * 8)
     return action
 
 
@@ -2153,11 +2170,13 @@ def redact_url(url: str) -> str:
 
 
 def scrub(sim: SimSession, value: Any) -> Any:
-    pw = str((sim.identity or {}).get("password") or "")
-    if not pw:
+    pws = _secret_values(sim)
+    if not pws:
         return value
     if isinstance(value, str):
-        return value.replace(pw, "•" * 8)
+        for pw in pws:
+            value = value.replace(pw, "•" * 8)
+        return value
     if isinstance(value, list):
         return [scrub(sim, v) for v in value]
     if isinstance(value, dict):
