@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-25T21:29:31.371948+00:00",
+ "computed_at": "2026-12-26T21:27:02.268683+00:00",
  "e5_rows": "merged 1 rows (computed_at 2026-12-25T10:16:42.104759+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
