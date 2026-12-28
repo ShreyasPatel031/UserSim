@@ -64,3 +64,6 @@
 {"t": "what_panel3", "provider": "gcp", "usd": 2.271}
 {"t": "persona_say_2026-12-20", "provider": "gcp", "usd": 0.1189, "note": "16 Gemini 2.5 Flash calls, tokens in 72137 out 38920"}
 {"t": "persona_say_2026-12-27", "provider": "gcp", "usd": 0.0838, "note": "12 Gemini 2.5 Flash calls, tokens in 47923 out 27784"}
+{"t": "sim_rerank_b2", "day": "2026-12-27", "provider": "gcp", "usd": 0.234, "calls": 376}
+{"t": "sim_rerank_b", "day": "2026-12-27", "provider": "gcp", "usd": 0.3817, "calls": 840}
+{"t": "person_panel", "day": "2026-12-27", "provider": "gcp", "usd": 0.1504}
