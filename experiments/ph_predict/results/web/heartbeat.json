@@ -22,9 +22,9 @@
    "late_min": null
   },
   "monthly dayend": {
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "data_cut": null,
-   "written_at": "2026-12-27T08:22:44.114298+00:00",
+   "written_at": "2026-12-28T08:23:07.341294+00:00",
    "status": "missing read",
    "late_min": null
   },
@@ -43,9 +43,9 @@
    "late_min": 22.5
   },
   "weekly dayend": {
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "data_cut": null,
-   "written_at": "2026-12-27T08:22:38.934088+00:00",
+   "written_at": "2026-12-28T08:22:59.446384+00:00",
    "status": "ok",
    "late_min": null
   },
@@ -190,5 +190,5 @@
    "late_min": 22.9
   }
  },
- "updated_at": "2026-12-27T20:22:41.285025+00:00"
+ "updated_at": "2026-12-28T08:23:07.341294+00:00"
 }
