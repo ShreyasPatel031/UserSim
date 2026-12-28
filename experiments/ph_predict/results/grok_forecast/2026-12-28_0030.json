@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-28",
+  "written_at": "2026-12-28T08:19:55Z",
+  "window_start": "2026-12-26T08:00:00Z",
+  "window_end": "2026-12-28T08:16:45Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-28/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-28/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-26T08:00:00Z",
+        "end": "2026-12-28T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-28T08:00:00Z",
+        "end": "2026-12-28T08:16:45Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4). Counts were reviewed against retrieved post text so common-word and different-product matches were not counted. A lower bound is marked only when the query returned X's 25-result page.",
+    "launches": 12
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Claude Saved Logins",
+      "slug": "claude-saved-logins-2",
+      "reason": "13 pre-launch posts from 13 accounts and 0 launch-day posts, 17 likes+reposts, largest poster ~430618 followers; broad pre-launch discussion of the Claude sign-in beta. Tagline: \"Let Claude sign in to websites and keep working for you\"."
+    },
+    {
+      "rank": 2,
+      "name": "AI Engineering from Scratch",
+      "slug": "ai-engineering-from-scratch",
+      "reason": "6 pre-launch posts from 4 accounts and 0 launch-day posts, 7 likes+reposts, largest poster ~9573919 followers; posts discuss the 542-lesson free course. Tagline: \"From neural nets to production AI in 542 free lessons\"."
+    },
+    {
+      "rank": 3,
+      "name": "NotClass",
+      "slug": "notclass-6",
+      "reason": "0 pre-launch posts and 1 launch-day post from 1 account, 4 likes+reposts, largest poster ~427 followers; the launch-day post is the maker saying it is launching today on Product Hunt. Tagline: \"A whiteboard with an AI teacher that won’t think for you\"."
+    },
+    {
+      "rank": 4,
+      "name": "AIWriteBook",
+      "slug": "aiwritebook",
+      "reason": "1 pre-launch post from 1 account and 0 launch-day posts, 0 likes+reposts, largest poster ~9 followers; one recommendation of the writing tool. Tagline: \"Write, edit, format and distribute books in your voice\"."
+    },
+    {
+      "rank": 5,
+      "name": "Lanes by Polylane",
+      "slug": "lanes-by-polylane",
+      "reason": "no on-topic X buzz; placed on tagline appeal among launches with no on-topic posts (\"Autonomous agents that continually improve your software\")."
+    },
+    {
+      "rank": 6,
+      "name": "Claude Cross-Project Messaging",
+      "slug": "claude-cross-project-messaging",
+      "reason": "no on-topic X buzz; placed on tagline appeal (\"Let your Claude projects talk to each other\")."
+    },
+    {
+      "rank": 7,
+      "name": "World Model for Agentic Commerce",
+      "slug": "world-model-for-agentic-commerce",
+      "reason": "no on-topic X buzz; placed on tagline appeal (\"Stress-test your store checkout with AI agents before launch\")."
+    },
+    {
+      "rank": 8,
+      "name": "Willow Notetaker for iOS",
+      "slug": "willow-notetaker-for-ios",
+      "reason": "no on-topic X buzz; placed on tagline appeal (\"Meeting notes you can take with you\")."
+    },
+    {
+      "rank": 9,
+      "name": "visiongrep",
+      "slug": "visiongrep",
+      "reason": "no on-topic X buzz; placed on tagline appeal (\"grep for images, built for AI agents\")."
+    },
+    {
+      "rank": 10,
+      "name": "Conjuro",
+      "slug": "conjuro-3",
+      "reason": "no on-topic X buzz after filtering spell/film uses of the name; placed on tagline appeal (\"Client calls to tasks to invoices, nothing goes unbilled\"). The pre-launch query hit X's 25-result page cap, and every retrieved post was off-topic."
+    }
+  ]
+}

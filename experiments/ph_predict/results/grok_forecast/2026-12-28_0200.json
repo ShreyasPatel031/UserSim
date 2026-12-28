@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-28",
+  "point": "0200",
+  "written_at": "2026-12-28T10:07:10Z",
+  "window_start": "2026-12-26T08:00:00Z",
+  "window_end": "2026-12-28T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-28/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-28/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-28/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-28_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-28T08:16:45Z",
+      "end": "2026-12-28T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:16:45Z (00:16 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches for descriptive terms and Product Hunt launch phrasing where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 12
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Claude Saved Logins",
+      "slug": "claude-saved-logins-2",
+      "reason": "Stays first: 13 pre-launch posts from 13 accounts, 17 likes+reposts, largest poster about 430618 followers, and no on-topic launch-day or delta posts. Still far ahead on pre-launch discussion."
+    },
+    {
+      "rank": 2,
+      "name": "AI Engineering from Scratch",
+      "slug": "ai-engineering-from-scratch",
+      "reason": "Stays second: 6 pre-launch posts from 4 accounts, 7 likes+reposts, largest poster about 9.57M followers, and no on-topic launch-day or delta posts. Delta phrase matches were people saying they are learning AI engineering from scratch, not the course."
+    },
+    {
+      "rank": 3,
+      "name": "Conjuro",
+      "slug": "conjuro-3",
+      "reason": "Rises from tenth: no on-topic pre-launch or early launch-day posts, plus 3 on-topic delta posts from 3 accounts (3 likes+reposts), largest poster about 9149 followers. The maker, the hunter, and a third account posted that Conjuro is live on Product Hunt."
+    },
+    {
+      "rank": 4,
+      "name": "NotClass",
+      "slug": "notclass-6",
+      "reason": "Slips from third: 0 pre-launch posts and 1 early launch-day post from the maker (4 likes+reposts, about 427 followers), plus 1 on-topic delta reply from the maker linking the product site (2 likes, about 429 followers)."
+    },
+    {
+      "rank": 5,
+      "name": "Lanes by Polylane",
+      "slug": "lanes-by-polylane",
+      "reason": "Stays fifth: no on-topic pre-launch or early launch-day posts, plus 1 on-topic delta post saying Polylane launched Lanes, from an account with about 8606 followers and no engagement."
+    },
+    {
+      "rank": 6,
+      "name": "AIWriteBook",
+      "slug": "aiwritebook",
+      "reason": "Slips from fourth: 1 pre-launch post from 1 account with about 9 followers and no engagement, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 7,
+      "name": "Claude Cross-Project Messaging",
+      "slug": "claude-cross-project-messaging",
+      "reason": "Slips from sixth: no on-topic X buzz in any window; placed on tagline appeal (\"Let your Claude projects talk to each other\")."
+    },
+    {
+      "rank": 8,
+      "name": "World Model for Agentic Commerce",
+      "slug": "world-model-for-agentic-commerce",
+      "reason": "Slips from seventh: no on-topic X buzz in any window after filtering general agentic-commerce posts; placed on tagline appeal (\"Stress-test your store checkout with AI agents before launch\")."
+    },
+    {
+      "rank": 9,
+      "name": "Willow Notetaker for iOS",
+      "slug": "willow-notetaker-for-ios",
+      "reason": "Slips from eighth: no on-topic X buzz in any window; placed on tagline appeal (\"Meeting notes you can take with you\")."
+    },
+    {
+      "rank": 10,
+      "name": "visiongrep",
+      "slug": "visiongrep",
+      "reason": "Slips from ninth: no on-topic X buzz in any window; placed on tagline appeal (\"grep for images, built for AI agents\"). Conjuro moved up, so visiongrep is now tenth."
+    }
+  ]
+}
