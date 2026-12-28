@@ -1088,3 +1088,15 @@
 {"day": "2026-12-25", "id": "1368903", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": false, "x_missing": false, "lower_bound": true}
 {"day": "2026-12-25", "id": "1380796", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
 {"day": "2026-12-25", "id": "954449", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1386062", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1386100", "pre_posts": 13, "log1p_posts": 2.6391, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1386818", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1375497", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1376384", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-28", "id": "1367567", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1386334", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": true}
+{"day": "2026-12-28", "id": "1369654", "pre_posts": 6, "log1p_posts": 1.9459, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1259002", "pre_posts": 1, "log1p_posts": 0.6931, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1369796", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1385486", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": false}
+{"day": "2026-12-28", "id": "1386770", "pre_posts": 0, "log1p_posts": 0.0, "preannounce": false, "x_missing": false, "lower_bound": true}
