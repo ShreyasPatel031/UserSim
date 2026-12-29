@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-29",
+  "written_at": "2026-12-29T08:16:41Z",
+  "window_start": "2026-12-27T08:00:00Z",
+  "window_end": "2026-12-29T08:14:05Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-29/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-29/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-27T08:00:00Z",
+        "end": "2026-12-29T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-29T08:00:00Z",
+        "end": "2026-12-29T08:14:05Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 17
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Step Code",
+      "slug": "step-code",
+      "reason": "lower-bound 14 pre-launch posts from 14 accounts and 4 launch-day posts, 17 likes+reposts, largest poster ~47702 followers; tagline appeal 1.24/4 (\"StepFun’s coding agent for long-running tasks\")."
+    },
+    {
+      "rank": 2,
+      "name": "Claude Saved Logins",
+      "slug": "claude-saved-logins-2",
+      "reason": "11 pre-launch posts from 10 accounts and 0 launch-day posts, 10 likes+reposts, largest poster ~3892 followers; tagline appeal 1.56/4 (\"Let Claude sign in to websites and keep working for you\")."
+    },
+    {
+      "rank": 3,
+      "name": "Neuralis",
+      "slug": "neuralis-2",
+      "reason": "3 pre-launch posts from 3 accounts and 0 launch-day posts, 66 likes+reposts, largest poster ~396249 followers; tagline appeal 1.37/4 (\"Self-hosted AI operating system for your team and agents\")."
+    },
+    {
+      "rank": 4,
+      "name": "NVIDIA Open Computer Agent (NOCA)",
+      "slug": "nvidia-open-computer-agent-noca",
+      "reason": "4 pre-launch posts from 4 accounts and 0 launch-day posts, 18 likes+reposts, largest poster ~3236 followers; tagline appeal 1.79/4 (\"Open-source AI agent for secure computer automation\")."
+    },
+    {
+      "rank": 5,
+      "name": "Cloudy",
+      "slug": "cloudy-2dc2679c-e3e2-4ddc-bb5e-7de8b4f253cb",
+      "reason": "lower-bound 6 pre-launch posts from 5 accounts and 2 launch-day posts, 1 likes+reposts, largest poster ~37 followers; tagline appeal 0.95/4 (\"Only 738 KB - Monitor Your Cloudflare Workers from your Mac\")."
+    },
+    {
+      "rank": 6,
+      "name": "Wee Woo",
+      "slug": "wee-woo",
+      "reason": "lower-bound 4 pre-launch posts from 4 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~1475 followers; tagline appeal 0.92/4 (\"A security guard for your MacBook\")."
+    },
+    {
+      "rank": 7,
+      "name": "Poolside Desktop Assistant",
+      "slug": "poolside-desktop-assistant",
+      "reason": "1 pre-launch posts from 1 accounts and 0 launch-day posts, 4 likes+reposts, largest poster ~3324 followers; tagline appeal 0.98/4 (\"Run multiple coding agents on macOS\")."
+    },
+    {
+      "rank": 8,
+      "name": "Stint Browser",
+      "slug": "stint-browser",
+      "reason": "1 pre-launch posts from 1 accounts and 0 launch-day posts, 1 likes+reposts, largest poster ~66 followers, maker pre-announced; tagline appeal 1.56/4 (\"A headless browser in Rust for scripts, crawlers and agents\")."
+    },
+    {
+      "rank": 9,
+      "name": "Dinghy Chat",
+      "slug": "dinghy-chat",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.60/4 (\"Simple, open-source alternative to Crisp and Intercom\")."
+    },
+    {
+      "rank": 10,
+      "name": "Vessel",
+      "slug": "vessel-12",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.23/4 (\"The fastest React framework\")."
+    }
+  ]
+}

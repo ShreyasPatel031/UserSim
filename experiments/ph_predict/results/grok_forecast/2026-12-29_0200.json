@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-29",
+  "point": "0200",
+  "written_at": "2026-12-29T10:12:11Z",
+  "window_start": "2026-12-27T08:00:00Z",
+  "window_end": "2026-12-29T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-29/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-29/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-29/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-29_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-29T08:14:05Z",
+      "end": "2026-12-29T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:14:05Z (00:14 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches for descriptive terms and Product Hunt launch phrasing where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 17
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Step Code",
+      "slug": "step-code",
+      "reason": "Stays first: lower-bound 14 pre-launch posts from 14 accounts and 4 early launch-day posts, plus 7 on-topic delta posts from 5 accounts (2 likes+reposts), largest poster about 47702 followers. Still ahead of the new TinyASR burst."
+    },
+    {
+      "rank": 2,
+      "name": "TinyASR by Telegram",
+      "slug": "tinyasr-by-telegram",
+      "reason": "Jumps into second from outside the top 10: no on-topic pre-launch or early launch-day posts, then 21 on-topic delta posts from 19 accounts, 23 likes+reposts, largest poster about 49925 followers. The delta discussion is about Telegram's offline speech-to-text library."
+    },
+    {
+      "rank": 3,
+      "name": "Claude Saved Logins",
+      "slug": "claude-saved-logins-2",
+      "reason": "Slips from second: 11 pre-launch posts from 10 accounts, plus 3 on-topic delta posts from 3 accounts (2 likes+reposts), largest poster about 4966 followers. Still ahead on earlier discussion, but TinyASR's delta volume passes it."
+    },
+    {
+      "rank": 4,
+      "name": "NVIDIA Open Computer Agent (NOCA)",
+      "slug": "nvidia-open-computer-agent-noca",
+      "reason": "Stays fourth after TinyASR entered second: 4 pre-launch posts from 4 accounts, plus 3 on-topic delta posts from 3 accounts, 26 likes+reposts across windows, largest poster about 4369 followers."
+    },
+    {
+      "rank": 5,
+      "name": "Neuralis",
+      "slug": "neuralis-2",
+      "reason": "Slips from third: 3 pre-launch posts from 3 accounts, 66 likes+reposts, largest poster about 396249 followers, and no on-topic launch-day or delta posts. Engagement and reach remain high, but NOCA added delta posts."
+    },
+    {
+      "rank": 6,
+      "name": "Cloudy",
+      "slug": "cloudy-2dc2679c-e3e2-4ddc-bb5e-7de8b4f253cb",
+      "reason": "Slips from fifth: lower-bound 6 pre-launch posts from 5 accounts and 2 launch-day posts, 1 likes+reposts, largest poster about 37 followers, and no on-topic delta posts. The delta name query hit the 25-result cap and was weather or unrelated uses of cloudy."
+    },
+    {
+      "rank": 7,
+      "name": "Stint Browser",
+      "slug": "stint-browser",
+      "reason": "Moves up from eighth: 1 pre-launch post, maker pre-announced, plus 1 on-topic delta post saying it is live on Product Hunt (3 likes, about 67 followers)."
+    },
+    {
+      "rank": 8,
+      "name": "Wee Woo",
+      "slug": "wee-woo",
+      "reason": "Slips from sixth: lower-bound 4 pre-launch posts from 4 accounts, 1 likes+reposts, largest poster about 1475 followers, and no on-topic delta posts. Delta matches were siren or song uses of wee woo."
+    },
+    {
+      "rank": 9,
+      "name": "Poolside Desktop Assistant",
+      "slug": "poolside-desktop-assistant",
+      "reason": "Slips from seventh: 1 pre-launch post from 1 account, 4 likes+reposts, plus 1 on-topic delta post saying Poolside runs several coding agents on macOS, from an account with about 8878 followers."
+    },
+    {
+      "rank": 10,
+      "name": "Dinghy Chat",
+      "slug": "dinghy-chat",
+      "reason": "Slips from ninth: no earlier on-topic X buzz, plus 1 on-topic delta post from the maker/hunter saying Dinghy launched on Product Hunt (1 like, about 2603 followers). Mito also had 1 delta post but less reach; Vessel drops out."
+    }
+  ]
+}
