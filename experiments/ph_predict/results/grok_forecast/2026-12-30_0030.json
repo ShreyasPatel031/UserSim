@@ -1,0 +1,101 @@
+{
+  "day": "2026-12-30",
+  "written_at": "2026-12-30T08:14:19Z",
+  "window_start": "2026-12-28T08:00:00Z",
+  "window_end": "2026-12-30T08:11:36Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-30/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-30/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-28T08:00:00Z",
+        "end": "2026-12-30T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-30T08:00:00Z",
+        "end": "2026-12-30T08:11:36Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 18
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "CPM-o Desktop",
+      "slug": "cpm-o-desktop",
+      "reason": "lower-bound 17 pre-launch posts from 15 accounts and 1 launch-day posts, 33 likes+reposts, largest poster ~94469 followers; tagline appeal 1.70/4 (\"Talk to your AI agent while it works\")."
+    },
+    {
+      "rank": 2,
+      "name": "Ideogram Canvas",
+      "slug": "ideogram-canvas-3",
+      "reason": "10 pre-launch posts from 8 accounts and 1 launch-day posts, 17 likes+reposts, largest poster ~948 followers; tagline appeal 1.73/4 (\"Build reusable AI workflows for image, video and 3D\")."
+    },
+    {
+      "rank": 3,
+      "name": "Bloodmotion",
+      "slug": "bloodmotion",
+      "reason": "10 pre-launch posts from 10 accounts and 0 launch-day posts, 3 likes+reposts, largest poster ~22688 followers; tagline appeal 1.31/4 (\"Open-source software to turn HTML to video without a browser\")."
+    },
+    {
+      "rank": 4,
+      "name": "Tesser",
+      "slug": "tesser-2",
+      "reason": "lower-bound 17 pre-launch posts from 4 accounts and 0 launch-day posts, 8 likes+reposts, largest poster ~1962 followers; tagline appeal 1.35/4 (\"A cloud machine for every coding agent and worktree\")."
+    },
+    {
+      "rank": 5,
+      "name": "Fumadocs Factory",
+      "slug": "fumadocs-factory",
+      "reason": "1 pre-launch posts from 1 accounts and 0 launch-day posts, 5 likes+reposts, largest poster ~7043 followers; tagline appeal 1.76/4 (\"Keep docs correct as code changes\")."
+    },
+    {
+      "rank": 6,
+      "name": "TapeREC - Cassette Memo",
+      "slug": "taperec-cassette-memo",
+      "reason": "1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~60 followers; tagline appeal 0.94/4 (\"A tactile analog cassette voice recorder for iPhone\")."
+    },
+    {
+      "rank": 7,
+      "name": "git-jukebox",
+      "slug": "git-jukebox",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.60/4 (\"Turn your GitHub commits into a cozy little song\")."
+    },
+    {
+      "rank": 8,
+      "name": "AI USB Hub",
+      "slug": "ai-usb-hub",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.59/4 (\"Let your AI agent reboot one USB device at a time\")."
+    },
+    {
+      "rank": 9,
+      "name": "Raycast Widgets",
+      "slug": "raycast-widgets",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.49/4 (\"Bring live, interactive widgets into Raycast’s Root Search\")."
+    },
+    {
+      "rank": 10,
+      "name": "Left on README",
+      "slug": "left-on-readme",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.41/4 (\"See how you treat your coding agents, and what they cost\")."
+    }
+  ]
+}

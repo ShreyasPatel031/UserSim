@@ -1,0 +1,99 @@
+{
+  "day": "2026-12-30",
+  "point": "0200",
+  "written_at": "2026-12-30T10:11:53Z",
+  "window_start": "2026-12-28T08:00:00Z",
+  "window_end": "2026-12-30T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-30/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-30/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-30/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-30_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-30T08:11:36Z",
+      "end": "2026-12-30T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:11:36Z (00:11 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 18
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "CPM-o Desktop",
+      "slug": "cpm-o-desktop",
+      "reason": "Stays first: lower-bound 17 pre-launch posts from 15 accounts and 1 early launch-day post, plus 7 on-topic delta posts from 6 accounts (3 likes+reposts), largest poster about 94469 followers. The delta discussion is about CPM-o Desktop itself."
+    },
+    {
+      "rank": 2,
+      "name": "Ideogram Canvas",
+      "slug": "ideogram-canvas-3",
+      "reason": "Stays second: 10 pre-launch posts from 8 accounts and 1 early launch-day post, 17 likes+reposts, largest poster about 948 followers, and no on-topic delta posts. Later Ideogram posts were about Ideogram 4.6, not Canvas."
+    },
+    {
+      "rank": 3,
+      "name": "Bloodmotion",
+      "slug": "bloodmotion",
+      "reason": "Stays third: 10 pre-launch posts from 10 accounts, 3 likes+reposts, largest poster about 22688 followers, and no launch-day or delta posts."
+    },
+    {
+      "rank": 4,
+      "name": "Tesser",
+      "slug": "tesser-2",
+      "reason": "Stays fourth: lower-bound 17 pre-launch posts from 4 accounts, 8 likes+reposts, largest poster about 1962 followers, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 5,
+      "name": "GitHub Copilot Automations for JetBrains",
+      "slug": "github-copilot-automations-for-jetbrains",
+      "reason": "Enters at fifth: no on-topic pre-launch or early launch-day posts, then 2 on-topic delta posts from 2 accounts, 3 likes+reposts, largest poster about 23383 followers. That delta reach passes Fumadocs Factory."
+    },
+    {
+      "rank": 6,
+      "name": "Fumadocs Factory",
+      "slug": "fumadocs-factory",
+      "reason": "Slips from fifth: 1 pre-launch post from 1 account, 5 likes+reposts, largest poster about 7043 followers, and no on-topic delta posts."
+    },
+    {
+      "rank": 7,
+      "name": "workflou",
+      "slug": "workflou",
+      "reason": "Enters at seventh: no earlier on-topic X buzz, then 2 on-topic delta posts from 1 maker account saying workflou is live on Product Hunt (0 likes+reposts, about 19 followers). Ahead of TapeREC's single zero-engagement pre-launch post."
+    },
+    {
+      "rank": 8,
+      "name": "TapeREC - Cassette Memo",
+      "slug": "taperec-cassette-memo",
+      "reason": "Slips from sixth: 1 pre-launch post from 1 account, 0 likes+reposts, largest poster about 60 followers, and no on-topic delta posts."
+    },
+    {
+      "rank": 9,
+      "name": "git-jukebox",
+      "slug": "git-jukebox",
+      "reason": "Slips from seventh: no on-topic X buzz in the pre-launch, early launch-day, or delta windows; placed on tagline appeal 1.60/4 (\"Turn your GitHub commits into a cozy little song\")."
+    },
+    {
+      "rank": 10,
+      "name": "AI USB Hub",
+      "slug": "ai-usb-hub",
+      "reason": "Slips from eighth: no on-topic X buzz; one delta post about a generic USB-powered edge-AI hub was not this product. Placed on tagline appeal 1.59/4 (\"Let your AI agent reboot one USB device at a time\"). Raycast Widgets and Left on README drop out."
+    }
+  ]
+}
