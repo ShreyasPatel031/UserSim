@@ -1,0 +1,81 @@
+{
+  "day": "2026-12-31",
+  "point": "0200",
+  "written_at": "2026-12-31T10:06:37Z",
+  "window_start": "2026-12-29T08:00:00Z",
+  "window_end": "2026-12-31T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-31/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-31/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-31/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2026-12-31_0030.json",
+    "x_search_window_delta": {
+      "start": "2026-12-31T08:17:19Z",
+      "end": "2026-12-31T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:17:19Z (00:17 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name or quoted phrase, launch-link slug, plus listed maker/hunter handles; retweets excluded; 25-result cap = lower bound), plus follow-up searches where the name query was empty or drowned by name collisions. Each post judged on-topic vs name collision. Continued the 00:30 scoring: distinct accounts (launch-day and delta weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal from the 00:30 reasons.",
+    "launches": 7
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Unsloth Creative Studio",
+      "slug": "unsloth-creative-studio",
+      "reason": "Stays first: lower-bound 18 pre-launch posts from 17 accounts and 1 early launch-day post, plus 18 on-topic delta posts from 17 accounts (6 likes+reposts), largest delta poster about 16059 followers. The delta discussion is about Unsloth Creative Studio itself."
+    },
+    {
+      "rank": 2,
+      "name": "Notion Custom Blocks",
+      "slug": "notion-custom-blocks-2",
+      "reason": "Stays second: 3 pre-launch posts from 3 accounts and 1 early launch-day post, 114 likes+reposts, largest poster about 1257 followers, and no on-topic delta posts after the 00:10 read."
+    },
+    {
+      "rank": 3,
+      "name": "blood-dav",
+      "slug": "blood-dav",
+      "reason": "Stays third: 7 pre-launch posts from 2 accounts, 0 likes+reposts, largest poster about 716 followers, and no launch-day or delta posts."
+    },
+    {
+      "rank": 4,
+      "name": "0security",
+      "slug": "0security",
+      "reason": "Stays fourth: 1 pre-launch post from 1 account, 0 likes+reposts, largest poster about 31 followers, and no on-topic launch-day or delta posts."
+    },
+    {
+      "rank": 5,
+      "name": "Firecrawl People Search",
+      "slug": "firecrawl-people-search",
+      "reason": "Stays fifth: no on-topic X buzz in the pre-launch, early launch-day, or delta windows; placed on tagline appeal 1.72/4 (\"Search 250M+ people directly in ChatGPT and Claude\")."
+    },
+    {
+      "rank": 6,
+      "name": "ActionMeshV2 by Meta",
+      "slug": "actionmeshv2-by-meta",
+      "reason": "Stays sixth: no on-topic X buzz; placed on tagline appeal 1.14/4 (\"Turn a video into a moving 3D model\")."
+    },
+    {
+      "rank": 7,
+      "name": "Murror: Practice Care",
+      "slug": "murror-practice-care",
+      "reason": "Stays seventh: no on-topic X buzz; placed on tagline appeal 0.88/4 (\"Practice giving care, and feel it come back\")."
+    }
+  ]
+}

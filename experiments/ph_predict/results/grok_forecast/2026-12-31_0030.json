@@ -1,0 +1,83 @@
+{
+  "day": "2026-12-31",
+  "written_at": "2026-12-31T08:20:32Z",
+  "window_start": "2026-12-29T08:00:00Z",
+  "window_end": "2026-12-31T08:17:19Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2026-12-31/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2026-12-31/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-29T08:00:00Z",
+        "end": "2026-12-31T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2026-12-31T08:00:00Z",
+        "end": "2026-12-31T08:17:19Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "One X full-archive search per launch per window (product name, launch-link slug, product domain when not a PH redirect, maker/hunter launch posts; retweets excluded; 25-result cap = lower bound). Each post judged on-topic vs name collision. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline-appeal (0-4).",
+    "launches": 7
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Unsloth Creative Studio",
+      "slug": "unsloth-creative-studio",
+      "reason": "lower-bound 18 pre-launch posts from 17 accounts and 1 launch-day posts, 22 likes+reposts, largest poster ~4990 followers; tagline appeal 1.73/4 (\"Create images, video and audio with local AI\")."
+    },
+    {
+      "rank": 2,
+      "name": "Notion Custom Blocks",
+      "slug": "notion-custom-blocks-2",
+      "reason": "3 pre-launch posts from 3 accounts and 1 launch-day posts, 114 likes+reposts, largest poster ~1257 followers; tagline appeal 1.28/4 (\"Build your own tools inside Notion by describing them\")."
+    },
+    {
+      "rank": 3,
+      "name": "blood-dav",
+      "slug": "blood-dav",
+      "reason": "7 pre-launch posts from 2 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~716 followers; tagline appeal 1.02/4 (\"WebDAV in one binary. Written in Blood.\")."
+    },
+    {
+      "rank": 4,
+      "name": "0security",
+      "slug": "0security",
+      "reason": "1 pre-launch posts from 1 accounts and 0 launch-day posts, 0 likes+reposts, largest poster ~31 followers; tagline appeal 1.68/4 (\"Open source AI agents that find and fix security holes\")."
+    },
+    {
+      "rank": 5,
+      "name": "Firecrawl People Search",
+      "slug": "firecrawl-people-search",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.72/4 (\"Search 250M+ people directly in ChatGPT and Claude\")."
+    },
+    {
+      "rank": 6,
+      "name": "ActionMeshV2 by Meta",
+      "slug": "actionmeshv2-by-meta",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.14/4 (\"Turn a video into a moving 3D model\")."
+    },
+    {
+      "rank": 7,
+      "name": "Murror: Practice Care",
+      "slug": "murror-practice-care",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 0.88/4 (\"Practice giving care, and feel it come back\")."
+    }
+  ]
+}
