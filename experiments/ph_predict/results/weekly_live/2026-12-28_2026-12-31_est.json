@@ -1,0 +1,229 @@
+{
+ "week_monday": "2026-12-28",
+ "day": "2026-12-31",
+ "point": "est",
+ "written_at": "2026-12-31T12:23:09.227943+00:00",
+ "launches": 66,
+ "days_covered": [
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31"
+ ],
+ "data_up_to": "2026-12-31T11:45:00+00:00",
+ "earlier_source": "dayend",
+ "factor": "growth.json est (3.75 h x position x weekday/weekend)",
+ "dropped_not_featured": 1,
+ "forecast": [
+  {
+   "id": "1386100",
+   "day": "2026-12-29",
+   "pred_rank": 1,
+   "est": 272.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1390140",
+   "day": "2026-12-31",
+   "pred_rank": 2,
+   "est": 259.68,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1392298",
+   "day": "2026-12-31",
+   "pred_rank": 3,
+   "est": 246.33,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1369654",
+   "day": "2026-12-28",
+   "pred_rank": 4,
+   "est": 246.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1384029",
+   "day": "2026-12-31",
+   "pred_rank": 5,
+   "est": 227.72,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1348439",
+   "day": "2026-12-30",
+   "pred_rank": 6,
+   "est": 222.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1376384",
+   "day": "2026-12-28",
+   "pred_rank": 7,
+   "est": 217.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1367567",
+   "day": "2026-12-28",
+   "pred_rank": 8,
+   "est": 197.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1368437",
+   "day": "2026-12-29",
+   "pred_rank": 9,
+   "est": 190.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1259002",
+   "day": "2026-12-28",
+   "pred_rank": 10,
+   "est": 187.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1390754",
+   "day": "2026-12-30",
+   "pred_rank": 11,
+   "est": 182.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1386062",
+   "day": "2026-12-28",
+   "pred_rank": 12,
+   "est": 172.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1388722",
+   "day": "2026-12-29",
+   "pred_rank": 13,
+   "est": 169.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1390441",
+   "day": "2026-12-30",
+   "pred_rank": 14,
+   "est": 169.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1387637",
+   "day": "2026-12-29",
+   "pred_rank": 15,
+   "est": 161.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1389964",
+   "day": "2026-12-30",
+   "pred_rank": 16,
+   "est": 143.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1386770",
+   "day": "2026-12-28",
+   "pred_rank": 17,
+   "est": 139.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1391870",
+   "day": "2026-12-31",
+   "pred_rank": 18,
+   "est": 136.0,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1390485",
+   "day": "2026-12-30",
+   "pred_rank": 19,
+   "est": 135.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1393047",
+   "day": "2026-12-31",
+   "pred_rank": 20,
+   "est": 131.94,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1365994",
+   "day": "2026-12-29",
+   "pred_rank": 21,
+   "est": 125.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1382693",
+   "day": "2026-12-29",
+   "pred_rank": 22,
+   "est": 121.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1086168",
+   "day": "2026-12-31",
+   "pred_rank": 23,
+   "est": 120.71,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1389507",
+   "day": "2026-12-31",
+   "pred_rank": 24,
+   "est": 118.27,
+   "src": "est_votes x fitted m"
+  },
+  {
+   "id": "1386818",
+   "day": "2026-12-28",
+   "pred_rank": 25,
+   "est": 114.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1384564",
+   "day": "2026-12-29",
+   "pred_rank": 26,
+   "est": 109.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1375497",
+   "day": "2026-12-28",
+   "pred_rank": 27,
+   "est": 108.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1369796",
+   "day": "2026-12-28",
+   "pred_rank": 28,
+   "est": 106.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1388999",
+   "day": "2026-12-30",
+   "pred_rank": 29,
+   "est": 104.0,
+   "src": "posts_ts"
+  },
+  {
+   "id": "1385486",
+   "day": "2026-12-28",
+   "pred_rank": 30,
+   "est": 100.0,
+   "src": "posts_ts"
+  }
+ ]
+}
