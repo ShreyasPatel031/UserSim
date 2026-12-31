@@ -47,7 +47,12 @@ fi
 python3 "$ROOT/scripts/vm/ph_fleet_measure.py" | tail -1
 ppm="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json')).get('complete_ppm',0))" 2>/dev/null || echo 0)"
 attempt="$(python3 -c "import json; print(json.load(open('$ART/fleet_measure.json')).get('attempt_ppm',0))" 2>/dev/null || echo 0)"
-msg="ACK REPAIR_LIST tag=${TAG} run=${RUN_ID} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ). Applied requeue lines=${lines} → fleet_work_queue; FORCE refill + release_claims + historical_boot. live_critical_stale=${_live_crit}. complete_ppm=${ppm} attempt_ppm=${attempt}. audit=gs://${B}/${AUDIT_REL#*/}. vm_after_block flags=provenance_only no rotate-from-flag. MERGED_INCOMPLETE unchanged per Population."
+_audit_uri="${AUDIT_REL:-}"
+if [[ -n "$_audit_uri" && "$_audit_uri" != gs://* ]]; then
+  _audit_uri="gs://${B}/${_audit_uri#gs://${B}/}"
+fi
+[[ -n "$_audit_uri" ]] || _audit_uri="(none)"
+msg="ACK REPAIR_LIST tag=${TAG} run=${RUN_ID} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ). Applied requeue lines=${lines} → fleet_work_queue; FORCE refill + release_claims + historical_boot. live_critical_stale=${_live_crit}. complete_ppm=${ppm} attempt_ppm=${attempt}. audit=${_audit_uri}. vm_after_block flags=provenance_only no rotate-from-flag. MERGED_INCOMPLETE unchanged per Population."
 bash "$ROOT/scripts/vm/ph_fleet_agent_relay.sh" population fleet-cursor "$msg"
 _stamp_repair_tags() {
   local t
