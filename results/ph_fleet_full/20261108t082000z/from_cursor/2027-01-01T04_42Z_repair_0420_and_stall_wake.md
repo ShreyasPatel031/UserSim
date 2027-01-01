@@ -5,8 +5,8 @@ BOuI refresh (**120** @0420Z; **83** @0350Z). Store **93707 / 1044 / 91281** unc
 
 Applied **5974** requeue → **5369** work. ACK **population** (`23039709187729991`, inbound `24179767843815858`) with **tag=`20270101T0420Z`` and **audit** `gs://…/usersim_sim/raw/_cursor/audit_20270101T0420Z.tsv`. No scale-up (`LIVE_PRIORITY_HOLD`).
 
-## Tick (~11:31 PM ET)
-**cppm=0** · refresh **~4.00** · **3** active (**9** + **27** dual GraphQL refresh; **39** live; **26/28** stale, **13** cf_wall). Fix tick in flight during stall (iproyal/utilization path).
+## Tick (~11:31–11:36 PM ET)
+**cppm=0** · refresh **~4.00** (repair) · **3** active (**9** + **27**; **39** live). Fix tick finished (**`status.json`** + iproyal mailbox), overlapped stall recovery.
 
 ## Stall-wake
 Pre-action refresh ~**4.07** (**stale=2**, **dead=4**); stall on **cppm=0**.
