@@ -1,0 +1,101 @@
+{
+  "day": "2027-01-01",
+  "written_at": "2027-01-01T08:27:32Z",
+  "window_start": "2026-12-30T08:00:00Z",
+  "window_end": "2027-01-01T08:14:40Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2027-01-01/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2027-01-01/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-30T08:00:00Z",
+        "end": "2027-01-01T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2027-01-01T08:00:00Z",
+        "end": "2027-01-01T08:14:40Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive searches for product names, launch links, domains, and maker/hunter launch posts. Some launch-day searches combined several products. Results capped at 25 are lower bounds. Ranking is a manual judgement based on relevant X buzz, maker pre-announcements, and lineup text; common-word and unsupported matches were reviewed and removed.",
+    "launches": 20
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Xiaomi-Robotics-2",
+      "slug": "xiaomi-robotics-2",
+      "reason": "At least 23 pre-launch posts from 22 accounts discussed the robotics model in several languages, the widest observed pre-launch reach."
+    },
+    {
+      "rank": 2,
+      "name": "Graphify",
+      "slug": "graphify-2",
+      "reason": "At least 18 pre-launch posts from 17 accounts and one launch-day post, including discussion by an account with 13,388 followers; an open-source coding-agent tool fits the audience well."
+    },
+    {
+      "rank": 3,
+      "name": "Skope",
+      "slug": "skope-4",
+      "reason": "The maker pre-announced the Product Hunt launch and posted again on launch day; seven relevant posts gathered 21 likes and reposts."
+    },
+    {
+      "rank": 4,
+      "name": "Omi TeamUp",
+      "slug": "omi-teamup",
+      "reason": "Two different accounts posted at launch, including an announcement that it is on Product Hunt; AI teammates with approval controls are broadly useful."
+    },
+    {
+      "rank": 5,
+      "name": "Perplexity Computer – Add a GPU",
+      "slug": "perplexity-computer-add-a-gpu-2",
+      "reason": "No matching X buzz was observed, but running coding agents in parallel under the Perplexity name has broad appeal to early adopters."
+    },
+    {
+      "rank": 6,
+      "name": "Grumbo",
+      "slug": "grumbo",
+      "reason": "The maker pre-announced a Product Hunt launch, although several other posts using this name referred to fictional characters."
+    },
+    {
+      "rank": 7,
+      "name": "Metal",
+      "slug": "metal-4",
+      "reason": "No clear matching X buzz survived filtering of this common word, but running parallel coding agents locally on a Mac is a strong developer proposition."
+    },
+    {
+      "rank": 8,
+      "name": "Lucebox",
+      "slug": "lucebox",
+      "reason": "One pre-launch post and one launch-day post; the latter came from a launch-aggregation account with 13,015 followers."
+    },
+    {
+      "rank": 9,
+      "name": "VM Bridge",
+      "slug": "vm-bridge",
+      "reason": "A pre-launch user post described building with this free, open-source tool, and its cloud VM proposition targets developers."
+    },
+    {
+      "rank": 10,
+      "name": "Claude Live Translation",
+      "slug": "claude-live-translation",
+      "reason": "One pre-launch guide mentioned it, and two-way voice translation on a single phone is easy for a broad audience to understand."
+    }
+  ]
+}

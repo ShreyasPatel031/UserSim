@@ -1,0 +1,99 @@
+{
+  "day": "2027-01-01",
+  "point": "0200",
+  "written_at": "2027-01-01T10:12:08Z",
+  "window_start": "2026-12-30T08:00:00Z",
+  "window_end": "2027-01-01T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2027-01-01/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2027-01-01/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2027-01-01/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2027-01-01_0030.json",
+    "x_search_window_delta": {
+      "start": "2027-01-01T08:14:40Z",
+      "end": "2027-01-01T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:14:40Z (00:14 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name, slug, tagline phrase, plus listed maker/hunter accounts and a launch-aggregation account; retweets excluded; 25-result cap = lower bound only when on-topic coverage itself was capped). Each post judged on-topic vs name collision. Ranking continues the 00:30 order, updated with delta X activity and allowed lineup text.",
+    "launches": 20
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Xiaomi-Robotics-2",
+      "slug": "xiaomi-robotics-2",
+      "reason": "Stays first: at least 23 pre-launch posts from 22 accounts, plus 11 on-topic delta posts from 11 accounts (3 likes+reposts), largest delta poster about 3134 followers."
+    },
+    {
+      "rank": 2,
+      "name": "Graphify",
+      "slug": "graphify-2",
+      "reason": "Stays second: at least 18 pre-launch posts from 17 accounts and 1 early launch-day post, plus 2 on-topic delta posts from 2 accounts (3 likes+reposts)."
+    },
+    {
+      "rank": 3,
+      "name": "Skope",
+      "slug": "skope-4",
+      "reason": "Stays third: maker pre-announced the Product Hunt launch, 5 pre-launch posts and 2 early launch-day posts, plus 2 on-topic delta posts from 2 accounts, largest delta poster about 9689 followers."
+    },
+    {
+      "rank": 4,
+      "name": "Omi TeamUp",
+      "slug": "omi-teamup",
+      "reason": "Stays fourth: 2 different accounts posted at launch, including a Product Hunt announcement. No on-topic delta posts after the 00:10 read."
+    },
+    {
+      "rank": 5,
+      "name": "Perplexity Computer – Add a GPU",
+      "slug": "perplexity-computer-add-a-gpu-2",
+      "reason": "Stays fifth: one on-topic delta post from a launch-aggregation account with about 13015 followers, plus broad appeal of running coding agents in parallel under the Perplexity name."
+    },
+    {
+      "rank": 6,
+      "name": "Grumbo",
+      "slug": "grumbo",
+      "reason": "Stays sixth: maker pre-announced a Product Hunt launch, 1 early launch-day post, and 1 on-topic delta post from an account with about 9689 followers."
+    },
+    {
+      "rank": 7,
+      "name": "Metal",
+      "slug": "metal-4",
+      "reason": "Stays seventh: 2 on-topic delta posts from 2 accounts, including a launch-aggregation post and a post that Metal runs coding agents in parallel on a Mac. Earlier windows had no clear matching buzz."
+    },
+    {
+      "rank": 8,
+      "name": "Lucebox",
+      "slug": "lucebox",
+      "reason": "Stays eighth: 1 pre-launch post, 1 early launch-day aggregation post, and 1 delta post restating coding agents on a box under the desk, from an account with about 9689 followers."
+    },
+    {
+      "rank": 9,
+      "name": "Claude Live Translation",
+      "slug": "claude-live-translation",
+      "reason": "Moves up from tenth: 1 pre-launch mention, plus 1 delta post from an account with about 61628 followers saying it hunted Claude Live Translation on Product Hunt today."
+    },
+    {
+      "rank": 10,
+      "name": "VM Bridge",
+      "slug": "vm-bridge",
+      "reason": "Moves to tenth: 1 pre-launch user post and no on-topic launch-day or delta posts. Claude Live Translation's large-account delta post ranks ahead of it."
+    }
+  ]
+}
