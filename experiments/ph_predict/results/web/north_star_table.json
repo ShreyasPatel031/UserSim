@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-31T21:38:01.682957+00:00",
- "e5_rows": "merged 1 rows (computed_at 2026-12-31T10:14:07.393745+00:00)",
+ "computed_at": "2027-01-01T21:30:24.524475+00:00",
+ "e5_rows": "merged 1 rows (computed_at 2027-01-01T10:17:19.599196+00:00)",
  "truth": "results/web/truth_daily.json (E5: first warehouse part after the PT close); rank <= k; >= 10 ranked; unranked picks are misses",
  "rows": [
   {
@@ -595,7 +595,7 @@
    "model": "backer prediction: raw most-active",
    "method": "forward-style strict replay/nightly freeze (reads before 00:00 PT; SVD on upvotes dated before the day; no follows)",
    "metric": "recall at N (N = observed held backers per launch), pooled",
-   "value": 20.8,
+   "value": 20.7,
    "interval": [
     19.4,
     21.7
@@ -603,12 +603,12 @@
    "arms": {
     "CF-only": [
      16.4,
-     12.0,
-     20.1
+     12.1,
+     20.3
     ],
     "A7": [
      16.4,
-     11.8,
+     12.1,
      20.6
     ],
     "CF+back": [
@@ -618,41 +618,41 @@
     ],
     "CF+intensity": [
      17.8,
-     12.8,
-     22.1
+     13.2,
+     22.0
     ],
     "raw most-active": [
-     20.8,
+     20.7,
      19.4,
      21.7
     ]
    },
    "paired_vs_raw": {
     "CF-only": [
-     -4.4,
-     -8.5,
-     -0.3
+     -4.3,
+     -8.8,
+     -0.0
     ],
     "A7": [
      -4.4,
-     -9.0,
+     -8.9,
      0.1
     ],
     "CF+back": [
-     -4.2,
-     -8.7,
-     -0.0
+     -4.1,
+     -8.9,
+     0.0
     ],
     "CF+intensity": [
      -2.9,
-     -7.4,
-     1.7
+     -7.6,
+     1.8
     ]
    },
-   "n_launches": 869,
-   "n_backers": 18106,
+   "n_launches": 880,
+   "n_backers": 18133,
    "first_day": "2026-11-08",
-   "last_day": "2026-12-29",
+   "last_day": "2026-12-30",
    "rule": "observed backers = people held before the freeze AND re-read after the day closed whose own upvote list contains the launch; every arm ranked within those re-read people",
    "published_line": "raw most-active (the N most active held people; orchestrator decision Nov 18)",
    "shadow_lines": [
@@ -661,7 +661,7 @@
     "CF+back",
     "CF+intensity"
    ],
-   "label": "Most-active list 20.8% (day-resampled 19.4 to 21.7, 37 days, 869 launches). Shadow: best CF arm (CF+intensity) 17.8%, paired vs most-active -2.9 [-7.4, 1.7] on this re-read-only view; on the forward complete-people line CF was below most-active on all 3 scorable days (Nov 14-16), so the published line is the most-active list",
+   "label": "Most-active list 20.7% (day-resampled 19.4 to 21.7, 38 days, 880 launches). Shadow: best CF arm (CF+intensity) 17.8%, paired vs most-active -2.9 [-7.6, 1.8] on this re-read-only view; on the forward complete-people line CF was below most-active on all 3 scorable days (Nov 14-16), so the published line is the most-active list",
    "source": "results/web/backer_prediction_arms.json",
    "top3": null,
    "top5": null,
@@ -669,7 +669,7 @@
    "n_days": null,
    "producer": "E5",
    "merged_from": "results/web/north_star_rows_e5.json",
-   "merged_computed_at": "2026-12-31T10:14:07.393745+00:00"
+   "merged_computed_at": "2027-01-01T10:17:19.599196+00:00"
   }
  ]
 }
