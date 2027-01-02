@@ -1,0 +1,35 @@
+{
+ "day": "2027-01-02",
+ "written_at": "2027-01-02T10:23:23.555756+00:00",
+ "run_updated_at": "2027-01-02T08:15:01Z",
+ "forecast": [
+  {
+   "id": "1394231",
+   "predicted_rank": 1
+  },
+  {
+   "id": "1395901",
+   "predicted_rank": 2
+  },
+  {
+   "id": "1395484",
+   "predicted_rank": 3
+  },
+  {
+   "id": "1393285",
+   "predicted_rank": 4
+  },
+  {
+   "id": "1381951",
+   "predicted_rank": 5
+  },
+  {
+   "id": "1395915",
+   "predicted_rank": 6
+  },
+  {
+   "id": "1395493",
+   "predicted_rank": 7
+  }
+ ]
+}

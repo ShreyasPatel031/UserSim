@@ -1,0 +1,81 @@
+{
+  "day": "2027-01-02",
+  "point": "0200",
+  "written_at": "2027-01-02T10:10:43Z",
+  "window_start": "2026-12-31T08:00:00Z",
+  "window_end": "2027-01-02T10:00:00Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2027-01-02/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername (hunter)"
+    ],
+    "x_buzz_0010": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2027-01-02/x_buzz_0010.jsonl",
+    "x_buzz_0200": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2027-01-02/x_buzz_0200.jsonl",
+    "prior_forecast": "gs://usersim-bakeoff-347838016394/usersim_sim/results/grok_forecast/2027-01-02_0030.json",
+    "x_search_window_delta": {
+      "start": "2027-01-02T08:10:43Z",
+      "end": "2027-01-02T10:00:00Z",
+      "note": "Additional activity after the 00:10 launch-day read, which ended at 08:10:43Z (00:10 PT). Requested span is 00:05-02:00 PT; 00:05 through the 00:10 read was already counted in the 00:10 launch_day window."
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "X full-archive search per launch for the delta window (product name, slug, tagline phrase, plus listed maker/hunter accounts and a launch-aggregation account; retweets excluded; 25-result cap = lower bound only when on-topic coverage itself was capped). Each post judged on-topic vs name collision. Ranking continues the 00:30 order, updated with delta X activity and allowed lineup text. Lineup has 7 launches, so the ranked list has 7.",
+    "launches": 7
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Lusor",
+      "slug": "lusor",
+      "reason": "Stays first: lower-bound 23 pre-launch posts from 17 accounts, plus 2 on-topic delta posts from 2 accounts describing agents using real iPhone and Android apps. That pre-launch base is still well ahead of the rest of the lineup."
+    },
+    {
+      "rank": 2,
+      "name": "Agent Doctor",
+      "slug": "agent-doctor",
+      "reason": "Stays second: 7 pre-launch posts from 5 accounts and 1 early launch-day post, plus 6 on-topic delta posts from 6 accounts, including the hunter's live-on-Product-Hunt post, launch-thread replies, and a launch-aggregation post from an account with about 13015 followers."
+    },
+    {
+      "rank": 3,
+      "name": "TypeKite",
+      "slug": "typekite",
+      "reason": "Moves up from fourth: 1 on-topic delta post from a launch-aggregation account with about 13015 followers. Earlier windows had no on-topic buzz, but this named launch post ranks ahead of Fluid's single roundup mention."
+    },
+    {
+      "rank": 4,
+      "name": "Fluid",
+      "slug": "fluid-10",
+      "reason": "Moves to fourth: 1 on-topic delta roundup naming Fluid and its GPU pause-and-fork pitch, from an account with 0 followers. Earlier windows had no on-topic buzz. TypeKite's larger launch-aggregation post ranks ahead of it."
+    },
+    {
+      "rank": 5,
+      "name": "Timbrel",
+      "slug": "timbrel",
+      "reason": "Moves up from seventh: 1 on-topic delta post from a launch-aggregation account with about 13015 followers. Earlier windows had no on-topic buzz. It ranks below TypeKite and Fluid, and above the two launches with no on-topic posts."
+    },
+    {
+      "rank": 6,
+      "name": "Pastry",
+      "slug": "pastry-2",
+      "reason": "Moves to sixth: no on-topic X buzz in the pre-launch, early launch-day, or delta windows. Placed on tagline appeal, a Mac design app shared with Claude, Codex and Cursor, ahead of Spotter."
+    },
+    {
+      "rank": 7,
+      "name": "Spotter",
+      "slug": "spotter-9",
+      "reason": "Moves to seventh: no on-topic X buzz in the pre-launch, early launch-day, or delta windows. Retrieved Spotter posts were unrelated uses of the word. Placed on tagline appeal, seeing every window on a Mac, behind Pastry."
+    }
+  ]
+}

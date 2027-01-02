@@ -1,0 +1,83 @@
+{
+  "day": "2027-01-02",
+  "written_at": "2027-01-02T08:12:48Z",
+  "window_start": "2026-12-31T08:00:00Z",
+  "window_end": "2027-01-02T08:10:43Z",
+  "inputs": {
+    "lineup": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/daily/2027-01-02/today_0005.json",
+    "lineup_fields_used": [
+      "name",
+      "tagline",
+      "slug",
+      "website",
+      "makers.twitterUsername",
+      "user.twitterUsername"
+    ],
+    "x_buzz": "gs://usersim-bakeoff-347838016394/usersim_sim/raw/ph_at_launch/2027-01-02/x_buzz_0010.jsonl",
+    "x_search_windows": {
+      "pre_launch": {
+        "start": "2026-12-31T08:00:00Z",
+        "end": "2027-01-02T08:00:00Z"
+      },
+      "launch_day": {
+        "start": "2027-01-02T08:00:00Z",
+        "end": "2027-01-02T08:10:43Z"
+      }
+    },
+    "excluded": [
+      "dailyRank",
+      "weeklyRank",
+      "monthlyRank",
+      "votesCount",
+      "commentsCount",
+      "any other Product Hunt rank or vote field",
+      "Product Hunt web pages"
+    ],
+    "method": "Adaptive X full-archive searches combining launches and time windows; capped combined searches are split into narrower searches. Searches cover product name, launch link, product domain, and maker/hunter launch posts, excluding retweets. A single launch and window reaching 25 results is a lower bound. Score = distinct accounts (launch-day weighted 1.5x) + 0.5*posts + 3*log10(likes+reposts) + 1.5*log10(largest poster followers) + 3 if maker pre-announced + 0.8*tagline appeal (0-4).",
+    "launches": 7
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Lusor",
+      "slug": "lusor",
+      "reason": "lower-bound 23 pre-launch posts from 17 accounts and 0 launch-day posts, 25 likes+reposts, largest poster ~9953 followers; tagline appeal 1.56/4 (\"Let your AI agent use real apps on iPhone and Android\")."
+    },
+    {
+      "rank": 2,
+      "name": "Agent Doctor",
+      "slug": "agent-doctor",
+      "reason": "7 pre-launch posts from 5 accounts and 1 launch-day posts, 8 likes+reposts, largest poster ~4862 followers; tagline appeal 1.29/4 (\"Your AI agent got it wrong. Let a domain expert fix it.\")."
+    },
+    {
+      "rank": 3,
+      "name": "Fluid",
+      "slug": "fluid-10",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.62/4 (\"GPU machines for AI agents that you can pause and fork\")."
+    },
+    {
+      "rank": 4,
+      "name": "TypeKite",
+      "slug": "typekite",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.41/4 (\"The AI keyboard that asks before it changes your text\")."
+    },
+    {
+      "rank": 5,
+      "name": "Pastry",
+      "slug": "pastry-2",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.35/4 (\"A Mac design app you share with Claude, Codex and Cursor\")."
+    },
+    {
+      "rank": 6,
+      "name": "Spotter",
+      "slug": "spotter-9",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.34/4 (\"See every window on your Mac, and where it is\")."
+    },
+    {
+      "rank": 7,
+      "name": "Timbrel",
+      "slug": "timbrel",
+      "reason": "no on-topic X buzz; placed on tagline appeal; tagline appeal 1.07/4 (\"Split any song into stems and play your part\")."
+    }
+  ]
+}
