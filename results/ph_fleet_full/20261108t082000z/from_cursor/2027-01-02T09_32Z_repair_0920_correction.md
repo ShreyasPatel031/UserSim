@@ -24,3 +24,5 @@ Use **15** as authoritative running total (this cycle +3 vs prior fleet note of 
 - **32/38/40/42** dead
 
 **REPAIR_LIST ACK:** `23043887046242883` → population (`in_reply_to=24208563746488546`).
+
+**Duplicate wake** (`24208563746488546` redelivered ~4:32 AM ET): no re-apply; **ACK** `23044488609492760`.
